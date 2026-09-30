@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "result": "# SOC_PASS cycles=392512 reads=664 cpu_write_beats=2187 engine_write_beats=35 contention_cycles=72",
+  "firmware_sha256": "ab687603d9ed4dc45cc13a4df7807c4a78d779de8aa831146dcb234ccd7c139f",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\08_ti60f225_soc_demo\\09_Ti60F225_hardjtag_demo\\par\\ddr_demo_ti60\\ip\\soc\\source\\hardware\\netlist\\source_modelsim\\EfxSapphireSoc.v": "9b7a84454bfb9ea6773fec31598187f60550f8d913e41e4291be7891117889a6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "1e706bb65961656e894de3272a04b1f20133b83c36e9bd7831e03826dbe471f3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "021a56811e7f48717a99b2b24645a14d63d3b886375c967a0dacbd0f05c61820",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "b826f6b54ef406d04ceba6677408c22e72ce5b7f8d075daefbd28aadd9e9007e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\soc_fill_tb.sv": "14d6a09df969933c29b0d8c321d02fe4dd7f1d074e5911fa078af8b058d17774",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_soc.py": "d5aeb4b08b87eb7fdf5526571f302b1359062d2e6b583e24308f74bfab8d3d36",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "26cb402a0c3f6493c7de95171686fa9f5fbe50a1d961007ef129dc205c596c40",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "f7934b067a60edd9ceecf3fa2c7e0a957300b92e1052a91bdac08bc504802251"
+  },
+  "waveform_sha256": "9e4117887d434ba4d58863d91d873e50f7e5c9937173139f2efe1f0781f2eeac",
+  "scope": "真实Sapphire RTL执行C驱动；CPU和Engine经共享互连访问单AXI行为内存；无物理DDR、HDMI或上板验证"
+}

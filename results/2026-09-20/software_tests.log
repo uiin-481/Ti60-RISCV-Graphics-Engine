@@ -1,0 +1,15 @@
+test_quantization_and_transparency (test_assets.AssetTests.test_quantization_and_transparency) ... ok
+test_reject_fractional_alpha (test_assets.AssetTests.test_reject_fractional_alpha) ... ok
+test_reject_key_collision (test_assets.AssetTests.test_reject_key_collision) ... ok
+test_alpha_endpoints_and_known_values (test_reference.ReferenceTests.test_alpha_endpoints_and_known_values) ... ok
+test_color_key_precedes_alpha (test_reference.ReferenceTests.test_color_key_precedes_alpha) ... ok
+test_copy_joint_clipping (test_reference.ReferenceTests.test_copy_joint_clipping) ... ok
+test_fill_clipping_and_padding (test_reference.ReferenceTests.test_fill_clipping_and_padding) ... ok
+test_invalid_and_empty (test_reference.ReferenceTests.test_invalid_and_empty) ... ok
+test_layer_order_is_observable (test_reference.ReferenceTests.test_layer_order_is_observable) ... ok
+test_overlap_uses_snapshot (test_reference.ReferenceTests.test_overlap_uses_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.073s
+
+OK

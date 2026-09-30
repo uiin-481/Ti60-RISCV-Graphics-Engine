@@ -1,0 +1,67 @@
+{
+  "date": "2026-09-20",
+  "status": "PASS_WITH_STATED_SCOPE",
+  "software_tests": 10,
+  "rtl_vectors": 85,
+  "rtl_protocol_cases": [
+    "atomic_submit",
+    "busy_reject",
+    "response_completion",
+    "error_stop",
+    "coordinated_reset"
+  ],
+  "efinity_version": "2026.1.132.4.5",
+  "flow": "map",
+  "resources": {
+    "EFX_LUT4": 1111,
+    "EFX_FF": 736,
+    "EFX_DSP48": 2,
+    "EFX_ADD": 325,
+    "RAM": 0
+  },
+  "synthesis_warnings": [
+    "EFX-0034: XML工程方式忽略命令行重复源文件列表",
+    "EFX-0200: 去除已展开循环的冗余lane变量"
+  ],
+  "not_verified": [
+    "原厂SoC重新构建",
+    "布局布线与时序收敛",
+    "真实RISC-V执行",
+    "共享DDR与缓存维护",
+    "HDMI输出",
+    "60FPS性能"
+  ],
+  "source_sha256": {
+    "Engine.v": "021a56811e7f48717a99b2b24645a14d63d3b886375c967a0dacbd0f05c61820",
+    "Engine.xml": "8c937514b7e34074df3a05d9041f4d2fcd620e4ed7ff570f629068b569df6a9c",
+    "rtl/include/engine_regs.vh": "26cb402a0c3f6493c7de95171686fa9f5fbe50a1d961007ef129dc205c596c40",
+    "rtl/render/fill_axi128.v": "1e706bb65961656e894de3272a04b1f20133b83c36e9bd7831e03826dbe471f3",
+    "scripts/compile_driver.py": "9d4bcc682c635a48462075498f653577010d363d4e11f46b5430f3d20b0bb605",
+    "scripts/generate_interface.py": "cbeea41b62249b9a1c88e148e931b07d5479fedbf89d0fd8f422f9be7b8086de",
+    "scripts/run_checks.py": "1d34e121075bb59be5c86e706c62490daad7220abdcbcbc2041b6aca202da854",
+    "scripts/simulate.do": "2935bb198ac69f3c732fde2c8468b7bbb883a60ea70e6cb5f596a4e09da5ce6b",
+    "scripts/synthesize.py": "d3e5d7b287b89effe903c2ab6c64f2fe2f1a3bc215c6c6b5bb823748d52727ed",
+    "sim/engine_tb.sv": "648b5c323ee2b353e062c429193b211385ae6e493b94d7a4c6aa235441fa6819",
+    "software/drivers/engine.c": "38e0067d41eafbc30c4076ccbd7a3b2410f59e16ec5aa50e1e7835fa7dc8ba10",
+    "software/include/engine.h": "2668eeefe746b33f73aa448ae1de4fda3160ce018843d3916db6f226f74238a8",
+    "software/include/engine_regs.h": "974dd346624cf9248d721262b6fb30997e0678aa0c2c33184a7944c0c2e9806f",
+    "spec/engine.json": "064f35a07a825dc0c001259747afc0e71ebd2cfc7ebd17d73a7ebc70c78ddca2",
+    "tests/test_assets.py": "d47470022468fe64333367d0acf04fe985ea9b2d9b85297550e1189937f6ee56",
+    "tests/test_reference.py": "b66da04e705de911f0494bd53c9039e7162e24bf26da22fb49f74548686c67e8",
+    "tools/convert_asset.py": "93e09f4574a4bf4f8ab910989deef46fa53aeb26cd071d63a34ee9c987fd94c6",
+    "tools/generate_fixtures.py": "c4747e50bd7875b99bd9f22cd13fd9585b1392bc785590529d56ad47ffe12dae",
+    "tools/reference_renderer.py": "ade4acb0575d4c57a37f770c051b9218920e831773a9b63a8f0af27350dcbe9a"
+  },
+  "log_sha256": {
+    "driver_compile.log": "44fdfe1afd7d7cbb06c400cf1e905b8b132394bfa7509a2c343287dd0723059f",
+    "Engine.map.rpt": "11cdcd9b4c363401d61c66691fc1f2e38fab562aae72be032523c038644daeda",
+    "Engine.res.csv": "a020bf88bf821930d94b048d45ae263f69957832883018ee38ed9cfa7c7ff516",
+    "rtl_compile.log": "6edac32267703f7ec26fd84f80715fc4e026f74f5f354d3980853c95cdc1b6d8",
+    "rtl_simulation.log": "e51610a451d9e39010935fef96bf2d719227daa246ed8029fb4650e23ae0f15c",
+    "simulation_summary.json": "44a9a041007c2738bffc277c0906b2f256bc7e26f3ab576cc549c024c1acc989",
+    "software_tests.log": "139e3c56c234b2419016535998504d4aaded92a0850193b4451ec4afab9c7a98",
+    "synthesis_console.log": "d21ffefefb18824d2ad44c8cb26b115b0247fffc236a2d6d76a2914819f433cb",
+    "synthesis_errors.log": "f7c8b8ab236efc11e0623b94e02798db88f191518130fbbe66df00cd2129ca32",
+    "synthesis_warnings.log": "815555dfc8349e27393574fad62225e490ff3a6e5a0a697197147495b12a7e91"
+  }
+}

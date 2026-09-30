@@ -1,0 +1,2 @@
+Running: efx_run_map.py Engine --family Titanium --device Ti60F225 --project_xml C:\Users\jinch\OneDrive\Competition\FPGA\Engine\Engine.xml --output_dir build/synthesis --work_dir build/synthesis_work --timeout 300 --opt root=Engine --opt veri_options=verilog_mode=verilog_2k,vhdl_mode=vhdl_2008 I=rtl/include work-dir=build/synthesis_work write_efx_verilog=on
+   map :	PASS 

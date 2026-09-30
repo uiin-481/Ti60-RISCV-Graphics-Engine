@@ -1,0 +1,63 @@
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 20, 2026 21:46:28
+///////////////////////////////////
+
+[EFX-0034 WARNING] Project XML file specified. Command line --v source files are ignored.
+[EFX-0200 WARNING] Removing redundant signal : lane[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:39)
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 20, 2026 21:48:38
+///////////////////////////////////
+
+[EFX-0034 WARNING] Project XML file specified. Command line --v source files are ignored.
+[EFX-0200 WARNING] Removing redundant signal : lane[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:41)
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 20, 2026 21:53:37
+///////////////////////////////////
+
+[EFX-0034 WARNING] Project XML file specified. Command line --v source files are ignored.
+[EFX-0200 WARNING] Removing redundant signal : lane[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:41)
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 21, 2026 11:35:39
+///////////////////////////////////
+
+[EFX-0034 WARNING] Project XML file specified. Command line --v source files are ignored.
+[EFX-0200 WARNING] Removing redundant signal : lane[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:41)
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 21, 2026 11:53:18
+///////////////////////////////////
+
+[EFX-0034 WARNING] Project XML file specified. Command line --v source files are ignored.
+[EFX-0011 VERI-WARNING] expression size 17 truncated to fit in target size 16 (VERI-1209) (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\copy_axi128.v:44)
+[EFX-0200 WARNING] Removing redundant signal : lane[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:41)
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 21, 2026 11:55:36
+///////////////////////////////////
+
+[EFX-0034 WARNING] Project XML file specified. Command line --v source files are ignored.
+[EFX-0200 WARNING] Removing redundant signal : lane[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:41)
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 21, 2026 12:16:39
+///////////////////////////////////
+
+[EFX-0034 WARNING] Project XML file specified. Command line --v source files are ignored.
+[EFX-0200 WARNING] Removing redundant signal : lane[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:41)
+[EFX-0200 WARNING] Removing redundant signal : mix_component[5:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v:8)
+[EFX-0200 WARNING] Removing redundant signal : mix_component.s[5:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v:9)
+[EFX-0200 WARNING] Removing redundant signal : mix_component.d[5:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v:9)
+[EFX-0200 WARNING] Removing redundant signal : mix_component.a[7:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v:10)
+[EFX-0200 WARNING] Removing redundant signal : mix_component.numerator[13:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v:11)
+[EFX-0200 WARNING] Removing redundant signal : mix_component.quotient_scaled[14:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v:12)

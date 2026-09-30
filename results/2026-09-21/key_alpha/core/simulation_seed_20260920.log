@@ -1,0 +1,33 @@
+# do scripts/simulate.do
+# vsim -voptargs="+acc" -onfinish stop -wlf build/results/engine.wlf work.engine_tb "+SEED=20260920" "+CASES=85" 
+# Start time: 12:18:13 on Sep 21,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Note: (vopt-143) Recognized 1 FSM in module "rect_engine(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "copy_axi128(fast)".
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.engine_tb(fast)
+# Loading work.Engine(fast)
+# Loading work.rect_engine(fast)
+# Loading work.fill_axi128(fast)
+# Loading work.copy_axi128(fast)
+# Loading work.blend_rgb565(fast)
+# PASS cases=85 bursts=634 beats=8288 responses=633 cycles=31533
+# ** Note: $finish    : sim/engine_tb.sv(230)
+#    Time: 315431 ns  Iteration: 0  Instance: /engine_tb
+# Break in Module engine_tb at sim/engine_tb.sv line 230
+# Stopped at sim/engine_tb.sv line 230
+# End time: 12:18:15 on Sep 21,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0

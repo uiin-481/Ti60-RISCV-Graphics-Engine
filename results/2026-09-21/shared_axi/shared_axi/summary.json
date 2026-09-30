@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "result": "# SHARED_AXI_PASS checks=113 grants=54 simultaneous_requests=1 read_write_overlap=162",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "b826f6b54ef406d04ceba6677408c22e72ce5b7f8d075daefbd28aadd9e9007e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_ddr_shared_tb.sv": "de2a8dddb80921f1195a8045f0102167ac9bb3eb61c1b6075d8616e22e490d67",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "f7934b067a60edd9ceecf3fa2c7e0a957300b92e1052a91bdac08bc504802251",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_shared_axi.py": "541ce1dbe157d49682b92fcd222b1a9919d8b3f2d7d331bbeed29d6a34565e56"
+  },
+  "waveform_sha256": "591a1a8f05fb5141848e3710c6a77f255e3a57c12930832aed8538b513782a51",
+  "scope": "两写一读、单AXI行为从端；未验证物理DDR、板级时序或显示带宽"
+}

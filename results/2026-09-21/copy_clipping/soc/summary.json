@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "result": "# SOC_PASS cycles=815872 reads=2316 cpu_write_beats=4850 engine_write_beats=115 contention_cycles=102 engine_read_beats=512 read_contention_cycles=77",
+  "firmware_sha256": "0918b9a793d3b0da229b362851369b613d6ec79f796264551012ccaf2cc73f4a",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\08_ti60f225_soc_demo\\09_Ti60F225_hardjtag_demo\\par\\ddr_demo_ti60\\ip\\soc\\source\\hardware\\netlist\\source_modelsim\\EfxSapphireSoc.v": "9b7a84454bfb9ea6773fec31598187f60550f8d913e41e4291be7891117889a6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "1e706bb65961656e894de3272a04b1f20133b83c36e9bd7831e03826dbe471f3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\copy_axi128.v": "2e8edb51f1a9c5e58c6d1d0dcc5d4f4b6c71b1533c729a3cdf2a164313bb1b1b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\rect_engine.v": "9c54773f5d9def801096ca56f2241b6afde21f34163cd47ba3aba0728b7ede35",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "f9ff2c0ae2a05146145f6a4e9a1732d2612607a0972ad4ced3e22f32aa3ac089",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "0d27dcb6eeeb618787c0342eb918348fce23f512601787e175400e063bd61b09",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\soc_fill_tb.sv": "f049c57aa365655dfaf2ebaeac7d1e0ee9f6388be91b16345c82c19b53790f6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_soc.py": "e38dfcd3098e72dde0a28d1849a2d5b406549780043ede07f54056efbbb71b44",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "0f37022fd5c990a14997d2fb6467a17d42cdca813dcc56d591495dc2bd637af6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "0ac7caf5db1463b00c3a4b2a32de29c5f87e919411771a6ea201f43c05742bad"
+  },
+  "waveform_sha256": "8ed5fd67831a0547b7f63e71f71d1074435ae986e8ca8a28d5a0bf48c42e8b16",
+  "scope": "真实Sapphire RTL执行C驱动；CPU和Engine经共享互连访问单AXI行为内存；无物理DDR、HDMI或上板验证"
+}

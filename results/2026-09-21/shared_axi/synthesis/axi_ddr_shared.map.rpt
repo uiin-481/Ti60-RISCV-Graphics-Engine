@@ -1,0 +1,106 @@
+Efinity Synthesis report for project axi_ddr_shared
+Version: 2026.1.132.4.5
+Generated at: Sep 21, 2026 11:30:26
+Copyright (C) 2013 - 2026  All rights reserved.
+
+Top-level Entity Name : axi_ddr_shared
+
+family : Titanium
+device : Ti60F225
+project : axi_ddr_shared
+root : axi_ddr_shared
+I,include : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/include
+I,include : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/include
+binary-db : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis\axi_ddr_shared.vdb
+insert-ios : 0
+insert-gclk : 0
+max-carry-cascade : 320
+max-dsp-cascade : 16
+max_mult : -1
+max_ram : -1
+mode : speed
+num_srl : -1
+output-dir : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis
+proj_curr_path : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis
+project : axi_ddr_shared
+project-xml : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis\axi_ddr_shared.xml
+root : axi_ddr_shared
+work-dir : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis_work
+write-efx-verilog : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis\axi_ddr_shared.map.v
+
+File List:
+
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v
+
+### ### Report Section Start ### ###
+
+
+### ### EFX_FF CE enables (begin) ### ### ###
+
+Total number of enable signals: 6
+Total number of FFs with enable signals: 178
++---------+------------------+
+|CE Signal|Number of FF loads|
++---------+------------------+
+|ceg_net12|               60 |
+|ceg_net14|               58 |
+|ceg_net57|               20 |
+|ceg_net55|               18 |
+|ceg_net56|               13 |
+|ceg_net44|                9 |
++---------+------------------+
+
+### ### EFX_FF CE enables (end) ### ### ###
+
+### ### EFX_FF SR set/reset (begin) ### ### ###
+
+Total number of set/reset signals: 1
+Total number of FFs with set/reset signals: 178
++---------+------------------+
+|SR Signal|Number of FF loads|
++---------+------------------+
+|rst_n    |              178 |
++---------+------------------+
+
+### ### EFX_FF SR set/reset (end) ### ### ###
+
+### ### Module Resource Usage Distribution Estimates (begin) ### ###
+
+**Note: some resources maybe grouped under different hierarchy due to optimization and LUT mapping
+
+Module                                FFs      SRLs      ADDs      LUTs    COMB4s      RAMs DSP/MULTs
+-------------------------------       ---      ----      ----      ----      ----      ---- ---------
+axi_ddr_shared:axi_ddr_shared    178(178)      0(0)    92(92)  566(566)      0(0)      0(0)      0(0)
+
+### ### Module Resource Usage Distribution Estimates (end) ### ###
+
+
+### ### DSP Usage Report (begin) ### ### ### 
+
+ No DSP in design
+
+### ### Clock Load Distribution Report (begin) ### ###
+
++-----+----------+----------+------------+----------------+
+|Clock|Flip-Flops|Shift-Regs|Memory Ports|Multipliers/DSPs|
++-----+----------+----------+------------+----------------+
+|clk  |      178 |        0 |          0 |              0 |
++-----+----------+----------+------------+----------------+
+
+### ### Clock Load Distribution Report (end) ### ###
+
+### ### Resource Summary (begin) ### ### ### 
+
+INPUT  PORTS    : 	641
+OUTPUT PORTS    : 	431
+
+EFX_ADD                 : 	92
+EFX_LUT4                : 	566
+   1-2  Inputs          : 	35
+   3    Inputs          : 	405
+   4    Inputs          : 	126
+EFX_FF                  : 	178
+### ### Resource Summary (end) ### ### ###
+
+Plain synthesis (without verilog dump and post-map checks) time : 3s
+Elapsed synthesis time : 3s

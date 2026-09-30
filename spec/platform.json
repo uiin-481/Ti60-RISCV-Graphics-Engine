@@ -1,0 +1,25 @@
+{
+  "device_id": 1347174740,
+  "version": 65536,
+  "apb_offset": 8192,
+  "registers": {
+    "ID": 0,
+    "VERSION": 4,
+    "CLOCK_HZ": 8,
+    "INPUT_CAPTURE": 12,
+    "HELD": 16,
+    "PRESSED": 20,
+    "RELEASED": 24,
+    "SCHEDULE": 32,
+    "BATCH_QUOTA": 36,
+    "DISPLAY_QUOTA": 40,
+    "MAX_WAIT": 44,
+    "PERF_SNAPSHOT": 48,
+    "PERF_CLEAR": 52,
+    "SNAPSHOT_ID": 56,
+    "TIME_LO": 60,
+    "TIME_HI": 64,
+    "QUEUE_PEAK": 68,
+    "COUNTERS": 256
+  }
+}

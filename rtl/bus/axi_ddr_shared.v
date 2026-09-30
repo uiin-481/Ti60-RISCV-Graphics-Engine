@@ -1,0 +1,254 @@
+`default_nettype none
+
+// 两个写主口与READ_PORTS个读主口共享DDR；每方向4项有序请求队列。
+// 接收时轮询；AW/W/B和AR/R分别推进。下游统一ID=0，依AXI同ID顺序恢复原ID。
+module axi_ddr_shared #(parameter READ_PORTS=3) (
+    input wire clk, rst_n,
+    input wire display_urgent, priority_enable, batch_enable,
+    input wire [7:0] batch_quota, display_quota,
+    input wire [15:0] max_wait,
+    output wire [2:0] read_level, write_level,
+    input wire [1:0] s_awvalid, output wire [1:0] s_awready,
+    input wire [63:0] s_awaddr, input wire [15:0] s_awid, s_awlen,
+    input wire [5:0] s_awsize, input wire [3:0] s_awburst,
+    input wire [1:0] s_awlock, input wire [7:0] s_awcache, s_awqos,
+    input wire [5:0] s_awprot,
+    input wire [1:0] s_wvalid, s_wlast, output wire [1:0] s_wready,
+    input wire [255:0] s_wdata, input wire [31:0] s_wstrb,
+    output wire [1:0] s_bvalid, input wire [1:0] s_bready,
+    output wire [15:0] s_bid, output wire [3:0] s_bresp,
+    input wire [READ_PORTS-1:0] s_arvalid, output wire [READ_PORTS-1:0] s_arready,
+    input wire [READ_PORTS*32-1:0] s_araddr, input wire [READ_PORTS*8-1:0] s_arid, s_arlen,
+    input wire [READ_PORTS*3-1:0] s_arsize, input wire [READ_PORTS*2-1:0] s_arburst,
+    input wire [READ_PORTS-1:0] s_arlock, input wire [READ_PORTS*4-1:0] s_arcache, s_arqos,
+    input wire [READ_PORTS*3-1:0] s_arprot,
+    output wire [READ_PORTS-1:0] s_rvalid, input wire [READ_PORTS-1:0] s_rready,
+    output wire [READ_PORTS*128-1:0] s_rdata, output wire [READ_PORTS*8-1:0] s_rid,
+    output wire [READ_PORTS*2-1:0] s_rresp, output wire [READ_PORTS-1:0] s_rlast,
+    output wire m_awvalid, input wire m_awready,
+    output wire [27:0] m_awaddr, output wire [3:0] m_awid,
+    output wire [7:0] m_awlen, output wire [2:0] m_awsize,
+    output wire [1:0] m_awburst, output wire m_awlock,
+    output wire [3:0] m_awcache, m_awqos, output wire [2:0] m_awprot,
+    output wire m_wvalid, m_wlast, input wire m_wready,
+    output wire [127:0] m_wdata, output wire [15:0] m_wstrb,
+    input wire m_bvalid, output wire m_bready,
+    input wire [3:0] m_bid, input wire [1:0] m_bresp,
+    output wire m_arvalid, input wire m_arready,
+    output wire [27:0] m_araddr, output wire [3:0] m_arid,
+    output wire [7:0] m_arlen, output wire [2:0] m_arsize,
+    output wire [1:0] m_arburst, output wire m_arlock,
+    output wire [3:0] m_arcache, m_arqos, output wire [2:0] m_arprot,
+    input wire m_rvalid, output wire m_rready,
+    input wire [127:0] m_rdata, input wire [3:0] m_rid,
+    input wire [1:0] m_rresp, input wire m_rlast
+);
+    // 当前系统仅产生普通INCR事务；不支持独占、FIXED和WRAP。
+    // 使用扩展位计算末地址，避免高地址回绕或32到28位截断产生别名。
+    function request_valid;
+        input [31:0] address;
+        input [7:0] length;
+        input [2:0] size;
+        input [1:0] burst;
+        input locked;
+        reg [32:0] aligned, span, limit_address;
+        begin
+            aligned = {1'b0, address} & ~((33'd1 << size) - 1'b1);
+            span = ({25'b0, length} + 1'b1) << size;
+            limit_address = aligned + span;
+            request_valid = size <= 4 && burst == 1 && !locked &&
+                address < 32'h10000000 && limit_address <= 33'h010000000 &&
+                ({21'b0, aligned[11:0]} + span) <= 4096;
+        end
+    endfunction
+
+    localparam READER_BITS=(READ_PORTS>1) ? $clog2(READ_PORTS) : 1;
+    // Queue slots remain owned until the upstream terminal response handshakes.
+    // Read: accept -> issue -> retire. Write: accept -> AW -> W -> B capture -> retire.
+    reg [1:0] r_tail, r_issue, r_head;
+    reg [1:0] w_tail, w_issue, w_data_head, w_capture, w_head;
+    reg [2:0] read_count, write_count;
+    reg [3:0] rv, ri, rbad, rfailed;
+    reg [3:0] wv, wi, wbad, wd, wb, wfailed;
+    reg [READER_BITS-1:0] r_owner[0:3];
+    reg w_owner[0:3];
+    reg [7:0] r_id[0:3], r_len[0:3], w_id[0:3], w_len[0:3];
+    reg [8:0] r_left[0:3], w_left[0:3];
+    reg [27:0] r_addr[0:3], w_addr[0:3];
+    reg [2:0] r_size[0:3], r_prot[0:3], w_size[0:3], w_prot[0:3];
+    reg [3:0] r_cache[0:3], r_qos[0:3], w_cache[0:3], w_qos[0:3];
+    reg [1:0] w_response[0:3];
+    reg next_owner;
+    reg [READER_BITS-1:0] next_reader, read_selected;
+    integer reader_offset, candidate;
+    reg reader_found;
+    reg [7:0] display_streak;
+    wire other_reader=|s_arvalid[1:0];
+    wire urgent=READ_PORTS==3 && display_urgent && priority_enable;
+    wire display_waiting=s_arvalid[READ_PORTS-1] && READ_PORTS==3;
+    always @* begin
+        read_selected=next_reader; reader_found=0; candidate=0;
+        for(reader_offset=0;reader_offset<READ_PORTS;reader_offset=reader_offset+1) begin
+            candidate=next_reader+reader_offset;
+            if(candidate>=READ_PORTS) candidate=candidate-READ_PORTS;
+            if(!reader_found && s_arvalid[candidate] &&
+               !(urgent && candidate==2 && display_streak>=display_quota && other_reader)) begin
+                read_selected=candidate[READER_BITS-1:0]; reader_found=1;
+            end
+        end
+        if(urgent && display_waiting && (display_streak<display_quota || !other_reader)) begin
+            read_selected=2; reader_found=1;
+        end
+    end
+    wire selected=s_awvalid[next_owner] ? next_owner : !next_owner;
+    assign s_awready=(!rst_n || write_count==4) ? 2'b0 : (2'b01<<selected);
+    assign s_arready=(!rst_n || read_count==4) ? {READ_PORTS{1'b0}} :
+        ({{(READ_PORTS-1){1'b0}},1'b1}<<read_selected);
+    wire take_aw=|(s_awvalid&s_awready);
+    wire take_ar=|(s_arvalid&s_arready);
+
+    assign read_level=read_count;
+    assign write_level=write_count;
+    wire pending_aw=wv[w_issue] && !wi[w_issue] && !wbad[w_issue];
+    wire pending_ar=rv[r_issue] && !ri[r_issue] && !rbad[r_issue];
+    reg prefer_read, aw_held, ar_held;
+    reg [7:0] batch_count;
+    reg [15:0] direction_age;
+    wire allow_aw=aw_held || !batch_enable || !prefer_read || !pending_ar;
+    wire allow_ar=ar_held || !batch_enable || prefer_read || !pending_aw;
+    // Only gate new addresses. An asserted VALID is held until its handshake;
+    // accepted W/R/B traffic never waits for a direction turn.
+    assign m_awvalid=rst_n && pending_aw && allow_aw;
+    assign m_awaddr=w_addr[w_issue]; assign m_awlen=w_len[w_issue]; assign m_awsize=w_size[w_issue];
+    assign m_awcache=w_cache[w_issue]; assign m_awqos=w_qos[w_issue]; assign m_awprot=w_prot[w_issue];
+    assign m_awid=0; assign m_awburst=1; assign m_awlock=0;
+    wire issue_aw=rst_n && wv[w_issue] && !wi[w_issue] && (wbad[w_issue] || (m_awvalid && m_awready));
+
+    wire data_active=rst_n && wv[w_data_head] && wi[w_data_head] && !wd[w_data_head];
+    wire data_owner=w_owner[w_data_head];
+    assign m_wvalid=data_active && !wbad[w_data_head] && s_wvalid[data_owner];
+    assign m_wdata=s_wdata[data_owner*128 +: 128];
+    assign m_wstrb=s_wstrb[data_owner*16 +: 16];
+    assign m_wlast=w_left[w_data_head]==1;
+    wire data_ready=data_active && (wbad[w_data_head] || m_wready);
+    assign s_wready=(2'b01<<data_owner)&{2{data_ready}};
+    wire take_w=data_ready && s_wvalid[data_owner];
+
+    // B responses are buffered per request, freeing DDR to process later writes
+    // even while the oldest upstream master is not accepting its response.
+    wire capture_active=rst_n && wv[w_capture] && wd[w_capture] && !wb[w_capture];
+    assign m_bready=capture_active && !wbad[w_capture];
+    wire capture_b=capture_active && (wbad[w_capture] || m_bvalid);
+    wire response_valid=rst_n && wv[w_head] && wb[w_head];
+    assign s_bvalid=(2'b01<<w_owner[w_head])&{2{response_valid}};
+    assign s_bid={2{w_id[w_head]}}; assign s_bresp={2{w_response[w_head]}};
+    wire retire_b=response_valid && s_bready[w_owner[w_head]];
+
+    assign m_arvalid=rst_n && pending_ar && allow_ar;
+    assign m_araddr=r_addr[r_issue]; assign m_arlen=r_len[r_issue]; assign m_arsize=r_size[r_issue];
+    assign m_arcache=r_cache[r_issue]; assign m_arqos=r_qos[r_issue]; assign m_arprot=r_prot[r_issue];
+    assign m_arid=0; assign m_arburst=1; assign m_arlock=0;
+    wire issue_ar=rst_n && rv[r_issue] && !ri[r_issue] && (rbad[r_issue] || (m_arvalid && m_arready));
+    wire read_active=rst_n && rv[r_head] && ri[r_head];
+    wire read_valid=read_active && (rbad[r_head] || m_rvalid);
+    wire read_last=rbad[r_head] ? r_left[r_head]==1 : m_rlast;
+    wire bad_read=m_rid!=0 || m_rlast!=(r_left[r_head]==1) || rfailed[r_head];
+    wire [1:0] read_response=rbad[r_head] ? 2'b11 : bad_read ? 2'b10 : m_rresp;
+    assign s_rvalid=({{(READ_PORTS-1){1'b0}},1'b1}<<r_owner[r_head])&{READ_PORTS{read_valid}};
+    assign s_rid={READ_PORTS{r_id[r_head]}};
+    assign s_rdata={READ_PORTS{rbad[r_head] ? 128'b0 : m_rdata}};
+    assign s_rresp={READ_PORTS{read_response}}; assign s_rlast={READ_PORTS{read_last}};
+    assign m_rready=read_active && !rbad[r_head] && s_rready[r_owner[r_head]];
+    wire take_r=read_valid && s_rready[r_owner[r_head]];
+    wire retire_r=take_r && read_last;
+
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin
+            display_streak<=0; prefer_read<=1; batch_count<=0; direction_age<=0;
+            aw_held<=0; ar_held<=0;
+        end else begin
+            aw_held<=m_awvalid && !m_awready; ar_held<=m_arvalid && !m_arready;
+            if(take_ar) begin
+                if(read_selected==2) begin if(display_streak!=255) display_streak<=display_streak+1'b1; end
+                else display_streak<=0;
+            end
+            if(!batch_enable) begin batch_count<=0; direction_age<=0; end
+            else if((prefer_read ? pending_aw : pending_ar) &&
+                    (batch_count>=batch_quota || direction_age>=max_wait ||
+                     !(prefer_read ? pending_ar : pending_aw))) begin
+                prefer_read<=!prefer_read; batch_count<=0; direction_age<=0;
+            end else begin
+                if(prefer_read ? pending_aw : pending_ar) begin
+                    if(direction_age!=65535) direction_age<=direction_age+1'b1;
+                end else direction_age<=0;
+                if(prefer_read ? (m_arvalid && m_arready) : (m_awvalid && m_awready))
+                    if(batch_count!=255) batch_count<=batch_count+1'b1;
+            end
+        end
+    end
+
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin
+            r_tail<=0; r_issue<=0; r_head<=0; read_count<=0;
+            w_tail<=0; w_issue<=0; w_data_head<=0; w_capture<=0; w_head<=0; write_count<=0;
+            rv<=0; ri<=0; rbad<=0; rfailed<=0;
+            wv<=0; wi<=0; wbad<=0; wd<=0; wb<=0; wfailed<=0;
+            next_owner<=0; next_reader<=0;
+        end else begin
+            case({take_aw,retire_b})
+                2'b10: write_count<=write_count+1'b1;
+                2'b01: write_count<=write_count-1'b1;
+                default: ;
+            endcase
+            case({take_ar,retire_r})
+                2'b10: read_count<=read_count+1'b1;
+                2'b01: read_count<=read_count-1'b1;
+                default: ;
+            endcase
+            if(take_aw) begin
+                wv[w_tail]<=1; wi[w_tail]<=0; wd[w_tail]<=0; wb[w_tail]<=0; wfailed[w_tail]<=0;
+                wbad[w_tail]<=!request_valid(s_awaddr[selected*32 +: 32],s_awlen[selected*8 +: 8],
+                    s_awsize[selected*3 +: 3],s_awburst[selected*2 +: 2],s_awlock[selected]);
+                w_owner[w_tail]<=selected; w_id[w_tail]<=s_awid[selected*8 +: 8];
+                w_addr[w_tail]<=s_awaddr[selected*32 +: 28]; w_len[w_tail]<=s_awlen[selected*8 +: 8];
+                w_left[w_tail]<={1'b0,s_awlen[selected*8 +: 8]}+9'd1;
+                w_size[w_tail]<=s_awsize[selected*3 +: 3]; w_prot[w_tail]<=s_awprot[selected*3 +: 3];
+                w_cache[w_tail]<=s_awcache[selected*4 +: 4]; w_qos[w_tail]<=s_awqos[selected*4 +: 4];
+                w_tail<=w_tail+1'b1; next_owner<=!selected;
+            end
+            if(issue_aw) begin wi[w_issue]<=1; w_issue<=w_issue+1'b1; end
+            if(take_w) begin
+                if(s_wlast[data_owner]!=(w_left[w_data_head]==1)) wfailed[w_data_head]<=1;
+                w_left[w_data_head]<=w_left[w_data_head]-1'b1;
+                if(w_left[w_data_head]==1) begin wd[w_data_head]<=1; w_data_head<=w_data_head+1'b1; end
+            end
+            if(capture_b) begin
+                w_response[w_capture]<=wbad[w_capture] ? 2'b11 :
+                    ((m_bid!=0 || wfailed[w_capture]) ? 2'b10 : m_bresp);
+                wb[w_capture]<=1; w_capture<=w_capture+1'b1;
+            end
+            if(retire_b) begin wv[w_head]<=0; w_head<=w_head+1'b1; end
+            if(take_ar) begin
+                rv[r_tail]<=1; ri[r_tail]<=0; rfailed[r_tail]<=0;
+                rbad[r_tail]<=!request_valid(s_araddr[read_selected*32 +: 32],s_arlen[read_selected*8 +: 8],
+                    s_arsize[read_selected*3 +: 3],s_arburst[read_selected*2 +: 2],s_arlock[read_selected]);
+                r_owner[r_tail]<=read_selected; r_id[r_tail]<=s_arid[read_selected*8 +: 8];
+                r_addr[r_tail]<=s_araddr[read_selected*32 +: 28]; r_len[r_tail]<=s_arlen[read_selected*8 +: 8];
+                r_left[r_tail]<={1'b0,s_arlen[read_selected*8 +: 8]}+9'd1;
+                r_size[r_tail]<=s_arsize[read_selected*3 +: 3]; r_prot[r_tail]<=s_arprot[read_selected*3 +: 3];
+                r_cache[r_tail]<=s_arcache[read_selected*4 +: 4]; r_qos[r_tail]<=s_arqos[read_selected*4 +: 4];
+                r_tail<=r_tail+1'b1;
+                // Urgent display grants must not erase the CPU/Engine turn.
+                if(!(urgent && read_selected==2))
+                    next_reader<=read_selected==READ_PORTS-1 ? 0 : read_selected+1'b1;
+            end
+            if(issue_ar) begin ri[r_issue]<=1; r_issue<=r_issue+1'b1; end
+            if(take_r) begin
+                if(!rbad[r_head] && bad_read) rfailed[r_head]<=1;
+                if(r_left[r_head]!=0) r_left[r_head]<=r_left[r_head]-1'b1;
+            end
+            if(retire_r) begin rv[r_head]<=0; r_head<=r_head+1'b1; end
+        end
+    end
+endmodule
+`default_nettype wire

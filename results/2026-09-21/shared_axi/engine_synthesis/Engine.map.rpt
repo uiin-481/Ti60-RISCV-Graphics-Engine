@@ -1,0 +1,199 @@
+Efinity Synthesis report for project Engine
+Version: 2026.1.132.4.5
+Generated at: Sep 21, 2026 11:35:39
+Copyright (C) 2013 - 2026  All rights reserved.
+
+Top-level Entity Name : Engine
+
+family : Titanium
+device : Ti60F225
+project : Engine
+root : Engine
+I,include : rtl/include
+I,include : rtl/include
+binary-db : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\synthesis\Engine.vdb
+insert-ios : 0
+insert-gclk : 0
+max-carry-cascade : 320
+max-dsp-cascade : 16
+max_mult : -1
+max_ram : -1
+mode : speed
+num_srl : -1
+output-dir : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\synthesis
+proj_curr_path : C:\Users\jinch\OneDrive\Competition\FPGA\Engine
+project : Engine
+project-xml : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\Engine.xml
+root : Engine
+work-dir : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\synthesis_work
+write-efx-verilog : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\synthesis\Engine.map.v
+
+File List:
+
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\Engine.v
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v
+
+### ### Report Section Start ### ###
+
+
+### ### EFX_FF CE enables (begin) ### ### ###
+
+Total number of enable signals: 18
+Total number of FFs with enable signals: 735
++-------------+------------------+
+|CE Signal    |Number of FF loads|
++-------------+------------------+
+|n2299_2      |              272 |
+|ceg_net698   |               79 |
+|worker_done  |               34 |
+|n2296_2      |               32 |
+|n2295_2      |               32 |
+|n2294_2      |               32 |
+|n2292_2      |               32 |
+|n2291_2      |               32 |
+|n2293_2      |               32 |
+|n2298_2      |               32 |
+|n2290_2      |               32 |
+|n2297_2      |               32 |
+|ceg_net741   |               28 |
+|n2289_2      |               16 |
+|ceg_net704   |                8 |
+|u_fill/n11679|                5 |
+|ceg_net773   |                3 |
+|ceg_net544   |                2 |
++-------------+------------------+
+
+### ### EFX_FF CE enables (end) ### ### ###
+
+### ### EFX_FF SR set/reset (begin) ### ### ###
+
+Total number of set/reset signals: 1
+Total number of FFs with set/reset signals: 736
++---------+------------------+
+|SR Signal|Number of FF loads|
++---------+------------------+
+|rst_n    |              736 |
++---------+------------------+
+
+### ### EFX_FF SR set/reset (end) ### ### ###
+
+### ### Sequential Elements/Signals Trimming Report (begin) ### ### ### 
+'m_axi_awaddr[0]' (Engine.v:12) (optimized to 0)
+'worker_result[2]' (Engine.v:28) (optimized to 0)
+'worker_result[3]' (Engine.v:28) (optimized to 0)
+'worker_result[4]' (Engine.v:28) (optimized to 0)
+'worker_result[5]' (Engine.v:28) (optimized to 0)
+'worker_result[6]' (Engine.v:28) (optimized to 0)
+'worker_result[7]' (Engine.v:28) (optimized to 0)
+'worker_result[8]' (Engine.v:28) (optimized to 0)
+'worker_result[9]' (Engine.v:28) (optimized to 0)
+'worker_result[10]' (Engine.v:28) (optimized to 0)
+'worker_result[11]' (Engine.v:28) (optimized to 0)
+'worker_result[12]' (Engine.v:28) (optimized to 0)
+'worker_result[13]' (Engine.v:28) (optimized to 0)
+'worker_result[14]' (Engine.v:28) (optimized to 0)
+'worker_result[15]' (Engine.v:28) (optimized to 0)
+'worker_result[16]' (Engine.v:28) (optimized to 0)
+'worker_result[17]' (Engine.v:28) (optimized to 0)
+'worker_result[18]' (Engine.v:28) (optimized to 0)
+'worker_result[19]' (Engine.v:28) (optimized to 0)
+'worker_result[20]' (Engine.v:28) (optimized to 0)
+'worker_result[21]' (Engine.v:28) (optimized to 0)
+'worker_result[22]' (Engine.v:28) (optimized to 0)
+'worker_result[23]' (Engine.v:28) (optimized to 0)
+'worker_result[24]' (Engine.v:28) (optimized to 0)
+'worker_result[25]' (Engine.v:28) (optimized to 0)
+'worker_result[26]' (Engine.v:28) (optimized to 0)
+'worker_result[27]' (Engine.v:28) (optimized to 0)
+'worker_result[28]' (Engine.v:28) (optimized to 0)
+'worker_result[29]' (Engine.v:28) (optimized to 0)
+'worker_result[30]' (Engine.v:28) (optimized to 0)
+'worker_result[31]' (Engine.v:28) (optimized to 0)
+'m_axi_awaddr[1]' (Engine.v:12) (optimized to 0)
+'m_axi_awaddr[2]' (Engine.v:12) (optimized to 0)
+'m_axi_awaddr[3]' (Engine.v:12) (optimized to 0)
+'last_result[2]' (Engine.v:26) (optimized to 0)
+'last_result[3]' (Engine.v:26) (optimized to 0)
+'last_result[4]' (Engine.v:26) (optimized to 0)
+'last_result[5]' (Engine.v:26) (optimized to 0)
+'last_result[6]' (Engine.v:26) (optimized to 0)
+'last_result[7]' (Engine.v:26) (optimized to 0)
+'last_result[8]' (Engine.v:26) (optimized to 0)
+'last_result[9]' (Engine.v:26) (optimized to 0)
+'last_result[10]' (Engine.v:26) (optimized to 0)
+'last_result[11]' (Engine.v:26) (optimized to 0)
+'last_result[12]' (Engine.v:26) (optimized to 0)
+'last_result[13]' (Engine.v:26) (optimized to 0)
+'last_result[14]' (Engine.v:26) (optimized to 0)
+'last_result[15]' (Engine.v:26) (optimized to 0)
+'last_result[16]' (Engine.v:26) (optimized to 0)
+'last_result[17]' (Engine.v:26) (optimized to 0)
+'last_result[18]' (Engine.v:26) (optimized to 0)
+'last_result[19]' (Engine.v:26) (optimized to 0)
+'last_result[20]' (Engine.v:26) (optimized to 0)
+'last_result[21]' (Engine.v:26) (optimized to 0)
+'last_result[22]' (Engine.v:26) (optimized to 0)
+'last_result[23]' (Engine.v:26) (optimized to 0)
+'last_result[24]' (Engine.v:26) (optimized to 0)
+'last_result[25]' (Engine.v:26) (optimized to 0)
+'last_result[26]' (Engine.v:26) (optimized to 0)
+'last_result[27]' (Engine.v:26) (optimized to 0)
+'last_result[28]' (Engine.v:26) (optimized to 0)
+'last_result[29]' (Engine.v:26) (optimized to 0)
+'last_result[30]' (Engine.v:26) (optimized to 0)
+'last_result[31]' (Engine.v:26) (optimized to 0)
+### ### Sequential Elements Trimming Report (end) ### ### ### 
+
+### ### Module Resource Usage Distribution Estimates (begin) ### ###
+
+**Note: some resources maybe grouped under different hierarchy due to optimization and LUT mapping
+
+Module                      FFs      SRLs      ADDs       LUTs    COMB4s      RAMs DSP/MULTs
+---------------------       ---      ----      ----       ----      ----      ---- ---------
+Engine:Engine          736(370)      0(0)   325(31)  1111(308)      0(0)      0(0)      2(0)
+ +u_fill:fill_axi128   366(366)      0(0)  294(294)   803(803)      0(0)      0(0)      2(2)
+
+### ### Module Resource Usage Distribution Estimates (end) ### ###
+
+
+### ### Wide Multiplier Decomposition Report (begin) ### ### ### 
+
+'mult_5' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:33) 16x32 decomposed into 2 partial products.
+
+### ### Wide Multiplier Decomposition Report (end) ### ### ### 
+
+### ### DSP Usage Report (begin) ### ### ### 
+
++-----------------------------+-----+------+-------+------+-------+---------+----+
+|DSP                          |TYPE |SIGNED|SHIFTER|BFLOAT|CAS_OUT|    O    |REGS|
++-----------------------------+-----+------+-------+------+-------+---------+----+
+|u_fill/last_row_offset_pp_0x0|DSP48|      |       |      | (A*B) |  (A*B)  | B  |
+|u_fill/last_row_offset_pp_0x1|DSP48|      |       |      |       |(A*B)+CIN| B  |
++-----------------------------+-----+------+-------+------+-------+---------+----+
+
+### ### Clock Load Distribution Report (begin) ### ###
+
++-----+----------+----------+------------+----------------+
+|Clock|Flip-Flops|Shift-Regs|Memory Ports|Multipliers/DSPs|
++-----+----------+----------+------------+----------------+
+|clk  |      736 |        0 |          0 |              2 |
++-----+----------+----------+------------+----------------+
+
+### ### Clock Load Distribution Report (end) ### ###
+
+### ### Resource Summary (begin) ### ### ### 
+
+INPUT  PORTS    : 	62
+OUTPUT PORTS    : 	227
+
+EFX_ADD                 : 	325
+EFX_LUT4                : 	1111
+   1-2  Inputs          : 	111
+   3    Inputs          : 	310
+   4    Inputs          : 	690
+EFX_DSP48               : 	2
+EFX_FF                  : 	736
+### ### Resource Summary (end) ### ### ###
+
+Plain synthesis (without verilog dump and post-map checks) time : 7s
+Elapsed synthesis time : 7s

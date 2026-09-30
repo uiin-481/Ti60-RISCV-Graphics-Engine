@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "result": "# SOC_PASS cycles=387328 reads=644 cpu_write_beats=2123 engine_write_beats=35",
+  "firmware_sha256": "d8911eacf81cbf8ba47e02c297018235ce0b3b8a332b41a15e269e70f7f0081f",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\08_ti60f225_soc_demo\\09_Ti60F225_hardjtag_demo\\par\\ddr_demo_ti60\\ip\\soc\\source\\hardware\\netlist\\source_modelsim\\EfxSapphireSoc.v": "9b7a84454bfb9ea6773fec31598187f60550f8d913e41e4291be7891117889a6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "1e706bb65961656e894de3272a04b1f20133b83c36e9bd7831e03826dbe471f3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "021a56811e7f48717a99b2b24645a14d63d3b886375c967a0dacbd0f05c61820",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\soc_fill_tb.sv": "5641ecc8c0729533853eeb89628f5b24d35e88efb005b0addc561c921b2f0d3d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_soc.py": "c52c2d4b8b7b4c2356585a9bcdb72851b432d42a0ccbb50a4e271842ff71981b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "26cb402a0c3f6493c7de95171686fa9f5fbe50a1d961007ef129dc205c596c40"
+  },
+  "waveform_sha256": "a185587f9f72adcf9b8b007ec12af8f2ae03959683b374e1a9a808549fd65164",
+  "scope": "真实Sapphire RTL执行C驱动；仿真引导和双端口行为内存；无物理DDR、仲裁器、HDMI或上板验证"
+}

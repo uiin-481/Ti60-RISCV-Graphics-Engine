@@ -1,0 +1,302 @@
+Efinity Synthesis report for project Engine
+Version: 2026.1.132.4.5
+Generated at: Sep 21, 2026 12:16:40
+Copyright (C) 2013 - 2026  All rights reserved.
+
+Top-level Entity Name : Engine
+
+family : Titanium
+device : Ti60F225
+project : Engine
+root : Engine
+I,include : rtl/include
+I,include : rtl/include
+binary-db : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\synthesis\Engine.vdb
+insert-ios : 0
+insert-gclk : 0
+max-carry-cascade : 320
+max-dsp-cascade : 16
+max_mult : -1
+max_ram : -1
+mode : speed
+num_srl : -1
+output-dir : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\synthesis
+proj_curr_path : C:\Users\jinch\OneDrive\Competition\FPGA\Engine
+project : Engine
+project-xml : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\Engine.xml
+root : Engine
+work-dir : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\synthesis_work
+write-efx-verilog : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\synthesis\Engine.map.v
+
+File List:
+
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\Engine.v
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\copy_axi128.v
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v
+
+### ### Report Section Start ### ###
+
+
+### ### EFX_FF CE enables (begin) ### ### ###
+
+Total number of enable signals: 77
+Total number of FFs with enable signals: 2364
++-----------------+------------------+
+|CE Signal        |Number of FF loads|
++-----------------+------------------+
+|n4173            |              771 |
+|u_rect/u_f/n10996|              205 |
+|u_rect/n12845    |              125 |
+|u_rect/u_c/n12132|              113 |
+|ceg_net1485      |               88 |
+|ceg_net1698      |               79 |
+|u_rect/u_c/n13368|               60 |
+|worker_done      |               35 |
+|ceg_net1516      |               32 |
+|n4166            |               32 |
+|n4172            |               32 |
+|n4171            |               32 |
+|n4170            |               32 |
+|n4169            |               32 |
+|n4168            |               32 |
+|n4167            |               32 |
+|n4165            |               32 |
+|n4164            |               32 |
+|n4155            |               32 |
+|n4153            |               32 |
+|n4154            |               32 |
+|n4156            |               32 |
+|n4157            |               32 |
+|n4158            |               32 |
+|n4159            |               32 |
+|n4160            |               32 |
+|n4163            |               32 |
+|n4162            |               32 |
+|ceg_net1780      |               28 |
+|n4161            |               16 |
+|n4152            |               16 |
+|ceg_net2122      |                8 |
+|ceg_net1704      |                8 |
+|n4174            |                8 |
+|ceg_net2186      |                8 |
+|ceg_net2130      |                8 |
+|ceg_net2178      |                8 |
+|ceg_net2138      |                8 |
+|ceg_net2146      |                8 |
+|ceg_net2154      |                8 |
+|ceg_net2170      |                8 |
+|ceg_net2162      |                8 |
+|ceg_net2194      |                8 |
+|ceg_net2202      |                8 |
+|ceg_net2114      |                8 |
+|ceg_net2106      |                8 |
+|ceg_net2098      |                8 |
+|ceg_net2216      |                8 |
+|ceg_net2210      |                8 |
+|ceg_net1335      |                5 |
+|u_rect/u_f/n11679|                5 |
+|ceg_net2091      |                4 |
+|ceg_net2226      |                3 |
+|ceg_net1336      |                2 |
+|ceg_net2092      |                2 |
+|ceg_net1539      |                2 |
+|n3469            |                1 |
+|ceg_net1338      |                1 |
+|ceg_net2093      |                1 |
+|ceg_net1346      |                1 |
+|ceg_net2225      |                1 |
+|ceg_net2224      |                1 |
+|ceg_net1531      |                1 |
+|ceg_net1530      |                1 |
+|ceg_net1529      |                1 |
+|ceg_net1528      |                1 |
+|ceg_net1527      |                1 |
+|ceg_net1526      |                1 |
+|ceg_net1525      |                1 |
+|ceg_net1524      |                1 |
+|ceg_net1523      |                1 |
+|ceg_net1522      |                1 |
+|ceg_net1521      |                1 |
+|ceg_net1520      |                1 |
+|ceg_net1519      |                1 |
+|ceg_net1518      |                1 |
+|ceg_net1517      |                1 |
++-----------------+------------------+
+
+### ### EFX_FF CE enables (end) ### ### ###
+
+### ### EFX_FF SR set/reset (begin) ### ### ###
+
+Total number of set/reset signals: 1
+Total number of FFs with set/reset signals: 2367
++---------+------------------+
+|SR Signal|Number of FF loads|
++---------+------------------+
+|rst_n    |             2367 |
++---------+------------------+
+
+### ### EFX_FF SR set/reset (end) ### ### ###
+
+### ### Sequential Elements/Signals Trimming Report (begin) ### ### ### 
+'u_rect/u_f/op[1]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[2]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[3]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[4]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[5]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[6]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[7]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[8]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[9]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[10]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[11]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[12]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[13]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[14]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[15]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[16]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[17]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[18]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[19]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[20]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[21]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[22]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[23]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[24]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[25]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[26]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[27]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[28]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[29]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[30]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/u_f/op[31]' (rtl\render\fill_axi128.v:26) (optimized to 0)
+'u_rect/f_awaddr[0]' (rtl\render\rect_engine.v:125) (optimized to 0)
+'u_rect/fill_result[2]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[3]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[4]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[5]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[6]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[7]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[8]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[9]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[10]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[11]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[12]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[13]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[14]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[15]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[16]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[17]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[18]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[19]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[20]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[21]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[22]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[23]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[24]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[25]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[26]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[27]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[28]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[29]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[30]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/fill_result[31]' (rtl\render\rect_engine.v:58) (optimized to 0)
+'u_rect/f_awaddr[1]' (rtl\render\rect_engine.v:125) (optimized to 0)
+'u_rect/f_awaddr[2]' (rtl\render\rect_engine.v:125) (optimized to 0)
+'u_rect/f_awaddr[3]' (rtl\render\rect_engine.v:125) (optimized to 0)
+'u_rect/dx[31]' (rtl\render\rect_engine.v:32) (merged to equivalence)
+'u_rect/sx[31]' (rtl\render\rect_engine.v:32) (merged to equivalence)
+'u_rect/dy[31]' (rtl\render\rect_engine.v:32) (merged to equivalence)
+'u_rect/sy[31]' (rtl\render\rect_engine.v:32) (merged to equivalence)
+### ### Sequential Elements Trimming Report (end) ### ### ### 
+
+### ### Module Resource Usage Distribution Estimates (begin) ### ###
+
+**Note: some resources maybe grouped under different hierarchy due to optimization and LUT mapping
+
+Module                         FFs      SRLs       ADDs       LUTs    COMB4s      RAMs DSP/MULTs
+-----------------------        ---      ----       ----       ----      ----      ---- ---------
+Engine:Engine            2367(716)      0(0)   1705(31)  4561(581)      0(0)      0(0)     26(0)
+ +u_rect:rect_engine     1651(872)      0(0)  1674(857) 3980(2072)      0(0)      0(0)    26(12)
+  +u_f:fill_axi128        331(331)      0(0)   294(294)   463(463)      0(0)      0(0)      2(2)
+  +u_c:copy_axi128        448(448)      0(0)   523(455) 1445(1396)      0(0)      0(0)     12(6)
+   +mixer:blend_rgb565        0(0)      0(0)     68(68)     49(49)      0(0)      0(0)      6(6)
+
+### ### Module Resource Usage Distribution Estimates (end) ### ###
+
+
+### ### Wide Multiplier Decomposition Report (begin) ### ### ### 
+
+'mult_5' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v:33) 16x32 decomposed into 2 partial products.
+'mult_100' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\copy_axi128.v:58) 48x32 decomposed into 6 partial products.
+'mult_102' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\copy_axi128.v:59) 48x32 decomposed into 6 partial products.
+'mult_17' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v:46) 16x32 decomposed into 2 partial products.
+'mult_18' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v:46) 16x32 decomposed into 2 partial products.
+'mult_22' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v:48) 16x32 decomposed into 2 partial products.
+'mult_23' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v:48) 16x32 decomposed into 2 partial products.
+'mult_24' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v:49) 16x32 decomposed into 2 partial products.
+'mult_25' (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v:49) 16x32 decomposed into 2 partial products.
+
+### ### Wide Multiplier Decomposition Report (end) ### ### ### 
+
+### ### DSP Usage Report (begin) ### ### ### 
+
++---------------------------------+-----+------+-------+------+---------+---------+----+
+|DSP                              |TYPE |SIGNED|SHIFTER|BFLOAT| CAS_OUT |    O    |REGS|
++---------------------------------+-----+------+-------+------+---------+---------+----+
+|u_rect/dst_clip_span_pp_0x0      |DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/src_clip_span_pp_0x0      |DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/dst_surface_span_pp_0x0   |DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/src_surface_span_pp_0x0   |DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/dst_offset_pp_0x0         |DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/src_offset_pp_0x0         |DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/u_c/mult_100_pp_1x0       |DSP48|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/u_c/mult_102_pp_1x0       |DSP48|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/u_c/mult_102_pp_0x1       |DSP48|      |       |      |(A*B)+CIN|         | B  |
+|u_rect/u_c/mult_100_pp_0x0       |DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/u_c/mixer/mult_12         |DSP24|      |       |      |  (A*B)  |         |    |
+|u_rect/u_c/mult_100_pp_0x1       |DSP48|      |       |      |(A*B)+CIN|         | B  |
+|u_rect/u_c/mixer/mult_19         |DSP48|      |       |      |         |  (A*B)  |    |
+|u_rect/u_c/mixer/mult_17         |DSP24|      |       |      |         |  (A*B)  | B  |
+|u_rect/u_c/mixer/mult_10         |DSP24|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/u_c/mixer/mult_5          |DSP48|      |       |      |         |  (A*B)  |    |
+|u_rect/u_c/mixer/mult_3          |DSP24|      |       |      |         |  (A*B)  | B  |
+|u_rect/u_f/last_row_offset_pp_0x1|DSP48|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/u_f/last_row_offset_pp_0x0|DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/src_offset_pp_0x1         |DSP48|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/u_c/mult_102_pp_0x0       |DSP48|      |       |      |  (A*B)  |  (A*B)  | B  |
+|u_rect/dst_offset_pp_0x1         |DSP48|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/src_surface_span_pp_0x1   |DSP48|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/dst_surface_span_pp_0x1   |DSP48|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/src_clip_span_pp_0x1      |DSP48|      |       |      |         |(A*B)+CIN| B  |
+|u_rect/dst_clip_span_pp_0x1      |DSP48|      |       |      |         |(A*B)+CIN| B  |
++---------------------------------+-----+------+-------+------+---------+---------+----+
+
+### ### Clock Load Distribution Report (begin) ### ###
+
++-----+----------+----------+------------+----------------+
+|Clock|Flip-Flops|Shift-Regs|Memory Ports|Multipliers/DSPs|
++-----+----------+----------+------------+----------------+
+|clk  |     2367 |        0 |          0 |             23 |
++-----+----------+----------+------------+----------------+
+
+### ### Clock Load Distribution Report (end) ### ###
+
+### ### Resource Summary (begin) ### ### ### 
+
+INPUT  PORTS    : 	199
+OUTPUT PORTS    : 	274
+
+EFX_ADD                 : 	1705
+EFX_LUT4                : 	4561
+   1-2  Inputs          : 	509
+   3    Inputs          : 	1481
+   4    Inputs          : 	2571
+EFX_DSP48               : 	22
+EFX_DSP24               : 	4
+EFX_FF                  : 	2367
+### ### Resource Summary (end) ### ### ###
+
+Plain synthesis (without verilog dump and post-map checks) time : 27s
+Elapsed synthesis time : 28s

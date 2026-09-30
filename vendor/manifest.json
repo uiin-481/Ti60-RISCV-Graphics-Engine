@@ -1,0 +1,115 @@
+{
+  "source": "Ti60F225_DemoBoard_v4; imported from verified board_current snapshot; preserve vendor notices",
+  "files": [
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/ddr3_parameter.vh",
+      "sha256": "abe0c6f3207c30d5468c82cdcf73726ea03fab515274be62dd4bc3c031f52f48",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/ddr3_parameter.vh"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/ddr3_top.v",
+      "sha256": "5fd49b04f9c289133b923fcc33296b032f2ad9253af688b013df1967e496dd4a",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/ddr3_top.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/local_bus_ctl/local_bus_ctl.v",
+      "sha256": "a3a97a8c5c3da29318df090d84f5292a5bc8d5abb9e051f80478b568056e4cf3",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/local_bus_ctl/local_bus_ctl.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/memory_bus_ctl/memory_bus_ctl.v",
+      "sha256": "cb7b2498d9612b6978d09a059ed6fddc909700986bbc099c62f00980f7b5c55d",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/memory_bus_ctl/memory_bus_ctl.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/axi4_bus_ctl/axi4_bus_ctl.v",
+      "sha256": "f4145b3920b2666396a5161122bef7ba1b1bdb56aba8504e0c08214ae8237c0e",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/axi4_bus_ctl/axi4_bus_ctl.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_mpr_rdlvl.v",
+      "sha256": "db1922363adece86e57dd87e3b828c63e832997bf4687517abdd78ebf1de6367",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_mpr_rdlvl.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_if.v",
+      "sha256": "91ba41274e4d2b25d336661be8444b5e2fc2ccd7b0bef383bd1dff1b9b152c31",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_if.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/phy_ctl.v",
+      "sha256": "d59329e8844f20eadcea6f78a7d360e4d509e9b05a1497f8c293ea1c0e90e4b5",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/phy_ctl.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_wrcal.v",
+      "sha256": "4cd5f5c5f1c0aa4a6d4caae1df15ae97863240cb680f0a956782c9e762fd3abb",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_wrcal.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_rdlvl_dqs.v",
+      "sha256": "45fc0f1ac4b12d9f993a5bfd335f31a6e929f55a01c60e79641e733f09d2f8a6",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_rdlvl_dqs.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_calibration_ini.v",
+      "sha256": "64b819a7e4f7d0966203cf47aaef55b29eecc6d76a9db36b372719e2adf9410a",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_calibration_ini.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_wrlvl.v",
+      "sha256": "1c84a0d63071372202d1c33e28c79532da6cf087c2d0ec8e80b6185673a34e0c",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_wrlvl.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/common/simple_dual_port_ram.v",
+      "sha256": "ecb40539c1a25bcf4917c6d492767d90886316f286b4f26ecb63f008c721ca2a",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/common/simple_dual_port_ram.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/common/efx_fifo_v2.3/efx_fifo_wrapper.v",
+      "sha256": "040558d9dafd6d7f4c6610b8cd8040cdedc3f95b58a6f31f32dbd7429182eb98",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/common/efx_fifo_v2.3/efx_fifo_wrapper.v"
+    },
+    {
+      "file": "vendor/soc_ddr/rtl/ddr3_controller/lb2_axi_clk.v",
+      "sha256": "093c020259988cbcc2b250a17b6a785c31f5bd98a4df6e356e64a79b1ec6f982",
+      "origin_snapshot": "source/vendor/soc_ddr/rtl/ddr3_controller/lb2_axi_clk.v"
+    },
+    {
+      "file": "vendor/soc_ddr/par/ddr_demo_ti60/ip/soc/source/hardware/netlist/EfxSapphireSoc.v",
+      "sha256": "c0a694fdec5c9a67e8d5719f813aa0486df130f34b5916c9f2f469ff61478310",
+      "origin_snapshot": "source/vendor/soc_ddr/par/ddr_demo_ti60/ip/soc/source/hardware/netlist/EfxSapphireSoc.v"
+    },
+    {
+      "file": "vendor/hdmi/rtl/hdmi_src/dvi_tx/encode.v",
+      "sha256": "1ce86cfe0d112c5de3c022366e4e8a060f27dfc3b303e6429cb93f386fbedc6a",
+      "origin_snapshot": "source/vendor/hdmi/rtl/hdmi_src/dvi_tx/encode.v"
+    },
+    {
+      "file": "vendor/hdmi/rtl/hdmi_src/dvi_tx/dvi_encoder.v",
+      "sha256": "fd82889ac3b607a68c960170893d1afd78dcc7bcc194695e6b0fb3f2ab7822d3",
+      "origin_snapshot": "source/vendor/hdmi/rtl/hdmi_src/dvi_tx/dvi_encoder.v"
+    },
+    {
+      "file": "EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol0.bin",
+      "sha256": "ccb798c235648abcb737f367124e43bee548462a77e5b56130966bbab1c309cf",
+      "purpose": "CPU ROM initialization; filename resolved from project working directory"
+    },
+    {
+      "file": "EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol1.bin",
+      "sha256": "27b918b1b0a96e2364d95144b2a02b9308ec8e42d1e9f536c9cec426c64f5752",
+      "purpose": "CPU ROM initialization; filename resolved from project working directory"
+    },
+    {
+      "file": "EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol2.bin",
+      "sha256": "9a97796e49bb8614cf04336194766a79f5a0fdc800f8338d0d0a95d00da87f9c",
+      "purpose": "CPU ROM initialization; filename resolved from project working directory"
+    },
+    {
+      "file": "EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol3.bin",
+      "sha256": "fae1132a00c5ef4e50af277408272e2634b7d7d36ef132bc7817cee3160039a6",
+      "purpose": "CPU ROM initialization; filename resolved from project working directory"
+    }
+  ]
+}

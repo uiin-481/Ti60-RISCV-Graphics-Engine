@@ -1,0 +1,9 @@
+sep=\t
+Module Resource Usage Distribution Estimates
+Generated at: Sep 20, 2026 21:53:37
+
+Note: some resources maybe grouped under different hierarchy due to optimization and LUT mapping
+
+Module	       FFs	      SRLs	      ADDs	       LUTs	    COMB4s	      RAMs	 DSP/MULTs
+Engine:Engine        	 736(370)	     0(0)	  325(31)	 1111(308)	     0(0)	     0(0)	     2(0)	
+ +u_fill:fill_axi128 	 366(366)	     0(0)	 294(294)	  803(803)	     0(0)	     0(0)	     2(2)	

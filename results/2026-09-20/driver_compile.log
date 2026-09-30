@@ -1,0 +1,9 @@
+riscv-wch-elf-gcc.exe (xPack GNU RISC-V Embedded GCC i386) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+['C:/MounRiver/MounRiver_Studio2/resources/app/resources/win32/components/WCH/Toolchain/RISC-V Embedded GCC12/bin/riscv-wch-elf-gcc.exe', '-march=rv32im', '-mabi=ilp32', '-std=c11', '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-I', 'software/include', '-c', 'software/drivers/engine.c', '-o', 'build/results/engine_driver.o']
+
+EXIT_CODE=0

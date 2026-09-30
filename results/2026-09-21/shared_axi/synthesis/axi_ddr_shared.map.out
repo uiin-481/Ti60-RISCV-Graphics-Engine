@@ -1,0 +1,105 @@
+INFO     : Elitestek FPGA Synthesis.
+INFO     : Version: 2026.1.132.4.5
+INFO     : Compiled: Aug 31 2026.
+INFO     : 
+INFO     : Copyright (C) 2013 - 2026 Efinix, Inc. All rights reserved.
+
+INFO     : Reading project database "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis\axi_ddr_shared.xml" [FlowMsg::ProjectDatabaseReading]
+INFO     : Maximum concurrency has been set to 16 [FlowMsg::MaxThreads]
+INFO     : Reading project database "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis\axi_ddr_shared.xml" [FlowMsg::ProjectDatabaseReading]
+INFO     : ***** Beginning Analysis ... *****
+INFO     : default VHDL library search path is now "E:/Efinity/2026.1/sim_models/vhdl/packages/vhdl_2008" [VHDL-1504]
+INFO     : Restoring all Verilog modules from file 'E:/Efinity/2026.1/sim_models/maplib/perilib_efxlib_parsetree.vdb' [VERI-2484]
+INFO     : Restoring all Verilog modules from file 'E:/Efinity/2026.1/sim_models/maplib/maplib_efxlib_parsetree.vdb' [VERI-2484]
+INFO     : Analyzing Verilog file 'E:/Efinity/2026.1/sim_models/maplib/efinix_maplib.v' [VERI-1482]
+INFO     : Analyzing Verilog file 'E:/Efinity/2026.1/sim_models/maplib/efinix_peri_lib.v' [VERI-1482]
+INFO     : Analyzing Verilog file 'C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v' [VERI-1482]
+INFO     : Analysis took 0.0135596 seconds [FlowMsg::StageDuration]
+INFO     :     Analysis took 0 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : Analysis virtual memory usage: begin = 60.68 MB, end = 60.692 MB, delta = 0.012 MB [FlowMsg::VMUsage]
+INFO     :     Analysis peak virtual memory usage = 60.7 MB [FlowMsg::VMUsage::Peak]
+INFO     : Analysis resident set memory usage: begin = 65.212 MB, end = 68.128 MB, delta = 2.916 MB [FlowMsg::RSSUsage]
+INFO     :     Analysis peak resident set memory usage = 68.128 MB [FlowMsg::RSSUsage::Peak]
+INFO     : ***** Ending Analysis ... *****
+INFO     : ***** Beginning Elaboration ... *****
+INFO     : C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v(5): compiling module 'axi_ddr_shared' [VERI-1018]
+INFO     : Elaboration took 0.009909 seconds [FlowMsg::StageDuration]
+INFO     :     Elaboration took 0.015625 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : Elaboration virtual memory usage: begin = 60.692 MB, end = 60.692 MB, delta = 0 MB [FlowMsg::VMUsage]
+INFO     :     Elaboration peak virtual memory usage = 60.7 MB [FlowMsg::VMUsage::Peak]
+INFO     : Elaboration resident set memory usage: begin = 68.172 MB, end = 69.544 MB, delta = 1.372 MB [FlowMsg::RSSUsage]
+INFO     :     Elaboration peak resident set memory usage = 69.544 MB [FlowMsg::RSSUsage::Peak]
+INFO     : ***** Ending Elaboration ... *****
+INFO     : ... Setting Synthesis Option: mode=speed
+INFO     : ***** Beginning Reading Mapping Library ... *****
+INFO     : Reading Mapping Library took 0.0027773 seconds [FlowMsg::StageDuration]
+INFO     :     Reading Mapping Library took 0 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : Reading Mapping Library virtual memory usage: begin = 60.692 MB, end = 60.692 MB, delta = 0 MB [FlowMsg::VMUsage]
+INFO     :     Reading Mapping Library peak virtual memory usage = 60.7 MB [FlowMsg::VMUsage::Peak]
+INFO     : Reading Mapping Library resident set memory usage: begin = 70.684 MB, end = 70.72 MB, delta = 0.036 MB [FlowMsg::RSSUsage]
+INFO     :     Reading Mapping Library peak resident set memory usage = 70.72 MB [FlowMsg::RSSUsage::Peak]
+INFO     : ***** Ending Reading Mapping Library ... *****
+INFO     : ... Pre-synthesis checks begin
+WARNING  : Removing redundant signal : request_valid. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:44) [EFX-0200]
+WARNING  : Removing redundant signal : request_valid.locked. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:49) [EFX-0200]
+WARNING  : Removing redundant signal : request_valid.address[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:45) [EFX-0200]
+WARNING  : Removing redundant signal : request_valid.length[7:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:46) [EFX-0200]
+WARNING  : Removing redundant signal : request_valid.size[2:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:47) [EFX-0200]
+WARNING  : Removing redundant signal : request_valid.burst[1:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:48) [EFX-0200]
+WARNING  : Removing redundant signal : request_valid.aligned[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50) [EFX-0200]
+WARNING  : Removing redundant signal : request_valid.span[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50) [EFX-0200]
+WARNING  : Removing redundant signal : request_valid.limit_address[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50) [EFX-0200]
+INFO     : ... Pre-synthesis checks end (Real time : 0s)
+INFO     : ... NameSpace init begin
+INFO     : ... NameSpace init end (Real time : 0s)
+INFO     : ... Mapping design "axi_ddr_shared"
+INFO     : ... Hierarchical pre-synthesis "axi_ddr_shared" begin
+INFO     : ... Clock Enable Synthesis Performed on 201 flops.
+INFO     : ... Hierarchical pre-synthesis "axi_ddr_shared" end (Real time : 0s)
+INFO     : ... Flat optimizations begin
+INFO     : ... Flat optimizations end (Real time : 0s)
+INFO     : ... Flat synthesis begin
+INFO     : ... Flat synthesis end (Real time : 0s)
+INFO     : ... Flat optimizations begin
+INFO     : ... Flat optimizations end (Real time : 0s)
+INFO     : ... Check and break combinational loops begin
+INFO     : ... Check and break combinational loops end (Real time : 0s)
+INFO     : ... Sequential Optimization begin
+INFO     : ... Clock Network 'clk' with 141 loads will be considered for sequential optimization.
+INFO     : ... Sequential Optimization deduced 63 equivalent points.
+INFO     : ... Sequential Optimization end (Real time : 1s)
+INFO     : ... Setup for logic synthesis begin
+INFO     : ... Setup for logic synthesis end (Real time : 0s)
+INFO     : ... LUT mapping begin
+INFO     : ... LS, strategy: 3, nd: 567, ed: 1793, lv: 5, pw: 1311.98
+INFO     : ... LUT mapping end (Real time : 1s)
+INFO     : ... Post-synthesis Verific netlist creation begin
+INFO     : ... Post-synthesis Verific netlist creation end (Real time : 0s)
+INFO     : ... Postmap Retiming Optimization begin
+INFO     : ... Using advanced retiming technique.
+INFO     : ... Clock Network 'clk~clk' with 141 loads will be considered for retiming optimization.
+INFO     : ... Performed 12 retime moves.
+INFO     : ... Postmap Retiming Optimization end (Real time : 1s)
+INFO     : ***** Beginning VDB Netlist Checker ... *****
+INFO     : VDB Netlist Checker took 0.001362 seconds [FlowMsg::StageDuration]
+INFO     :     VDB Netlist Checker took 0 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : VDB Netlist Checker virtual memory usage: begin = 78.512 MB, end = 78.512 MB, delta = 0 MB [FlowMsg::VMUsage]
+INFO     :     VDB Netlist Checker peak virtual memory usage = 134.216 MB [FlowMsg::VMUsage::Peak]
+INFO     : VDB Netlist Checker resident set memory usage: begin = 95.412 MB, end = 95.472 MB, delta = 0.06 MB [FlowMsg::RSSUsage]
+INFO     :     VDB Netlist Checker peak resident set memory usage = 139.948 MB [FlowMsg::RSSUsage::Peak]
+INFO     : ***** Ending VDB Netlist Checker ... *****
+INFO     : Resource Summary 
+INFO     : ======================================= 
+INFO     : EFX_ADD                 : 	92
+INFO     : EFX_LUT4                : 	566
+INFO     : EFX_FF                  : 	178
+INFO     : ======================================= 
+INFO     : ... Post-Map Verilog Writer begin
+INFO     : Writing netlist 'axi_ddr_shared' to Verilog file 'C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi_synthesis\axi_ddr_shared.map.v' [VDB-1030]
+INFO     : ... Post-Map Verilog Writer end (Real time : 0s)
+INFO     : The entire flow of EFX_MAP took 3.3847745 seconds [FlowMsg::StageDuration]
+INFO     :     The entire flow of EFX_MAP took 2.8125 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : The entire flow of EFX_MAP virtual memory usage: begin = 19.092 MB, end = 84.272 MB, delta = 65.18 MB [FlowMsg::VMUsage]
+INFO     :     The entire flow of EFX_MAP peak virtual memory usage = 134.216 MB [FlowMsg::VMUsage::Peak]
+INFO     : The entire flow of EFX_MAP resident set memory usage: begin = 19.784 MB, end = 98.78 MB, delta = 78.996 MB [FlowMsg::RSSUsage]
+INFO     :     The entire flow of EFX_MAP peak resident set memory usage = 139.948 MB [FlowMsg::RSSUsage::Peak]

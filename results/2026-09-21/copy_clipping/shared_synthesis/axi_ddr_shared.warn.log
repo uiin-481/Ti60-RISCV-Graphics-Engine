@@ -1,0 +1,30 @@
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 21, 2026 11:30:26
+///////////////////////////////////
+
+[EFX-0200 WARNING] Removing redundant signal : request_valid. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:44)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.locked. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:49)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.address[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:45)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.length[7:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:46)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.size[2:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:47)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.burst[1:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:48)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.aligned[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.span[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.limit_address[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50)
+
+///////////////////////////////////
+// Efinity Synthesis Started 
+// Sep 21, 2026 11:53:18
+///////////////////////////////////
+
+[EFX-0200 WARNING] Removing redundant signal : request_valid. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:44)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.locked. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:49)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.address[31:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:45)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.length[7:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:46)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.size[2:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:47)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.burst[1:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:48)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.aligned[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.span[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50)
+[EFX-0200 WARNING] Removing redundant signal : request_valid.limit_address[32:0]. (C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v:50)

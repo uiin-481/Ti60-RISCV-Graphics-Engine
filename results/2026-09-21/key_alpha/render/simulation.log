@@ -1,0 +1,48 @@
+# do run.do
+# vsim -voptargs="+acc" -onfinish stop -wlf blend_math.wlf work.blend_rgb565_tb 
+# Start time: 12:15:03 on Sep 21,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.blend_rgb565_tb(fast)
+# Loading work.blend_rgb565(fast)
+# BLEND_MATH_PASS checks=1048576
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/blend_rgb565_tb.sv(28)
+#    Time: 1048576 ns  Iteration: 0  Instance: /blend_rgb565_tb
+# Break in Module blend_rgb565_tb at C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/blend_rgb565_tb.sv line 28
+# Stopped at C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/blend_rgb565_tb.sv line 28
+# End time: 12:15:05 on Sep 21,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" -onfinish stop -wlf copy.wlf work.copy_tb "+CASES=178" 
+# Start time: 12:15:05 on Sep 21,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Note: (vopt-143) Recognized 1 FSM in module "rect_engine(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "copy_axi128(fast)".
+# Loading sv_std.std
+# Loading work.copy_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.axi128_memory(fast)
+# Loading work.Engine(fast)
+# Loading work.rect_engine(fast)
+# Loading work.fill_axi128(fast)
+# Loading work.copy_axi128(fast)
+# Loading work.blend_rgb565(fast)
+# COPY_PASS cases=178 read_beats=25095 write_beats=2573
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/copy_tb.sv(176)
+#    Time: 1510340 ns  Iteration: 1  Instance: /copy_tb
+# Break in Module copy_tb at C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/copy_tb.sv line 176
+# Stopped at C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/copy_tb.sv line 176
+# End time: 12:15:11 on Sep 21,2026, Elapsed time: 0:00:06
+# Errors: 0, Warnings: 0

@@ -1,0 +1,17 @@
+{
+  "device_id": 843531077,
+  "version": 131072,
+  "registers": {
+    "ID": 0, "VERSION": 4, "CAPS": 8, "STATUS": 12,
+    "OP": 16, "SRC": 20, "DST": 24, "WIDTH": 28,
+    "HEIGHT": 32, "SRC_STRIDE": 36, "DST_STRIDE": 40, "COLOR": 44,
+    "SUBMIT": 48, "ACCEPTED": 52, "COMPLETED": 56, "RESULT": 60,
+    "WINDOW_BASE": 64, "WINDOW_LIMIT": 68,
+    "SRC_WINDOW_BASE": 72, "SRC_WINDOW_LIMIT": 76,
+    "DST_SURFACE_WIDTH": 80, "DST_SURFACE_HEIGHT": 84,
+    "SRC_SURFACE_WIDTH": 88, "SRC_SURFACE_HEIGHT": 92,
+    "DST_X": 96, "DST_Y": 100, "SRC_X": 104, "SRC_Y": 108
+  },
+  "ops": {"FILL": 1, "COPY": 2, "KEY": 3, "ALPHA": 4},
+  "results": {"OK": 0, "BAD_OP": 1, "BAD_RANGE": 2, "AXI_ERROR": 3, "BAD_OVERLAP": 4}
+}
