@@ -3,6 +3,7 @@ import argparse, hashlib, json, re, shutil, struct, subprocess, sys, time
 from pathlib import Path
 from build_board_reference import REFERENCE
 from build_system import HDMI_SOURCES
+from board_clock import core_clock_hz
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from reference_renderer import Surface, draw, write_ppm
@@ -10,6 +11,7 @@ from reference_renderer import Surface, draw, write_ppm
 def main():
     p=argparse.ArgumentParser();p.add_argument('--app',choices=['soc_game_live','soc_render_benchmark'],required=True)
     args=p.parse_args();live=args.app=='soc_game_live'
+    clock_hz=core_clock_hz()
     out=ROOT/'build'/args.app;out.mkdir(parents=True,exist_ok=True)
     summary={'status':'RUNNING','hardware_tested':False,'app':args.app}
     def save(): (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -22,6 +24,7 @@ def main():
     try:
         fw=ROOT/'build/platform_software'/(args.app+'_sim')
         compiled=json.loads((fw/'summary.json').read_text(encoding='utf-8'))
+        assert compiled['core_clock_hz']==clock_hz,'Firmware and hardware clocks differ'
         for name,h in compiled['source_sha256'].items():
             if hashlib.sha256(Path(name).read_bytes()).hexdigest()!=h: raise RuntimeError(f'Rebuild firmware: {name}')
         program=(fw/(args.app+'.bin')).read_bytes()
@@ -36,13 +39,13 @@ def main():
             *sorted((ROOT/'rtl/display').glob('*.v')),ROOT/'rtl/system/graphics_soc.v',
             ROOT/'rtl/system/platform_apb.v',ROOT/'rtl/system/system_reset.v',*HDMI_SOURCES,
             ROOT/'sim/axi128_memory.sv',ROOT/'sim/tmds_checker.sv',ROOT/'sim/soc_application_tb.sv']
-        inputs=sources+list((ROOT/'rtl/include').glob('*.vh'))+[Path(__file__)]
+        inputs=sources+list((ROOT/'rtl/include').glob('*.vh'))+[Path(__file__),ROOT/'scripts/board_clock.py',ROOT/'board/ti60f225/board.json']
         hashes={str(x):hashlib.sha256(x.read_bytes()).hexdigest() for x in inputs}
         run(['vmap','-c'],'init.log');run(['vlib','work'],'library.log');run(['vmap','work','work'],'map.log')
         run(['vlog','-sv','+incdir+'+str(ROOT/'rtl/include'),'+incdir+'+str(ROOT/'sim'),*sources],'compile.log')
         wave=f'application_{time.time_ns()}.wlf'
         (out/'run.do').write_text('onerror {quit -code 1 -force}\n'
-            f'vsim -voptargs=+acc=rnp+/soc_application_tb -onfinish exit -wlf {wave} work.soc_application_tb -gLIVE={int(live)}\n'
+            f'vsim -voptargs=+acc=rnp+/soc_application_tb -onfinish exit -wlf {wave} work.soc_application_tb -gLIVE={int(live)} -gCORE_CLOCK_HZ={clock_hz}\n'
             'log /soc_application_tb/buttons /soc_application_tb/uart_tx /soc_application_tb/publishes\n'
             'run -all\n')
         run(['vsim','-c','-l','simulation.log','-do','do run.do'],'console.log',7200)
@@ -50,7 +53,7 @@ def main():
         marker='LIVE_PASS cycles=' if live else 'BENCH_PASS cycles='
         assert marker in log and '** Error:' not in log and '** Fatal:' not in log
         summary.update(result=next(x for x in log.splitlines() if marker in x),source_sha256=hashes,
-            firmware_sha256=compiled['elf_sha256'],scope='320x180 @ 60Hz timing, real Sapphire RTL at 100MHz, AXI behavioral memory; not board FPS')
+            firmware_sha256=compiled['elf_sha256'],core_clock_hz=clock_hz,scope=f'320x180 @ 60Hz timing, real Sapphire RTL at {clock_hz} Hz, AXI behavioral memory; not board FPS')
         summary['waveform']=wave
         summary['waveform_sha256']=hashlib.sha256((out/wave).read_bytes()).hexdigest()
         def read_bytes(name): return bytes(int(x,16) for x in (out/name).read_text().split())
@@ -71,8 +74,8 @@ def main():
             metrics=[]
             for m in re.finditer(r'BENCH_METRIC ((?:[0-9a-fA-F]+\s+){5}[0-9a-fA-F]+)',log):
                 b,f,t,ft,hi,lo=[int(x,16) for x in m[1].split()]
-                metrics.append(dict(backend=['cpu','fpga'][b],frame=f,render_cycles=t,render_ms=t/1e5,
-                    render_fps=1e8/t,through_first_pixel_cycles=ft,presented_time=(hi<<32)|lo))
+                metrics.append(dict(backend=['cpu','fpga'][b],frame=f,render_cycles=t,render_ms=t*1000/clock_hz,
+                    render_fps=clock_hz/t,through_first_pixel_cycles=ft,presented_time=(hi<<32)|lo))
             assert len(metrics)==8
             summary.update(pixel_checks=8*320*180,actual_frame_sha256=frames,metrics=metrics)
             summary['steady_presented_fps']={b:3*74250000/(rr[-1]['presented_time']-rr[0]['presented_time'])
@@ -83,7 +86,16 @@ def main():
             game_sources=list((ROOT/'software/game').glob('*.c'))
             run(['gcc','-std=c11','-O2','-Wall','-Wextra','-Werror','-I',ROOT/'software/include',
                 *game_sources,ROOT/'tools/verify_runtime_trace.c','-o','verify_trace.exe'],'oracle_build.log')
-            run([out/'verify_trace.exe','runtime_inputs.bin','runtime_trace.bin'],'oracle.log')
+            # Reproduce the exact firmware settings; the game state hash also
+            # includes density/god mode. A default host game is not an oracle
+            # for a firmware built with different compile-time settings.
+            def firmware_define(name):
+                values={arg.split('=',1)[1] for command in compiled['commands'] for arg in command
+                        if arg.startswith('-D'+name+'=')}
+                assert len(values)==1, f'Missing/inconsistent firmware define: {name}'
+                return str(int(values.pop(),0))
+            run([out/'verify_trace.exe','runtime_inputs.bin','runtime_trace.bin',
+                 firmware_define('GAME_BULLET_DENSITY'),firmware_define('GAME_GOD_MODE')],'oracle.log')
             summary['oracle']=(out/'oracle.log').read_text()
         for name,h in hashes.items():
             assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==h,f'Input changed during simulation: {name}'

@@ -57,6 +57,11 @@ def main():
              ROOT / "software/drivers/scene_bins.c", ROOT / "software/tests/runtime_checks.c", "-o", stress_runtime])
         stress_result = run([stress_runtime,"stress"])
         print(stress_result, flush=True)
+        dense_runtime = out / "runtime_dense_checks.exe"
+        run([*flags,"-DGAME_GOD_MODE=1","-DGAME_BULLET_DENSITY=400", "-I", ROOT / "software/tests/runtime_stubs", *sources,
+             ROOT / "software/drivers/scene_bins.c", ROOT / "software/tests/runtime_checks.c", "-o", dense_runtime])
+        dense_result = run([dense_runtime,"controls"])
+        print(dense_result, flush=True)
         host = out / "game_replay_host.exe"
         run([*flags, *sources, ROOT / "tools/game_replay_host.c", "-o", host])
         record, replay = out / "record", out / "replay"
@@ -99,7 +104,7 @@ def main():
         (out / "expected_hash.mem").write_text("\n".join(f'{f["state_hash"]:08x}' for f in frames)+"\n", encoding="ascii")
         for name, digest in hashes.items():
             assert hashlib.sha256(Path(name).read_bytes()).hexdigest() == digest, name
-        summary = dict(status="PASS", hardware_tested=False, core=result, runtime=runtime_result, controls=controls_result, interpolation=interpolation_result, stress_2048=stress_result, replay=first, frames=frames,
+        summary = dict(status="PASS", hardware_tested=False, core=result, runtime=runtime_result, controls=controls_result, interpolation=interpolation_result, stress_2048=stress_result, dense_god_controls=dense_result, replay=first, frames=frames,
             source_sha256=hashes, recording_sha256=hashlib.sha256(recording.read_bytes()).hexdigest(),
             expected_sha256={name: hashlib.sha256((out/name).read_bytes()).hexdigest()
                              for name in ["expected_game.mem", "expected_hash.mem"]},

@@ -1,0 +1,46 @@
+# do run.do
+# vsim -voptargs="+acc" -onfinish exit -wlf scene.wlf work.scene_tb 
+# Start time: 22:28:17 on Sep 30,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Note: (vopt-143) Recognized 1 FSM in module "scene_engine(fast)".
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.scene_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.axi128_memory(fast)
+# Loading work.Engine(fast)
+# Loading work.rect_engine(fast)
+# Loading work.fill_axi128(fast)
+# Loading work.copy_axi128(fast)
+# Loading work.blend_rgb565_pipeline(fast)
+# Loading work.scene_engine(fast)
+# Loading work.texture_cache(fast)
+# SCENE_CASE 0 bytes=22576 hits=0 reads=7212 writes=6954
+# SCENE_CASE 1 bytes=19456 hits=1259 reads=7017 writes=6954
+# SCENE_CASE 2 bytes=0 hits=1411 reads=5801 writes=6954
+# SCENE_CASE 3 bytes=19456 hits=1323 reads=1249 writes=1173
+# SCENE_CASE 4 bytes=0 hits=1411 reads=33 writes=1173
+# SCENE_CASE 5 bytes=18304 hits=1332 reads=1177 writes=1173
+# SCENE_CASE 6 bytes=18304 hits=1332 reads=1177 writes=1173
+# SCENE_CASE 7 bytes=0 hits=0 reads=6 writes=1173
+# SCENE_CASE 8 bytes=0 hits=1411 reads=5801 writes=6954
+# SCENE_CASE 9 bytes=0 hits=1411 reads=1206 writes=1173
+# METADATA_PASS descriptor_collision command_invalidation
+# PIPELINE_PASS row_overlaps=5178 max_pack_run=32 descriptor_hits=102 reference_reuses=75
+# SCENE_PASS scenes=10 checks=30 max_pair_run=32 overlapped_hits=735 useful=76
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/scene_variant_64/sim/scene_tb.sv(248)
+#    Time: 7761020 ns  Iteration: 1  Instance: /scene_tb
+# End time: 22:28:24 on Sep 30,2026, Elapsed time: 0:00:07
+# Errors: 0, Warnings: 0

@@ -14,6 +14,8 @@ typedef struct {
     uint32_t repeat_frames, underflow_frames, read_errors;
     uint32_t perf[32];
     uint64_t accepted_time, presented_time;
+    uint32_t objects, bullet_density;
+    uint32_t export_ticks, visual_work_ticks, binning_ticks, flush_ticks;
 } frame_record_t;
 uint32_t frame_budget_predict(const frame_budget_t *b,uint32_t work);
 void frame_budget_observe(frame_budget_t *b,uint32_t work,uint32_t elapsed,uint32_t estimate);

@@ -1,0 +1,58 @@
+{
+  "status": "BOARD_AND_THROUGHPUT_VERIFIED",
+  "hardware_accepted": true,
+  "hardware_accepted_scope": "STA, three JTAG configuration/startup cycles, ELF readback, fixed-scene pixel correctness and finite native-game windows",
+  "current_board": "Optimized registered-reset hardware, original game ELF, density 1000, default scheduler, running",
+  "source_matches_archive": "reset_registered/hardware/verified_build/source",
+  "source_files_checked": 50,
+  "game_firmware_unchanged": true,
+  "game_elf_sha256": "3984b56e770ce225d444b65e6ed3e134adc3d0dd1675ed703c1d688fc17d591d",
+  "bitstream_sha256": "679484dc4d285f7c9888ada9ab7d9a456b08e28a071b09aac49e4f391f64ba94",
+  "setup_min_ns": 0.073,
+  "hold_min_ns": 0.009,
+  "baseline_rebuild": "PASS",
+  "startup_loads": [
+    {
+      "path": "reset_registered/load",
+      "samples": 24,
+      "elf_sha256": "3984b56e770ce225d444b65e6ed3e134adc3d0dd1675ed703c1d688fc17d591d",
+      "bitstream_sha256": "679484dc4d285f7c9888ada9ab7d9a456b08e28a071b09aac49e4f391f64ba94"
+    },
+    {
+      "path": "throughput_new_load_final",
+      "samples": 24,
+      "elf_sha256": "9840123b4241c6d11d530adf13e0f1d1655a4363a05f765439d0103a324cfb63",
+      "bitstream_sha256": "679484dc4d285f7c9888ada9ab7d9a456b08e28a071b09aac49e4f391f64ba94"
+    },
+    {
+      "path": "final_new_game",
+      "samples": 24,
+      "elf_sha256": "3984b56e770ce225d444b65e6ed3e134adc3d0dd1675ed703c1d688fc17d591d",
+      "bitstream_sha256": "679484dc4d285f7c9888ada9ab7d9a456b08e28a071b09aac49e4f391f64ba94"
+    }
+  ],
+  "continuous_render_fps": [
+    201.7922901084056,
+    163.9953901199413,
+    104.92426515637966,
+    196.794529104788,
+    137.76984670360278,
+    103.09287426585405
+  ],
+  "native_game_present_fps": {
+    "1000": 60.00000000000001,
+    "1600": 60.00000000000001,
+    "1800": 57.84499054820416
+  },
+  "decision": "Keep banked tile and serialized BRAM command queue; register DDR reset; retain default scheduler after experiment. CPU scene production is the next full-game bottleneck.",
+  "not_implemented": [
+    "hardware frame lifecycle controller",
+    "additional outstanding transactions in scene renderer"
+  ],
+  "remaining_physical_scope": [
+    "cold power-cycle acceptance",
+    "physical key/HDMI visual acceptance for this image",
+    "long-duration reliability"
+  ],
+  "flash_written": false
+}

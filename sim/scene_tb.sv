@@ -48,15 +48,21 @@ module scene_tb;
         .m_axi_bvalid(bvalid[1]), .m_axi_bready(bready[1])
     );
     task automatic apb_write(input [15:0] address, input [31:0] data, input bit error_expected=0);
+        integer access_cycles;
         @(negedge clk); paddr=address; pwdata=data; pwrite=1; psel=1; penable=0;
         @(negedge clk); penable=1;
-        @(posedge clk); if (!pready || pslverr!==error_expected) $fatal(1,"APB写错误");
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if ( pslverr!==error_expected) $fatal(1,"APB写错误");
         @(negedge clk); psel=0; penable=0; pwrite=0;
     endtask
     task automatic apb_read(input [15:0] address, output [31:0] data);
+        integer access_cycles;
         @(negedge clk); paddr=address; pwrite=0; psel=1; penable=0;
         @(negedge clk); penable=1;
-        @(posedge clk); if (!pready || pslverr) $fatal(1,"APB读错误");
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if ( pslverr) $fatal(1,"APB读错误");
         data=prdata;
         @(negedge clk); psel=0; penable=0;
     endtask
@@ -67,6 +73,7 @@ module scene_tb;
     integer started, cycles=0, old_bytes, old_hits, old_reads, old_writes;
     integer max_pair_run=0, pair_run=0, overlapped_hits=0;
     integer row_overlaps=0, pack_run=0, max_pack_run=0, descriptor_hits=0, reference_reuses=0;
+    integer write_pack_overlaps=0, transparent_rows=0;
     integer bytes_by_case[0:9], writes_by_case[0:9];
     reg done=0, texture_error=0;
     reg [31:0] previous_completed=0;
@@ -84,9 +91,16 @@ module scene_tb;
             if(engine.accepted-engine.completed!=engine.count) $fatal(1,"queue accounting");
             if(engine.u_scene.state==22) begin pair_run++; if(pair_run>max_pair_run) max_pair_run=pair_run; end
             else pair_run=0;
-            if(engine.u_scene.state==28) begin pack_run++; if(pack_run>max_pack_run) max_pack_run=pack_run; end
+            if(engine.u_scene.pack_state==2) begin
+                pack_run++; if(pack_run>max_pack_run) max_pack_run=pack_run;
+                if(engine.u_scene.state>=29 && engine.u_scene.state<=31) write_pack_overlaps++;
+            end
             else pack_run=0;
             if(engine.u_scene.state==22 && engine.u_scene.row_request && engine.u_scene.cache_ready) row_overlaps++;
+            if(engine.u_scene.state==20 && engine.u_scene.row_ready[engine.u_scene.draw_bank] &&
+               !engine.u_scene.row_visible[engine.u_scene.draw_bank]) transparent_rows++;
+            if(engine.u_scene.pack_state==2 && engine.u_scene.write_ready[engine.u_scene.pack_bank])
+                $fatal(1,"overwrite unacknowledged write row");
             if(engine.u_scene.state==40 && engine.u_scene.descriptor_valid[engine.u_scene.asset_id[4:0]] &&
                engine.u_scene.descriptor_q[271:256]==engine.u_scene.asset_id) descriptor_hits++;
             if(engine.u_scene.state==6 && engine.u_scene.ref_line_valid &&
@@ -240,10 +254,14 @@ module scene_tb;
         apb_write(`ENGINE_REG_SUBMIT,1); wait_command(3); inject_bresp=0;
         load_case(0); apb_write(`ENGINE_REG_ERROR_CLEAR,1);
         apb_write(`ENGINE_REG_SUBMIT,1); wait_command(0); compare_image();
-        if(row_overlaps==0 || max_pack_run<16 || descriptor_hits==0 || reference_reuses==0)
+        // One PACK_FEED now copies eight pixels, so a full row takes TILE/8
+        // cycles. Require the full-width path as well as real AXI overlap.
+        if(row_overlaps==0 || max_pack_run<`ENGINE_LAYOUT_TILE_SIZE/8 || write_pack_overlaps==0 || transparent_rows==0 || descriptor_hits==0 || reference_reuses==0)
             $fatal(1,"new pipeline/metadata paths not exercised");
         $display("PIPELINE_PASS row_overlaps=%0d max_pack_run=%0d descriptor_hits=%0d reference_reuses=%0d",
             row_overlaps,max_pack_run,descriptor_hits,reference_reuses);
+        $display("WRITE_PIPELINE_PASS overlap_cycles=%0d",write_pack_overlaps);
+        $display("TRANSPARENT_ROW_PASS skipped=%0d",transparent_rows);
         $display("SCENE_PASS scenes=%0d checks=%0d max_pair_run=%0d overlapped_hits=%0d useful=%0d",cases,checks,max_pair_run,overlapped_hits,engine.cache_useful);
         done=1; $finish;
     end

@@ -1,0 +1,66 @@
+Open On-Chip Debugger 0.11.0+dev-04060-g967f8f6f0-dirty (2026-03-24-19:56)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : set servers polling period to 50ms
+Info : Listening on port 6666 for tcl connections
+Info : telnet server disabled
+Info : clock speed 800 kHz
+Info : JTAG tap: fpga_spinal.bridge tap/device found: 0x10660a79 (mfg: 0x53c (Efinix Inc), part: 0x0660, ver: 0x1)
+[fpga_spinal.cpu0] Target successfully examined.
+Info : starting gdb server for fpga_spinal.cpu0 on 3333
+Info : Listening on port 3333 for gdb connections
+Info : accepting 'tcl' connection on tcp/6666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+GAME_ENTRY_OPERAND = 0x00001000
+GAME_PC_BEFORE_RESUME = 0x00001000
+GAME_RESUME_SENT; check UART/HDMI for application results.
+GAME_ENTRY_OPERAND = 0x00001000
+GAME_PC_BEFORE_RESUME = 0x00001000
+GAME_RESUME_SENT; check UART/HDMI for application results.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+HUD = 0x0 0x0 0x2 0x0 0x0 0x0 0x1 0x1 0x20fd4e47 0x0 0x20d25f 0x0
+GAME_STATE = 0x1352839 0x1352839 0x744 0x0 0x80 0x0 0x0 0x0 0x0 0x0 0x0 0x1e000 0x24000 0x8000000 0x0 0x28 0x10303
+DISPLAY_COUNTS = 0x746 0x0 0x0
+FRAME_HEADER = 0x46524d35 0xe8 0x800 0x2 0x9777469 0x500 0x2d0 0x46cf710
+INPUT_HELD = 0x80
+ACTUAL_PC = 0x00001e88
+GAME_HUD_CAPTURED_AND_RESUMED
+HUD = 0x0 0x0 0x2 0x0 0x0 0x0 0x1 0x1 0x20fd4e47 0x0 0x20d25f 0x0
+GAME_STATE = 0x1352839 0x1352839 0x744 0x0 0x80 0x0 0x0 0x0 0x0 0x0 0x0 0x1e000 0x24000 0x8000000 0x0 0x28 0x10303
+DISPLAY_COUNTS = 0x746 0x0 0x0
+FRAME_HEADER = 0x46524d35 0xe8 0x800 0x2 0x9777469 0x500 0x2d0 0x46cf710
+INPUT_HELD = 0x80
+ACTUAL_PC = 0x00001e88
+GAME_HUD_CAPTURED_AND_RESUMED
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/raw_debug_probe.tcl:15: Error: Raw JTAG response not complete: header=00, packet=0x140800000042e0000000
+in procedure 'game_hud_capture' called at file "command.c", line 721
+in procedure 'engine_raw_debug_write' called at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-13/game_hud/capture.tcl", line 16
+in procedure 'engine_raw_debug_transfer' called at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/raw_debug_probe.tcl", line 39
+at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/raw_debug_probe.tcl", line 15
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/raw_debug_probe.tcl:32: Error: Raw JTAG response not complete: header=00, packet=0x100000000042e0000000
+in procedure 'engine_raw_debug_status' called at file "command.c", line 721
+at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/raw_debug_probe.tcl", line 32
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+Raw JTAG response not complete: header=00, packet=0x100000000042e0000000
+Raw JTAG response not complete: header=00, packet=0x100000000042e0000000
+
+Info : dropped 'tcl' connection

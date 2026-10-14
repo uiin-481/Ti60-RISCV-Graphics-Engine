@@ -1,0 +1,665 @@
+Archive member included to satisfy reference by file (symbol)
+
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+                              C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o (__divdi3)
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+                              C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o (__udivdi3)
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+                              C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o (__umoddi3)
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+                              c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o) (__clz_tab)
+
+Discarded input sections
+
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .text.engine_cache_policy
+                0x0000000000000000       0x70 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .text.frame_budget_predict
+                0x0000000000000000       0x5c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .text.frame_budget_observe
+                0x0000000000000000      0x14c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .text.frame_budget_fits
+                0x0000000000000000       0x3c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_info    0x0000000000000000      0x25f C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_abbrev  0x0000000000000000      0x175 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_loclists
+                0x0000000000000000      0x323 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_aranges
+                0x0000000000000000       0x30 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_rnglists
+                0x0000000000000000       0x61 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_line    0x0000000000000000      0x34e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_str     0x0000000000000000      0x1d5 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_line_str
+                0x0000000000000000      0x1f7 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .debug_frame   0x0000000000000000       0x6c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .riscv.attributes
+                0x0000000000000000       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.sin8     0x0000000000000000       0x3c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.remove_at
+                0x0000000000000000       0x88 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.hash_word
+                0x0000000000000000       0x28 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_init
+                0x0000000000000000       0x98 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_spawn
+                0x0000000000000000      0x130 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.emit     0x0000000000000000       0xac C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_resolve
+                0x0000000000000000       0x38 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_remove
+                0x0000000000000000       0x48 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_sweep
+                0x0000000000000000      0x114 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_step_events
+                0x0000000000000000      0x7f0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_step
+                0x0000000000000000       0x24 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_hash
+                0x0000000000000000      0x294 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_timer_init
+                0x0000000000000000       0x20 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text.game_timer_due
+                0x0000000000000000       0xec C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .rodata.sine   0x0000000000000000       0x82 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_info    0x0000000000000000     0x1322 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_abbrev  0x0000000000000000      0x35d C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_loclists
+                0x0000000000000000     0x1406 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_aranges
+                0x0000000000000000       0x88 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_rnglists
+                0x0000000000000000      0x1d6 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_line    0x0000000000000000     0x1e30 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_str     0x0000000000000000      0x525 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_line_str
+                0x0000000000000000      0x1d7 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .debug_frame   0x0000000000000000      0x1c8 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .riscv.attributes
+                0x0000000000000000       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .text.game_hud_assets
+                0x0000000000000000      0x288 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .text.game_hud_observe
+                0x0000000000000000      0x178 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .text.game_hud_export
+                0x0000000000000000      0x1c4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .rodata.ys.0   0x0000000000000000       0x18 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .rodata.font.1
+                0x0000000000000000       0xb6 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .rodata.str1.4
+                0x0000000000000000       0x3d C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .rodata.labels.2
+                0x0000000000000000       0x18 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_info    0x0000000000000000      0x9f5 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_abbrev  0x0000000000000000      0x242 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_loclists
+                0x0000000000000000      0x577 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_aranges
+                0x0000000000000000       0x30 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_rnglists
+                0x0000000000000000      0x1e4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_line    0x0000000000000000      0xa7b C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_str     0x0000000000000000      0x7b6 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_line_str
+                0x0000000000000000      0x216 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .debug_frame   0x0000000000000000       0xd0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .riscv.attributes
+                0x0000000000000000       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .text.game_demo_input
+                0x0000000000000000       0x64 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_info    0x0000000000000000      0x100 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_abbrev  0x0000000000000000       0x9d C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_loclists
+                0x0000000000000000       0x59 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_aranges
+                0x0000000000000000       0x20 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_rnglists
+                0x0000000000000000       0x16 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_line    0x0000000000000000      0x171 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_str     0x0000000000000000      0x185 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_line_str
+                0x0000000000000000      0x1ec C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .debug_frame   0x0000000000000000       0x20 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .riscv.attributes
+                0x0000000000000000       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .text.pixel    0x0000000000000000       0x2c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .text.game_export
+                0x0000000000000000      0x570 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .text.game_visual_init
+                0x0000000000000000       0x10 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .text.game_visual_capture
+                0x0000000000000000       0xb4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .text.game_visual_apply
+                0x0000000000000000      0x534 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_info    0x0000000000000000      0x988 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_abbrev  0x0000000000000000      0x22c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_loclists
+                0x0000000000000000      0x63b C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_aranges
+                0x0000000000000000       0x30 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_rnglists
+                0x0000000000000000       0x86 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_line    0x0000000000000000      0xa15 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_str     0x0000000000000000      0x5a8 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_line_str
+                0x0000000000000000      0x21e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .debug_frame   0x0000000000000000       0x80 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .riscv.attributes
+                0x0000000000000000       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .text.__divdi3
+                0x0000000000000000      0x504 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .comment       0x0000000000000000       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .eh_frame      0x0000000000000000       0x28 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .riscv.attributes
+                0x0000000000000000       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .eh_frame      0x0000000000000000       0x28 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .text.__umoddi3
+                0x0000000000000000      0x478 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .comment       0x0000000000000000       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .eh_frame      0x0000000000000000       0x28 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .riscv.attributes
+                0x0000000000000000       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+ram              0x0000000000001000 0x000000000001f000 axwl !r
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\frame_budget.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_hud.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_replay.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_visual.o
+LOAD c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a
+                0x0000000000001000                __stack_size = DEFINED (__stack_size)?__stack_size:0x1000
+
+.init           0x0000000000001000       0x64
+ *(SORT_NONE(.init))
+ .init          0x0000000000001000       0x64 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+                0x0000000000001000                _start
+                0x0000000000001060                _init
+
+.text           0x0000000000001064     0x2984
+ *(.text.Proc_1)
+ *(.text.Proc_2)
+ *(.text.Proc_3)
+ *(.text.Proc_4)
+ *(.text.Proc_5)
+ *(.text.Proc_6)
+ *(.text.Proc_7)
+ *(.text.Proc_8)
+ *(.text.Func_1)
+ *(.text.Func_2)
+ *(.text.Func_3)
+ *(.text.strcpy)
+ *libc.a:*(.text .text.*)
+ *(.text.main)
+ *(.text.unlikely .text.unlikely.*)
+ *(.text.startup .text.startup.*)
+ .text.startup.main
+                0x0000000000001064      0x7bc C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+                0x0000000000001064                main
+ *(.text .text.*)
+ .text.flush    0x0000000000001820       0x10 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .text._putchar
+                0x0000000000001830       0x1c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .text.bsp_printf
+                0x000000000000184c      0x22c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .text.fail     0x0000000000001a78       0x34 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .text.engine_set_window
+                0x0000000000001aac       0x40 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                0x0000000000001aac                engine_set_window
+ .text.engine_set_source_window
+                0x0000000000001aec       0x40 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                0x0000000000001aec                engine_set_source_window
+ .text.engine_begin_frame
+                0x0000000000001b2c       0x28 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                0x0000000000001b2c                engine_begin_frame
+ .text.engine_cache_configure
+                0x0000000000001b54       0x4c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                0x0000000000001b54                engine_cache_configure
+ .text.engine_queue_space
+                0x0000000000001ba0       0x10 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                0x0000000000001ba0                engine_queue_space
+ .text.engine_rect_submit
+                0x0000000000001bb0      0x148 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                0x0000000000001bb0                engine_rect_submit
+ .text.engine_fill_submit
+                0x0000000000001cf8       0x64 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                0x0000000000001cf8                engine_fill_submit
+ .text.engine_poll
+                0x0000000000001d5c       0x48 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                0x0000000000001d5c                engine_poll
+ .text.display_configure
+                0x0000000000001da4       0xf4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                0x0000000000001da4                display_configure
+ .text.display_config_poll
+                0x0000000000001e98       0x28 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                0x0000000000001e98                display_config_poll
+ .text.display_acquire_back_cpu
+                0x0000000000001ec0       0x54 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                0x0000000000001ec0                display_acquire_back_cpu
+ .text.display_acquire_back
+                0x0000000000001f14       0x74 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                0x0000000000001f14                display_acquire_back
+ .text.display_publish
+                0x0000000000001f88       0xb8 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                0x0000000000001f88                display_publish
+ .text.display_publish_cpu
+                0x0000000000002040       0x5c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                0x0000000000002040                display_publish_cpu
+ .text.display_poll
+                0x000000000000209c       0x78 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                0x000000000000209c                display_poll
+ .text.validate
+                0x0000000000002114      0x108 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .text.engine_scene_submit
+                0x000000000000221c      0x108 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+                0x000000000000221c                engine_scene_submit
+ .text.engine_frame_submit
+                0x0000000000002324       0xcc C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+                0x0000000000002324                engine_frame_submit
+ .text.engine_scene_reclaim
+                0x00000000000023f0       0x68 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+                0x00000000000023f0                engine_scene_reclaim
+ .text.engine_build_tiles
+                0x0000000000002458      0x508 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+                0x0000000000002458                engine_build_tiles
+ .text.software_render
+                0x0000000000002960      0x2b4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+                0x0000000000002960                software_render
+ .text.text     0x0000000000002c14      0x130 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .text.number   0x0000000000002d44       0xb4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .text.benchmark_screen
+                0x0000000000002df8      0x1dc C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+                0x0000000000002df8                benchmark_screen
+ .text.game_assets_init
+                0x0000000000002fd4      0x55c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+                0x0000000000002fd4                game_assets_init
+ .text.__udivdi3
+                0x0000000000003530      0x4b8 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+                0x0000000000003530                __udivdi3
+ *(.gnu.linkonce.t.*)
+ *(.note.gnu.build-id)
+
+.fini
+ *(SORT_NONE(.fini))
+                [!provide]                        PROVIDE (__etext = .)
+                [!provide]                        PROVIDE (_etext = .)
+                [!provide]                        PROVIDE (etext = .)
+                0x00000000000039e8                . = ALIGN (0x4)
+
+.preinit_array  0x00000000000039e8        0x0
+                [!provide]                        PROVIDE (__preinit_array_start = .)
+ *(.preinit_array)
+                [!provide]                        PROVIDE (__preinit_array_end = .)
+
+.init_array     0x00000000000039e8        0x0
+                [!provide]                        PROVIDE (__init_array_start = .)
+ *(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*))
+ *(.init_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .ctors)
+                [!provide]                        PROVIDE (__init_array_end = .)
+
+.fini_array     0x00000000000039e8        0x0
+                [!provide]                        PROVIDE (__fini_array_start = .)
+ *(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*))
+ *(.fini_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .dtors)
+                [!provide]                        PROVIDE (__fini_array_end = .)
+
+.ctors
+ *crtbegin.o(.ctors)
+ *crtbegin?.o(.ctors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
+ *(SORT_BY_NAME(.ctors.*))
+ *(.ctors)
+
+.dtors
+ *crtbegin.o(.dtors)
+ *crtbegin?.o(.dtors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
+ *(SORT_BY_NAME(.dtors.*))
+ *(.dtors)
+
+.lalign         0x00000000000039e8        0x0
+                0x00000000000039e8                PROVIDE (_data_lma = .)
+
+.dalign         0x00000000000039e8        0x0
+                0x00000000000039e8                PROVIDE (_data = .)
+
+.data           0x00000000000039e8      0x332
+ *(.rdata)
+ *(.rodata .rodata.*)
+ .rodata.bsp_printf.str1.4
+                0x00000000000039e8       0x71 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ *fill*         0x0000000000003a59        0x3 
+ .rodata.fail.str1.4
+                0x0000000000003a5c       0x10 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .rodata.main.str1.4
+                0x0000000000003a6c       0x31 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ *fill*         0x0000000000003a9d        0x3 
+ .rodata.benchmark_screen.str1.4
+                0x0000000000003aa0       0x24 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .rodata.shapes.0
+                0x0000000000003ac4       0x2e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ *fill*         0x0000000000003af2        0x2 
+ .rodata.alphabet.1
+                0x0000000000003af4       0x18 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .rodata.font.1
+                0x0000000000003b0c       0xb6 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ *fill*         0x0000000000003bc2        0x2 
+ .rodata.labels.2
+                0x0000000000003bc4       0x24 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .rodata.digits
+                0x0000000000003be8       0x14 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .rodata.__clz_tab
+                0x0000000000003bfc      0x100 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+                0x0000000000003bfc                __clz_tab
+ *(.gnu.linkonce.r.*)
+ *(.data .data.*)
+ *(.gnu.linkonce.d.*)
+                0x0000000000003d00                . = ALIGN (0x8)
+ *fill*         0x0000000000003cfc        0x4 
+                0x00000000000044f0                PROVIDE (__global_pointer$ = (. + 0x7f0))
+ *(.sdata .sdata.*)
+ *(.gnu.linkonce.s.*)
+                0x0000000000003d00                . = ALIGN (0x8)
+ *(.srodata.cst16)
+ *(.srodata.cst8)
+ .srodata.cst8  0x0000000000003d00        0x8 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ *(.srodata.cst4)
+ *(.srodata.cst2)
+ *(.srodata .srodata.*)
+ .srodata.colors.0
+                0x0000000000003d08        0x8 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+                0x0000000000003d1a                . = (. + 0xa)
+ *fill*         0x0000000000003d10        0xa 
+
+.rela.dyn       0x0000000000003d1c        0x0
+ .rela.init     0x0000000000003d1c        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+                0x0000000000003d1c                . = ALIGN (0x4)
+                0x0000000000003d1c                PROVIDE (_edata = .)
+                [!provide]                        PROVIDE (edata = .)
+                [!provide]                        PROVIDE (_fbss = .)
+                0x0000000000003d1c                PROVIDE (__bss_start = .)
+
+.bss            0x0000000000003d20     0x1460
+ *(.sbss*)
+ *(.gnu.linkonce.sb.*)
+ *(.bss .bss.*)
+ .bss.presented
+                0x0000000000003d20      0x200 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .bss.frame_ticks
+                0x0000000000003f20      0x100 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .bss.ticks     0x0000000000004020      0x100 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .bss.scratch   0x0000000000004120     0x1060 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ *(.gnu.linkonce.b.*)
+ *(COMMON)
+                0x0000000000005180                . = ALIGN (0x4)
+                0x0000000000005180                . = ALIGN (0x8)
+                0x0000000000005180                PROVIDE (_end = .)
+                [!provide]                        PROVIDE (end = .)
+
+.stack          0x0000000000005180     0x1000
+                [!provide]                        PROVIDE (_heap_end = .)
+                0x0000000000001000                . = __stack_size
+ *fill*         0x0000000000005180     0x1000 
+                0x0000000000006180                PROVIDE (_sp = .)
+                0x0000000000006180                __freertos_irq_stack_top = .
+OUTPUT(C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\soc_render_benchmark.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x2a
+ .riscv.attributes
+                0x0000000000000000       0x28 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .riscv.attributes
+                0x0000000000000028       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .riscv.attributes
+                0x0000000000000052       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .riscv.attributes
+                0x000000000000007c       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .riscv.attributes
+                0x00000000000000a6       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .riscv.attributes
+                0x00000000000000d0       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .riscv.attributes
+                0x00000000000000fa       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .riscv.attributes
+                0x0000000000000124       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .riscv.attributes
+                0x000000000000014e       0x2a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .riscv.attributes
+                0x0000000000000178       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .riscv.attributes
+                0x00000000000001a2       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+
+.comment        0x0000000000000000       0x31
+ .comment       0x0000000000000000       0x31 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+                                         0x32 (size before relaxing)
+ .comment       0x0000000000000031       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .comment       0x0000000000000031       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .comment       0x0000000000000031       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .comment       0x0000000000000031       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .comment       0x0000000000000031       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .comment       0x0000000000000031       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .comment       0x0000000000000031       0x32 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+ .comment       0x0000000000000031       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .comment       0x0000000000000031       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+
+.debug_line     0x0000000000000000     0x6084
+ .debug_line    0x0000000000000000       0xbc C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .debug_line    0x00000000000000bc     0x1629 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .debug_line    0x00000000000016e5      0xbc3 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .debug_line    0x00000000000022a8      0xa4a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .debug_line    0x0000000000002cf2      0x7b0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .debug_line    0x00000000000034a2      0x930 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .debug_line    0x0000000000003dd2      0x58b C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .debug_line    0x000000000000435d      0x5af C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .debug_line    0x000000000000490c     0x1778 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+
+.debug_line_str
+                0x0000000000000000      0x69e
+ .debug_line_str
+                0x0000000000000000       0xe3 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+                                         0xeb (size before relaxing)
+ .debug_line_str
+                0x00000000000000e3      0x317 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+                                        0x38d (size before relaxing)
+ .debug_line_str
+                0x00000000000003fa       0x8b C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                                        0x1e5 (size before relaxing)
+ .debug_line_str
+                0x0000000000000485       0x4b C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                                        0x1f2 (size before relaxing)
+ .debug_line_str
+                0x00000000000004d0       0x49 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+                                        0x1ea (size before relaxing)
+ .debug_line_str
+                0x0000000000000519       0x4e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+                                        0x1f0 (size before relaxing)
+ .debug_line_str
+                0x0000000000000567       0x53 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+                                        0x208 (size before relaxing)
+ .debug_line_str
+                0x00000000000005ba       0x54 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+                                        0x203 (size before relaxing)
+ .debug_line_str
+                0x000000000000060e       0x90 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+                                        0x1fe (size before relaxing)
+
+.debug_info     0x0000000000000000     0x571f
+ .debug_info    0x0000000000000000       0x24 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .debug_info    0x0000000000000024     0x16d0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .debug_info    0x00000000000016f4      0xd08 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .debug_info    0x00000000000023fc      0xb5a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .debug_info    0x0000000000002f56      0x89e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .debug_info    0x00000000000037f4      0x6b0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .debug_info    0x0000000000003ea4      0x4ba C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .debug_info    0x000000000000435e      0x593 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .debug_info    0x00000000000048f1      0xe2e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+
+.debug_abbrev   0x0000000000000000     0x11e0
+ .debug_abbrev  0x0000000000000000       0x14 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .debug_abbrev  0x0000000000000014      0x477 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .debug_abbrev  0x000000000000048b      0x1bd C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .debug_abbrev  0x0000000000000648      0x1e3 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .debug_abbrev  0x000000000000082b      0x201 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .debug_abbrev  0x0000000000000a2c      0x1c4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .debug_abbrev  0x0000000000000bf0      0x15e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .debug_abbrev  0x0000000000000d4e      0x1e0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .debug_abbrev  0x0000000000000f2e      0x2b2 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+
+.debug_aranges  0x0000000000000000      0x1e8
+ .debug_aranges
+                0x0000000000000000       0x20 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .debug_aranges
+                0x0000000000000020       0x40 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .debug_aranges
+                0x0000000000000060       0x60 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .debug_aranges
+                0x00000000000000c0       0x50 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .debug_aranges
+                0x0000000000000110       0x38 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .debug_aranges
+                0x0000000000000148       0x20 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .debug_aranges
+                0x0000000000000168       0x20 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .debug_aranges
+                0x0000000000000188       0x30 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .debug_aranges
+                0x00000000000001b8       0x30 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+
+.debug_str      0x0000000000000000      0xcba
+ .debug_str     0x0000000000000000       0xef C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\start.o
+ .debug_str     0x00000000000000ef      0x79f C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+                                        0x814 (size before relaxing)
+ .debug_str     0x000000000000088e       0xfb C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+                                        0x2b9 (size before relaxing)
+ .debug_str     0x0000000000000989       0x3e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+                                        0x2e3 (size before relaxing)
+ .debug_str     0x00000000000009c7       0x2e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+                                        0x2c0 (size before relaxing)
+ .debug_str     0x00000000000009f5       0xca C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+                                        0x2fe (size before relaxing)
+ .debug_str     0x0000000000000abf      0x255 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .debug_str     0x0000000000000abf       0x38 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+                                        0x1b6 (size before relaxing)
+ .debug_str     0x0000000000000af7      0x1c3 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+                                        0x508 (size before relaxing)
+
+.debug_loclists
+                0x0000000000000000     0x3a0c
+ .debug_loclists
+                0x0000000000000000      0x5ee C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .debug_loclists
+                0x00000000000005ee      0x9f7 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .debug_loclists
+                0x0000000000000fe5      0x846 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .debug_loclists
+                0x000000000000182b      0x5d5 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .debug_loclists
+                0x0000000000001e00      0x8bc C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .debug_loclists
+                0x00000000000026bc      0x1ea C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .debug_loclists
+                0x00000000000028a6      0x34c C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .debug_loclists
+                0x0000000000002bf2      0xe1a C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+
+.debug_rnglists
+                0x0000000000000000      0xcae
+ .debug_rnglists
+                0x0000000000000000      0x25b C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .debug_rnglists
+                0x000000000000025b       0xd0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .debug_rnglists
+                0x000000000000032b       0x5f C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .debug_rnglists
+                0x000000000000038a       0x31 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .debug_rnglists
+                0x00000000000003bb       0xec C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .debug_rnglists
+                0x00000000000004a7      0x19b C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .debug_rnglists
+                0x0000000000000642      0x13e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .debug_rnglists
+                0x0000000000000780      0x52e C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o
+
+.debug_frame    0x0000000000000000      0x52c
+ .debug_frame   0x0000000000000000       0xc0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\main.o
+ .debug_frame   0x00000000000000c0       0xac C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\engine.o
+ .debug_frame   0x000000000000016c       0xc4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\display.o
+ .debug_frame   0x0000000000000230       0xb8 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene.o
+ .debug_frame   0x00000000000002e8       0x60 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\scene_bins.o
+ .debug_frame   0x0000000000000348       0x74 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\software_render.o
+ .debug_frame   0x00000000000003bc       0xb4 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\benchmark_screen.o
+ .debug_frame   0x0000000000000470       0xbc C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_render_benchmark\game_scene.o

@@ -1,0 +1,9 @@
+{
+  "date": "2026-10-14",
+  "hardware_archive": "hardware_v3",
+  "firmware_load": "stage7_load",
+  "source": "direct user observation after final load",
+  "question": "最终优化版已启动。现在显示器是否有持续运动的游戏画面，并显示右侧 FPS、OBJECTS 数据？",
+  "answer": "画面和数据都正常",
+  "scope": "Visible moving game and HUD confirmed; numerical performance is measured separately."
+}

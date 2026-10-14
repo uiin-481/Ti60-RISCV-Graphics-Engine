@@ -1,0 +1,14 @@
+{
+  "fpga_bit_sha256": "e52b53b1bc5e4396c2fa5ed70e7fec4bd9e542a1e0e8de51dfdd73d035777218",
+  "fpga_bit_bytes": 2820768,
+  "pnr_status": "PASS",
+  "pgm_status": "PASS",
+  "stress_elf_sha256": "5a9f46b4a6514e675207e3943282a0264ce500829a58e5951c4041e24e2ff6cf",
+  "fresh_configuration_starts_observed": 2,
+  "stress_result": "FAILED_DISPLAY_UNDERFLOW",
+  "presented_stress_frames": 0,
+  "display_underflow_frames": 1,
+  "display_read_errors": 0,
+  "cpu_state": "HALTED",
+  "evidence": "Board programming/tool capture by Codex; UART/visible screen observations reported by user"
+}

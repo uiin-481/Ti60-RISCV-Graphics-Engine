@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "result": "# PLATFORM_PASS checks=10265 debounce/edges/capture/counters/scheduler/apb_decode/scratch_5120_words",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\platform_apb.v": "907d4e51a3cffd11055902ef1c55633f3a7a364b4afbb086829156ba7ae28515",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\graphics_apb_decode.v": "0ad4042d1a4976e75b2b32068adad9ca0d372997f98ce30f293b0c591d036a23",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\platform_tb.sv": "fa0824990f2a75b2149699ec1a6197eac3ddc4ef7cdbbf3e1c028ece17c0eb2e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_control.py": "63fbb14eb5a7f5232e3015f1781fb82977e91784dcd2058b7caa326211fb8d43",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\platform_regs.vh": "ab05ddf281edc5e362fb0f9934875b8e26d249f41262f238ce76d645f0879c18"
+  },
+  "waveform_sha256": "057e16c415caee93b3739691f7751b69bb9116072edd09fb3ac113544938aac6"
+}

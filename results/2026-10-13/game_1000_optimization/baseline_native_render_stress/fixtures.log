@@ -1,0 +1,9 @@
+Fixture 1/8: 1280x720 count=1000 layout=spread frame=0
+Fixture 2/8: 1280x720 count=1000 layout=spread frame=1
+Fixture 3/8: 1280x720 count=2048 layout=spread frame=0
+Fixture 4/8: 1280x720 count=2048 layout=spread frame=1
+Fixture 5/8: 1280x720 count=1000 layout=overlap frame=0
+Fixture 6/8: 1280x720 count=1000 layout=overlap frame=1
+Fixture 7/8: 1280x720 count=2048 layout=overlap frame=0
+Fixture 8/8: 1280x720 count=2048 layout=overlap frame=1
+Generated 8 independent frames, 16 RTL renders

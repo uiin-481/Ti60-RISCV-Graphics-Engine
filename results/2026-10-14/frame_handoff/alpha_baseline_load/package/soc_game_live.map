@@ -1,0 +1,415 @@
+Archive member included to satisfy reference by file (symbol)
+
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+                              C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o (__divdi3)
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_moddi3.o)
+                              C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o (__moddi3)
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+                              C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o (__udivdi3)
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+                              C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o (__umoddi3)
+c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+                              c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o) (__clz_tab)
+
+Discarded input sections
+
+ .text          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .bss           0x0000000000000000        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .data          0x0000000000000000        0x0 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccnUpmu5.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccG6kRQv.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1bwcZV.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccyjdD9l.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccfI2ifQ.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccqWo8pk.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc7mLynO.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc64BUni.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cchpTlMM.debug.temp.o
+ .debug_info    0x0000000000000000       0xe2 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccuWGach.debug.temp.o
+ .debug_abbrev  0x0000000000000000       0x8d C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccuWGach.debug.temp.o
+ .debug_line    0x0000000000000000       0x4c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccuWGach.debug.temp.o
+ .debug_str     0x0000000000000000      0x18b C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccuWGach.debug.temp.o
+ .debug_line_str
+                0x0000000000000000      0x1ae C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccuWGach.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccuWGach.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1XCmEK.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccA485ae.debug.temp.o
+ .comment       0x0000000000000000       0x32 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccPIbhvH.debug.temp.o
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .text.__divdi3
+                0x0000000000000000      0x504 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .comment       0x0000000000000000       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .eh_frame      0x0000000000000000       0x28 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .riscv.attributes
+                0x0000000000000000       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_divdi3.o)
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_moddi3.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_moddi3.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_moddi3.o)
+ .text.__moddi3
+                0x0000000000000000      0x4a8 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_moddi3.o)
+ .comment       0x0000000000000000       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_moddi3.o)
+ .eh_frame      0x0000000000000000       0x28 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_moddi3.o)
+ .riscv.attributes
+                0x0000000000000000       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_moddi3.o)
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .eh_frame      0x0000000000000000       0x28 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .eh_frame      0x0000000000000000       0x28 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .text          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+ .data          0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+ .bss           0x0000000000000000        0x0 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+ram              0x0000000000001000 0x000000000001f000 axwl !r
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\main.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccnUpmu5.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccG6kRQv.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1bwcZV.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccyjdD9l.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccfI2ifQ.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccqWo8pk.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc7mLynO.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc64BUni.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cchpTlMM.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccuWGach.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1XCmEK.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccA485ae.debug.temp.o
+LOAD C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccPIbhvH.debug.temp.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\engine.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\display.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\scene.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\scene_bins.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\platform.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\frame_budget.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\game.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\game_hud.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\game_replay.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\game_scene.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\game_visual.o
+LOAD C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\game_runtime.o
+LOAD c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a
+                0x0000000000001000                __stack_size = DEFINED (__stack_size)?__stack_size:0x1000
+
+.init           0x0000000000001000       0x64
+ *(SORT_NONE(.init))
+ .init          0x0000000000001000       0x64 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+                0x0000000000001000                _start
+                0x0000000000001060                _init
+
+.text           0x0000000000001064     0x41a0
+ *(.text.Proc_1)
+ *(.text.Proc_2)
+ *(.text.Proc_3)
+ *(.text.Proc_4)
+ *(.text.Proc_5)
+ *(.text.Proc_6)
+ *(.text.Proc_7)
+ *(.text.Proc_8)
+ *(.text.Func_1)
+ *(.text.Func_2)
+ *(.text.Func_3)
+ *(.text.strcpy)
+ *libc.a:*(.text .text.*)
+ *(.text.main)
+ *(.text.unlikely .text.unlikely.*)
+ *(.text.startup .text.startup.*)
+ .text.startup  0x0000000000001064     0x2730 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+                0x0000000000001064                main
+ *(.text .text.*)
+ .text          0x0000000000003794     0x1140 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ .text.__udivdi3
+                0x00000000000048d4      0x4b8 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+                0x00000000000048d4                __udivdi3
+ .text.__umoddi3
+                0x0000000000004d8c      0x478 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+                0x0000000000004d8c                __umoddi3
+ *(.gnu.linkonce.t.*)
+ *(.note.gnu.build-id)
+
+.fini
+ *(SORT_NONE(.fini))
+                [!provide]                        PROVIDE (__etext = .)
+                [!provide]                        PROVIDE (_etext = .)
+                [!provide]                        PROVIDE (etext = .)
+                0x0000000000005204                . = ALIGN (0x4)
+
+.preinit_array  0x0000000000005204        0x0
+                [!provide]                        PROVIDE (__preinit_array_start = .)
+ *(.preinit_array)
+                [!provide]                        PROVIDE (__preinit_array_end = .)
+
+.init_array     0x0000000000005204        0x0
+                [!provide]                        PROVIDE (__init_array_start = .)
+ *(SORT_BY_INIT_PRIORITY(.init_array.*) SORT_BY_INIT_PRIORITY(.ctors.*))
+ *(.init_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .ctors)
+                [!provide]                        PROVIDE (__init_array_end = .)
+
+.fini_array     0x0000000000005204        0x0
+                [!provide]                        PROVIDE (__fini_array_start = .)
+ *(SORT_BY_INIT_PRIORITY(.fini_array.*) SORT_BY_INIT_PRIORITY(.dtors.*))
+ *(.fini_array EXCLUDE_FILE(*crtend?.o *crtend.o *crtbegin?.o *crtbegin.o) .dtors)
+                [!provide]                        PROVIDE (__fini_array_end = .)
+
+.ctors
+ *crtbegin.o(.ctors)
+ *crtbegin?.o(.ctors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .ctors)
+ *(SORT_BY_NAME(.ctors.*))
+ *(.ctors)
+
+.dtors
+ *crtbegin.o(.dtors)
+ *crtbegin?.o(.dtors)
+ *(EXCLUDE_FILE(*crtend?.o *crtend.o) .dtors)
+ *(SORT_BY_NAME(.dtors.*))
+ *(.dtors)
+
+.lalign         0x0000000000005204        0x0
+                0x0000000000005204                PROVIDE (_data_lma = .)
+
+.dalign         0x0000000000005204        0x0
+                0x0000000000005204                PROVIDE (_data = .)
+
+.data           0x0000000000005204      0x5ae
+ *(.rdata)
+ *(.rodata .rodata.*)
+ .rodata.str1.4
+                0x0000000000005204      0x161 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ *fill*         0x0000000000005365        0x3 
+ .rodata        0x0000000000005368      0x334 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ .rodata.__clz_tab
+                0x000000000000569c      0x100 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+                0x000000000000569c                __clz_tab
+ *(.gnu.linkonce.r.*)
+ *(.data .data.*)
+ *(.gnu.linkonce.d.*)
+                0x00000000000057a0                . = ALIGN (0x8)
+ *fill*         0x000000000000579c        0x4 
+                0x0000000000005f90                PROVIDE (__global_pointer$ = (. + 0x7f0))
+ *(.sdata .sdata.*)
+ *(.gnu.linkonce.s.*)
+                0x00000000000057a0                . = ALIGN (0x8)
+ *(.srodata.cst16)
+ *(.srodata.cst8)
+ *(.srodata.cst4)
+ *(.srodata.cst2)
+ *(.srodata .srodata.*)
+ .srodata       0x00000000000057a0        0x8 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+                0x00000000000057b2                . = (. + 0xa)
+ *fill*         0x00000000000057a8        0xa 
+
+.rela.dyn       0x00000000000057b4        0x0
+ .rela.init     0x00000000000057b4        0x0 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+                0x00000000000057b4                . = ALIGN (0x4)
+                0x00000000000057b4                PROVIDE (_edata = .)
+                [!provide]                        PROVIDE (edata = .)
+                [!provide]                        PROVIDE (_fbss = .)
+                0x00000000000057b4                PROVIDE (__bss_start = .)
+
+.bss            0x00000000000057b8    0x1242c
+ *(.sbss*)
+ *(.gnu.linkonce.sb.*)
+ *(.bss .bss.*)
+ .bss           0x00000000000057b8    0x1242c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ *(.gnu.linkonce.b.*)
+ *(COMMON)
+                0x0000000000017be4                . = ALIGN (0x4)
+                0x0000000000017be8                . = ALIGN (0x8)
+                0x0000000000017be8                PROVIDE (_end = .)
+                [!provide]                        PROVIDE (end = .)
+
+.stack          0x0000000000017bf0     0x1000
+                [!provide]                        PROVIDE (_heap_end = .)
+                0x0000000000001000                . = __stack_size
+ *fill*         0x0000000000017bf0     0x1000 
+                0x0000000000018bf0                PROVIDE (_sp = .)
+                0x0000000000018bf0                __freertos_irq_stack_top = .
+OUTPUT(C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\soc_game_live.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x2a
+ .riscv.attributes
+                0x0000000000000000       0x28 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .riscv.attributes
+                0x0000000000000028       0x2a C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ .riscv.attributes
+                0x0000000000000052       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .riscv.attributes
+                0x000000000000007c       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .riscv.attributes
+                0x00000000000000a6       0x2a c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+
+.comment        0x0000000000000000       0x31
+ .comment       0x0000000000000000       0x31 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+                                         0x32 (size before relaxing)
+ .comment       0x0000000000000031       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_udivdi3.o)
+ .comment       0x0000000000000031       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_umoddi3.o)
+ .comment       0x0000000000000031       0x32 c:/mounriver/mounriver_studio2/resources/app/resources/win32/components/wch/toolchain/risc-v embedded gcc12/bin/../lib/gcc/riscv-wch-elf/12.2.0/rv32im/ilp32\libgcc.a(_clz.o)
+
+.debug_line     0x0000000000000000     0x5d17
+ .debug_line    0x0000000000000000       0xbc C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .debug_line    0x00000000000000bc     0x5840 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ .debug_line    0x00000000000058fc       0x43 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccnUpmu5.debug.temp.o
+ .debug_line    0x000000000000593f       0x4c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccG6kRQv.debug.temp.o
+ .debug_line    0x000000000000598b       0x51 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1bwcZV.debug.temp.o
+ .debug_line    0x00000000000059dc       0x51 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccyjdD9l.debug.temp.o
+ .debug_line    0x0000000000005a2d       0x4c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccfI2ifQ.debug.temp.o
+ .debug_line    0x0000000000005a79       0x4c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccqWo8pk.debug.temp.o
+ .debug_line    0x0000000000005ac5       0x4c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc7mLynO.debug.temp.o
+ .debug_line    0x0000000000005b11       0x4c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc64BUni.debug.temp.o
+ .debug_line    0x0000000000005b5d       0x60 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cchpTlMM.debug.temp.o
+ .debug_line    0x0000000000005bbd       0x56 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1XCmEK.debug.temp.o
+ .debug_line    0x0000000000005c13       0x60 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccA485ae.debug.temp.o
+ .debug_line    0x0000000000005c73       0xa4 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccPIbhvH.debug.temp.o
+
+.debug_line_str
+                0x0000000000000000      0x856
+ .debug_line_str
+                0x0000000000000000       0xe3 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+                                         0xeb (size before relaxing)
+ .debug_line_str
+                0x00000000000000e3      0x245 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+                                        0x337 (size before relaxing)
+ .debug_line_str
+                0x0000000000000328       0xa0 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccnUpmu5.debug.temp.o
+                                        0x123 (size before relaxing)
+ .debug_line_str
+                0x00000000000003c8      0x132 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccG6kRQv.debug.temp.o
+                                        0x1ac (size before relaxing)
+ .debug_line_str
+                0x00000000000004fa       0x55 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1bwcZV.debug.temp.o
+                                        0x1b8 (size before relaxing)
+ .debug_line_str
+                0x000000000000054f       0x49 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccyjdD9l.debug.temp.o
+                                        0x1b2 (size before relaxing)
+ .debug_line_str
+                0x0000000000000598       0x4e C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccfI2ifQ.debug.temp.o
+                                        0x1b3 (size before relaxing)
+ .debug_line_str
+                0x00000000000005e6       0x57 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccqWo8pk.debug.temp.o
+                                        0x1b2 (size before relaxing)
+ .debug_line_str
+                0x000000000000063d       0x5c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc7mLynO.debug.temp.o
+                                        0x1b8 (size before relaxing)
+ .debug_line_str
+                0x0000000000000699       0x4c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc64BUni.debug.temp.o
+                                        0x1a0 (size before relaxing)
+ .debug_line_str
+                0x00000000000006e5       0x61 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cchpTlMM.debug.temp.o
+                                        0x1db (size before relaxing)
+ .debug_line_str
+                0x0000000000000746       0x4b C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1XCmEK.debug.temp.o
+                                        0x1c1 (size before relaxing)
+ .debug_line_str
+                0x0000000000000791       0x5a C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccA485ae.debug.temp.o
+                                        0x1e0 (size before relaxing)
+ .debug_line_str
+                0x00000000000007eb       0x6b C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccPIbhvH.debug.temp.o
+                                        0x358 (size before relaxing)
+
+.debug_info     0x0000000000000000     0xa369
+ .debug_info    0x0000000000000000       0x24 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .debug_info    0x0000000000000024     0x4b17 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ .debug_info    0x0000000000004b3b       0x54 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccnUpmu5.debug.temp.o
+                0x0000000000004b3b                main.c.f9ff5064
+ .debug_info    0x0000000000004b8f      0x3cf C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccG6kRQv.debug.temp.o
+                0x0000000000004b8f                engine.c.abacf3a2
+ .debug_info    0x0000000000004f5e      0x400 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1bwcZV.debug.temp.o
+                0x0000000000004f5e                display.c.d42167d6
+ .debug_info    0x000000000000535e      0x3ca C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccyjdD9l.debug.temp.o
+                0x000000000000535e                scene.c.ce06e02f
+ .debug_info    0x0000000000005728      0x4e4 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccfI2ifQ.debug.temp.o
+                0x0000000000005728                scene_bins.c.2126d4f8
+ .debug_info    0x0000000000005c0c      0x321 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccqWo8pk.debug.temp.o
+                0x0000000000005c0c                platform.c.c65b650e
+ .debug_info    0x0000000000005f2d      0x19d C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc7mLynO.debug.temp.o
+                0x0000000000005f2d                frame_budget.c.cdc7d7e4
+ .debug_info    0x00000000000060ca      0xad4 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc64BUni.debug.temp.o
+                0x00000000000060ca                game.c.98eff957
+ .debug_info    0x0000000000006b9e      0x850 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cchpTlMM.debug.temp.o
+                0x0000000000006b9e                game_hud.c.2f346226
+ .debug_info    0x00000000000073ee      0x8f6 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1XCmEK.debug.temp.o
+                0x00000000000073ee                game_scene.c.f9c8488d
+ .debug_info    0x0000000000007ce4      0x83e C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccA485ae.debug.temp.o
+                0x0000000000007ce4                game_visual.c.c3b531ef
+ .debug_info    0x0000000000008522     0x1e47 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccPIbhvH.debug.temp.o
+                0x0000000000008522                game_runtime.c.84adc005
+
+.debug_abbrev   0x0000000000000000     0x1104
+ .debug_abbrev  0x0000000000000000       0x14 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .debug_abbrev  0x0000000000000014      0x1ba C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+ .debug_abbrev  0x00000000000001ce       0x57 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccnUpmu5.debug.temp.o
+ .debug_abbrev  0x0000000000000225       0xe0 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccG6kRQv.debug.temp.o
+ .debug_abbrev  0x0000000000000305      0x107 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1bwcZV.debug.temp.o
+ .debug_abbrev  0x000000000000040c      0x116 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccyjdD9l.debug.temp.o
+ .debug_abbrev  0x0000000000000522      0x118 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccfI2ifQ.debug.temp.o
+ .debug_abbrev  0x000000000000063a      0x134 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccqWo8pk.debug.temp.o
+ .debug_abbrev  0x000000000000076e       0xe6 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc7mLynO.debug.temp.o
+ .debug_abbrev  0x0000000000000854      0x1b8 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc64BUni.debug.temp.o
+ .debug_abbrev  0x0000000000000a0c      0x15a C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cchpTlMM.debug.temp.o
+ .debug_abbrev  0x0000000000000b66      0x175 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1XCmEK.debug.temp.o
+ .debug_abbrev  0x0000000000000cdb      0x175 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccA485ae.debug.temp.o
+ .debug_abbrev  0x0000000000000e50      0x2b4 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccPIbhvH.debug.temp.o
+
+.debug_aranges  0x0000000000000000       0x48
+ .debug_aranges
+                0x0000000000000000       0x20 C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .debug_aranges
+                0x0000000000000020       0x28 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+
+.debug_str      0x0000000000000000     0x1867
+ .debug_str     0x0000000000000000       0xef C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\start.o
+ .debug_str     0x00000000000000ef       0xc0 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+                                         0xcd (size before relaxing)
+ .debug_str     0x00000000000001af       0x8c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccnUpmu5.debug.temp.o
+                                         0x9e (size before relaxing)
+ .debug_str     0x000000000000023b      0x1dc C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccG6kRQv.debug.temp.o
+                                        0x2bf (size before relaxing)
+ .debug_str     0x0000000000000417      0x122 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1bwcZV.debug.temp.o
+                                        0x2e9 (size before relaxing)
+ .debug_str     0x0000000000000539       0xf5 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccyjdD9l.debug.temp.o
+                                        0x2c6 (size before relaxing)
+ .debug_str     0x000000000000062e      0x16c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccfI2ifQ.debug.temp.o
+                                        0x30e (size before relaxing)
+ .debug_str     0x000000000000079a      0x2e5 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccqWo8pk.debug.temp.o
+                                        0x420 (size before relaxing)
+ .debug_str     0x0000000000000a7f       0xad C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc7mLynO.debug.temp.o
+                                        0x1d1 (size before relaxing)
+ .debug_str     0x0000000000000b2c      0x37c C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc64BUni.debug.temp.o
+                                        0x517 (size before relaxing)
+ .debug_str     0x0000000000000ea8      0x322 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cchpTlMM.debug.temp.o
+                                        0x7b2 (size before relaxing)
+ .debug_str     0x00000000000011ca       0x60 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\cc1XCmEK.debug.temp.o
+                                        0x50e (size before relaxing)
+ .debug_str     0x000000000000122a       0xf3 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccA485ae.debug.temp.o
+                                        0x5a5 (size before relaxing)
+ .debug_str     0x000000000000131d      0x54a C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccPIbhvH.debug.temp.o
+                                       0x13f4 (size before relaxing)
+
+.debug_loclists
+                0x0000000000000000     0x6ca9
+ .debug_loclists
+                0x0000000000000000     0x6ca9 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+
+.debug_rnglists
+                0x0000000000000000     0x13df
+ .debug_rnglists
+                0x0000000000000000     0x13df C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o
+
+.debug_frame    0x0000000000000000      0x180
+ .debug_frame   0x0000000000000000      0x180 C:\Users\jinch\AppData\Local\Packages\sandbox.{817dfcde-3a36-4c34-88a1-adb2d6aaaac2}\AC\Temp\ccrtvOtp.ltrans0.ltrans.o

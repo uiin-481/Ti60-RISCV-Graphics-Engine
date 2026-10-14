@@ -1,0 +1,13 @@
+localparam WIDTH=1280;
+localparam HEIGHT=720;
+localparam STRIDE=2560;
+localparam TARGET=262144;
+localparam TARGET_LIMIT=2105344;
+localparam ASSETS_BASE=4096;
+localparam INSTANCES_BASE=8192;
+localparam TILE_HEADERS_BASE=40960;
+localparam TILE_REFS_BASE=49152;
+localparam SOURCE_BASE=4096;
+localparam SOURCE_LIMIT=262144;
+localparam MEMORY_BYTES=2105472;
+localparam CASES=16;

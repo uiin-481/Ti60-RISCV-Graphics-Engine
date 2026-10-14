@@ -1,15 +1,16 @@
 `default_nettype none
-// Ti60F225集成顶层：100MHz系统域与74.25MHz像素域，经TMDS并行字连接Efinity接口层。
+// CPU/Engine共用核心域；DDR控制器固定100MHz，像素域固定74.25MHz。
 module ti60_graphics_top #(
-    parameter RESET_HOLD_CYCLES=300000,
+    parameter CORE_CLOCK_HZ=100000000, RESET_HOLD_CYCLES=CORE_CLOCK_HZ*3/1000,
     parameter H_ACTIVE=1280, H_FRONT=110, H_SYNC=40, H_BACK=220,
     parameter V_ACTIVE=720, V_FRONT=5, V_SYNC=5, V_BACK=20,
     parameter H_POLARITY=1, V_POLARITY=1, PIXEL_CLOCK_HZ=74250000
 ) (
-    input wire core_clk, sdram_clk, rx_cal_clk, tx_cal_clk, tx_cal_clk_90edge,
+    input wire core_clk, ddr_clk, sdram_clk, rx_cal_clk, tx_cal_clk, tx_cal_clk_90edge,
     input wire [8:0] buttons,
     input wire reset_n, pll_locked, user_pll_locked,
     output wire ddr_cal_done, system_ready,
+    output wire [9:0] startup_status,
     input wire uart_rx, output wire uart_tx,
     input wire [3:0] gpio_in, output wire [3:0] gpio_out, gpio_oe,
     input wire spi_d0_in, spi_d1_in,
@@ -86,12 +87,14 @@ module ti60_graphics_top #(
     wire m_rlast;
 
     wire cpu_reset, memory_reset, soc_async_reset, pixel_rst_n;
+    assign startup_status={memory_reset,cpu_reset,soc_async_reset,system_ready,
+        ddr_cal_done,ddr_controller_reset_n,pixel_pll_locked,user_pll_locked,pll_locked,reset_n};
     system_reset #(.HOLD_CYCLES(RESET_HOLD_CYCLES)) startup (
         .clk(core_clk),.async_reset(!reset_n || !pll_locked || !user_pll_locked || !pixel_pll_locked),
         .cal_done(ddr_cal_done),.cpu_reset(cpu_reset),.memory_reset(memory_reset),
         .ddr_reset_n(ddr_controller_reset_n),.soc_async_reset(soc_async_reset),
         .fabric_reset_n(system_ready));
-    graphics_soc #(.H_ACTIVE(H_ACTIVE),.H_FRONT(H_FRONT),.H_SYNC(H_SYNC),.H_BACK(H_BACK),
+    graphics_soc #(.CORE_CLOCK_HZ(CORE_CLOCK_HZ),.H_ACTIVE(H_ACTIVE),.H_FRONT(H_FRONT),.H_SYNC(H_SYNC),.H_BACK(H_BACK),
         .V_ACTIVE(V_ACTIVE),.V_FRONT(V_FRONT),.V_SYNC(V_SYNC),.V_BACK(V_BACK),
         .H_POLARITY(H_POLARITY),.V_POLARITY(V_POLARITY),.PIXEL_CLOCK_HZ(PIXEL_CLOCK_HZ)) system_core (
         .clk(core_clk),
@@ -170,14 +173,18 @@ module ti60_graphics_top #(
         .tmds_data0_o(tmds_data0_o),.tmds_data1_o(tmds_data1_o),
         .tmds_data2_o(tmds_data2_o),.tmds_clk_o(tmds_clk_o),
         .tx_oe(tmds_tx_oe),.tx_reset(tmds_tx_reset));
-    ddr3_top #(.ASYN_AXI_CLK(0)) ddr (
+    reg [1:0] ddr_reset_release;
+    always @(posedge ddr_clk or negedge ddr_controller_reset_n)
+        if(!ddr_controller_reset_n) ddr_reset_release<=0;
+        else ddr_reset_release<={ddr_reset_release[0],1'b1};
+    ddr3_top #(.ASYN_AXI_CLK(1)) ddr (
         .axi_clk(core_clk),
-        .core_clk(core_clk),
+        .core_clk(ddr_clk),
         .sdram_clk(sdram_clk),
         .rx_cal_clk(rx_cal_clk),
         .tx_cal_clk(tx_cal_clk),
         .tx_cal_clk_90edge(tx_cal_clk_90edge),
-        .rstn(ddr_controller_reset_n),
+        .rstn(ddr_reset_release[1]),
         .pll_shift(pll_shift),
         .pll_shift_sel(pll_shift_sel),
         .pll_shift_ena(pll_shift_ena),

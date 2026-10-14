@@ -1,0 +1,34 @@
+{
+  "result": "PERIPHERAL_CONFIGURATION_IDENTICAL",
+  "differences": "Only interface summary and SDC generation date changed; PBN, CDO, CSI, QDELAY and peripheral XML byte-identical.",
+  "files": {
+    "ti60_board_top.peri.xml": {
+      "before": "3f33ff0c28e7fe6a7cf7493751b27941adb43f0ac2380c33051073a1387b497d",
+      "after": "3f33ff0c28e7fe6a7cf7493751b27941adb43f0ac2380c33051073a1387b497d"
+    },
+    "build\\board\\ti60_board_top.peri.cdo": {
+      "before": "9945ed2c5074641c67aabe8abd5a287fd0c4793937d7c3d0ffe212f89b8400f2",
+      "after": "9945ed2c5074641c67aabe8abd5a287fd0c4793937d7c3d0ffe212f89b8400f2"
+    },
+    "build\\board\\ti60_board_top.peri.csi": {
+      "before": "952e146848a1e27ef6633ce9e0c5203d1f32593d4ba9f21b6f81a9000ef408a2",
+      "after": "952e146848a1e27ef6633ce9e0c5203d1f32593d4ba9f21b6f81a9000ef408a2"
+    },
+    "build\\board\\ti60_board_top.peri.pbn": {
+      "before": "3fb63d09debfec44e8cdc0b2146afe346f1163fc798f84b2daa46b6463c9506a",
+      "after": "3fb63d09debfec44e8cdc0b2146afe346f1163fc798f84b2daa46b6463c9506a"
+    },
+    "build\\board\\ti60_board_top.peri.qdelay": {
+      "before": "da22e963a4fb76e87729b703a7b82b9a2f0388b5fe123f6ef5bae4b549066855",
+      "after": "da22e963a4fb76e87729b703a7b82b9a2f0388b5fe123f6ef5bae4b549066855"
+    },
+    "build/board/interface_summary.json": {
+      "before": "4675a155092f7bf4ea2fc5298f04d80acb114f6198d2fabb670517084db7a74a",
+      "after": "3201807a14c7bcc2cee4df3cc3ec6b418debc6fb8aac8bb0af8d1b61bc3b1533"
+    },
+    "build/board/ti60_board_top.pt.sdc": {
+      "before": "6632b3edb49f72fa577c486dc5c17743a4124afea4027fc863ca81f4c011e6c3",
+      "after": "dbedfba75db1e0d416de42bbc64233a3280c5bab0345eb9a13a0d26acf8ec105"
+    }
+  }
+}

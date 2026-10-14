@@ -1,0 +1,18 @@
+{
+  "isolated_simulation": "PASS",
+  "baseline_reproduces_fault": true,
+  "fixed_pass": true,
+  "cases": [
+    "first beat error",
+    "middle beat error",
+    "last beat error"
+  ],
+  "scope": "Fault reported on bad line; healthy next line must not report fault. Physical new-bitstream test remains pending.",
+  "artifacts": {
+    "InstructionCache_original.v": "23a33e6d137a38a9d5b514cc50ca48ff992d88bc0a3f221bde3c8fed8107d0a9",
+    "InstructionCache_fixed.v": "d72e1c15481b6e1ef4c4b1aad598b408d4b7bc6295664acb9278f9f63cc77291",
+    "icache_fault_tb.sv": "97d2716b70913817fc0cc770da483332de82f17c8076d7db312a8d8d9b285497",
+    "original_regression.log": "32a83b5e5ab33b49c7ae26896f32aa64c45f6ffa0fc9c7dba5335b986555cead",
+    "fixed_simulation.log": "bfc5428777490edd934075c4a67b9053d0d2f046a54c97ab8f00bf1b83c3a4fc"
+  }
+}

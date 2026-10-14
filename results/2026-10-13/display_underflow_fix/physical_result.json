@@ -1,0 +1,33 @@
+{
+  "scope": "Physical stress frame records; CPU halted after capture",
+  "resolution": [
+    1280,
+    720
+  ],
+  "core_clock_hz": 158823529,
+  "pixel_clock_hz": 74250000,
+  "latest_serial": 3589,
+  "captured_frames": 2048,
+  "missing_serials": [],
+  "instance_count_min": 2049,
+  "instance_count_max": 2049,
+  "deadline_misses": 2048,
+  "repeat_frames_last": 3606,
+  "underflow_frames_last": 0,
+  "read_errors_last": 0,
+  "render_fps": 51.218221294864115,
+  "present_fps": 30.0,
+  "run_seconds_before_capture": 120.0005784034729,
+  "serial_at_30_seconds": 897,
+  "hardware_display_counts": [
+    7455,
+    0,
+    0
+  ],
+  "bitstream_sha256": "3fb6108425cfaf116ef218cfbf7b2581c3304d5cd33d669ddaa40f03d94ecf84",
+  "elf_sha256": "5a9f46b4a6514e675207e3943282a0264ce500829a58e5951c4041e24e2ff6cf",
+  "status": "PASS",
+  "acceptance_scope": "120-second physical 2048-object stress; display continuity and zero underflow/read errors. Not a 60 FPS performance pass.",
+  "cpu_resumed_after_capture": true,
+  "user_visual_confirmation": "Screen continuously moving, confirmed in conversation."
+}

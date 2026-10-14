@@ -61,6 +61,9 @@ module copy_tb;
     reg [144:0] saved_w;
     always @(posedge clk) begin
         if (rst_n) begin
+            if (engine.u_rect.u_c.state==engine.u_rect.u_c.SCAN &&
+                (engine.u_rect.u_c.mix_valid0 || engine.u_rect.u_c.mix_valid1))
+                $fatal(1,"混合流水尚未排空就扫描写出");
             if (hold_aw && (!awvalid[1] || {awaddr[1],awlen[1]}!==saved_aw)) $fatal(1,"加速器AW停顿不稳定");
             if (hold_ar && (!arvalid[1] || {araddr[1],arlen[1],arsize[1]}!==saved_ar)) $fatal(1,"加速器AR停顿不稳定");
             if (hold_w && (!wvalid[1] || {wdata[1],wstrb[1],wlast[1]}!==saved_w)) $fatal(1,"加速器W停顿不稳定");
@@ -70,15 +73,21 @@ module copy_tb;
         hold_w<=rst_n && wvalid[1] && !wready[1]; saved_w<={wdata[1],wstrb[1],wlast[1]};
     end
     task automatic apb_write(input [15:0] address, input [31:0] data, input bit error_expected=0);
+        integer access_cycles;
         @(negedge clk); paddr=address; pwdata=data; pwrite=1; psel=1; penable=0;
         @(negedge clk); penable=1;
-        @(posedge clk); if (!pready || pslverr!==error_expected) $fatal(1,"APB写错误");
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if ( pslverr!==error_expected) $fatal(1,"APB写错误");
         @(negedge clk); psel=0; penable=0; pwrite=0;
     endtask
     task automatic apb_read(input [15:0] address, output [31:0] data);
+        integer access_cycles;
         @(negedge clk); paddr=address; pwrite=0; psel=1; penable=0;
         @(negedge clk); penable=1;
-        @(posedge clk); if (!pready || pslverr) $fatal(1,"APB读错误");
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if ( pslverr) $fatal(1,"APB读错误");
         data=prdata;
         @(negedge clk); psel=0; penable=0;
     endtask

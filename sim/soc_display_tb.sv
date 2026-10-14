@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `default_nettype none
 // 同一可综合系统RTL在Sapphire CPU模型上运行；仅DDR存储体为行为模型。
-module soc_display_tb #(parameter SCENE=0, parameter GAME=0);
+module soc_display_tb #(parameter SCENE=0, parameter GAME=0, parameter CORE_CLOCK_HZ=100000000);
     localparam W=GAME ? 320 : 256, H=GAME ? 180 : 4;
     localparam FRAMES=GAME ? 4 : 2;
     reg [15:0] game_pixels[0:4*320*180-1];
@@ -14,7 +14,7 @@ module soc_display_tb #(parameter SCENE=0, parameter GAME=0);
             ram.memory[(b ? 'h40000 : 'h20000)+y*656+x]=8'ha5;
     end
     reg clk=0, reset=1, cal_done=0;
-    always #5 clk=~clk;
+    always #(500000000.0/CORE_CLOCK_HZ) clk=~clk;
     wire cpu_reset, memory_reset, uart_tx, soc_async_reset, ddr_reset_n, fabric_reset_n;
     wire rst_n=fabric_reset_n && !cpu_reset && !memory_reset;
     localparam LOAD_PROGRAM=1;
@@ -45,7 +45,7 @@ logic inject_bad_bid = 0, inject_bad_rid = 0;
 logic pause_aw = 0, pause_w = 0, pause_ar = 0, pause_r = 0;
 
 
-    graphics_soc #(.H_ACTIVE(W),.H_FRONT(16),.H_SYNC(8),.H_BACK(8),
+    graphics_soc #(.CORE_CLOCK_HZ(CORE_CLOCK_HZ),.H_ACTIVE(W),.H_FRONT(16),.H_SYNC(8),.H_BACK(8),
         .V_ACTIVE(H),.V_FRONT(2),.V_SYNC(2),.V_BACK(4)) dut (
         .buttons(9'b0),.clk(clk),.async_reset(soc_async_reset),.fabric_reset_n(fabric_reset_n),
         .cpu_reset(cpu_reset),.memory_reset(memory_reset),.uart_rx(1'b1),.uart_tx(uart_tx),
@@ -161,7 +161,10 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
                     $fclose(file_handle);
                 end
             end
-            if ((!GAME || dut.display.enabled) && dut.awvalid[1] && dut.awready[1] && (!dut.display.back_available || dut.display.publish_pending ||
+            // 未发布帧的消隐清空不会交换前后台，正在绘图可继续写后台。
+            // 已发布或正在交换的后台必须禁止写入。
+            if ((!GAME || dut.display.enabled) && dut.awvalid[1] && dut.awready[1] && (dut.display.scanout.pending ||
+                (dut.display.scanout.flushing && dut.display.scanout.swap_requested) || dut.display.publish_pending ||
                 dut.awaddr[1]<dut.display.back_base || dut.awaddr[1]+(dut.awlen[1]+1)*16>dut.display.back_limit))
                 $fatal(1,"CPU驱动未将绘图限制在空闲后台");
         end
@@ -204,10 +207,10 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
     reg [7:0] uart_byte;
     string uart_line="";
     initial forever begin
-        @(negedge uart_tx); #4320;
+        @(negedge uart_tx); #(500000000.0/115200.0);
         if (uart_tx!==0) $fatal(1,"UART起始位错误");
-        for (integer i=0;i<8;i++) begin #8640; uart_byte[i]=uart_tx; end
-        #8640; if (uart_tx!==1) $fatal(1,"UART停止位错误");
+        for (integer i=0;i<8;i++) begin #(1000000000.0/115200.0); uart_byte[i]=uart_tx; end
+        #(1000000000.0/115200.0); if (uart_tx!==1) $fatal(1,"UART停止位错误");
         if (uart_byte==10) begin
             $display("CPU_UART: %s",uart_line);
             if (uart_line.len()>=13 && uart_line.substr(0,12)=="SOC_GAME_FAIL") $fatal(1,"CPU游戏程序报告失败");
@@ -224,7 +227,8 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
             if (uart_line.len()>=16 && uart_line.substr(0,15)=="SOC_DISPLAY_FAIL") $fatal(1,"CPU显示程序报告失败");
             if (uart_line.len()>=16 && uart_line.substr(0,15)=="SOC_DISPLAY_PASS") begin
                 if (publishes!=2 || dut.engine.accepted!=(SCENE ? 3 : 2) || dut.engine.completed!=(SCENE ? 3 : 2) || dut.display.presented_token!=(SCENE ? 3 : 2) ||
-                    shown_frames[0]==0 || shown_frames[1]==0 || shown_frames[2]==0 || (SCENE ? engine_reads==0 : engine_reads!=1024) || tmds_pixels<1024 || tmds_controls==0)
+                    // 256x4 RGB565复制使用128位中段，一拍覆盖8个像素。
+                    shown_frames[0]==0 || shown_frames[1]==0 || shown_frames[2]==0 || (SCENE ? engine_reads==0 : engine_reads!=W*H/8) || tmds_pixels<1024 || tmds_controls==0)
                     $fatal(1,"CPU渲染和呈现证据不完整");
                 for (integer buffer_index=0;buffer_index<2;buffer_index++)
                     for (integer i=0;i<1088;i++) begin

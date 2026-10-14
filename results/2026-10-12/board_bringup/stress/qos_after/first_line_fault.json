@@ -1,0 +1,32 @@
+{
+  "frame_id": "0xc0000004",
+  "x": 0,
+  "y": 388,
+  "urgent": 1,
+  "line_valid": 0,
+  "next_line_ready": 0,
+  "current_line_ready": 0,
+  "flushing": 0,
+  "dma_state": 2,
+  "fetch_row": 388,
+  "word_offset": 144,
+  "burst_beats": 16,
+  "received": 0,
+  "dma_age_pixel_cycles": 330,
+  "dma_age_us": 4.444444444444445,
+  "display_counts": [
+    839,
+    1,
+    0
+  ],
+  "frame_header": [
+    1179798837,
+    232,
+    2048,
+    4,
+    158823529,
+    1280,
+    720,
+    74250000
+  ]
+}

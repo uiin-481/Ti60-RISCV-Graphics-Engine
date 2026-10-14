@@ -25378,9 +25378,6 @@ module InstructionCache (
       if(lineLoader_fire) begin
         lineLoader_valid <= 1'b0;
       end
-      if(lineLoader_fire) begin
-        lineLoader_hadError <= 1'b0;
-      end
       if(io_cpu_fill_valid) begin
         lineLoader_valid <= 1'b1;
       end
@@ -25398,7 +25395,11 @@ module InstructionCache (
       end
       if(io_mem_rsp_valid) begin
         lineLoader_wordIndex <= (lineLoader_wordIndex + 4'b0001);
-        if(io_mem_rsp_payload_error) begin
+        // The tag already includes this beat's error. End-of-line clearing
+        // must win over a final-beat error so it cannot poison the next line.
+        if(lineLoader_fire) begin
+          lineLoader_hadError <= 1'b0;
+        end else if(io_mem_rsp_payload_error) begin
           lineLoader_hadError <= 1'b1;
         end
       end

@@ -1,0 +1,130 @@
+Open On-Chip Debugger 0.11.0+dev-04060-g967f8f6f0-dirty (2026-03-24-19:56)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : set servers polling period to 50ms
+Info : Listening on port 6666 for tcl connections
+Info : telnet server disabled
+Info : clock speed 800 kHz
+Info : JTAG tap: fpga_spinal.bridge tap/device found: 0x10660a79 (mfg: 0x53c (Efinix Inc), part: 0x0660, ver: 0x1)
+[fpga_spinal.cpu0] Target successfully examined.
+Info : starting gdb server for fpga_spinal.cpu0 on 3333
+Info : Listening on port 3333 for gdb connections
+Info : accepting 'tcl' connection on tcp/6666
+engine_load_stress
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+STRESS_LOADED_AND_DUMPED_FOR_HOST_VERIFICATION
+STRESS_LOADED_AND_DUMPED_FOR_HOST_VERIFICATION
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_raw_debug_probe
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_start_stress
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_capture_raw_state
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_collect_stress
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+breakpoint set at 0x000018fc
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+STRESS_ENTRY_OPERAND = 0x00001000
+STRESS_PC_BEFORE_RESUME = 0x00001000
+STRESS_RESUME_SENT; check UART/HDMI for application results.
+STRESS_ENTRY_OPERAND = 0x00001000
+STRESS_PC_BEFORE_RESUME = 0x00001000
+STRESS_RESUME_SENT; check UART/HDMI for application results.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_check_before_submit
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+PRE_SUBMIT_FLAGS = 0x000018ea
+PRE_SUBMIT_BREAK_PC = 0x000018fc
+PRE_SUBMIT_DISPLAY_COUNTS = 0x8 0x0 0x0
+PRE_SUBMIT_DISPLAY_STATE = 0x23
+PRE_SUBMIT_LOG_HEADER = 0x46524d35 0xe8 0x800 0x0 0x9777469 0x500 0x2d0 0x46cf710
+Before-submit state captured; CPU remains halted at diagnostic breakpoint.
+PRE_SUBMIT_FLAGS = 0x000018ea
+PRE_SUBMIT_BREAK_PC = 0x000018fc
+PRE_SUBMIT_DISPLAY_COUNTS = 0x8 0x0 0x0
+PRE_SUBMIT_DISPLAY_STATE = 0x23
+PRE_SUBMIT_LOG_HEADER = 0x46524d35 0xe8 0x800 0x0 0x9777469 0x500 0x2d0 0x46cf710
+Before-submit state captured; CPU remains halted at diagnostic breakpoint.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+0000540c
+0000540c
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_check_render_alone
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+RENDER_ALONE_RESUME_PC = 0x000018fc
+Scene submission resumed; CPU will halt before preparing the next frame.
+RENDER_ALONE_RESUME_PC = 0x000018fc
+Scene submission resumed; CPU will halt before preparing the next frame.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+RENDER_ALONE_FLAGS = 0x0000540a
+RENDER_ALONE_BREAK_PC = 0x0000540c
+RENDER_ALONE_DISPLAY_COUNTS = 0x1c41 0x0 0x0
+RENDER_ALONE_ENGINE_REGS = 0x0 0x6 0x0 0x400000 0x500 0x2d0 0x0
+Render-alone state captured; CPU remains halted at diagnostic breakpoint.
+RENDER_ALONE_FLAGS = 0x0000540a
+RENDER_ALONE_BREAK_PC = 0x0000540c
+RENDER_ALONE_DISPLAY_COUNTS = 0x1c41 0x0 0x0
+RENDER_ALONE_ENGINE_REGS = 0x0 0x6 0x0 0x400000 0x500 0x2d0 0x0
+Render-alone state captured; CPU remains halted at diagnostic breakpoint.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_remove_diagnostic_break
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+RESTORED_SUBMIT_RETURN_WORD = 0x50663
+Diagnostic software breakpoint removed; CPU remains halted.
+RESTORED_SUBMIT_RETURN_WORD = 0x50663
+Diagnostic software breakpoint removed; CPU remains halted.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_check_publish_alone
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+PUBLISH_ALONE_TOKEN = 0x2
+PUBLISH_ALONE_BEFORE = 0x460b 0x0 0x0
+PUBLISH_ALONE_AFTER = 0x4611 0x0 0x0
+PUBLISH_ALONE_PRESENTED = 0xc0000001 0x2
+Publication-only experiment complete; CPU remains halted.
+PUBLISH_ALONE_TOKEN = 0x2
+PUBLISH_ALONE_BEFORE = 0x460b 0x0 0x0
+PUBLISH_ALONE_AFTER = 0x4611 0x0 0x0
+PUBLISH_ALONE_PRESENTED = 0xc0000001 0x2
+Publication-only experiment complete; CPU remains halted.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+CONTINUE_UNDERFLOW RAW=0x00000a0a LOW5=0x0a RESET=0 HALT=1 BUSY=0 BREAK=1 STEP=0
+CONTINUE_UNDERFLOW RAW=0x00000a0a LOW5=0x0a RESET=0 HALT=1 BUSY=0 BREAK=1 STEP=0
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+PRE_RECONFIGURE RAW=0x00000a0a LOW5=0x0a RESET=0 HALT=1 BUSY=0 BREAK=1 STEP=0
+PRE_RECONFIGURE RAW=0x00000a0a LOW5=0x0a RESET=0 HALT=1 BUSY=0 BREAK=1 STEP=0
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+shutdown command invoked

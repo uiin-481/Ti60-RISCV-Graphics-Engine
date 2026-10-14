@@ -1,0 +1,122 @@
+[
+  {
+    "profile": "spread",
+    "count": 64,
+    "stalled": false,
+    "before_ms": 6.379514460983926,
+    "after_ms": 3.3025396381917695,
+    "before_fps": 156.7517412360827,
+    "after_fps": 302.797274084355,
+    "speedup": 1.9316995887676565
+  },
+  {
+    "profile": "spread",
+    "count": 64,
+    "stalled": true,
+    "before_ms": 7.035733351574123,
+    "after_ms": 4.045874084563377,
+    "before_fps": 142.13159453751433,
+    "after_fps": 247.16537862989824,
+    "speedup": 1.738989697780821
+  },
+  {
+    "profile": "spread",
+    "count": 1000,
+    "stalled": false,
+    "before_ms": 8.394203355096083,
+    "after_ms": 5.311901865623449,
+    "before_fps": 119.12982777488997,
+    "after_fps": 188.25648991590165,
+    "speedup": 1.5802632592706736
+  },
+  {
+    "profile": "spread",
+    "count": 1000,
+    "stalled": true,
+    "before_ms": 9.100780023594615,
+    "after_ms": 6.111241867695813,
+    "before_fps": 109.88069126024445,
+    "after_fps": 163.63286246057885,
+    "speedup": 1.4891866858848413
+  },
+  {
+    "profile": "spread",
+    "count": 2048,
+    "stalled": false,
+    "before_ms": 10.668576694325939,
+    "after_ms": 7.588164093747092,
+    "before_fps": 93.73321565301659,
+    "after_fps": 131.78418226670064,
+    "speedup": 1.405949655611324
+  },
+  {
+    "profile": "spread",
+    "count": 2048,
+    "stalled": true,
+    "before_ms": 11.439262251879569,
+    "after_ms": 8.447155207085217,
+    "before_fps": 87.41822488034063,
+    "after_fps": 118.38305032695864,
+    "speedup": 1.3542147588675373
+  },
+  {
+    "profile": "overlap",
+    "count": 64,
+    "stalled": false,
+    "before_ms": 6.389317794342675,
+    "after_ms": 3.3149118604460677,
+    "before_fps": 156.5112320575813,
+    "after_fps": 301.6671459450014,
+    "speedup": 1.9274472635549662
+  },
+  {
+    "profile": "overlap",
+    "count": 64,
+    "stalled": true,
+    "before_ms": 7.045517796043935,
+    "after_ms": 4.066689640172899,
+    "before_fps": 141.93420965617332,
+    "after_fps": 245.90025019895154,
+    "speedup": 1.7324945888283692
+  },
+  {
+    "profile": "overlap",
+    "count": 1000,
+    "stalled": false,
+    "before_ms": 8.557214466629816,
+    "after_ms": 5.481297421618178,
+    "before_fps": 116.86045779262106,
+    "after_fps": 182.43855844348286,
+    "speedup": 1.5611658715836607
+  },
+  {
+    "profile": "overlap",
+    "count": 1000,
+    "stalled": true,
+    "before_ms": 9.288195579636062,
+    "after_ms": 6.29115853482893,
+    "before_fps": 107.66353824336491,
+    "after_fps": 158.95323483962912,
+    "speedup": 1.4763887332062962
+  },
+  {
+    "profile": "overlap",
+    "count": 2048,
+    "stalled": false,
+    "before_ms": 10.984417806255898,
+    "after_ms": 7.907159650129673,
+    "before_fps": 91.03805205137729,
+    "after_fps": 126.46766275720772,
+    "speedup": 1.3891736467058382
+  },
+  {
+    "profile": "overlap",
+    "count": 2048,
+    "stalled": true,
+    "before_ms": 11.780924474987582,
+    "after_ms": 8.79994298577763,
+    "before_fps": 84.88298198695091,
+    "after_fps": 113.63709987850932,
+    "speedup": 1.3387500912253387
+  }
+]

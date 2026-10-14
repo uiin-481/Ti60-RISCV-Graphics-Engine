@@ -11,6 +11,7 @@
 #define WIDTH 256u
 #define HEIGHT 4u
 #define STRIDE 544u
+#define TILES (((WIDTH+ENGINE_LAYOUT_TILE_SIZE-1)/ENGINE_LAYOUT_TILE_SIZE)*((HEIGHT+ENGINE_LAYOUT_TILE_SIZE-1)/ENGINE_LAYOUT_TILE_SIZE))
 
 static void fail(unsigned code) {
     bsp_printf("SOC_DISPLAY_FAIL %x\r\n", code);
@@ -34,7 +35,7 @@ static void wait_render(engine_t e, uint32_t token) {
 
 static engine_scene_t scenes[2];
 static engine_scene_slot_t slots[2];
-static uint32_t cursors[2][8], build_cycles[2], submit_cycles[2];
+static uint32_t cursors[2][TILES+2], build_cycles[2], submit_cycles[2];
 static void prepare_scene(unsigned index, uint32_t capacity) {
     uint32_t table = index ? 0xd000u : 0xb000u;
     engine_asset_t *a = (engine_asset_t *)(uintptr_t)table;
@@ -49,11 +50,11 @@ static void prepare_scene(unsigned index, uint32_t capacity) {
     s->assets=table; s->asset_count=1; s->instances=table+0x100u; s->instance_count=1;
     s->tile_headers=table+0x200u; s->tile_refs=table+0x300u; s->background=0;
     uint32_t started=clint_getTimeLow(SYSTEM_CLINT_CTRL);
-    int built=engine_build_tiles(a,1,in,1,WIDTH,HEIGHT,(engine_tile_t *)(uintptr_t)s->tile_headers,8,
-        (uint32_t *)(uintptr_t)s->tile_refs,capacity,cursors[index],&s->ref_count);
+    int built=engine_build_tiles(a,1,in,1,WIDTH,HEIGHT,(engine_tile_t *)(uintptr_t)s->tile_headers,TILES,
+        (uint32_t *)(uintptr_t)s->tile_refs,capacity,cursors[index],TILES+2,&s->ref_count,0,0,0);
     build_cycles[index]=clint_getTimeLow(SYSTEM_CLINT_CTRL)-started;
     if (built==-4) s->tiled=0;
-    else if (built==0 && s->ref_count==8) s->tiled=1;
+    else if (built==0 && s->ref_count==TILES) s->tiled=1;
     else fail(0x30);
     synchronize();
 }
@@ -101,7 +102,7 @@ int main(void) {
         submit_cycles[frame-1]=clint_getTimeLow(SYSTEM_CLINT_CTRL)-submitted;
         uint32_t unused;
         if (engine_scene_submit(e,scene,&slots[frame-1],&unused)!=-1) fail(0x33);
-        if (frame==1) prepare_scene(1,8); /* CPU builds B while immutable A is owned by Engine. */
+        if (frame==1) prepare_scene(1,TILES); /* CPU builds B while immutable A is owned by Engine. */
         wait_render(e,token);
         uint32_t result;
         if (engine_scene_reclaim(e,&slots[frame-1],&result)!=1 || result || slots[frame-1].in_flight) fail(0x34);

@@ -1,0 +1,527 @@
+{
+  "status": "PASS_WITH_VALIDATION_LIMITATION",
+  "hardware_tested": false,
+  "created_utc": "2026-09-30T15:21:39.675910+00:00",
+  "scope": "This frequency-optimization validation set only; excludes the historical full-delivery matrix and physical-board acceptance.",
+  "baseline_commit": "e52fc8f7007a61561986793e8fdc325b672ac112",
+  "clocks": {
+    "core_mhz_numerator": 2700,
+    "core_mhz_denominator": 17,
+    "core_clock_hz": 158823529,
+    "ddr_internal_mhz": 100,
+    "ddr_phy_mhz": 400,
+    "pixel_mhz": 74.25,
+    "serializer_mhz": 371.25
+  },
+  "final_timing": {
+    "worst_setup_ns": 0.062,
+    "worst_hold_ns": 0.014,
+    "core_fmax_mhz": 160.411
+  },
+  "resources": {
+    "baseline": {
+      "xlr": 56836,
+      "xlr_capacity": 60800,
+      "lut4": 35642,
+      "ff": 24286,
+      "add": 4814,
+      "ram": 183,
+      "ram_capacity": 256,
+      "dsp": 61,
+      "dsp_capacity": 160
+    },
+    "final": {
+      "xlr": 56297,
+      "xlr_capacity": 60800,
+      "lut4": 35950,
+      "ff": 25023,
+      "add": 5044,
+      "ram": 200,
+      "ram_capacity": 256,
+      "dsp": 61,
+      "dsp_capacity": 160
+    }
+  },
+  "board_stages": {
+    "interface": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 48,
+        "output_sha256": 3
+      },
+      "generated_constraint_exceptions": [
+        {
+          "path": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\board_timing.sdc",
+          "recorded_sha256": "f4b2f6e3785615f354fc184086bca871b1969aa3820527fd2d24534cf96a2043",
+          "current_sha256": "c4f4f83254a0d0eacf376ad18de11d059a4bd5a58e1119332ca82ec400bdd165",
+          "reason": "Mapped endpoints generate this SDC after interface/map; final PNR and PGM verify the current SDC without exceptions."
+        }
+      ],
+      "historical_source_locations": []
+    },
+    "map": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 48,
+        "output_sha256": 3
+      },
+      "generated_constraint_exceptions": [
+        {
+          "path": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\board_timing.sdc",
+          "recorded_sha256": "f4b2f6e3785615f354fc184086bca871b1969aa3820527fd2d24534cf96a2043",
+          "current_sha256": "c4f4f83254a0d0eacf376ad18de11d059a4bd5a58e1119332ca82ec400bdd165",
+          "reason": "Mapped endpoints generate this SDC after interface/map; final PNR and PGM verify the current SDC without exceptions."
+        }
+      ],
+      "historical_source_locations": []
+    },
+    "pnr": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 49,
+        "output_sha256": 7
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": []
+    },
+    "pgm": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 49,
+        "output_sha256": 1,
+        "input_artifact_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": []
+    }
+  },
+  "validations": {
+    "reference_and_axi": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 142,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/reference_and_axi/summary.json",
+      "result": "# PASS cases=85 bursts=635 beats=8289 responses=634 cycles=32251"
+    },
+    "request_validation_and_shared_axi": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 8,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/request_validation_and_shared_axi/summary.json",
+      "result": "# SHARED_AXI_PASS checks=124 grants=59 simultaneous_requests=1 read_write_overlap=298 read_contentions=1 peak_reads=2 peak_writes=4"
+    },
+    "copy_and_blend": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 202,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/copy_and_blend/summary.json",
+      "result": "# COPY_PASS cases=182 read_beats=8103 write_beats=2714 copy_write_beats=2689 copy_write_bursts=588 max_copy_burst=16"
+    },
+    "scene_32": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 20
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/scene_32/summary.json",
+      "result": [
+        "# SCENE_CASE 0 bytes=8448 hits=0 reads=1719 writes=1504",
+        "# SCENE_CASE 1 bytes=6272 hits=479 reads=1583 writes=1504",
+        "# SCENE_CASE 2 bytes=0 hits=528 reads=1191 writes=1504",
+        "# SCENE_CASE 3 bytes=6272 hits=524 reads=428 writes=333",
+        "# SCENE_CASE 4 bytes=0 hits=528 reads=36 writes=333",
+        "# SCENE_CASE 5 bytes=5120 hits=527 reads=356 writes=333",
+        "# SCENE_CASE 6 bytes=5120 hits=527 reads=356 writes=333",
+        "# SCENE_CASE 7 bytes=0 hits=0 reads=6 writes=333",
+        "# SCENE_CASE 8 bytes=0 hits=528 reads=1191 writes=1504",
+        "# SCENE_CASE 9 bytes=0 hits=528 reads=369 writes=333",
+        "# METADATA_PASS descriptor_collision command_invalidation",
+        "# PIPELINE_PASS row_overlaps=1351 max_pack_run=16 descriptor_hits=112 reference_reuses=78",
+        "# SCENE_PASS scenes=10 checks=30 max_pair_run=16 overlapped_hits=506 useful=45"
+      ]
+    },
+    "scene_64": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 20
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "variant_rtl_matches_current": true,
+      "summary": "validation/scene_64/summary.json",
+      "result": [
+        "# SCENE_CASE 0 bytes=22576 hits=0 reads=7212 writes=6954",
+        "# SCENE_CASE 1 bytes=19456 hits=1259 reads=7017 writes=6954",
+        "# SCENE_CASE 2 bytes=0 hits=1411 reads=5801 writes=6954",
+        "# SCENE_CASE 3 bytes=19456 hits=1323 reads=1249 writes=1173",
+        "# SCENE_CASE 4 bytes=0 hits=1411 reads=33 writes=1173",
+        "# SCENE_CASE 5 bytes=18304 hits=1332 reads=1177 writes=1173",
+        "# SCENE_CASE 6 bytes=18304 hits=1332 reads=1177 writes=1173",
+        "# SCENE_CASE 7 bytes=0 hits=0 reads=6 writes=1173",
+        "# SCENE_CASE 8 bytes=0 hits=1411 reads=5801 writes=6954",
+        "# SCENE_CASE 9 bytes=0 hits=1411 reads=1206 writes=1173",
+        "# METADATA_PASS descriptor_collision command_invalidation",
+        "# PIPELINE_PASS row_overlaps=5178 max_pack_run=32 descriptor_hits=102 reference_reuses=75",
+        "# SCENE_PASS scenes=10 checks=30 max_pair_run=32 overlapped_hits=735 useful=76"
+      ]
+    },
+    "cache_policy": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 4,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/cache_policy/summary.json",
+      "result": "# CACHE_PASS requests_checked=22 lock/budget/pressure/inflight/error"
+    },
+    "display": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 18,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/display/summary.json",
+      "result": [
+        "# TIMING_PASS mode=640x480 pixels=307200 total=420000",
+        "# TIMING_PASS mode=1280x720 pixels=921600 total=1237500",
+        "# DISPLAY_PASS pixels=4864 frame_starts=5 cpu_reads=10759 engine_reads=128 display_reads=626 three_outstanding_cycles=77 underflow_frames=1 read_errors=1"
+      ]
+    },
+    "display_apb": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 8,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/display_apb/summary.json",
+      "result": "# DISPLAY_APB_PASS checks=40 wait_cycles=20"
+    },
+    "display_cdc": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 4,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/display_cdc/summary.json",
+      "result": "# DISPLAY_CDC_PASS apb=3 bursts=5 clock_ratios=2 reset_inflight=2"
+    },
+    "platform": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 4,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/platform/summary.json",
+      "result": "# PLATFORM_PASS checks=22 debounce/edges/capture/counters/scheduler"
+    },
+    "ddr_async_158_to_100": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 6
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/ddr_async_158_to_100/summary.json",
+      "result": "# DDR_ASYNC_PASS commands=768 writes=768 reads=768 command_stalls=943 write_stalls=908 full/reset/wrap core_hz=158823529 ddr_hz=100000000"
+    },
+    "cpu_fill": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 16,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/cpu_fill/summary.json",
+      "result": "# SOC_PASS cycles=980999 reads=2091 cpu_write_beats=4948 engine_write_beats=117 contention_cycles=8 engine_read_beats=179 read_contention_cycles=1"
+    },
+    "cpu_display": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 33,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/cpu_display/summary.json",
+      "result": "# SOC_DISPLAY_PASS cycles=316571 publishes=2 pixels=37888 frames=1/2/34 engine_reads=128 display_reads=4800 cpu_reads=248 tmds_pixels=37888 tmds_controls=108081"
+    },
+    "cpu_scene": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 33,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/cpu_scene/summary.json",
+      "result": "# SOC_DISPLAY_PASS cycles=1157051 publishes=2 pixels=153402 frames=2/2/145 engine_reads=407 display_reads=19200 cpu_reads=668 tmds_pixels=153399 tmds_controls=385476"
+    },
+    "cpu_render_benchmark": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 31,
+        "output_sha256": 10,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/cpu_render_benchmark/summary.json",
+      "result": "# BENCH_PASS cycles=39604475 publishes=8 full_frames=14 pixels=806400 tmds=806400"
+    },
+    "cpu_interactive_game": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 31,
+        "output_sha256": 7,
+        "waveform_sha256": 1
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/cpu_interactive_game/summary.json",
+      "result": "# LIVE_PASS cycles=54275200 publishes=15 full_frames=19 tmds=1118096"
+    },
+    "render_stress_576_frames": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 25,
+        "output_sha256": 2,
+        "input_artifact_sha256": 195
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "summary": "validation/render_stress_576_frames/summary.json",
+      "result": null
+    },
+    "cpu_game_replay": {
+      "status": "INCOMPLETE_TIMEOUT",
+      "timeout_seconds": 900,
+      "summary": "validation/cpu_game_replay/summary.json",
+      "reason": "Additional legacy replay rerun exceeded the existing wall-clock limit. No functional PASS is claimed; further reruns stopped at the user request."
+    }
+  },
+  "firmware": {
+    "soc_game_live": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 67
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "core_clock_hz": 158823529
+    },
+    "soc_game_live_sim": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 67
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "core_clock_hz": 158823529
+    },
+    "soc_render_benchmark": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 65
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "core_clock_hz": 158823529
+    },
+    "soc_render_benchmark_sim": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 63
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "core_clock_hz": 158823529
+    },
+    "soc_fill_smoke": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 46
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "core_clock_hz": 158823529
+    },
+    "soc_display_smoke": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 49
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "core_clock_hz": 158823529
+    },
+    "soc_scene_smoke": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 52
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "core_clock_hz": 158823529
+    },
+    "soc_game_replay": {
+      "status": "PASS",
+      "verified_hash_counts": {
+        "source_sha256": 61
+      },
+      "generated_constraint_exceptions": [],
+      "historical_source_locations": [],
+      "core_clock_hz": 158823529
+    }
+  },
+  "packages": {
+    "soc_game_live": {
+      "status": "PASS",
+      "verified_files": 9,
+      "manifest": "packages/soc_game_live/manifest.json"
+    },
+    "soc_render_benchmark": {
+      "status": "PASS",
+      "verified_files": 9,
+      "manifest": "packages/soc_render_benchmark/manifest.json"
+    }
+  },
+  "baseline_benchmark_verification": {
+    "status": "PASS",
+    "verified_hash_counts": {
+      "source_sha256": 29,
+      "output_sha256": 10,
+      "waveform_sha256": 1
+    },
+    "generated_constraint_exceptions": [],
+    "historical_source_locations": [
+      {
+        "original_path": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\soc_application_tb.sv",
+        "frozen_path": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\sim\\soc_application_tb.sv",
+        "sha256": "c291297eaa2f166de49aa620c85c6d7567de7fc060b4d2f266478fddd98e1159"
+      }
+    ]
+  },
+  "simulation_performance": {
+    "cpu": {
+      "baseline_mean_cycles": 746516.0,
+      "final_mean_cycles": 746507.6666666666,
+      "baseline_render_fps": 133.9556017553542,
+      "final_render_fps": 212.755388982386,
+      "cycle_change_percent": -0.001116296681302753,
+      "simulation_speed_change_percent": 58.82530196157487
+    },
+    "fpga": {
+      "baseline_mean_cycles": 131848.33333333334,
+      "final_mean_cycles": 132884.0,
+      "baseline_render_fps": 758.4472057540861,
+      "final_render_fps": 1195.204306011258,
+      "cycle_change_percent": 0.7854984894259731,
+      "simulation_speed_change_percent": 57.58569574040771
+    }
+  },
+  "performance_limit": "Behavioral AXI memory runs on the core clock. Full 100MHz DDR bridge/controller/PHY latency and real-board FPS are not modeled.",
+  "bitstream": {
+    "path": "build/board/ti60_board_top.hex",
+    "sha256": "bc556c17c352e1d8e84a25ba8eca4ca427fa3cd4b6000d4dc2ec61eec55da472",
+    "size_bytes": 2852817
+  },
+  "archived_file_sha256": {
+    "validation/reference_and_axi/summary.json": "997a2ae6a4d96f4a98d7597973442dab5c17d78405e0c320d98d3ed95570b8d8",
+    "validation/reference_and_axi/simulation.log": "4236bdaf9a6d7d97b6e9e731fc44562f794eb35babd13d221a1258f0223444db",
+    "validation/reference_and_axi/reference.log": "819dd1c9bf0b7a86065c46019a076aa917ec9280b424a9875fd3761cada7fd65",
+    "validation/request_validation_and_shared_axi/summary.json": "f4a32ec8745d7a811a9a32abf3503a8d40d5136f2815af751cfd90c8c3507135",
+    "validation/request_validation_and_shared_axi/simulation.log": "1ba9073a2c60fd331776723ea5d934d69178e5770e2616f23d99b1800e693ddf",
+    "validation/copy_and_blend/summary.json": "c91dde8ddc4e5314c2ad304d4a7a89231016484559b41b4f54112557f0e927bc",
+    "validation/copy_and_blend/simulation.log": "40fafd4da2abf41ae3aeeacd8fd658407751c454170b19ea3054da0f29f46a83",
+    "validation/scene_32/summary.json": "3d77f984dd063e4400386670b7e0a8d4e3d2e3de927c541e9c70d9c8bc356f44",
+    "validation/scene_32/simulation.log": "88ec8c4f1abd5b124d97d63c56eb3e6374182e5049725361d0c34918b900f777",
+    "validation/scene_64/summary.json": "9f3ff8d8425a6c822646c7635be4ff05bcad457726084cd5e71ad65e9dedf70b",
+    "validation/scene_64/simulation.log": "ec3abf50d305c1f4d6fbbd339cd08a005cd99bbea2f9c1d7ea12878cf339e554",
+    "validation/cache_policy/summary.json": "404d71cf68bf0c0b25df268b302f51c7f16dd4fa0a73971d01a93488a6ba5e35",
+    "validation/cache_policy/simulation.log": "d77547a1a75ba3acfe231fc9903efc0e76310029ebd9b5933324dc891f4fd889",
+    "validation/display/summary.json": "6dc885e3a3597b4559123605064d0bb5e786382c9f04c348a701419067f08aca",
+    "validation/display/simulation.log": "5c760636e15aea734d3ff595a609a22a21bcc6a705be85789657db1a876dc623",
+    "validation/display_apb/summary.json": "7db7320eeb75b6528b69bf3ce75e31770fe06565373d15239c4ce60efdf49f25",
+    "validation/display_apb/simulation.log": "f2a37981f2ce3a12fa675a76506e013fff792578308857e724954f5200c0536e",
+    "validation/display_cdc/summary.json": "4f957452ed01cc5f274a1695bda044c953afe295733e89adcfd27e37b7374ba7",
+    "validation/display_cdc/simulation.log": "83a00976ae2660cc69912d083e41f3fe5db95dc5f930457a1415044376ab9e9b",
+    "validation/platform/summary.json": "b8261c3f4224bf98cd8a246baee0dbc87dbb25c4d0d89dbe2651a7084e11dacd",
+    "validation/platform/simulation.log": "20b24315202e5391a4e5bc67d7078e18dae65693f13db5d5a1c372ee38b4e1eb",
+    "validation/ddr_async_158_to_100/summary.json": "885498f96523f7b041767a5eaf43f7e7ed193cd79ac65a93d585ede0d9535214",
+    "validation/ddr_async_158_to_100/simulation.log": "b1d7d9dc65f52abfe8daa922f5f09bff7087dead2fb3e5d50d22a284a6600a86",
+    "validation/cpu_fill/summary.json": "acc7e52ea54aa56d3b176a8cc7fcbd8840f58a1044169c60061b60bf3c456887",
+    "validation/cpu_fill/simulation.log": "61360797a0864a083faa7b986879ad709301b70c3406dfa06cb2bc0ce0b9770b",
+    "validation/cpu_display/summary.json": "7cd84763c1047a9f697eef854d9a3fd233a4ac1654b42bb1f9acfec1a5fdb67d",
+    "validation/cpu_display/simulation.log": "24ea25cdcc531093001de85461ce4f55f075564128c08f44f4fc94b402a8bf64",
+    "validation/cpu_display/reset.log": "1a7e1a47c1e1164fdfdb1740eacc92db6ed7778d34b46aa0e43992cd2e3e875d",
+    "validation/cpu_scene/summary.json": "2543841d41f4146e27132455b5ce0a9e59f0b6a046f9f8f2a2bcccc867be1d05",
+    "validation/cpu_scene/simulation.log": "3f4513b704808a7568a4654d1a1eade9c35a77a5279c2fba4d788ce4b459d15f",
+    "validation/cpu_render_benchmark/summary.json": "f1658354e25baa89197b6e2fabcfcf1e5af8a9db5270955c02489df0d6a89ecb",
+    "validation/cpu_render_benchmark/simulation.log": "fb8b5b53ab1b8e980992eade76a8b6dcf036eb493fe0964c79164be7e2f15190",
+    "validation/cpu_interactive_game/summary.json": "e60d86bd5e5a2102d129a3bdf94787ad77005b30bdc44e77479e829a75399497",
+    "validation/cpu_interactive_game/simulation.log": "540c67f7765a7491b54ccfe67de5a8675b44ee49e392d3c5d1d6429bd2bafc8c",
+    "validation/cpu_interactive_game/oracle.log": "687b9adee5a59d7a16693466c888883e36867da731881e4aec24a561552dfd41",
+    "validation/render_stress_576_frames/summary.json": "cea904fabbe0016a60e0b3e9db2a9c2f03f2a4fb05bffcd078e505c43c413498",
+    "validation/render_stress_576_frames/simulation.log": "0005ebf563a4ac2e2c1fed5c4ed015cfe52edc9a0ba1c3a65041a89c79537b4b",
+    "validation/render_stress_576_frames/frames.csv": "437457bc2c08fd496094eb12c8d6f778e6a332a28357a1d4b2281858cfab4b76",
+    "validation/cpu_game_replay/summary.json": "e09d2854bdaa115a7547526ef535b6bd01874598c4a5eaf78f311acd8ef4cfbb",
+    "validation/cpu_game_replay/simulation.log": "780a43f7ed6f41c43c393def0c58594d171f6bac3e436d9efb94600039ebc15b",
+    "firmware/soc_game_live.json": "797f30315b6b17754c86ef855e691e8244e842d26816b1e4c936ccfc32bcb544",
+    "firmware/soc_game_live_sim.json": "f2b350ec90c50057ca4af1c1c6688df73315791b269a8629be64b475d1a2f52f",
+    "firmware/soc_render_benchmark.json": "2ffa1c3397f6e9685fb70ae65ea7f2fa31dbf8cf57167f14a4da30081116537e",
+    "firmware/soc_render_benchmark_sim.json": "4f6703ca3dbca98f81701fb2623db2dcb885325874c9bfa27da2683c4ebc747a",
+    "firmware/soc_fill_smoke.json": "5c96502afcc34ac4fdb3ea5e562228e2400fa17fe4b0b414a9fb756239c15674",
+    "firmware/soc_display_smoke.json": "dfb65bcdc4269a9ede5713e5ba93726332a626e31a3ee419a5f02dafd54ca86f",
+    "firmware/soc_scene_smoke.json": "290f508cc7e496f703e110b9e34d42b309bab53c11a06e17bd00d44fc61600a1",
+    "firmware/soc_game_replay.json": "b733ec59b572ced627d90793688e1830fb277b848c2d8a765ff348245532c9fd",
+    "packages/soc_game_live/manifest.json": "5d5b7f8bf3b56b30f2f8770e00ee027540808dcad213731be31dd8b3e0ddde7d",
+    "packages/soc_render_benchmark/manifest.json": "4615644f87cde233c7c4c001c912bb1d2a71fd218875efcb34fde63a0bb64dfb",
+    "board/interface_summary.json": "c0d72c71ad931eec336a869157b7e17cb113311ea1af596ad3bbe7fdc050d633",
+    "board/map_summary.json": "8f5ae8360a76770de314f7b3e52038f9c3ee39931709c5c53023addc15fd3ec6",
+    "board/pnr_summary.json": "46d77446df938fb882cbc874c6b0317992c6fae9ba2257108832a31c59ebe9fa",
+    "board/pgm_summary.json": "af96eb9be7363647d173e687c804ed30e9b4b8c3d7329ef887609429dd4afacf",
+    "board/reset_d1.rpt": "9302540d86bcc1b8cd836a11a8aa015a509b00d7b3c4c9e8d3b2f1c66ee37d28",
+    "board/reset_d2.rpt": "5cc2f66aebfb3a4ddf8d09fda4b4bbcbc22c262d96ed787000c1b5623dcc46f8",
+    "board/calibration_d1.rpt": "7665df8e44aa509d80d924af7849f9e05838527e1b6d12af09a3a538765d3352",
+    "board/calibration_reset_d1.rpt": "40801f93b070ef8784d800493d53ee4d2ac2b5e0b4177e1c0aca6703eb5a8570",
+    "board/ti60_board_top.map.rpt": "2b7c2bfbb51a4b9dfc45bd4b3a5bebf30a40263d87e270ae605ec1ecea915bce",
+    "board/ti60_board_top.place.rpt": "8829296a83253efb494cbc0cb2239511070c12333d40a595d4d795d6ed9e26bd",
+    "board/ti60_board_top.timing.rpt": "54e504276595216b8350aabcfb96f712e3e861d4e1bf138322ed02344372e567",
+    "board/constraint_review.json": "f74f171ad9555391c51c236a3e039418adfb7b4c94e27e6d546586e9c128eba2",
+    "board/pgm.log": "94c80d8d88ab77e342a7f827e0f2fde0392d9b58519558f374ea9d3478c7128e",
+    "baseline_board/manifest.json": "6c9594bc39ff4766c29182c4bf3e8a619ca88a2a28d51563a6be87cc942ba6b9",
+    "baseline_board/map_summary.json": "700ec24b02dbbb3f10108a186c157da3d2e990684d13e3e6875669a8e5f4943e",
+    "baseline_board/pgm_summary.json": "d663f8e943008aa6a0fd07c1668fa7352fdd86802b2fae37d20161ee98143838",
+    "baseline_board/pnr_summary.json": "765de62d1caf34c4dcbf30c3cefd4a35bc4dfcde27add2c6c51b25a5ec7299cd",
+    "baseline_board/ti60_board_top.map.rpt": "d49a82304123fcfccab9e26e4e8c9400318c0615f371af3eb8962caf0f1bfc2f",
+    "baseline_board/ti60_board_top.place.rpt": "6a590d3e27f15ae651f98da11c2476391eb8e013d6fcf0ebfb5b5e791df7710e",
+    "baseline_board/ti60_board_top.timing.rpt": "948af579e9f6aebb60643666286b2a094aff25f123986056521f71a7db53cb90",
+    "baseline_benchmark/source/sim/soc_application_tb.sv": "c291297eaa2f166de49aa620c85c6d7567de7fc060b4d2f266478fddd98e1159",
+    "baseline_benchmark/summary.json": "814de5797aa527788a8bda267f7bec4c6b8c7b2be0c14d5a09be6c25851e47b6",
+    "baseline_benchmark/simulation.log": "4dab6cd80603fd6617ff357a31f361c392b09795a0a741e0ac6c03146e339e34"
+  }
+}

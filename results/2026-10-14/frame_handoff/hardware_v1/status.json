@@ -1,0 +1,5 @@
+{
+  "status": "CANCELLED_FOR_SOURCE_FIX",
+  "step": "map",
+  "reason": "Reset direct-fill destination x/y before managed full-frame rendering"
+}

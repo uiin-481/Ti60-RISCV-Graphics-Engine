@@ -1,0 +1,73 @@
+
+Efinix report_timing Report
+Version: 2026.1.132.4.5
+Date: Wed Sep 30 22:38:33 2026
+
+Copyright (C) 2013 - 2026 Efinix, Inc. All rights reserved.
+
+User command: report_timing -from {graphics/ddr/u_axi4_bus_ctl/mc_init_complete_1dly~FF} -npaths 10 -file calibration_d1.rpt
+
+Timing Model: I3
+	process : typical
+	temperature : -40C to 100C
+	voltage : 0.95 +/-30mV
+	speedgrade : 3
+	technology : t16ff
+	status : final
+
+Summary:
+
+ Path #  | Slack(ns) |                        Start Pin                         |                   End Pin                    |  Launch Clock   |  Capture Clock
+==================================================================================================================================================================
+ 1       |  5.547    | graphics/ddr/u_axi4_bus_ctl/mc_init_complete_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|D | core_clk (RISE) | core_clk (RISE)
+
+++++ Path 1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 5.547 ns (required time - arrival time)                      
+Path Start      : graphics/ddr/u_axi4_bus_ctl/mc_init_complete_1dly~FF|CLK     
+Path End        : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|D                 
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)
+Path Type       : Max at Slow Process Corner                                   
+Data Path Delay : 0.620 ns                                                     
+Logic Levels    : 1                                                            
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 0.620
+--------------------------------------
+End-of-path arrival time       : 2.698
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.003
+--------------------------------------
+End-of-path required time      : 8.245
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                     Netlist Resource(s)
+==============================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                                
+  (0,163)    input             0.126        0.126     core_clk                                                
+             net (fo=22195)    1.952        2.078     core_clk                                                
+  (202,84)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/mc_init_complete_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                    Netlist Resource(s)
+==========================================================================================================
+  (202,84)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/mc_init_complete_1dly~FF|Q
+             net (fo=1)      0.427        0.557     graphics/ddr/u_axi4_bus_ctl/mc_init_complete_1dly     
+  (192,65)   EFX_LUT4        0.063        0.620     LUT__146618|in[0]                                     
+  (192,65)   EFX_LUT4        0.000        0.620     LUT__146618|out                                       
+             net (fo=1)      0.000        0.620     graphics/ddr/u_axi4_bus_ctl/aresetn_init              
+  (192,65)   EFX_FF          0.000        0.620     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|D          
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                      
+  (0,163)    input              0.126       0.126     core_clk                                      
+             net (fo=22195)     1.952       2.078     core_clk                                      
+  (192,65)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+  (192,65)   EFX_FF (Setup)    -0.003       2.075     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF    
+

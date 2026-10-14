@@ -1,0 +1,94 @@
+Open On-Chip Debugger 0.11.0+dev-04060-g967f8f6f0-dirty (2026-03-24-19:56)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : set servers polling period to 50ms
+Info : Listening on port 6666 for tcl connections
+Info : telnet server disabled
+Info : clock speed 800 kHz
+Info : JTAG tap: fpga_spinal.bridge tap/device found: 0x10660a79 (mfg: 0x53c (Efinix Inc), part: 0x0660, ver: 0x1)
+[fpga_spinal.cpu0] Target successfully examined.
+Info : starting gdb server for fpga_spinal.cpu0 on 3333
+Info : Listening on port 3333 for gdb connections
+Info : accepting 'tcl' connection on tcp/6666
+engine_load_stress
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+STRESS_LOADED_AND_DUMPED_FOR_HOST_VERIFICATION
+STRESS_LOADED_AND_DUMPED_FOR_HOST_VERIFICATION
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_raw_debug_probe
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_start_stress
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_capture_raw_state
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+engine_collect_stress
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+STRESS_ENTRY_OPERAND = 0x00001000
+STRESS_PC_BEFORE_RESUME = 0x00001000
+STRESS_RESUME_SENT; check UART/HDMI for application results.
+STRESS_ENTRY_OPERAND = 0x00001000
+STRESS_PC_BEFORE_RESUME = 0x00001000
+STRESS_RESUME_SENT; check UART/HDMI for application results.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+STRESS_HEADER = 0x46524d35 0xe8 0x800 0x3 0x9777469 0x500 0x2d0 0x46cf710
+DISPLAY_COUNTS = 0x1c21 0x1 0x0
+STRESS_CAPTURE_PC = 0x00004398
+Stress records saved; CPU remains halted.
+STRESS_HEADER = 0x46524d35 0xe8 0x800 0x3 0x9777469 0x500 0x2d0 0x46cf710
+DISPLAY_COUNTS = 0x1c21 0x1 0x0
+STRESS_CAPTURE_PC = 0x00004398
+Stress records saved; CPU remains halted.
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/6666
+ACTUAL_FLAGS_BEFORE_HALT = 0x00000002
+ACTUAL_FLAGS_AFTER_HALT = 0x00000002
+ACTUAL_RA = 0x00004398
+ACTUAL_SP = 0x0001a740
+ACTUAL_GP = 0x00006e18
+ACTUAL_T0 = 0x00000000
+ACTUAL_T1 = 0x00004690
+ACTUAL_A0 = 0x00000000
+ACTUAL_A1 = 0x0000000c
+ACTUAL_MCAUSE = 0x00000001
+ACTUAL_MEPC = 0x00000000
+ACTUAL_MTVAL = 0x00000000
+ACTUAL_MTVEC = 0x00000000
+ACTUAL_MSTATUS = 0x00001800
+ACTUAL_PC = 0x00004398
+Hardware state captured; CPU remains halted.
+Underflow state captured; CPU remains halted.
+0xc0000004 0xc0000004 0x5 0x910d2fb1 0x0 0x910df10c 0x0 0x2c01 0x1 0x0 0x5
+0x8 0x404 0x0 0x0
+ACTUAL_FLAGS_BEFORE_HALT = 0x00000002
+ACTUAL_FLAGS_AFTER_HALT = 0x00000002
+ACTUAL_RA = 0x00004398
+ACTUAL_SP = 0x0001a740
+ACTUAL_GP = 0x00006e18
+ACTUAL_T0 = 0x00000000
+ACTUAL_T1 = 0x00004690
+ACTUAL_A0 = 0x00000000
+ACTUAL_A1 = 0x0000000c
+ACTUAL_MCAUSE = 0x00000001
+ACTUAL_MEPC = 0x00000000
+ACTUAL_MTVAL = 0x00000000
+ACTUAL_MTVEC = 0x00000000
+ACTUAL_MSTATUS = 0x00001800
+ACTUAL_PC = 0x00004398
+Hardware state captured; CPU remains halted.
+Underflow state captured; CPU remains halted.
+0xc0000004 0xc0000004 0x5 0x910d2fb1 0x0 0x910df10c 0x0 0x2c01 0x1 0x0 0x5
+0x8 0x404 0x0 0x0
+
+Info : dropped 'tcl' connection

@@ -1,0 +1,59 @@
+{
+  "scope": "Old hardware only; waiting new hardware before architectural decision",
+  "cases": [
+    {
+      "objects": 64,
+      "overlap": 0,
+      "continuous_fps": 126.95975650200148,
+      "busy_ms": 7.872666964855062,
+      "write_response_wait_fraction": 0.03454991833383019,
+      "write_data_wait_fraction": 0.19639904075990625,
+      "read_data_wait_fraction": 0.017272284947252393
+    },
+    {
+      "objects": 1000,
+      "overlap": 0,
+      "continuous_fps": 98.53704801643302,
+      "busy_ms": 10.144658139726891,
+      "write_response_wait_fraction": 0.026812140631927477,
+      "write_data_wait_fraction": 0.16587242359116933,
+      "read_data_wait_fraction": 0.07528453036268366
+    },
+    {
+      "objects": 2048,
+      "overlap": 0,
+      "continuous_fps": 79.99690687514493,
+      "busy_ms": 12.495810090266914,
+      "write_response_wait_fraction": 0.021767296296944214,
+      "write_data_wait_fraction": 0.13149556929864573,
+      "read_data_wait_fraction": 0.11824598735937959
+    },
+    {
+      "objects": 64,
+      "overlap": 1,
+      "continuous_fps": 127.36453629647242,
+      "busy_ms": 7.847652173123543,
+      "write_response_wait_fraction": 0.034660047961443105,
+      "write_data_wait_fraction": 0.1946594442187095,
+      "read_data_wait_fraction": 0.01669000152389881
+    },
+    {
+      "objects": 1000,
+      "overlap": 1,
+      "continuous_fps": 99.54540032295753,
+      "busy_ms": 10.041854181127029,
+      "write_response_wait_fraction": 0.027086631193708268,
+      "write_data_wait_fraction": 0.15403260353371986,
+      "read_data_wait_fraction": 0.07665044414413937
+    },
+    {
+      "objects": 2048,
+      "overlap": 1,
+      "continuous_fps": 80.04602670264676,
+      "busy_ms": 12.488786374970928,
+      "write_response_wait_fraction": 0.021779538262445327,
+      "write_data_wait_fraction": 0.12286315851829818,
+      "read_data_wait_fraction": 0.11965311863010737
+    }
+  ]
+}

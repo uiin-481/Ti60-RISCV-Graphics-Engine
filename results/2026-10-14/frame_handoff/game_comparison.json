@@ -1,0 +1,47 @@
+{
+  "present_fps": {
+    "before": 57.23424270931327,
+    "after": 59.702085402184714
+  },
+  "objects_mean": {
+    "before": 1789.887684729064,
+    "after": 1794.3678963110667
+  },
+  "cpu_ms_mean": {
+    "before": 16.671279395894707,
+    "after": 16.140215779447015
+  },
+  "cpu_logic_ms_mean": {
+    "before": 5.602866416277456,
+    "after": 7.893836128437879
+  },
+  "cpu_build_ms_mean": {
+    "before": 11.041802809141402,
+    "after": 8.234660222227964
+  },
+  "cpu_export_ms_mean": {
+    "before": 6.049369553359157,
+    "after": 3.777954397741966
+  },
+  "cpu_binning_ms_mean": {
+    "before": 4.986404741261961,
+    "after": 4.450960488626784
+  },
+  "engine_busy_ms_mean": {
+    "before": 8.470345192184565,
+    "after": 8.663781252844581
+  },
+  "measured_frames": {
+    "before": 1015,
+    "after": 1003
+  },
+  "duration_seconds": {
+    "before": 17.716666666666665,
+    "after": 16.78333333333333
+  },
+  "missed_refreshes": {
+    "before": 49,
+    "after": 5
+  },
+  "scope": "Same 1800 percent emission density, Alpha+KEY, clocks and DDR scheduling; different game phase and frame window, not paired, not sustained 60 FPS proof. CPU timing placement changes after removal of service callbacks."
+}

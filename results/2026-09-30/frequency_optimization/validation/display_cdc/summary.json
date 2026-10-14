@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "result": "# DISPLAY_CDC_PASS apb=3 bursts=5 clock_ratios=2 reset_inflight=2",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\display_apb_cdc.v": "6aa9f2db163c6c0bde8006b4c82a896e1b66ae556a6043aa8b090541fc68c113",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\display_read_cdc.v": "914c75dcb00ee91c1b4971d1306098cfd6b805d2626e6a9d503ec2a7ba82563a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\display_cdc_tb.sv": "39743bcc8eaeca7d6e437b6f9cd714f6d86c7d5ece54306814eea5cc8176847b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_display_cdc.py": "a8b8c5f8efce579300c0f752e9cc17f80822a7b8b62f35109421cc27b0381174"
+  },
+  "waveform_sha256": "295cd2c6e0394b756c02058d761ad09faf96250444b65437f32ec7330f5468f3",
+  "scope": "双时钟桥等待、背压、错误响应和在途复位；数字仿真不验证亚稳态或布局布线"
+}

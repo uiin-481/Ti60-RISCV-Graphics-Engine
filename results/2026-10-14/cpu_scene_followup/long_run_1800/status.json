@@ -1,0 +1,8 @@
+{
+  "status": "CANCELLED_BY_USER",
+  "reason": "User requested no long-duration testing",
+  "last_reported_progress_seconds": 120,
+  "completed": false,
+  "acceptance": false,
+  "board_game_left_running": true
+}

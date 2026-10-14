@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "ram10": 4,
+  "flip_flops": 1000,
+  "lut4": 2217,
+  "scope": "Isolated module synthesis, not board placement or timing",
+  "source_sha256": "aa5c24ecfb8d4e9df709aaeee759e1c639cac38142ed64eddbb9689ee2ea3ba7",
+  "report_sha256": "091ba5f234798f96b05d5357d81ec64f963c711bdd6ef10171ea1025fb8202eb"
+}

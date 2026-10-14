@@ -1,0 +1,56 @@
+           
+           Elitestek FPGA Placement and Routing.
+           Version: 2026.1.132.4.5 
+           Compiled: May 29 2026.
+           
+           Copyright (C) 2013 - 2026 Efinix, Inc. All rights reserved.
+
+           
+           The Tool Is Based on VPR of University of Toronto,
+           a free open source code under MIT license.
+           
+WARNING  : Found 16 warnings in the post-synthesis netlist.
+INFO     : Reading core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileReading]
+INFO     : Successfully read core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileLoadSuccess]
+INFO     : Creating interface clock pin hdmi_fast_clk [DBMsg::NetlistInterfaceClockPinCreated]
+WARNING  : logical_block LUT__162611 #37674 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162612 #37675 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162613 #37676 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162614 #37677 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162615 #37678 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[0]~FF #44750 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[1]~FF #44751 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[2]~FF #44752 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[3]~FF #44753 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[4]~FF #44754 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[5]~FF #44755 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162611 #37674 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162612 #37675 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162613 #37676 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162614 #37677 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__162615 #37678 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[0]~FF #44750 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[1]~FF #44751 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[2]~FF #44752 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[3]~FF #44753 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[4]~FF #44754 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[5]~FF #44755 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+INFO     : Reading core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileReading]
+INFO     : Successfully read core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileLoadSuccess]
+WARNING  : Clock source "jtag_tck" does not use a dedicated clock pad, extra clock insertion delay will been added
+INFO     : Counting 1 clocks that are not assigned to clock resources as global clocks.
+INFO     : XLR count after merging: 60851
+INFO     : Netlist has 37680 luts, 27749 ffs and 5063 adders [PackerMsg::NetlistStatistics]
+INFO     : Packed into 60851 clusters with 2.6098175(1.0316182) inputs(outputs) per cluster for a total of 158810(62775) inputs(outputs) [PackerMsg::ClusterPackingStatistics]
+INFO     : Packed into 60851 xlrs with 2.6098175(1.0316182) inputs(outputs) per xlr for a total of 158810(62775) inputs(outputs) [PackerMsg::XLRPackingStatistics]
+INFO     : Packed 12 fracturable DSPs into 12 clusters [PackerMsg::DSPPackingStatistics]
+ERROR    : Not enough physical locations for Logic blocks : capacity=60800 usage=60851
+ERROR    : Not enough physical locations for FF cells : capacity=60800 usage=60851
+ERROR    : Not enough physical locations for EFT blocks : capacity=60030 usage=60081
+INFO     : Packing took 2.1056109 seconds [FlowMsg::StageDuration]
+INFO     :     Packing took 2.0625 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : Packing virtual memory usage: begin = 61.592 MB, end = 389.172 MB, delta = 327.58 MB [FlowMsg::VMUsage]
+INFO     :     Packing peak virtual memory usage = 389.172 MB [FlowMsg::VMUsage::Peak]
+INFO     : Packing resident set memory usage: begin = 65.496 MB, end = 386.228 MB, delta = 320.732 MB [FlowMsg::RSSUsage]
+INFO     :     Packing peak resident set memory usage = 386.228 MB [FlowMsg::RSSUsage::Peak]
+ERROR    : Block capacity checks have failed

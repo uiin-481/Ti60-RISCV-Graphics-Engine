@@ -1,0 +1,37 @@
+Connecting to JTAG_TAP: efx_ti
+jtag programming started!
+JTAG Programming on ftdi://0x0403:0x6011:0:fe/1
+Programming 'C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.bit' via JTAG at freq 0.8 MHz
+Device ID read from JTAG: 0x10660A79
+Traceback (most recent call last):
+  File "E:\Efinity\2026.1\pgm\bin\efx_pgm\ftdi_program.py", line 3356, in <module>
+    prog.jtag_program()
+  File "E:\Efinity\2026.1\pgm\bin\efx_pgm\ftdi_program.py", line 1444, in jtag_program
+    return self._jtag_program(jtag_engine, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Efinity\2026.1\pgm\bin\efx_pgm\ftdi_program.py", line 1630, in _jtag_program
+    jtag.write(BitSequence(buf, length=len(buf), msb=msb_val),
+  File "E:\Efinity\2026.1\debugger\bin\efx_dbg\jcf.py", line 735, in wrapper
+    return f(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Efinity\2026.1\debugger\bin\efx_dbg\jcf.py", line 864, in write
+    super().write(data, use_last=use_last)
+  File "E:\Efinity\2026.1\debugger\bin\efx_dbg\jcf.py", line 425, in write
+    ret = self._engine_provider.write(out[i : i + packlen], use_last=use_last_bit)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Efinity\2026.1\python311\Lib\site-packages\pyftdi\jtag.py", line 571, in write
+    self._ctrl.write(out, use_last)
+  File "E:\Efinity\2026.1\python311\Lib\site-packages\pyftdi\jtag.py", line 326, in write
+    self._write_bytes(out[:pos])
+  File "E:\Efinity\2026.1\python311\Lib\site-packages\pyftdi\jtag.py", line 513, in _write_bytes
+    self._stack_cmd(cmd)
+  File "E:\Efinity\2026.1\python311\Lib\site-packages\pyftdi\jtag.py", line 456, in _stack_cmd
+    self.sync()
+  File "E:\Efinity\2026.1\python311\Lib\site-packages\pyftdi\jtag.py", line 251, in sync
+    self._ftdi.write_data(self._write_buff)
+  File "E:\Efinity\2026.1\python311\Lib\site-packages\pyftdi\ftdi.py", line 1819, in write_data
+    length = self._write(data[offset:offset+write_size])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Efinity\2026.1\python311\Lib\site-packages\pyftdi\ftdi.py", line 2129, in _write
+    raise FtdiError('UsbError: %s' % str(ex)) from None
+pyftdi.ftdi.FtdiError: UsbError: [Errno None] b'libusb0-dll:err [_usb_reap_async] timeout error\n'

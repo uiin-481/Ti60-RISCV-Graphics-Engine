@@ -36,7 +36,12 @@ module Engine (
     reg [1:0] cache_control;
     reg [31:0] cache_lock_base, cache_lock_limit;
     reg [15:0] prefetch_budget;
-    reg [991:0] queue [0:7];
+    // Eight complete commands, stored as 31 words each. A 992-bit by 8
+    // memory wastes almost all of each physical RAM block's depth.
+    reg [31:0] queue [0:255];
+    reg enqueueing, fetch_active, fetch_valid;
+    reg [4:0] enqueue_word, fetch_word, fetch_tag;
+    reg [31:0] queue_q;
     reg [991:0] command;
     reg command_loaded;
     reg [2:0] head, tail;
@@ -46,17 +51,21 @@ module Engine (
     wire full = count == 8;
     wire transfer = psel && penable;
     reg access_error;
-    wire submit = transfer && pwrite && paddr == `ENGINE_REG_SUBMIT && !access_error;
+    wire submit_request = transfer && pwrite && paddr == `ENGINE_REG_SUBMIT && !access_error;
+    wire submit = submit_request && pready;
     wire clear_error = transfer && pwrite && paddr == `ENGINE_REG_ERROR_CLEAR && !access_error;
     wire invalidate_cache = transfer && pwrite && !access_error &&
         ((paddr == `ENGINE_REG_CACHE_CONTROL && pwdata[2]) ||
          paddr == `ENGINE_REG_CACHE_LOCK_BASE || paddr == `ENGINE_REG_CACHE_LOCK_LIMIT);
-    wire fetch = busy && !active && !command_loaded;
+    wire fetch = busy && !active && !command_loaded && !fetch_active && !fetch_valid;
     wire launch = busy && !active && command_loaded;
     wire worker_done;
     wire [31:0] worker_result;
     wire [31:0] cache_requests, cache_hits, cache_misses, cache_replacements, cache_prefetches, cache_useful, cache_bytes, pair_cycles;
-    assign pready = 1;
+    // Hold the APB submission until the immutable snapshot is fully stored.
+    // The submitting master holds address/data; no later parameter write can
+    // change the snapshot while it is being serialized.
+    assign pready = !submit_request || (enqueueing && enqueue_word==30);
     assign pslverr = transfer && access_error;
     assign render_busy = busy;
     assign render_completed = completed;
@@ -93,7 +102,10 @@ module Engine (
     wire [31:0] q_tile_refs = command[896 +: 32];
     wire [31:0] q_ref_count = command[928 +: 32];
     wire [31:0] q_scene_flags = command[960 +: 32];
-    wire scene = q_op == `ENGINE_OP_BATCH || q_op == `ENGINE_OP_TILED;
+    wire next_scene = q_op == `ENGINE_OP_BATCH || q_op == `ENGINE_OP_TILED;
+    // The accepted command owns the AXI mux until its worker completes.
+    // Decode the queue output only at launch, outside the DDR handshake path.
+    reg scene;
     always @* begin
         prdata=0; access_error=0;
         case(paddr)
@@ -195,16 +207,19 @@ module Engine (
             default: access_error=1;
         endcase
     end
-    // Synchronous snapshot queue uses block RAM; all 8 complete commands remain
-    // owned until completion. Data is never reset or read before a valid write.
+    wire [991:0] snapshot={scene_flags, ref_count, tile_refs, tile_headers, instance_count, instances, asset_count, assets, src_y, src_x, dst_y, dst_x, src_surface_height, src_surface_width, dst_surface_height, dst_surface_width, src_window_limit, src_window_base, window_limit, window_base, use_key, alpha, key, color, dst_stride, src_stride, height, width, dst, src, op};
+    // Independent synchronous ports permit enqueue and dequeue to overlap.
+    // Slots remain owned through execution; unused word 31 is never read.
     always @(posedge clk) begin
-        if(rst_n && submit) queue[tail]<={scene_flags, ref_count, tile_refs, tile_headers, instance_count, instances, asset_count, assets, src_y, src_x, dst_y, dst_x, src_surface_height, src_surface_width, dst_surface_height, dst_surface_width, src_window_limit, src_window_base, window_limit, window_base, use_key, alpha, key, color, dst_stride, src_stride, height, width, dst, src, op};
-        if(fetch) command<=queue[head];
+        if(rst_n && enqueueing) queue[{tail,enqueue_word}]<=snapshot[enqueue_word*32+:32];
+        if(fetch_active) queue_q<=queue[{head,fetch_word}];
+        if(fetch_valid) command[fetch_tag*32+:32]<=queue_q;
     end
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
             accepted<=0; completed<=0; last_result<=0; error_token<=0; error_result<=0;
-            head<=0; tail<=0; count<=0; active<=0; command_loaded<=0; cache_control<=3;
+            head<=0; tail<=0; count<=0; active<=0; command_loaded<=0; cache_control<=3; scene<=0;
+            enqueueing<=0; enqueue_word<=0; fetch_active<=0; fetch_valid<=0; fetch_word<=0; fetch_tag<=0;
             cache_lock_base<=0; cache_lock_limit<=0; prefetch_budget<=64;
             op<=0;
             src<=0;
@@ -242,8 +257,20 @@ module Engine (
                 2'b01: count<=count-1'b1;
                 default: begin end
             endcase
-            if(fetch) command_loaded<=1;
-            if(launch) active<=1;
+            if(submit_request && !enqueueing) begin enqueueing<=1; enqueue_word<=0; end
+            if(enqueueing) begin
+                if(enqueue_word==30) enqueueing<=0;
+                else enqueue_word<=enqueue_word+1'b1;
+            end
+            if(fetch) begin fetch_active<=1; fetch_word<=0; end
+            fetch_valid<=fetch_active;
+            if(fetch_active) begin
+                fetch_tag<=fetch_word;
+                if(fetch_word==30) fetch_active<=0;
+                else fetch_word<=fetch_word+1'b1;
+            end
+            if(fetch_valid && fetch_tag==30) command_loaded<=1;
+            if(launch) begin active<=1; scene<=next_scene; end
             if(worker_done) begin
                 active<=0; command_loaded<=0; head<=head+1'b1; completed<=completed+1'b1;
                 last_result<=worker_result;
@@ -256,7 +283,7 @@ module Engine (
                 accepted<=accepted+1'b1; tail<=tail+1'b1;
 
             end
-            if(transfer && pwrite && !access_error) case(paddr)
+            if(transfer && pready && pwrite && !access_error) case(paddr)
                 `ENGINE_REG_OP: op<=pwdata;
                 `ENGINE_REG_SRC: src<=pwdata;
                 `ENGINE_REG_DST: dst<=pwdata;
@@ -339,7 +366,7 @@ module Engine (
     rect_engine u_rect (
         .clk(clk),
         .rst_n(rst_n),
-        .cmd_valid(launch && !scene),
+        .cmd_valid(launch && !next_scene),
         .cmd_ready(),
         .done(rect_done),
         .result(rect_result),
@@ -399,7 +426,7 @@ module Engine (
     scene_engine u_scene (
         .clk(clk),
         .rst_n(rst_n),
-        .cmd_valid(launch && scene),
+        .cmd_valid(launch && next_scene),
         .cache_enable(cache_control[0]),
         .prefetch_block(display_pressure),.cache_lock_base(cache_lock_base),.cache_lock_limit(cache_lock_limit),
         .prefetch_budget(prefetch_budget),

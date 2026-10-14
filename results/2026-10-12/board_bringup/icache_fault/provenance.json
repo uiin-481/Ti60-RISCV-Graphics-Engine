@@ -1,0 +1,5 @@
+{
+  "source": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\par\\ddr_demo_ti60\\ip\\soc\\source\\hardware\\netlist\\EfxSapphireSoc.v",
+  "source_sha256": "c0a694fdec5c9a67e8d5719f813aa0486df130f34b5916c9f2f469ff61478310",
+  "scope": "Exact extracted InstructionCache; failed final beat then successful refill; no physical DDR modeled"
+}

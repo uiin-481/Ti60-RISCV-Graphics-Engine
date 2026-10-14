@@ -1,0 +1,22 @@
+{
+  "stage4_d1000": {
+    "spawn_ticks": 0.01858730539241773,
+    "collision_ticks": 2.3375099907194263,
+    "perf_cpu_r": 26729.342349957733,
+    "perf_cpu_w": 22597.95435333897,
+    "perf_engine_w_wait": 2.737907152773116,
+    "perf_engine_aw_wait": 0.8795074006083718,
+    "perf_engine_b_wait": 0.5440000014103703,
+    "perf_display_ar_wait": 1.3933815508401717e-05
+  },
+  "stage4_d1600": {
+    "spawn_ticks": 0.07940289311521607,
+    "collision_ticks": 8.260073965737618,
+    "perf_cpu_r": 33130.71710526316,
+    "perf_cpu_w": 31238.254934210527,
+    "perf_engine_w_wait": 2.6149387019549093,
+    "perf_engine_aw_wait": 1.0565041992546793,
+    "perf_engine_b_wait": 0.5440000014103703,
+    "perf_display_ar_wait": 2.4563840219629446e-05
+  }
+}

@@ -29,6 +29,7 @@ module display_apb #(
     wire release_event, presented_event;
     wire [31:0] back_base, front_id, scan_presented_id, repeat_frames, underflow_frames, read_errors;
     wire [63:0] accepted_time, scan_presented_time;
+    wire [31:0] fault_scan, fault_fetch, fault_dma, fault_frame_id;
     wire [63:0] back_limit={32'b0,back_base}+(V_ACTIVE-1)*{32'b0,stride}+H_ACTIVE*2;
     wire transfer=psel && penable;
     wire publishing=transfer && pwrite && paddr==`DISPLAY_REG_PUBLISH;
@@ -75,6 +76,10 @@ module display_apb #(
             `DISPLAY_REG_REPEAT_FRAMES: prdata=repeat_frames;
             `DISPLAY_REG_UNDERFLOW_FRAMES: prdata=underflow_frames;
             `DISPLAY_REG_READ_ERRORS: prdata=read_errors;
+            `DISPLAY_REG_FAULT_SCAN: prdata=fault_scan;
+            `DISPLAY_REG_FAULT_FETCH: prdata=fault_fetch;
+            `DISPLAY_REG_FAULT_DMA: prdata=fault_dma;
+            `DISPLAY_REG_FAULT_FRAME_ID: prdata=fault_frame_id;
             default: access_error=1;
         endcase
         if (pwrite) begin
@@ -131,6 +136,7 @@ module display_apb #(
         .release_event(release_event),.front_frame_id(front_id),.presented_frame_id(scan_presented_id),
         .presented_event(presented_event),.accepted_time(accepted_time),.presented_time(scan_presented_time),
         .repeat_frames(repeat_frames),.underflow_frames(underflow_frames),.read_errors(read_errors),
+        .fault_scan(fault_scan),.fault_fetch(fault_fetch),.fault_dma(fault_dma),.fault_frame_id(fault_frame_id),
         .urgent(urgent),
         .de(de),.hsync(hsync),.vsync(vsync),.rgb(rgb),.pixel_x(pixel_x),.pixel_y(pixel_y),
         .m_arvalid(m_arvalid),.m_arready(m_arready),.m_araddr(m_araddr),.m_arid(m_arid),

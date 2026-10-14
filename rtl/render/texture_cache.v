@@ -34,6 +34,7 @@ module texture_cache (
     reg [63:0] tag, load_tag, hint_tag, tag0_q, tag1_q;
     reg tag_valid, tag_prefetched, miss_pending, hint_pending, replay;
     reg load_prefetch, load_cached, load_bad;
+    reg prefetch_count_pending;
     reg [3:0] beat;
     reg [127:0] data0_q, data1_q;
     reg [31:0] limit;
@@ -54,6 +55,9 @@ module texture_cache (
     wire demand_cache=enable && !tag_locked;
     wire pin_load={4'b0,load_address}>=lock_base &&
         {4'b0,load_address}+32'd128<=lock_limit && lock_limit>lock_base;
+    wire prefetch_skip=prefetch_block || prefetch_left==0 ||
+        (load_bank ? locked1[load_index] && valid1[load_index] : locked0[load_index] && valid0[load_index]) ||
+        ((load_bank ? valid1[load_index] : valid0[load_index]) && prefetch_tag_q==load_tag);
     assign req_ready=fs==F_IDLE;
     assign idle=fs==F_IDLE && ls==L_IDLE && !hint_pending;
     assign araddr=load_address;
@@ -93,8 +97,13 @@ module texture_cache (
             load_prefetch<=0; load_cached<=0; load_bad<=0; beat<=0;
             requests<=0; hits<=0; misses<=0; replacements<=0;
             prefetches<=0; useful<=0; source_bytes<=0;
+            prefetch_count_pending<=0;
         end else begin
             response_valid<=0;
+            // Tag RAM lookup drives one event FF, rather than all 32 counter
+            // enables. The count settles while the prefetch is still active.
+            prefetch_count_pending<=ls==L_TAG && !prefetch_skip;
+            if(prefetch_count_pending) prefetches<=prefetches+1'b1;
             if(clear_fault) begin fault<=0; prefetch_left<=prefetch_budget; end
             if(invalidate) begin
                 valid0<=0; valid1<=0; prefetched0<=0; prefetched1<=0;
@@ -102,6 +111,7 @@ module texture_cache (
                 fault<=0; hint_pending<=0;
                 requests<=0; hits<=0; misses<=0; replacements<=0;
                 prefetches<=0; useful<=0; source_bytes<=0;
+                prefetch_count_pending<=0;
             end
             case(fs)
                 F_IDLE: if(req_valid) begin
@@ -173,12 +183,10 @@ module texture_cache (
                 end
                 L_PROBE: ls<=L_TAG;
                 L_TAG: begin
-                    if(prefetch_block || prefetch_left==0 ||
-                       (load_bank ? locked1[load_index] && valid1[load_index] : locked0[load_index] && valid0[load_index]) ||
-                       ((load_bank ? valid1[load_index] : valid0[load_index]) && prefetch_tag_q==load_tag)) ls<=L_IDLE;
+                    if(prefetch_skip) ls<=L_IDLE;
                     else begin
                         prefetch_left<=prefetch_left-1'b1;
-                        prefetches<=prefetches+1'b1; ls<=L_AR;
+                        ls<=L_AR;
                         if(load_bank) begin
                             if(valid1[load_index]) replacements<=replacements+1'b1;
                             valid1[load_index]<=0;

@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "app": "soc_render_benchmark",
+  "result": "# BENCH_PASS cycles=39604475 publishes=8 full_frames=14 pixels=806400 tmds=806400",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\08_ti60f225_soc_demo\\09_Ti60F225_hardjtag_demo\\par\\ddr_demo_ti60\\ip\\soc\\source\\hardware\\netlist\\source_modelsim\\EfxSapphireSoc.v": "9b7a84454bfb9ea6773fec31598187f60550f8d913e41e4291be7891117889a6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "c49c0b66af161d3144c56613c21d035df03cd3656abf8f29ffb0e6ffb23c9f73",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\blend_rgb565.v": "a9e654ea2b4663cac067659e46077852ba0d3e48bedae0ff01e69b3299309d10",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\copy_axi128.v": "10ce457d16ec5cd1be0409675c99b7c967774a5d400dc78aa617d8f22ec7ed7e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "b1770344f928ade62c9e38f78de12c976fd9cb4bb46e5f0c35fcd005d5f84171",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\rect_engine.v": "9addcf07ca287ed5a3f7d36c1186fa92edb6149f63e2220bf33d6321541186d5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\scene_engine.v": "7e458260312f13c2dca76ddeeddde0cf68ad02e3c8efe5261c079c1a0b2b9a4f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\texture_cache.v": "7983449bad14e6d7fc1aa4e5530fe32d47ed82321a80911f4d06a23364fa191d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "1de5ba38274e38dfcff80cdcb1a0e6eebb170c80734bb0105e710480043cc220",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\display_apb_cdc.v": "6aa9f2db163c6c0bde8006b4c82a896e1b66ae556a6043aa8b090541fc68c113",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\display_read_cdc.v": "914c75dcb00ee91c1b4971d1306098cfd6b805d2626e6a9d503ec2a7ba82563a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\graphics_apb_decode.v": "f25e7c7f327641d70f597f6317df35e0420d156fa5bb09ba9f247095d1a897a5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\display_apb.v": "f19dde63200d4f98d536fe1f1f90b83666afcdfc2ad87d6762307139949da3d1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\frame_scanout.v": "f735c6d8f38d108700579881809986da837947bcbfb5e65cfadc7e14fced9d75",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\hdmi_tx.v": "45a44472ed7f66f25a859329d9317f69c2048d837d8e7b0d8f87fb5eb594a3d9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\video_timing.v": "6b722f0c489cfc48a930c37440cc5e550d58af7f5de1529615cf1ccbc8c73b4e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\graphics_soc.v": "951c53d3c46073bfb93760495ada06742c23f49b6f74096163db5ebdfce0985f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\platform_apb.v": "fea89b0559e7193d3300e57d731cd2b691b98d1e97c2742fe1b719e471db2c89",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\system_reset.v": "45fe4c06d325d4582c68db62bc95f316ead83aafc7b84836c9e1f630074bfe59",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\03_hdmi_tx_demo\\hdmi_tx_demo_v2\\rtl\\hdmi_src\\dvi_tx\\encode.v": "1ce86cfe0d112c5de3c022366e4e8a060f27dfc3b303e6429cb93f386fbedc6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\03_hdmi_tx_demo\\hdmi_tx_demo_v2\\rtl\\hdmi_src\\dvi_tx\\dvi_encoder.v": "fd82889ac3b607a68c960170893d1afd78dcc7bcc194695e6b0fb3f2ab7822d3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\tmds_checker.sv": "9fd2b497782d89ead7198d646980f5b24ce85e40610791d8b7cb134cf4c708f4",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\soc_application_tb.sv": "178aac2811ebaf0f0cc923972222126caae83b5686f0aa34b277afd41ddeff5b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\board_config.vh": "af1d236673c5b60ccfedbc1e73e9ed635618c58260cfd71b7823880271f6163a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\display_regs.vh": "dff20a61a7da2c43e6256bdbde225c571dfb580ddc3346d9a88a30f6611e8603",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "d3b8a4b252f3b4b663f93c42bd138884cc71e14412de5bd2ec487ab80f6abe6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\platform_regs.vh": "de42de2a8551ed25b52fda4b53647b75937c402f3ec671ce5d54a76a94e922c8",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_application.py": "f3678e9539bfdcd783f7dafe88fcd99d030f997fd57d14214f23e4aae341991f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\board_clock.py": "52f39b0462581532b9cd79a179a8aa791c48c71ae8d26cfde93451ed323270c2",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\board.json": "cbeab4150eecb50c020c378aae4ee3b15a4831e09a2b71bcd4ad793852968ca6"
+  },
+  "firmware_sha256": "b5a006f73571667d05675c1618d3eb5fb4e7e031f49da4a16747473f9b5c3cd2",
+  "core_clock_hz": 158823529,
+  "scope": "320x180 @ 60Hz timing, real Sapphire RTL at 158823529 Hz, AXI behavioral memory; not board FPS",
+  "waveform": "application_1790778218844158700.wlf",
+  "waveform_sha256": "ea0f43cfd5df3c6091c76943824964a42affa1fb3213c01999e37003e120bb23",
+  "pixel_checks": 460800,
+  "actual_frame_sha256": {
+    "1": "7dda3852f8fa53bb72f57aa611cb9c9d0d8a2174ea4a79224591dd1d6ca52e14",
+    "2": "c196465448d72617008e7634eb586b91680467ec31ff5d1e6e3ace29a1de4615",
+    "3": "4a6737aa5221bc04dd59ad9abf79ddb66aa2476e8cedd8d9c029c8eb3186f795",
+    "4": "93b53ea0ab6f4e3f0ea6adc98b3fae5d67d0cd379cda85ab5e37cfdf1977e576",
+    "5": "7dda3852f8fa53bb72f57aa611cb9c9d0d8a2174ea4a79224591dd1d6ca52e14",
+    "6": "c196465448d72617008e7634eb586b91680467ec31ff5d1e6e3ace29a1de4615",
+    "7": "4a6737aa5221bc04dd59ad9abf79ddb66aa2476e8cedd8d9c029c8eb3186f795",
+    "8": "93b53ea0ab6f4e3f0ea6adc98b3fae5d67d0cd379cda85ab5e37cfdf1977e576"
+  },
+  "metrics": [
+    {
+      "backend": "cpu",
+      "frame": 0,
+      "render_cycles": 747555,
+      "render_ms": 4.7068277899806645,
+      "render_fps": 212.4573161840935,
+      "through_first_pixel_cycles": 4651968,
+      "presented_time": 2560438
+    },
+    {
+      "backend": "cpu",
+      "frame": 1,
+      "render_cycles": 748001,
+      "render_ms": 4.709635938136093,
+      "render_fps": 212.33063725850633,
+      "through_first_pixel_cycles": 5287691,
+      "presented_time": 5035438
+    },
+    {
+      "backend": "cpu",
+      "frame": 2,
+      "render_cycles": 746797,
+      "render_ms": 4.7020551973756985,
+      "render_fps": 212.67296065731384,
+      "through_first_pixel_cycles": 5287611,
+      "presented_time": 7510438
+    },
+    {
+      "backend": "cpu",
+      "frame": 3,
+      "render_cycles": 744725,
+      "render_ms": 4.68900927141595,
+      "render_fps": 213.26466682332403,
+      "through_first_pixel_cycles": 5287694,
+      "presented_time": 9985438
+    },
+    {
+      "backend": "fpga",
+      "frame": 0,
+      "render_cycles": 134281,
+      "render_ms": 0.8454729651549299,
+      "render_fps": 1182.7699302209546,
+      "through_first_pixel_cycles": 2640185,
+      "presented_time": 11222938
+    },
+    {
+      "backend": "fpga",
+      "frame": 1,
+      "render_cycles": 132814,
+      "render_ms": 0.8362362984643164,
+      "render_fps": 1195.8342418720918,
+      "through_first_pixel_cycles": 2640084,
+      "presented_time": 12460438
+    },
+    {
+      "backend": "fpga",
+      "frame": 2,
+      "render_cycles": 132577,
+      "render_ms": 0.8347440762382253,
+      "render_fps": 1197.9719634627425,
+      "through_first_pixel_cycles": 2640238,
+      "presented_time": 13697938
+    },
+    {
+      "backend": "fpga",
+      "frame": 3,
+      "render_cycles": 133261,
+      "render_ms": 0.8390507429160575,
+      "render_fps": 1191.8230314945858,
+      "through_first_pixel_cycles": 2640165,
+      "presented_time": 14935438
+    }
+  ],
+  "steady_presented_fps": {
+    "cpu": 30.0,
+    "fpga": 60.0
+  },
+  "output_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\simulation.log": "fb8b5b53ab1b8e980992eade76a8b6dcf036eb493fe0964c79164be7e2f15190",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\application_1790778218844158700.wlf": "ea0f43cfd5df3c6091c76943824964a42affa1fb3213c01999e37003e120bb23",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\frame_1.bin": "7dda3852f8fa53bb72f57aa611cb9c9d0d8a2174ea4a79224591dd1d6ca52e14",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\frame_2.bin": "c196465448d72617008e7634eb586b91680467ec31ff5d1e6e3ace29a1de4615",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\frame_3.bin": "4a6737aa5221bc04dd59ad9abf79ddb66aa2476e8cedd8d9c029c8eb3186f795",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\frame_4.bin": "93b53ea0ab6f4e3f0ea6adc98b3fae5d67d0cd379cda85ab5e37cfdf1977e576",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\frame_5.bin": "7dda3852f8fa53bb72f57aa611cb9c9d0d8a2174ea4a79224591dd1d6ca52e14",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\frame_6.bin": "c196465448d72617008e7634eb586b91680467ec31ff5d1e6e3ace29a1de4615",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\frame_7.bin": "4a6737aa5221bc04dd59ad9abf79ddb66aa2476e8cedd8d9c029c8eb3186f795",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\soc_render_benchmark\\frame_8.bin": "93b53ea0ab6f4e3f0ea6adc98b3fae5d67d0cd379cda85ab5e37cfdf1977e576"
+  },
+  "elapsed_seconds": 585.22
+}

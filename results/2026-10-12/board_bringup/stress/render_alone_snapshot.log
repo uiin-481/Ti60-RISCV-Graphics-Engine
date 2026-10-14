@@ -1,0 +1,6 @@
+RENDER_ALONE_FLAGS = 0x0000540a
+RENDER_ALONE_BREAK_PC = 0x0000540c
+RENDER_ALONE_DISPLAY_COUNTS = 0x1c41 0x0 0x0
+RENDER_ALONE_ENGINE_REGS = 0x0 0x6 0x0 0x400000 0x500 0x2d0 0x0
+Render-alone state captured; CPU remains halted at diagnostic breakpoint.
+

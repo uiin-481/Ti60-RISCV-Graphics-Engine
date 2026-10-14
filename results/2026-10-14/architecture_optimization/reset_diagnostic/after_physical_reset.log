@@ -1,0 +1,3 @@
+Halt timed out, wake up GDB.
+timed out while waiting for target halted
+RESET_DIAGNOSTIC_ERROR: 

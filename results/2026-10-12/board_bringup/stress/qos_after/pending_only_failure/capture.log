@@ -1,0 +1,4 @@
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/stress/collect_via_tcl.tcl:25: Error: STRESS_HEADER = 0x46524d35 0xe8 0x800 0x0 0x9777469 0x500 0x2d0 0x46cf710
+
+in procedure 'engine_collect_stress' called at file "command.c", line 721
+at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/stress/collect_via_tcl.tcl", line 25

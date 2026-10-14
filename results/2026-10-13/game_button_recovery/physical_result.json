@@ -1,0 +1,197 @@
+{
+  "status": "ONBOARD_GAME_BUTTONS_PASS",
+  "bitstream_sha256": "af80e51661f387ec08780bef5e8245654221fd68f14eb67ec57802829a49631a",
+  "elf_sha256": "69278f77a3c2253bd45b3df48ef65e121b2b0fb108151e999229074c5afa6d65",
+  "setup_min_ns": 0.064,
+  "hold_min_ns": 0.012,
+  "source": "official Ti60F225 key demo",
+  "idle_input": [
+    0,
+    0,
+    0
+  ],
+  "display_underflows": 0,
+  "display_read_errors": 0,
+  "pause_logic_tick": 172,
+  "later_logic_tick": 172,
+  "pause_held_input": 0,
+  "user_pause_confirmation": "正常暂停，仍有画面",
+  "events": [
+    [
+      10705,
+      256,
+      256,
+      0
+    ],
+    [
+      10715,
+      0,
+      0,
+      256
+    ],
+    [
+      10804,
+      128,
+      128,
+      0
+    ],
+    [
+      10817,
+      0,
+      0,
+      128
+    ],
+    [
+      10853,
+      128,
+      128,
+      0
+    ],
+    [
+      10868,
+      0,
+      0,
+      128
+    ],
+    [
+      10927,
+      128,
+      128,
+      0
+    ],
+    [
+      10938,
+      0,
+      0,
+      128
+    ]
+  ],
+  "resume_and_skill": "PASS: user observation and recorded press/release events",
+  "scope": "Real-board key recovery, not long-duration game acceptance",
+  "user_resume_skill_confirmation": "恢复运动，技能也有效",
+  "resume_skill_events": [
+    [
+      33548,
+      128,
+      128,
+      0
+    ],
+    [
+      33562,
+      0,
+      0,
+      128
+    ],
+    [
+      33606,
+      64,
+      64,
+      0
+    ],
+    [
+      33617,
+      0,
+      0,
+      64
+    ],
+    [
+      33721,
+      64,
+      64,
+      0
+    ],
+    [
+      33734,
+      0,
+      0,
+      64
+    ],
+    [
+      33770,
+      256,
+      256,
+      0
+    ],
+    [
+      33782,
+      0,
+      0,
+      256
+    ],
+    [
+      33806,
+      256,
+      256,
+      0
+    ],
+    [
+      33816,
+      0,
+      0,
+      256
+    ],
+    [
+      34051,
+      64,
+      64,
+      0
+    ],
+    [
+      34066,
+      0,
+      0,
+      64
+    ],
+    [
+      34155,
+      64,
+      64,
+      0
+    ],
+    [
+      34169,
+      0,
+      0,
+      64
+    ],
+    [
+      34231,
+      256,
+      256,
+      0
+    ],
+    [
+      34241,
+      0,
+      0,
+      256
+    ]
+  ],
+  "final_state": {
+    "logic_tick": 393,
+    "paused": false,
+    "status": "GAME_OVER",
+    "lives": 0,
+    "skills": 3
+  },
+  "final_input": [
+    0,
+    0,
+    0
+  ],
+  "display_frames": 36314,
+  "final_capture_cpu_resumed": true,
+  "evidence": {
+    "pause": "fixed_pause.log and fixed_pause_events.json",
+    "pause_hold": "fixed_after_input.log: logic_tick unchanged at 172",
+    "resume_skill": "fixed_resume_skill.log and fixed_resume_skill_events.json",
+    "download_readback": "readback.json",
+    "official_pins": "official_demo_pin_check.json"
+  },
+  "limits": [
+    "Skill effect is confirmed by user observation; subsequent restarts prevent comparing the final skill balance with the pre-action balance.",
+    "Six external controls and long-duration game operation were not accepted in this test.",
+    "The unknown physical key that triggered the original black screen was not identified."
+  ],
+  "post_validation_metadata": "Updated wiring_source to record acceptance and rebuilt/repackaged firmware. ELF and BIN are byte-identical to the board-loaded archived files; no additional hardware reload was needed."
+}

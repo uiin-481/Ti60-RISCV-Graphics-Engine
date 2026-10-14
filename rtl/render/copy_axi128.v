@@ -32,7 +32,7 @@ module copy_axi128 (
     localparam IDLE=0, PLAN=1, SOURCE_PLAN=2, AR=3, READ=4,
                MIX_PLAN=5, BG_PLAN=6, DST_AR=7, DST_READ=8,
                MIX_VALUES=9, BG_DRAIN=10, SCAN=11, RUN_END=12,
-               AW=13, WRITE=14, RESPONSE=15, ADVANCE=16;
+               AW=13, WRITE=14, RESPONSE=15, ADVANCE=16, MIX_DRAIN=17;
     reg [4:0] state;
     reg [31:0] src_row, dst_row, src_stride, dst_stride, width, rows_left, pixels_left;
     reg reverse, blend, use_key, read_failed;
@@ -77,10 +77,37 @@ module copy_axi128 (
     wire [8:0] background_run_end={1'b0,mix_index}+{1'b0,chunk_beats,3'b0};
     wire [4:0] background_next_beat={1'b0,mix_pixel[6:3]}+chunk_beats;
     wire [15:0] source_pixel=m_axi_rdata[read_address[3:0]*8 +: 16];
+    // Compare fixed lanes before selecting a match bit. Selecting all sixteen
+    // pixel bits before the comparison adds a wide mux to the mask path.
+    wire [7:0] source_key_match;
+    generate for(genvar key_lane=0;key_lane<8;key_lane=key_lane+1) begin: key_lanes
+        assign source_key_match[key_lane]=m_axi_rdata[key_lane*16 +: 16]==key;
+    end endgenerate
+    reg [15:0] mix_source, mix_background;
+    reg [6:0] mix_tag0, mix_tag1;
+    reg mix_valid0, mix_valid1;
+    wire mix_issue=state==MIX_VALUES && masks[mix_pixel[6:3]][mix_pixel[2:0]*2];
     wire [15:0] mixed_pixel;
-    blend_rgb565 mixer (
-        .src(buffer_data[mix_pixel[6:3]][mix_pixel[2:0]*16 +: 16]),
-        .dst(background_word[background_lane*16 +: 16]), .alpha(alpha), .pixel(mixed_pixel));
+    blend_rgb565_pipeline mixer (
+        .clk(clk), .enable(mix_valid0), .src(mix_source),
+        .dst(mix_background), .alpha(alpha), .pixel(mixed_pixel));
+    // Selection, multiply/add and normalized writeback each have their own
+    // cycle. Independent pixels still enter the pipeline every cycle.
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin
+            mix_valid0<=0; mix_valid1<=0;
+            mix_source<=0; mix_background<=0; mix_tag0<=0; mix_tag1<=0;
+        end else begin
+            mix_valid0<=mix_issue;
+            mix_valid1<=mix_valid0 && state!=IDLE;
+            if(mix_issue) begin
+                mix_source<=buffer_data[mix_pixel[6:3]][mix_pixel[2:0]*16 +: 16];
+                mix_background<=background_word[background_lane*16 +: 16];
+                mix_tag0<=mix_pixel[6:0];
+            end
+            if(mix_valid0) mix_tag1<=mix_tag0;
+        end
+    end
     wire [47:0] src_last_row=(cmd_height[15:0]-16'd1)*cmd_src_stride;
     wire [47:0] dst_last_row=(cmd_height[15:0]-16'd1)*cmd_dst_stride;
     assign m_axi_arid=0;
@@ -117,18 +144,27 @@ module copy_axi128 (
                         data[store_word]<=m_axi_rdata[source_lane*16 +: 16];
                     else if(store_pixel[2:0]==bank)
                         data[store_pixel[6:3]]<=source_pixel;
-                end else if(state==MIX_VALUES && mix_pixel[2:0]==bank &&
-                            masks[mix_pixel[6:3]][mix_pixel[2:0]*2])
-                    data[mix_pixel[6:3]]<=mixed_pixel;
+                end else if(mix_valid1 && state!=IDLE && mix_tag1[2:0]==bank)
+                    data[mix_tag1[6:3]]<=mixed_pixel;
             end
         end
         for(word_index=0;word_index<16;word_index=word_index+1) begin: words
             assign buffer_data[word_index][bank*16 +: 16]=data[word_index];
+            always @(posedge clk or negedge rst_n) begin
+                if(!rst_n) masks[word_index][bank*2 +: 2]<=0;
+                else if(state==PLAN) masks[word_index][bank*2 +: 2]<=0;
+                else if(state==READ && m_axi_rvalid) begin
+                    if(read_wide) begin
+                        if(store_word==word_index && (!use_key || !source_key_match[source_lane]))
+                            masks[word_index][bank*2 +: 2]<=2'b11;
+                    end else if(store_pixel[6:3]==word_index && store_pixel[2:0]==bank &&
+                                (!use_key || source_pixel!=key))
+                        masks[word_index][bank*2 +: 2]<=2'b11;
+                end
+            end
         end
     end endgenerate
 
-    integer i, lane;
-    reg [7:0] store_lane;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state<=IDLE; done<=0; result<=0; src_row<=0; dst_row<=0;
@@ -138,7 +174,6 @@ module copy_axi128 (
             pixels<=0; load_index<=0; mix_index<=0; chunk_pixels<=0; read_index<=0;
             chunk_beats<=0; read_wide<=0; background_word<=0; background_lane<=0; background_left<=0;
             beats<=0; scan_index<=0; run_start<=0; run_end<=0; write_index<=0;
-            for(i=0;i<16;i=i+1) masks[i]<=0;
         end else begin
             done<=0;
             case(state)
@@ -154,7 +189,6 @@ module copy_axi128 (
                     pixels<=planned[7:0]; beats<=planned_beats[4:0];
                     read_start<=reverse ? src_cursor-(planned<<1) : src_cursor;
                     write_start<=planned_dst; load_index<=0; mix_index<=0;
-                    for(i=0;i<16;i=i+1) masks[i]<=0;
                     state<=SOURCE_PLAN;
                 end
                 SOURCE_PLAN: begin
@@ -173,17 +207,6 @@ module copy_axi128 (
                 AR: if(m_axi_arready) state<=READ;
                 READ: if(m_axi_rvalid) begin
                     if(m_axi_rresp!=0 || m_axi_rid!=0 || m_axi_rlast!=(read_index==chunk_beats-1)) read_failed<=1;
-                    if(read_wide) begin
-                        // A source word can straddle two destination words. Each
-                        // lane has a distinct destination; no previous-word read.
-                        for(lane=0;lane<8;lane=lane+1) begin
-                            store_lane=store_pixel+lane;
-                            if(!use_key || m_axi_rdata[lane*16 +: 16]!=key)
-                                masks[store_lane[6:3]][store_lane[2:0]*2 +: 2]<=2'b11;
-                        end
-                    end else begin
-                        if(!use_key || source_pixel!=key) masks[store_pixel[6:3]][store_pixel[2:0]*2 +: 2]<=2'b11;
-                    end
                     if(m_axi_rlast) begin
                         if(read_failed || m_axi_rresp!=0 || m_axi_rid!=0 || read_index!=chunk_beats-1) begin
                             result<=`ENGINE_RESULT_AXI_ERROR; done<=1; state<=IDLE;
@@ -230,10 +253,13 @@ module copy_axi128 (
                     background_lane<=background_lane+1'b1;
                     background_left<=background_left-1'b1;
                     if(background_left==1) begin
-                        if(read_index==chunk_beats-1) state<=MIX_PLAN;
+                        if(read_index==chunk_beats-1) state<=MIX_DRAIN;
                         else begin read_index<=read_index+1'b1; state<=DST_READ; end
                     end
                 end
+                // The final writeback can occur on this transition. MIX_PLAN
+                // observes the completed buffer on the following cycle.
+                MIX_DRAIN: if(!mix_valid0) state<=MIX_PLAN;
                 BG_DRAIN: if(m_axi_rvalid && m_axi_rlast) begin
                     result<=`ENGINE_RESULT_AXI_ERROR; done<=1; state<=IDLE;
                 end

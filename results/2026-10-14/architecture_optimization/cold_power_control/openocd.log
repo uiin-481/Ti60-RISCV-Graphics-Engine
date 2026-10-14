@@ -1,0 +1,16 @@
+Open On-Chip Debugger 0.11.0+dev-04060-g967f8f6f0-dirty (2026-03-24-19:56)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : set servers polling period to 50ms
+Info : Listening on port 16666 for tcl connections
+Info : telnet server disabled
+Info : clock speed 800 kHz
+Warn : Haven't made progress in mpsse_flush() for 2418ms.
+Warn : Haven't made progress in mpsse_flush() for 4713ms.
+Warn : Haven't made progress in mpsse_flush() for 8538ms.
+Warn : Haven't made progress in mpsse_flush() for 16187ms.
+Warn : Haven't made progress in mpsse_flush() for 32251ms.
+Warn : Haven't made progress in mpsse_flush() for 64430ms.
+Warn : Haven't made progress in mpsse_flush() for 128696ms.

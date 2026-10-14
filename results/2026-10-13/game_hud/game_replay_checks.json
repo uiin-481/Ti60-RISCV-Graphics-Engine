@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "core": "GAME_CORE_PASS pool/reuse/full sweep/graze/invulnerability return/lifetime input/pause/restart shot/boss emitters clock",
+  "runtime": "RUNTIME_PASS frames=40 predictions=19 publication_retries=80 logic=21 controls=0 interpolated=0 extra_samples=0 authority=unchanged",
+  "controls": "RUNTIME_PASS frames=40 predictions=0 publication_retries=80 logic=33 controls=5 interpolated=0 extra_samples=0 authority=unchanged",
+  "interpolation": "RUNTIME_PASS frames=40 predictions=0 publication_retries=80 logic=40 controls=0 interpolated=38 extra_samples=18 authority=unchanged",
+  "stress_2048": "RUNTIME_PASS frames=40 predictions=0 publication_retries=80 logic=39 controls=0 interpolated=0 extra_samples=0 authority=unchanged",
+  "replay": "GAME_REPLAY_PASS ticks=1800 logic=1392 hash=4382177d active=106 hits=3 grazes=20 dropped=0",
+  "frames": [
+    {
+      "input_tick": 1,
+      "logic_tick": 1,
+      "state_hash": 295460136,
+      "instances": 54,
+      "sha256": "33862fe679f766dc7820c9490c136e6e37b9cb42a4a54cb2f0a556ac168e27c9"
+    },
+    {
+      "input_tick": 2,
+      "logic_tick": 2,
+      "state_hash": 3421749773,
+      "instances": 54,
+      "sha256": "96da4e862e390f655a813d448551846a5be8687be43263a94478d0ac828aa18c"
+    },
+    {
+      "input_tick": 3,
+      "logic_tick": 3,
+      "state_hash": 385049922,
+      "instances": 54,
+      "sha256": "24ba2524fe8dd46ed2be534162cc0e55104f52190fc0958e8e1b6b2cb49881d1"
+    },
+    {
+      "input_tick": 4,
+      "logic_tick": 4,
+      "state_hash": 1410497143,
+      "instances": 54,
+      "sha256": "8ef23394a5a9310efc5e60ed681301084658b324bd33aaca8e04fd1e9d8d841c"
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\frame_budget.c": "a138f3c5303d9c3c37deee0c6dc64a6579e8515648304fb3a7b6d37ab10b6629",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c": "69f759739063e8818c3b6790495a1c3b46dec76e124fd17ab8872bb235a2168c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_hud.c": "df39b245830df411cec1621b517d321d05ee643c081c9e22125e3cbfa1e26d93",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_replay.c": "e3138458427eef513848211ec4ad12d1420251b64734303bf88d7ac107dbc444",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c": "23ac1e13ce14966b0b04fd25dff0c4472ac471b4883395e0e12ad202ffa57c9b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_visual.c": "65e94d0cdc85937b6d018cd58fc99a7f8bdba096b561d9df7142a3f99b234870",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\benchmark_screen.h": "3e47dea3a9919848ea9ebcd009b27653b99fe4baf920d52ae5298e030ee54714",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\display.h": "75981ddcdf8cb723179d036e1d8e3e6189f04e07a3bb5ca47d3683d2d9b04967",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\display_regs.h": "bcd027683fe6cb7c6b6d00c010f9c5fa910c73f7baff25ae864d1993269ff5b5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\engine.h": "4dd2ac876cd81ac18e953e938064bc283f02a5ade78086439a8a5c0533500928",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\engine_regs.h": "c625254d0ed779f09d4d571fb6b205e84363335720a93a3f07c5509d541ee115",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\frame_budget.h": "0059db108926255f37f6b8466a8d637e1d39c8b2399e71908ca0b42ba228fa04",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\game.h": "96ed09372f3cc285771143ca7a234c9974663d41276f1ee792e924d46f223bd3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\game_hud.h": "2539d709916d8c151fb552eb10d34bc68ef856a3945a1a4279b843f319768e58",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\game_replay.h": "cce4018bf82e56715c2e6cbc75c1e711425bc130dbaf8198c3cd270e8450d253",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\game_scene.h": "ad1cd35fd79a9b44d754d45055af6a9a0b094bce5de4b090526480f40ff8cdf2",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\game_visual.h": "cd013ff3a9a565002bbb3858177a7df255a30d89164c92e0ebfea02e47e93ada",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\platform.h": "3dd69f137884cd69aac518cf8dc8b0c52f2044ab1cc7d81a900a575a0e147cf2",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\platform_regs.h": "facaf50027474b33df0ccfde4f84017981f8bc24dc6bc5500b135955bb4e8fc3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\scene.h": "3cfcc74b5c9f53cda497f1c58313470a2cdd5fe48baac0a2b8b6bc947552491e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\software_render.h": "6354eeb8b9ef807551b1924c8db1ecfcd0ebe8d6a475a862cf99439e93dbd4de",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\game_checks.c": "33f7883c850d21e859c3541d639a472aca3c2b4f8ff78a0b1a101d3b350d54a9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\game_replay_host.c": "f3a251f5f98a84053cb694baa79db81468606701deaae94e33709dbb381427ff",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\reference_renderer.py": "ade4acb0575d4c57a37f770c051b9218920e831773a9b63a8f0af27350dcbe9a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\check_game.py": "c703f2cf36009bdad34f2b3f577838ac2f8b41c77914ced1fd8e2df3b0336220",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_checks.c": "83c1516b13e4218092b19ef51d623906b60b03935f3c8e7fac674b19f17a8241",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\apps\\game_runtime.c": "50d538313b098581ec1dba4640629e4f03cda7158aa49c1fc3d0f7266b7298a5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\apps\\game_runtime.h": "ee377db942a88ece5d4178d28f384148152d3afbc7471d7478193495bd859f9c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c": "f7fafde9c01d42e5faa4d47884b786553f78d2a1507de6c09b6cfc1fdbb91a83",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_stubs\\bsp.h": "14f148db77bd2adc2c8704e9d050577684af0e7ae47fb37411a18077bd816362",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_stubs\\clint.h": "7ff1b649766e9322e22add5e7a81985ffccb056d21a58452fb207dbbae99950e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_stubs\\vexriscv.h": "692ee917c6cbc8bb367914d361c1e7efe781fe3e72e57266035882c60a68c9d2"
+  },
+  "recording_sha256": "1ee74c0d668404e3e9f130e52e32c44ddc0c3a5ed31bf1f3279bb1d5d8c0be56",
+  "expected_sha256": {
+    "expected_game.mem": "3095b6055867d909e446cc48a23ffa7d30de8d7fa474a44aca44b772c8d8c3a0",
+    "expected_hash.mem": "93215ccd24c05d37db9efdb021ffb408cf38deede71d0ba0923117ab825de416"
+  },
+  "scope": "同一C核心录制/回放1800个输入tick；四帧仅为独立像素期望，FPGA执行结果另由simulate_soc检查"
+}

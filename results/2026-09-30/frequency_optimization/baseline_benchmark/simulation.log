@@ -1,0 +1,58 @@
+# do run.do
+# vsim -voptargs="+acc=rnp+/soc_application_tb" -onfinish exit -wlf application_1790771822424704000.wlf work.soc_application_tb -gLIVE=0 
+# Start time: 20:37:03 on Sep 30,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.soc_application_tb(fast)
+# APP_PROGRESS cycles=1000000 reset=1 publishes=0 inputs=0 ar=0001480
+# APP_PROGRESS cycles=2000000 reset=1 publishes=1 inputs=0 ar=0001d00
+# APP_PROGRESS cycles=3000000 reset=1 publishes=1 inputs=0 ar=0400200
+# APP_PROGRESS cycles=4000000 reset=1 publishes=1 inputs=0 ar=0411500
+# APP_PROGRESS cycles=5000000 reset=1 publishes=2 inputs=0 ar=020cfc0
+# APP_PROGRESS cycles=6000000 reset=1 publishes=2 inputs=0 ar=0200200
+# APP_PROGRESS cycles=7000000 reset=1 publishes=2 inputs=0 ar=0200200
+# APP_PROGRESS cycles=8000000 reset=1 publishes=3 inputs=0 ar=040d4c0
+# APP_PROGRESS cycles=9000000 reset=1 publishes=3 inputs=0 ar=0211500
+# APP_PROGRESS cycles=10000000 reset=1 publishes=3 inputs=0 ar=0400200
+# APP_PROGRESS cycles=11000000 reset=1 publishes=3 inputs=0 ar=0400200
+# APP_PROGRESS cycles=12000000 reset=1 publishes=4 inputs=0 ar=020d9c0
+# APP_PROGRESS cycles=13000000 reset=1 publishes=4 inputs=0 ar=0200200
+# APP_PROGRESS cycles=14000000 reset=1 publishes=5 inputs=0 ar=0211500
+# APP_PROGRESS cycles=15000000 reset=1 publishes=5 inputs=0 ar=0400200
+# APP_PROGRESS cycles=16000000 reset=1 publishes=6 inputs=0 ar=0200200
+# APP_PROGRESS cycles=17000000 reset=1 publishes=6 inputs=0 ar=0200200
+# APP_PROGRESS cycles=18000000 reset=1 publishes=7 inputs=0 ar=0400200
+# APP_PROGRESS cycles=19000000 reset=1 publishes=8 inputs=0 ar=0411500
+# APP_PROGRESS cycles=20000000 reset=1 publishes=8 inputs=0 ar=0200200
+# APP_PROGRESS cycles=21000000 reset=1 publishes=8 inputs=0 ar=0200200
+# CPU_UART: BENCH_METRIC 00000000 00000000 000b67ec 002ca72d 00000000 002a8061
+# CPU_UART: BENCH_METRIC 00000000 00000001 000b69f2 0032c2ad 00000000 00504459
+# APP_PROGRESS cycles=22000000 reset=1 publishes=8 inputs=0 ar=0003f40
+# CPU_UART: BENCH_METRIC 00000000 00000002 000b652f 0032c250 00000000 00760851
+# CPU_UART: BENCH_METRIC 00000000 00000003 000b5d1b 0032c2ef 00000000 009bcc49
+# APP_PROGRESS cycles=23000000 reset=1 publishes=8 inputs=0 ar=0003f80
+# CPU_UART: BENCH_METRIC 00000001 00000000 000209be 001952ff 00000000 00aeae45
+# CPU_UART: BENCH_METRIC 00000001 00000001 0002020f 00195321 00000000 00c19041
+# APP_PROGRESS cycles=24000000 reset=1 publishes=8 inputs=0 ar=0211500
+# CPU_UART: BENCH_METRIC 00000001 00000002 00020277 00195323 00000000 00d4723d
+# APP_PROGRESS cycles=25000000 reset=1 publishes=8 inputs=0 ar=0200200
+# CPU_UART: BENCH_METRIC 00000001 00000003 00020493 00195317 00000000 00e75439
+# CPU_UART: BENCH_PASS
+# BENCH_PASS cycles=25227380 publishes=8 full_frames=14 pixels=806400 tmds=806400
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/soc_application_tb.sv(201)
+#    Time: 252273805 ns  Iteration: 0  Instance: /soc_application_tb
+# End time: 20:43:51 on Sep 30,2026, Elapsed time: 0:06:48
+# Errors: 0, Warnings: 0

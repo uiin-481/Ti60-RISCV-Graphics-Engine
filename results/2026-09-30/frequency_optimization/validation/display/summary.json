@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "results": [
+    "# TIMING_PASS mode=640x480 pixels=307200 total=420000",
+    "# TIMING_PASS mode=1280x720 pixels=921600 total=1237500",
+    "# DISPLAY_PASS pixels=4864 frame_starts=5 cpu_reads=10759 engine_reads=128 display_reads=626 three_outstanding_cycles=77 underflow_frames=1 read_errors=1"
+  ],
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "c49c0b66af161d3144c56613c21d035df03cd3656abf8f29ffb0e6ffb23c9f73",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\blend_rgb565.v": "a9e654ea2b4663cac067659e46077852ba0d3e48bedae0ff01e69b3299309d10",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\copy_axi128.v": "10ce457d16ec5cd1be0409675c99b7c967774a5d400dc78aa617d8f22ec7ed7e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "b1770344f928ade62c9e38f78de12c976fd9cb4bb46e5f0c35fcd005d5f84171",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\rect_engine.v": "9addcf07ca287ed5a3f7d36c1186fa92edb6149f63e2220bf33d6321541186d5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\scene_engine.v": "7e458260312f13c2dca76ddeeddde0cf68ad02e3c8efe5261c079c1a0b2b9a4f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\texture_cache.v": "7983449bad14e6d7fc1aa4e5530fe32d47ed82321a80911f4d06a23364fa191d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\display_apb.v": "f19dde63200d4f98d536fe1f1f90b83666afcdfc2ad87d6762307139949da3d1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\frame_scanout.v": "f735c6d8f38d108700579881809986da837947bcbfb5e65cfadc7e14fced9d75",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\hdmi_tx.v": "45a44472ed7f66f25a859329d9317f69c2048d837d8e7b0d8f87fb5eb594a3d9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\video_timing.v": "6b722f0c489cfc48a930c37440cc5e550d58af7f5de1529615cf1ccbc8c73b4e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "1de5ba38274e38dfcff80cdcb1a0e6eebb170c80734bb0105e710480043cc220",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\display_tb.sv": "aeacc4053a433f2e15f238646a07360f27e2002eb771e1dc4042cddf1d006381",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\video_modes_tb.sv": "b2ba2dfdb9b39fac3a404b07e008a8e580be16a3b6e3e028b6c25dae3a23a758",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "b5723536cbf58aee8396eb2bb9b0bb4240b761e503457591ae1a07ac9cf2ef25",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "d3b8a4b252f3b4b663f93c42bd138884cc71e14412de5bd2ec487ab80f6abe6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_display.py": "2e9559a7f5e13b674926a475835be88c5413d4e2562ee3b6f01049e8fc2e3179"
+  },
+  "waveform_sha256": "c9672f0e565f7b9608647c85b8bc168ac66d3a46b3dd9f2d75a89d75eb39719a",
+  "scope": "720p/VGA时序计数；256x4图面经Engine及三路读仲裁的双缓冲联合仿真。单时钟域，无物理DDR、HDMI、CDC或60FPS带宽验收。"
+}

@@ -4,7 +4,7 @@ from pathlib import Path
 from build_board_reference import REFERENCE
 ROOT=Path(__file__).resolve().parents[1]
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--app',choices=['soc_game_live','soc_render_benchmark','soc_game_stress'],required=True)
+    p=argparse.ArgumentParser();p.add_argument('--app',choices=['soc_game_live','soc_render_benchmark','soc_scene_throughput','soc_scene_profile','soc_game_stress'],required=True)
     args=p.parse_args();source=ROOT/'build/platform_software'/args.app
     record=json.loads((source/'summary.json').read_text(encoding='utf-8'))
     if record['status']!='COMPILE_AND_LINK_PASS':raise RuntimeError('Build production firmware first')

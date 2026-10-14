@@ -1,0 +1,11 @@
+{
+  "status": "TIMING_FAILED_NOT_LOADED",
+  "setup_min_ns": -1.621,
+  "hold_min_ns": -0.193,
+  "setup_path": "frame_dispatch index -> unregistered APB command mux -> peripheral response -> error_code enable",
+  "fix": "Registered APB setup/access and response stage; stream descriptor fields from RAM to reduce utilization",
+  "hold_path": "34-bit vendor JTAG response bundle core -> TCK",
+  "hold_fix": "Keep one-core-period max bound; remove only synchronous hold checks on these asynchronous held-response endpoints",
+  "vendor_protocol_source": "vendor/soc_ddr/par/ddr_demo_ti60/ip/soc/source/hardware/netlist/EfxSapphireSoc.v JtagBridgeNoTap lines 14339-14375",
+  "constraint_documentation": "E:/Efinity/2026.1/doc/topics/constraint-set-false-path.html"
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Physical stress frame records; CPU halted after capture",
+  "resolution": [
+    1280,
+    720
+  ],
+  "core_clock_hz": 158823529,
+  "pixel_clock_hz": 74250000,
+  "latest_serial": 3589,
+  "captured_frames": 2048,
+  "missing_serials": [],
+  "instance_count_min": 2049,
+  "instance_count_max": 2049,
+  "deadline_misses": 2048,
+  "repeat_frames_last": 3606,
+  "underflow_frames_last": 0,
+  "read_errors_last": 0,
+  "render_fps": 51.218221294864115,
+  "present_fps": 30.0
+}

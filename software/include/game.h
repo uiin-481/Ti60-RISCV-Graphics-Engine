@@ -12,6 +12,7 @@
 #define GAME_GENERATION_LIMIT (UINT32_MAX >> GAME_SLOT_BITS)
 #define GAME_INVALID_HANDLE UINT32_MAX
 #define GAME_MAX_SPEED (64 * GAME_Q)
+#define GAME_MAX_DENSITY 6400u
 enum { GAME_LEFT=1, GAME_RIGHT=2, GAME_UP=4, GAME_DOWN=8,
        GAME_SLOW=16, GAME_SHOOT=32, GAME_SKILL=64, GAME_PAUSE=128, GAME_RESTART=256 };
 enum { GAME_ENEMY, GAME_SHOT };
@@ -35,6 +36,9 @@ typedef struct {
     int32_t player_x, player_y;
     uint16_t count, free_count, invincible, shot_cooldown, boss_hp, boss_wait;
     uint8_t lives, skills, paused, status;
+    /* 100 = original emission density. God mode keeps collision work enabled. */
+    uint16_t bullet_density;
+    uint8_t god_mode, reserved;
 } game_t;
 
 /* Optional CLINT callback records total/spawn/collision ticks separately. */

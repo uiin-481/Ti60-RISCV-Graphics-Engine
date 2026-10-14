@@ -1,0 +1,3 @@
+Creating C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\startup_diagnostic\build\board\work_pnr
+Running: efx_run_pnr.py ti60_board_top --prj C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\startup_diagnostic\ti60_board_top.xml --family Titanium --device Ti60F225 --timing_model I3 --output_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\startup_diagnostic\build\board --work_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\startup_diagnostic\build\board\work_pnr --opt sdc_file=board/ti60f225/board_timing.sdc
+   pnr :	PASS 

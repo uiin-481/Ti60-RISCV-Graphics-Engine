@@ -27,8 +27,19 @@ def peripheral_configuration():
     # These fields do not describe pins, clocks or other circuit configuration.
     for name in ('version','db_version','last_change_date'):root.attrib.pop(name,None)
     def value(node):
-        return [node.tag,sorted(node.attrib.items()),(node.text or '').strip(),[value(c) for c in node]]
+        # Interface Designer also reorders named GPIO/PLL entries. Their pin
+        # names and clock numbers define connections, not XML sibling order.
+        children=sorted((value(c) for c in node),key=lambda x:json.dumps(x,sort_keys=True))
+        return [node.tag,sorted(node.attrib.items()),(node.text or '').strip(),children]
     return value(root)
+
+def project_configuration():
+    # XML whitespace and attribute order do not change the project. Preserve
+    # element order and every attribute/value, including tool/device settings.
+    def value(node):
+        return [node.tag, sorted(node.attrib.items()), (node.text or '').strip(),
+                [value(child) for child in node]]
+    return value(ET.parse(ROOT/'ti60_board_top.xml').getroot())
 
 def timing_summary(path):
     report=path.read_text(encoding='utf-8')
@@ -51,6 +62,7 @@ def main():
     output = ROOT / 'build/board'
     output.mkdir(parents=True, exist_ok=True)
     before=source_hashes()
+    project_before=project_configuration()
     configuration_before=peripheral_configuration() if args.flow=='interface' else None
     if args.flow=='pgm':
         checked=json.loads((output/'pnr_summary.json').read_text(encoding='utf-8'))
@@ -77,9 +89,15 @@ def main():
                  hardware_tested=False,started_unix=started,elapsed_seconds=time.time()-started,
                  tool_exit=result.returncode,source_sha256=before)
     after=source_hashes()
+    summary['source_sha256_after']=after
     if after!=before:
         changed=[name for name in before if before[name]!=after.get(name)]
-        if args.flow=='interface' and changed==[str(ROOT/'ti60_board_top.peri.xml')] and peripheral_configuration()==configuration_before:
+        if (set(after)==set(before) and changed==[str(ROOT/'ti60_board_top.xml')]
+                and project_configuration()==project_before):
+            summary['project_input_sha256']=before
+            summary['source_sha256']=after
+            summary['project_serialization_updated']=True
+        elif args.flow=='interface' and changed==[str(ROOT/'ti60_board_top.peri.xml')] and peripheral_configuration()==configuration_before:
             summary['interface_input_sha256']=before
             summary['source_sha256']=after
             summary['peripheral_metadata_updated']=True

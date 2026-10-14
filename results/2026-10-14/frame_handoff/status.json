@@ -1,0 +1,20 @@
+{
+  "status": "SHORT_VALIDATION_PASS",
+  "hardware_revision": "v5",
+  "current_hardware_inputs_match": 51,
+  "bitstream_sha256": "03ed18ce78418e7c5c4c37baaa58e2cd97aab2f3735d4658815590b82e59796e",
+  "setup_min_ns": 0.019,
+  "hold_min_ns": 0.013,
+  "checks": [
+    "frame_dispatch_checks.json",
+    "frame_system_checks.json",
+    "scene_address_checks.json",
+    "host_checks.json"
+  ],
+  "game": "alpha_1800/result.json",
+  "benchmark": "cpu_gpu_benchmark/summary.json",
+  "final_loaded_game": "final_game_load/readback.json",
+  "final_game_liveness": "final_game_check/summary.json",
+  "scope": "Hardware frame lifecycle implemented and short checks passed. No long test or Flash write. Physical controls, HDMI observation and cold power-on acceptance remain pending.",
+  "original_plan_remaining": "CPU export/binning merge not implemented: previous slower attempt was reverted. Additional renderer concurrency not justified by current CPU-limited window and 98.83 percent XLR usage."
+}

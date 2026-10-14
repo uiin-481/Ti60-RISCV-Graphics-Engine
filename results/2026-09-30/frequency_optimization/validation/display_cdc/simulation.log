@@ -1,0 +1,26 @@
+# do run.do
+# vsim -voptargs="+acc" -onfinish exit -wlf display_cdc.wlf work.display_cdc_tb 
+# Start time: 21:40:43 on Sep 30,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.display_cdc_tb(fast)
+# Loading work.display_apb_cdc(fast)
+# Loading work.display_read_cdc(fast)
+# DISPLAY_CDC_PASS apb=3 bursts=5 clock_ratios=2 reset_inflight=2
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/display_cdc_tb.sv(132)
+#    Time: 3709858 ps  Iteration: 1  Instance: /display_cdc_tb
+# End time: 21:40:44 on Sep 30,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

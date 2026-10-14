@@ -1,0 +1,38 @@
+{
+  "status": "AUTOMATED_SHORT_CHECKS_COMPLETE_PHYSICAL_ACCEPTANCE_PENDING",
+  "completed": [
+    "frozen_cpu_ddr_profile",
+    "per_build_asset_validation_reuse",
+    "host_correctness_and_replay",
+    "32_frame_cpu_fpga_board_benchmark",
+    "result_screen_presentation_ack",
+    "final_game_reload_and_two_snapshots"
+  ],
+  "cancelled_by_user": [
+    "600_second_board_test",
+    "long_cpu_rtl_benchmark_simulation"
+  ],
+  "pending": [
+    "power_off_cold_start",
+    "physical_buttons",
+    "visual_HDMI"
+  ],
+  "pending_reason": "User is currently away from the board",
+  "hardware_unchanged_this_round": true,
+  "hardware_source_files_verified": 50,
+  "hardware_archive": "../architecture_optimization/reset_registered/hardware",
+  "game_elf_sha256": "e5e587e8223fdd99e6796fdc8f4e8f6d832dd9ebcf49823e6ad23f053ff9cd86",
+  "benchmark_elf_sha256": "bb860643645e824cbdc853d4fd4f87d672c596525c0e00c9859105dcb0fcc0be",
+  "retained_cpu_change": "Reuse successful asset validation within one tile build",
+  "full_game_present_fps_improvement_demonstrated": false,
+  "final_board_app": "soc_game_live",
+  "final_density_percent": 1000,
+  "final_schedule": [
+    3,
+    4,
+    2,
+    256
+  ],
+  "flash_written": false,
+  "final_game_running_check": "final_game_check/summary.json"
+}

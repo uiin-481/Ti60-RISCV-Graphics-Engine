@@ -30,6 +30,7 @@ void game_init(game_t *g, uint32_t seed) {
     for (unsigned i=0;i<GAME_CAPACITY;i++) g->free_slots[i]=GAME_CAPACITY-1-i;
     g->player_x=GAME_WIDTH/2*GAME_Q; g->player_y=GAME_HEIGHT*4/5*GAME_Q;
     g->lives=3; g->skills=3; g->boss_hp=40;
+    g->bullet_density=100;
 }
 uint32_t game_spawn(game_t *g, int32_t x, int32_t y, int32_t vx, int32_t vy,
                     uint16_t life, uint8_t kind, uint8_t pattern, uint8_t behavior) {
@@ -64,23 +65,30 @@ int game_remove(game_t *g, uint32_t h) {
     if (!b) return 0;
     remove_at(g,b->position); return 1;
 }
-static int within(int64_t x, int64_t y, int64_t vx, int64_t vy,
-                  int64_t dot, int64_t length2, uint32_t radius) {
-    int64_t r=radius, rr=r*r;
-    if (!length2 || dot>=0) return x*x+y*y<=rr;
-    if (-dot>=length2) return (x+vx)*(x+vx)+(y+vy)*(y+vy)<=rr;
-    int64_t cross=x*vy-y*vx;
-    return cross*cross<=rr*length2;
-}
 unsigned game_sweep(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
                     uint32_t hit, uint32_t graze) {
     int32_t r=(int32_t)graze;
     if ((x0>r && x1>r) || (x0<-r && x1<-r) ||
         (y0>r && y1>r) || (y0<-r && y1<-r)) return 0;
-    int64_t vx=(int64_t)x1-x0, vy=(int64_t)y1-y0;
-    int64_t dot=(int64_t)x0*vx+(int64_t)y0*vy, length2=vx*vx+vy*vy;
-    return (within(x0,y0,vx,vy,dot,length2,hit) ? 1u : 0u) |
-           (within(x0,y0,vx,vy,dot,length2,graze) ? 2u : 0u);
+    /* The supported sweep moves <=70 px/axis with radius <=32 px.
+     * After bounding rejection, |endpoints| <=102*256, |velocity| <=70*256.
+     * Distances, dot and cross therefore fit signed 32 bits. Only the squared
+     * cross and radius^2*length^2 need 64 bits; compute the shared geometry once. */
+    int32_t vx=x1-x0, vy=y1-y0;
+    int32_t dot=x0*vx+y0*vy, length2=vx*vx+vy*vy;
+    uint32_t hh=hit*hit, gg=graze*graze;
+    if(!length2 || dot>=0) {
+        uint32_t distance=(uint32_t)(x0*x0+y0*y0);
+        return (distance<=hh ? 1u : 0u) | (distance<=gg ? 2u : 0u);
+    }
+    if(-dot>=length2) {
+        uint32_t distance=(uint32_t)(x1*x1+y1*y1);
+        return (distance<=hh ? 1u : 0u) | (distance<=gg ? 2u : 0u);
+    }
+    int32_t cross=x0*vy-y0*vx;
+    uint64_t distance=(uint64_t)((int64_t)cross*cross);
+    return (distance<=(uint64_t)hh*(uint32_t)length2 ? 1u : 0u) |
+           (distance<=(uint64_t)gg*(uint32_t)length2 ? 2u : 0u);
 }
 static void emit(game_t *g, unsigned pattern, unsigned angle, int32_t x, int32_t y, unsigned speed) {
     game_spawn(g,x*GAME_Q,y*GAME_Q,sin8(angle+64)*speed,sin8(angle)*speed,
@@ -88,16 +96,27 @@ static void emit(game_t *g, unsigned pattern, unsigned angle, int32_t x, int32_t
 }
 static void emitters(game_t *g, uint32_t input) {
     uint32_t t=g->logic_tick;
+    unsigned density=g->bullet_density;
+    if (density<100) density=100;
+    if (density>GAME_MAX_DENSITY) density=GAME_MAX_DENSITY;
     if (g->boss_wait) {
         if (!--g->boss_wait) g->boss_hp=40;
     } else {
-        if (t%30u==0) emit(g,GAME_STRAIGHT,64,360+(int32_t)(random_next(g)%241u),96,4);
-        if (t%60u==0) for (unsigned j=0;j<7;j++) emit(g,GAME_FAN,40+j*8,480,112,3);
+        if (t%30u==0) for (unsigned j=0;j<density/100u;j++)
+            emit(g,GAME_STRAIGHT,64,360+(int32_t)(random_next(g)%241u),96,4);
+        if (t%60u==0) {
+            unsigned count=7u*density/100u;
+            for (unsigned j=0;j<count;j++) emit(g,GAME_FAN,40+j*48u/(count-1u),480,112,3);
+        }
         if (t%90u==0) {
             unsigned phase=random_next(g)&255u;
-            for (unsigned j=0;j<16;j++) emit(g,GAME_RING,phase+j*16,480,160,2);
+            unsigned count=16u*density/100u;
+            for (unsigned j=0;j<count;j++) emit(g,GAME_RING,phase+j*256u/count,480,160,2);
         }
-        if (t%6u==0) emit(g,GAME_SPIRAL,t*5u,480,144,3);
+        if (t%6u==0) {
+            unsigned count=density/100u;
+            for (unsigned j=0;j<count;j++) emit(g,GAME_SPIRAL,t*5u+j*256u/count,480,144,3);
+        }
     }
     if (g->shot_cooldown) g->shot_cooldown--;
     if ((input&GAME_SHOOT) && !g->shot_cooldown) {
@@ -114,7 +133,10 @@ void game_step_events(game_t *g, uint32_t input, uint32_t edges, game_clock_fn c
     g->previous_input=input; g->input_tick++;
     if (edges&GAME_RESTART) {
         uint32_t seed=g->seed;
+        uint16_t density=g->bullet_density;
+        uint8_t god_mode=g->god_mode;
         game_init(g,seed); g->previous_input=input;
+        g->bullet_density=density; g->god_mode=god_mode;
         goto finished;
     }
     if ((edges&GAME_PAUSE) && g->status==GAME_PLAYING) g->paused^=1;
@@ -148,7 +170,7 @@ void game_step_events(game_t *g, uint32_t input, uint32_t edges, game_clock_fn c
         if (b->kind==GAME_ENEMY) {
             unsigned contact=game_sweep(bx-old_x,by-old_y,b->x-g->player_x,b->y-g->player_y,
                                          7*GAME_Q,24*GAME_Q);
-            if ((contact&1u) && !g->invincible) {
+            if ((contact&1u) && !g->invincible && !g->god_mode) {
                 g->hits++; g->lives--; g->invincible=120; consumed=1;
                 if (!g->lives) g->status=GAME_OVER;
             } else if ((contact&2u) && !(contact&1u) && !b->grazed) {
@@ -184,6 +206,7 @@ uint32_t game_hash(const game_t *g) {
     H(g->score); H(g->grazes); H(g->spawned); H(g->dropped); H(g->hits); H(g->kills);
     H(g->player_x); H(g->player_y); H(g->count); H(g->free_count); H(g->invincible);
     H(g->shot_cooldown); H(g->boss_hp); H(g->boss_wait); H(g->lives); H(g->skills); H(g->paused); H(g->status);
+    H(g->bullet_density); H(g->god_mode);
     for (unsigned i=0;i<GAME_CAPACITY;i++) { H(g->bullets[i].generation); H(g->bullets[i].alive); }
     for (unsigned i=0;i<g->free_count;i++) H(g->free_slots[i]);
     for (unsigned i=0;i<g->count;i++) {

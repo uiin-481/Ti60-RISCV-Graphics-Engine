@@ -1,0 +1,2 @@
+Running: efx_run_pgm.py ti60_board_top --family Titanium --device Ti60F225 --output_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\reset_registered\build\board --work_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\reset_registered\build\board\work_pnr --opt mode=active width=1 enable_roms=smart spi_low_power_mode=on io_weak_pullup=on oscillator_clock_divider=DIV8 bitstream_compression=on enable_external_master_clock=off active_capture_clk_edge=posedge jtag_usercode=0xFFFFFFFF release_tri_then_reset=on
+   pgm :	PASS 

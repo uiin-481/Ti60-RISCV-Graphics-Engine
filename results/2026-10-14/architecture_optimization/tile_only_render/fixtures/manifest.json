@@ -1,0 +1,380 @@
+{
+  "width": 1280,
+  "height": 720,
+  "frames_per_repeat": 2,
+  "repeats": 1,
+  "profile": "custom",
+  "warmup": "Each repeat starts with invalidated cache; frame 0 cold, frames 1..1 measured",
+  "sprite_sizes": [
+    [
+      8,
+      8
+    ],
+    [
+      16,
+      12
+    ],
+    [
+      24,
+      16
+    ],
+    [
+      32,
+      24
+    ]
+  ],
+  "memory": "AXI behavioral memory LFSR stalls; stressed profile additionally pauses AW/W/AR/R for 32 of each 128 cycles",
+  "scope": "Engine render only, no CPU timing or display; not board FPS or stable 60FPS capacity",
+  "configurations": [
+    {
+      "id": 0,
+      "profile": "spread",
+      "count": 64,
+      "stalled": false,
+      "path": "tiled"
+    },
+    {
+      "id": 1,
+      "profile": "spread",
+      "count": 64,
+      "stalled": true,
+      "path": "tiled"
+    },
+    {
+      "id": 2,
+      "profile": "spread",
+      "count": 1000,
+      "stalled": false,
+      "path": "tiled"
+    },
+    {
+      "id": 3,
+      "profile": "spread",
+      "count": 1000,
+      "stalled": true,
+      "path": "tiled"
+    },
+    {
+      "id": 4,
+      "profile": "spread",
+      "count": 2048,
+      "stalled": false,
+      "path": "tiled"
+    },
+    {
+      "id": 5,
+      "profile": "spread",
+      "count": 2048,
+      "stalled": true,
+      "path": "tiled"
+    },
+    {
+      "id": 6,
+      "profile": "overlap",
+      "count": 64,
+      "stalled": false,
+      "path": "tiled"
+    },
+    {
+      "id": 7,
+      "profile": "overlap",
+      "count": 64,
+      "stalled": true,
+      "path": "tiled"
+    },
+    {
+      "id": 8,
+      "profile": "overlap",
+      "count": 1000,
+      "stalled": false,
+      "path": "tiled"
+    },
+    {
+      "id": 9,
+      "profile": "overlap",
+      "count": 1000,
+      "stalled": true,
+      "path": "tiled"
+    },
+    {
+      "id": 10,
+      "profile": "overlap",
+      "count": 2048,
+      "stalled": false,
+      "path": "tiled"
+    },
+    {
+      "id": 11,
+      "profile": "overlap",
+      "count": 2048,
+      "stalled": true,
+      "path": "tiled"
+    }
+  ],
+  "cases": [
+    {
+      "config": 0,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 0,
+      "profile": "spread",
+      "count": 64,
+      "frame": 0,
+      "references": 95,
+      "expected_frame_sha256": "95d38213621005a98a6f61e4c2ced4058d0607291eea5dfc1ef368d1a0918060"
+    },
+    {
+      "config": 0,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 1,
+      "profile": "spread",
+      "count": 64,
+      "frame": 1,
+      "references": 99,
+      "expected_frame_sha256": "695470e24cc8c35abd27ee1c86dc1a44a0e84e58f8d248a98c6b3a31c15971d9"
+    },
+    {
+      "config": 1,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 0,
+      "profile": "spread",
+      "count": 64,
+      "frame": 0,
+      "references": 95,
+      "expected_frame_sha256": "95d38213621005a98a6f61e4c2ced4058d0607291eea5dfc1ef368d1a0918060"
+    },
+    {
+      "config": 1,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 1,
+      "profile": "spread",
+      "count": 64,
+      "frame": 1,
+      "references": 99,
+      "expected_frame_sha256": "695470e24cc8c35abd27ee1c86dc1a44a0e84e58f8d248a98c6b3a31c15971d9"
+    },
+    {
+      "config": 2,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 2,
+      "profile": "spread",
+      "count": 1000,
+      "frame": 0,
+      "references": 1541,
+      "expected_frame_sha256": "0f79c3491a87b79bc7912bd88553610b0c068452932121fc5587a222348bd78f"
+    },
+    {
+      "config": 2,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 3,
+      "profile": "spread",
+      "count": 1000,
+      "frame": 1,
+      "references": 1537,
+      "expected_frame_sha256": "71b5278eaa42df26f510a2d31ba5683e00fbb710060c72b1da989bcf1b45f68a"
+    },
+    {
+      "config": 3,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 2,
+      "profile": "spread",
+      "count": 1000,
+      "frame": 0,
+      "references": 1541,
+      "expected_frame_sha256": "0f79c3491a87b79bc7912bd88553610b0c068452932121fc5587a222348bd78f"
+    },
+    {
+      "config": 3,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 3,
+      "profile": "spread",
+      "count": 1000,
+      "frame": 1,
+      "references": 1537,
+      "expected_frame_sha256": "71b5278eaa42df26f510a2d31ba5683e00fbb710060c72b1da989bcf1b45f68a"
+    },
+    {
+      "config": 4,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 4,
+      "profile": "spread",
+      "count": 2048,
+      "frame": 0,
+      "references": 3149,
+      "expected_frame_sha256": "7d9c62b35f123bf2e184a169b16f097bbbdaa63bdcdcbb917777789ba3209775"
+    },
+    {
+      "config": 4,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 5,
+      "profile": "spread",
+      "count": 2048,
+      "frame": 1,
+      "references": 3158,
+      "expected_frame_sha256": "a4c59fed212a85fac46ac377b27da3b3781eff365a2597decaad64e253972689"
+    },
+    {
+      "config": 5,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 4,
+      "profile": "spread",
+      "count": 2048,
+      "frame": 0,
+      "references": 3149,
+      "expected_frame_sha256": "7d9c62b35f123bf2e184a169b16f097bbbdaa63bdcdcbb917777789ba3209775"
+    },
+    {
+      "config": 5,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 5,
+      "profile": "spread",
+      "count": 2048,
+      "frame": 1,
+      "references": 3158,
+      "expected_frame_sha256": "a4c59fed212a85fac46ac377b27da3b3781eff365a2597decaad64e253972689"
+    },
+    {
+      "config": 6,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 6,
+      "profile": "overlap",
+      "count": 64,
+      "frame": 0,
+      "references": 107,
+      "expected_frame_sha256": "2cf7d8d3bf00e28bd88b042f3fd31ed97582a9c227a691dad0d97dda54e44d51"
+    },
+    {
+      "config": 6,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 7,
+      "profile": "overlap",
+      "count": 64,
+      "frame": 1,
+      "references": 106,
+      "expected_frame_sha256": "63f898932ab17ba0865dc0fa773d5b4634a84fac8a141b28358b09f67a8624bd"
+    },
+    {
+      "config": 7,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 6,
+      "profile": "overlap",
+      "count": 64,
+      "frame": 0,
+      "references": 107,
+      "expected_frame_sha256": "2cf7d8d3bf00e28bd88b042f3fd31ed97582a9c227a691dad0d97dda54e44d51"
+    },
+    {
+      "config": 7,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 7,
+      "profile": "overlap",
+      "count": 64,
+      "frame": 1,
+      "references": 106,
+      "expected_frame_sha256": "63f898932ab17ba0865dc0fa773d5b4634a84fac8a141b28358b09f67a8624bd"
+    },
+    {
+      "config": 8,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 8,
+      "profile": "overlap",
+      "count": 1000,
+      "frame": 0,
+      "references": 1661,
+      "expected_frame_sha256": "dcbd8edac784985258c0c8a0e13f7d0320e5fd9cb70eeeb8e8de3dcbf510601d"
+    },
+    {
+      "config": 8,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 9,
+      "profile": "overlap",
+      "count": 1000,
+      "frame": 1,
+      "references": 1631,
+      "expected_frame_sha256": "091869b4355bd6b79e345fa82303dac3facf6b35a1d27eab2e782b09488eb70e"
+    },
+    {
+      "config": 9,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 8,
+      "profile": "overlap",
+      "count": 1000,
+      "frame": 0,
+      "references": 1661,
+      "expected_frame_sha256": "dcbd8edac784985258c0c8a0e13f7d0320e5fd9cb70eeeb8e8de3dcbf510601d"
+    },
+    {
+      "config": 9,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 9,
+      "profile": "overlap",
+      "count": 1000,
+      "frame": 1,
+      "references": 1631,
+      "expected_frame_sha256": "091869b4355bd6b79e345fa82303dac3facf6b35a1d27eab2e782b09488eb70e"
+    },
+    {
+      "config": 10,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 10,
+      "profile": "overlap",
+      "count": 2048,
+      "frame": 0,
+      "references": 3405,
+      "expected_frame_sha256": "686e9bb2e82ce225e59c584b5f8a181cd62e2170fa0a84ebcd8e88c32611b9ed"
+    },
+    {
+      "config": 10,
+      "repeat": 0,
+      "stalled": 0,
+      "index": 11,
+      "profile": "overlap",
+      "count": 2048,
+      "frame": 1,
+      "references": 3341,
+      "expected_frame_sha256": "334f25e46060464160fc9fe17e76e25ec2eb7a2251eb85ac5611acf740121b25"
+    },
+    {
+      "config": 11,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 10,
+      "profile": "overlap",
+      "count": 2048,
+      "frame": 0,
+      "references": 3405,
+      "expected_frame_sha256": "686e9bb2e82ce225e59c584b5f8a181cd62e2170fa0a84ebcd8e88c32611b9ed"
+    },
+    {
+      "config": 11,
+      "repeat": 0,
+      "stalled": 1,
+      "index": 11,
+      "profile": "overlap",
+      "count": 2048,
+      "frame": 1,
+      "references": 3341,
+      "expected_frame_sha256": "334f25e46060464160fc9fe17e76e25ec2eb7a2251eb85ac5611acf740121b25"
+    }
+  ]
+}

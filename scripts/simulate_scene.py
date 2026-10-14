@@ -73,7 +73,7 @@ def main():
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
             raise RuntimeError(f"运行期间源码改变：{name}")
     results = [line.strip() for line in log.splitlines() if any(tag in line for tag in
-        ("SCENE_CASE ","SCENE_PASS ","PIPELINE_PASS ","METADATA_PASS "))]
+        ("SCENE_CASE ","SCENE_PASS ","PIPELINE_PASS ","METADATA_PASS ","TRANSPARENT_ROW_PASS "))]
     (out / "summary.json").write_text(json.dumps(dict(status="PASS", results=results, source_sha256=hashes,
         scope="C构表和Engine RTL经共享AXI访问行为DDR；像素及保护字节逐项比较；不代表实板时序或帧率"), ensure_ascii=False, indent=2), encoding="utf-8")
     print("\n".join(results))

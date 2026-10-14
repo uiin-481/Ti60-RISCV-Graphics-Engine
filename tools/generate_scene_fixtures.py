@@ -1,6 +1,7 @@
 """C两遍构表 + 实际硬件输入；黄金图像只使用原有逐像素参考。"""
 import ctypes as ct
 import json
+import random
 from pathlib import Path
 import struct
 import subprocess
@@ -26,21 +27,33 @@ def native_builder():
     fn = ct.CDLL(str(dll)).engine_build_tiles
     fn.argtypes = [ct.c_void_p, ct.c_uint32, ct.c_void_p, ct.c_uint32,
                    ct.c_uint32, ct.c_uint32, ct.c_void_p, ct.c_uint32,
-                   ct.c_void_p, ct.c_uint32, ct.c_void_p, ct.c_void_p]
+                   ct.c_void_p, ct.c_uint32, ct.c_void_p, ct.c_uint32, ct.c_void_p, ct.c_void_p, ct.c_void_p, ct.c_void_p]
     fn.restype = ct.c_int
     return fn
 
 
-def c_bins(fn, assets, instances, capacity=512):
+def c_bins(fn, assets, instances, capacity=512, width=WIDTH, height=HEIGHT,
+           scratch_short=0, progress=None):
+    ntiles = ((width+TILE-1)//TILE)*((height+TILE-1)//TILE)
     a = ct.create_string_buffer(b"".join(map(asset_bytes, assets)))
     i = ct.create_string_buffer(b"".join(instance_bytes(v, k) for k, v in enumerate(instances)))
-    tiles = (ct.c_uint32 * (NTILES*2))()
+    tiles = (ct.c_uint32 * (ntiles*2))()
     refs = (ct.c_uint32 * (capacity + 2))(*([0xDEADBEEF] * (capacity + 2)))
-    scratch = (ct.c_uint32 * NTILES)()
+    scratch = (ct.c_uint32 * (ntiles+2*len(instances)+2))()
+    scratch[-2] = scratch[-1] = 0xDEADBEEF
     n = ct.c_uint32(0xFFFF)
-    status = fn(a, len(assets), i, len(instances), WIDTH, HEIGHT, tiles, NTILES,
-                refs, capacity, scratch, ct.byref(n))
+    work = ct.c_uint32(0xFFFF)
+    status = fn(a, len(assets), i, len(instances), width, height, tiles, ntiles,
+                refs, capacity, scratch, len(scratch)-2-scratch_short, ct.byref(n), ct.byref(work), progress, None)
+    if status==0:
+        expected=width*height
+        for instance in instances:
+            asset=assets[instance['asset']]
+            x,y=instance['x'],instance['y']
+            expected+=max(0,min(width,x+asset['width'])-max(0,x))*max(0,min(height,y+asset['height'])-max(0,y))
+        assert work.value==min(0xffffffff,expected)
     assert refs[capacity] == refs[capacity + 1] == 0xDEADBEEF
+    assert scratch[-2] == scratch[-1] == 0xDEADBEEF
     return status, n.value, bytes(tiles), list(refs)[:n.value] if n.value <= capacity else []
 
 
@@ -69,6 +82,28 @@ def main():
     unordered = [dict(v) for v in instances]
     unordered[0]["draw_order"] = 100
     assert c_bins(fn, assets, unordered)[0] == -2
+    assert c_bins(fn, assets, instances, scratch_short=1)[:2] == (-2, 0)
+    # Budget area includes alpha-zero sprites and saturates rather than wrapping.
+    transparent=[dict(assets[0],width=1280,height=720,stride=2560,mode=2,alpha=0)]
+    assert c_bins(fn,transparent,[dict(x=0,y=0,asset=0) for _ in range(5000)],
+                  capacity=0,width=1280,height=720)[:2]==(0,0)
+    # Independent bucket-list oracle: clipping, equal-order stability, empty
+    # scenes, zero alpha, dense overlap and native-resolution object counts.
+    rng = random.Random(0x100060)
+    progress_calls = []
+    callback = ct.CFUNCTYPE(None, ct.c_void_p)(lambda context: progress_calls.append(1))
+    randomized_cases = 0
+    for w, h in [(1, 1), (31, 33), (67, 37), (1280, 720)]:
+        for count in [0, 1, 31, 32, 33, 1000, 2048]:
+            sample = [dict(x=rng.randint(-80, w+80), y=rng.randint(-40, h+40),
+                           asset=rng.randrange(len(assets)), draw_order=k//3,
+                           alpha=rng.choice([0, 1, 128, 255])) for k in range(count)]
+            hh, rr = bins(assets, sample, w, h)
+            expected = (0, len(rr), b''.join(HEADER.pack(*entry) for entry in hh), rr)
+            assert c_bins(fn, assets, sample, len(rr), w, h) == expected
+            assert c_bins(fn, assets, sample, len(rr), w, h, progress=callback) == expected
+            randomized_cases += 1
+    assert progress_calls
     configs = [("direct_disabled", 5, 4), ("direct_cold", 5, 5), ("direct_hot", 5, 1),
                ("tiled_cold", 6, 7), ("tiled_hot", 6, 3), ("new_version", 6, 3),
                ("new_format", 6, 3), ("empty_frame", 6, 3), ("overflow_direct", 5, 3), ("preserve_segment", 6, 3)]
@@ -84,7 +119,7 @@ def main():
         for k, a in enumerate(aa):
             for y in range(a["height"]):
                 for x in range(a["width"]):
-                    value = 0xf81f if (x + y + k) % 5 == 0 else (((x*3+k+(9 if case>=5 and k==0 else 0))&31)<<11 | ((y*7+x)&63)<<5 | ((x+y*3)&31))
+                    value = 0xf81f if (x + y + k) % 5 == 0 or (a['mode'] & 1 and y % 3 == 0) else (((x*3+k+(9 if case>=5 and k==0 else 0))&31)<<11 | ((y*7+x)&63)<<5 | ((x+y*3)&31))
                     struct.pack_into("<H", memory, a["address"] + y*a["stride"] + x*2, value)
         status, n, hh, rr = c_bins(fn, aa, ii)
         assert status == 0
@@ -114,7 +149,9 @@ def main():
         write_ppm(dst, OUT/f"frame_{case}.ppm")
         cases.append(dict(name=name, op=op, cache=cache, count=len(ii), references=n, flags=int(name == "preserve_segment")))
     (OUT/"cases.txt").write_text("\n".join(f'{c["op"]:x} {c["cache"]:x} {c["count"]:x} {c["references"]:x} {c["flags"]:x}' for c in cases))
-    (OUT/"manifest.json").write_text(json.dumps(dict(cases=cases, c_builder="PASS", width=WIDTH,height=HEIGHT,stride=STRIDE),indent=2))
+    (OUT/"manifest.json").write_text(json.dumps(dict(cases=cases, c_builder="PASS",
+        randomized_builder_cases=randomized_cases, progress_calls=len(progress_calls),
+        width=WIDTH,height=HEIGHT,stride=STRIDE),indent=2))
     print(f"C构表/溢出/顺序检查通过，已生成{len(cases)}个端到端场景")
 
 

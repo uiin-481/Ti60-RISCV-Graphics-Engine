@@ -1,0 +1,43 @@
+[
+  {
+    "command": [
+      "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+      "-std=c11",
+      "-g",
+      "-O2",
+      "-flto",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-DSTRESS_COUNT=2048",
+      "-DGAME_GOD_MODE=1",
+      "-DGAME_BULLET_DENSITY=1000",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_stubs",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\frame_budget.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_hud.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_replay.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_visual.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_checks.c",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-13\\game_1000_optimization\\runtime_lto_checks.exe"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-13\\game_1000_optimization\\runtime_lto_checks.exe",
+      "controls"
+    ],
+    "exit_code": 3221225477,
+    "stdout": "",
+    "stderr": ""
+  }
+]

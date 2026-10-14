@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "Host statistics, layout, maximum counter width, texture and instance bounds; physical rendering checked separately",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_hud.c": "df39b245830df411cec1621b517d321d05ee643c081c9e22125e3cbfa1e26d93",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c": "23ac1e13ce14966b0b04fd25dff0c4472ac471b4883395e0e12ad202ffa57c9b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\hud_checks.c": "58f266d77039f765aca45be860f8c784ebe4d6f6049f88fad30a123dd38478ad",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\check_hud.py": "a9bd224c8bda25a984653ffaf13f23c86b5a6314e1d76008d3e43bde8467ed2c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\game_hud.h": "2539d709916d8c151fb552eb10d34bc68ef856a3945a1a4279b843f319768e58"
+  }
+}

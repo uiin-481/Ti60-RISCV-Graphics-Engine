@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "result": "# DDR_ASYNC_PASS commands=768 writes=768 reads=768 command_stalls=943 write_stalls=908 full/reset/wrap core_hz=158823529 ddr_hz=100000000",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\lb2_axi_clk.v": "093c020259988cbcc2b250a17b6a785c31f5bd98a4df6e356e64a79b1ec6f982",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\common\\efx_fifo_v2.3\\efx_fifo_wrapper.v": "040558d9dafd6d7f4c6610b8cd8040cdedc3f95b58a6f31f32dbd7429182eb98",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\ddr_async_tb.sv": "656fd3938721f88a79a18fc4487b06bd300bd7b23ffa333452f37c6ab641f399",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_ddr_async.py": "0718cffdf13e62f74bccd3e64469ec6f8fcf4e45a1ee48464bb0df280b95ac9d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\board_clock.py": "52f39b0462581532b9cd79a179a8aa791c48c71ae8d26cfde93451ed323270c2",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\board.json": "cbeab4150eecb50c020c378aae4ee3b15a4831e09a2b71bcd4ad793852968ca6"
+  },
+  "scope": "Vendor clock crossing with 100 MHz local bus, unrelated clock phase, stalls and reset; excludes DDR PHY and physical memory"
+}

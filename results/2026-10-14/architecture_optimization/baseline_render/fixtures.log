@@ -1,0 +1,13 @@
+Fixture 1/12: 1280x720 count=64 layout=spread frame=0
+Fixture 2/12: 1280x720 count=64 layout=spread frame=1
+Fixture 3/12: 1280x720 count=1000 layout=spread frame=0
+Fixture 4/12: 1280x720 count=1000 layout=spread frame=1
+Fixture 5/12: 1280x720 count=2048 layout=spread frame=0
+Fixture 6/12: 1280x720 count=2048 layout=spread frame=1
+Fixture 7/12: 1280x720 count=64 layout=overlap frame=0
+Fixture 8/12: 1280x720 count=64 layout=overlap frame=1
+Fixture 9/12: 1280x720 count=1000 layout=overlap frame=0
+Fixture 10/12: 1280x720 count=1000 layout=overlap frame=1
+Fixture 11/12: 1280x720 count=2048 layout=overlap frame=0
+Fixture 12/12: 1280x720 count=2048 layout=overlap frame=1
+Generated 12 independent frames, 24 RTL renders

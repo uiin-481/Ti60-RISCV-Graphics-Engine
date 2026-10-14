@@ -1,0 +1,19 @@
+{
+  "archive_evidence.py": "1c8411a65f8d42742e533933ceb4244c0f1107fa9b70aeb736ffebe217b4552c",
+  "final_running.log": "ec8ee44e093c3ea8d61e58afecc15a11461c454494df96db99798a36b57bbcaa",
+  "measurement/begin.log": "34889497cffc6ae8664077bfe254ff4fd7c1f305c282fa8e5088543bdc06abef",
+  "measurement/capture.log": "4a2ce81c31e1cff78ed64dc71735d58504e225f9ade6d3757be2644faf66ddca",
+  "measurement/capture.tcl": "e0860a768f11cc3a22134a3ba00b21a51af89ff9f33df1cd01f9c3433b34fd24",
+  "measurement/frame_records.bin": "de56feec461d23db7a5819a41ef9c20e94a1dbbfa29bf1ba1021899d9cfb2a53",
+  "measurement/frames.csv": "6fd37a80aa332185cfeeed74e531c74b183490d72f2e41b4aaca9dc242783528",
+  "measurement/part0.bin": "888a954ddd4ce0158926ea965dc5f97a80d02b871912669f51d1cc4697288d65",
+  "measurement/part1.bin": "534cf224c9c97ce99bb6b8c2b47ee807d4c77861b8d370bf89ca908afdffee99",
+  "measurement/result.json": "ae9b6c43934e06b5b74997221fa75e33ac0b55de9b91520a26769dd4a1d0f997",
+  "physical_result.json": "6f0637938ba064de5c16ec9afd79629a15742f1d2ad45ca7dc8934f468d9b09f",
+  "README.md": "7b78c51fd122657536faf1442386cbf48ea4879f20257eb15519c8868d759d39",
+  "verification_source/decode_frame_log.py": "2fc4a85af437e831986abc0260169176286b354492195c2145a913e6c3a216ed",
+  "verification_source/loaded_build.json": "ba30a6119d2ef96fb231143837fa95c580e385d6f972dd0ddd502f91a8b329d4",
+  "verification_source/manifest.json": "372691ed25b3f315b2d19e0605877b4e5eb72083d39887006802d5fb6a402ef6",
+  "verification_source/measure_game_density.py": "b3f79d406d48e8dc2a49bd2c23b7276581228a874c0f68d2a39ef6f5b3b812d7",
+  "verification_source/readback.json": "6892143ec3ca6649480810e78122fae31a86bf6bb34d11f50df07ca40942f498"
+}

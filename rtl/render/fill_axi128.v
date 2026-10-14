@@ -21,7 +21,7 @@ module fill_axi128 (
     input wire [3:0] m_axi_bid, input wire [1:0] m_axi_bresp,
     input wire m_axi_bvalid, output wire m_axi_bready
 );
-    localparam IDLE=0, CHECK=1, PLAN=2, ADDRESS=3, DATA=4, RESPONSE=5;
+    localparam IDLE=0, CHECK=1, SPAN=2, RANGE=3, PLAN=4, ADDRESS=5, DATA=6, RESPONSE=7;
     reg [2:0] state;
     reg [31:0] op, dst, width, height, stride, base, limit;
     reg [15:0] color;
@@ -30,8 +30,8 @@ module fill_axi128 (
     wire [63:0] row_bytes = {32'b0, width} << 1;
     // 高16位非零的高度在CHECK拒绝，合法范围只需16x32位乘法。
     wire [15:0] height_minus_one = height[15:0] - 16'd1;
-    wire [47:0] last_row_offset = height_minus_one * stride;
-    wire [63:0] span_end = {32'b0, dst} + {16'b0, last_row_offset} + row_bytes;
+    reg [47:0] last_row_offset;
+    reg [63:0] span_end;
     wire [31:0] remaining_beats = (row_end - cursor + 32'd15) >> 4;
     wire [31:0] boundary_beats = (32'd4096 - {20'b0, cursor[11:0]}) >> 4;
     wire [31:0] capped_beats = remaining_beats > 32'd16 ? 32'd16 : remaining_beats;
@@ -68,6 +68,7 @@ module fill_axi128 (
             base <= 0; limit <= 0; color <= 0;
             row_start <= 0; row_end <= 0; cursor <= 0; rows_left <= 0;
             beats <= 1; beat_index <= 0;
+            last_row_offset <= 0; span_end <= 0;
         end else begin
             done <= 1'b0;
             case (state)
@@ -85,7 +86,18 @@ module fill_axi128 (
                         result <= `ENGINE_RESULT_BAD_RANGE; done <= 1; state <= IDLE;
                     end else if (width == 0 || height == 0) begin
                         result <= `ENGINE_RESULT_OK; done <= 1; state <= IDLE;
-                    end else if (dst[0] || stride[0] || base >= limit ||
+                    end else begin
+                        // 地址跨度的乘法、加法和比较分别占一拍。
+                        last_row_offset <= height_minus_one * stride;
+                        state <= SPAN;
+                    end
+                end
+                SPAN: begin
+                    span_end <= {32'b0, dst} + {16'b0, last_row_offset} + row_bytes;
+                    state <= RANGE;
+                end
+                RANGE: begin
+                    if (dst[0] || stride[0] || base >= limit ||
                         limit > 32'h10000000 || dst < base ||
                         {32'b0, stride} < row_bytes || span_end > {32'b0, limit}) begin
                         result <= `ENGINE_RESULT_BAD_RANGE; done <= 1; state <= IDLE;

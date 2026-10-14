@@ -20,6 +20,8 @@ module axi_ddr_shared_tb;
         logic [2:0] size,prot; logic [3:0] cache,qos;
     } request_t;
     request_t writes[0:511], reads[0:511];
+    logic [144:0] expected_wbeats[$];
+    logic [144:0] expected_wbeat;
     reg done=0;
 
     // Independent accepted-request scoreboards replace the old one-request monitor.
@@ -28,6 +30,7 @@ module axi_ddr_shared_tb;
         if(!rst_n) begin
             aw_in=0; aw_issue=0; aw_data=0; aw_return=0; aw_beat=0;
             ar_in=0; ar_issue=0; ar_return=0; last_port=1; last_reader=1;
+            expected_wbeats.delete();
         end else begin
             if((awvalid&awready)==3 || bvalid==3 || (arvalid&arready)==3 || rvalid==3)
                 $fatal(1,"multiple request grants or response owners");
@@ -68,12 +71,15 @@ module axi_ddr_shared_tb;
                 read_forwarded[reads[ar_issue].port_number]++; ar_issue++;
             end
             if(m_wvalid && m_wready) begin
-                if(aw_data>=aw_in || !writes[aw_data].forward ||
-                   m_wdata!==wdata[writes[aw_data].port_number] || m_wstrb!==wstrb[writes[aw_data].port_number])
-                    $fatal(1,"queued W owner/data changed");
+                if(expected_wbeats.size()==0) $fatal(1,"DDR received an unaccepted W beat");
+                expected_wbeat=expected_wbeats.pop_front();
+                if({m_wdata,m_wstrb,m_wlast}!==expected_wbeat)
+                    $fatal(1,"queued W data/strobes/last changed");
             end
             for(integer p=0;p<2;p++) if(wvalid[p] && wready[p]) begin
                 if(aw_data>=aw_in || writes[aw_data].port_number!=p) $fatal(1,"wrong W owner");
+                if(writes[aw_data].forward)
+                    expected_wbeats.push_back({wdata[p],wstrb[p],aw_beat==writes[aw_data].length});
                 if(aw_beat==writes[aw_data].length) begin aw_data++; aw_beat=0; end
                 else aw_beat++;
             end
@@ -248,6 +254,21 @@ module axi_ddr_shared_tb;
         write_request(1, 32'ha100, 8'h05, 2, 4, 1, 0, 2, 1);
         read_request(0, 32'ha100, 8'hd6, 2, 4, 1, 0, 2, 1);
         inject_bad_bid = 0; inject_bad_rid = 0;
+        // Reset while the new W stage owns a beat and DDR is backpressured.
+        @(negedge clk); pause_w=1;
+        awaddr[0]=32'hb300; awlen[0]=0; awsize[0]=4; awburst[0]=1; awlock[0]=0; awvalid[0]=1;
+        do @(posedge clk); while(!awready[0]);
+        @(negedge clk); awvalid[0]=0; wdata[0]=128'hfeed; wstrb[0]=16'hffff; wlast[0]=1; wvalid[0]=1;
+        do @(posedge clk); while(!wready[0]);
+        @(negedge clk); wvalid[0]=0;
+        repeat(4) @(negedge clk);
+        if(!m_wvalid || m_wready) $fatal(1,"full W stage reset was not exercised");
+        rst_n=0;
+        repeat(4) @(negedge clk);
+        if(m_wvalid || bvalid) $fatal(1,"W stage survived reset");
+        pause_w=0; rst_n=1; checks++;
+        write_request(0,32'hb300,8'haf,2,4,1,0,0,1);
+        read_request(0,32'hb300,8'hbf,2,4,1,0,0,1);
         // 联动复位取消尚未被DDR接收的地址；随后重新提交。
         @(negedge clk); pause_aw = 1; awvalid[0] = 1; awaddr[0] = 32'hb000;
         awlen[0] = 0; awsize[0] = 4; awburst[0] = 1; awlock[0] = 0;
@@ -284,6 +305,7 @@ module axi_ddr_shared_tb;
         end
         foreach (expected[address]) if (ram.peek(address) !== expected[address]) $fatal(1, "最终内存比对失败");
         foreach (ram.memory[address]) if (!expected.exists(address)) $fatal(1, "写入未授权字节");
+        if(expected_wbeats.size()) $fatal(1,"accepted W beats remained at completion");
         if (contentions == 0 || read_contentions == 0 || overlap == 0 || peak_reads<2 || peak_writes<2) $fatal(1, "未覆盖仲裁竞争或并行读写");
         $display("SHARED_AXI_PASS checks=%0d grants=%0d simultaneous_requests=%0d read_write_overlap=%0d read_contentions=%0d peak_reads=%0d peak_writes=%0d", checks, grants, contentions, overlap, read_contentions,peak_reads,peak_writes);
         done = 1; $finish;

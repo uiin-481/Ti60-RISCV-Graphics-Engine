@@ -1,0 +1,3 @@
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-13/game_1000_optimization/stage2_preview/capture.tcl:53: Error: DENSITY_CAPTURE_FAILED: Raw JTAG response not complete: header=00, packet=0x100000000042e0000000
+in procedure 'density_snapshot' called at file "command.c", line 721
+at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-13/game_1000_optimization/stage2_preview/capture.tcl", line 53

@@ -58,6 +58,10 @@ module display_apb_tb;
         repeat(4) @(negedge clk);rst_n=1;
         access(0,16'h0000,0);if(value!=32'h12345678) $fatal(1,"Engine区域路由错误");
         access(0,16'h1000,0);if(value!=`DISPLAY_ID_VALUE) $fatal(1,"显示ID错误");
+        for(integer addr=16'h106c;addr<=16'h1078;addr=addr+4) begin
+            access(0,addr,0); if(value!=0) $fatal(1,"fault snapshot not reset");
+            access(1,addr,1,1);
+        end
         access(0,16'h1001,0,1);access(0,16'h2000,0,1);access(1,16'h1000,0,1);
         access(1,16'h1014,32'h1000);access(1,16'h1018,32'h1000);access(1,16'h101c,32'd32);
         access(1,16'h1024,1);

@@ -78,45 +78,51 @@ int game_assets_init(engine_asset_t *assets, void *pixels, uint32_t address,
     return (int)used;
 }
 static int32_t pixel(int32_t q, unsigned scale) {
-    int32_t d=GAME_Q*(int32_t)scale;
-    return q>=0 ? q/d : -((-q+d-1)/d);
+    /* Both supported scales are powers of two. Preserve floor rounding for
+     * negative coordinates without a division or implementation-defined shift. */
+    unsigned shift=scale==1 ? 8u : 10u;
+    return q>=0 ? q>>shift : -1-(int32_t)((~(uint32_t)q)>>shift);
 }
 static void instance(engine_instance_t *v, unsigned a, int x, int y, unsigned order, uint32_t handle) {
-    v->x=(int16_t)x; v->y=(int16_t)y; v->asset=(uint16_t)a;
-    v->alpha=255; v->flags=0; v->draw_order=order; v->object_handle=handle;
+    /* Four aligned stores match the little-endian command ABI. */
+    typedef uint32_t instance_word_t __attribute__((__may_alias__));
+    instance_word_t *words=(instance_word_t *)v;
+    words[0]=(uint16_t)x | ((uint32_t)(uint16_t)y<<16);
+    words[1]=(uint16_t)a | UINT32_C(0x00ff0000);
+    words[2]=order; words[3]=handle;
 }
 int game_export(const game_t *g, const engine_asset_t *assets,
                 engine_instance_t *out, uint32_t capacity, unsigned scale) {
     if (!g || !assets || !out || (scale!=1 && scale!=4)) return -2;
     /* Upper bound fits every live object plus the complete HUD. */
     if (capacity < (uint32_t)g->count+32u) return -4;
-    unsigned n=0;
+    unsigned n=0, shift=scale==1 ? 0u : 2u;
 #define PUT(a,x,y,h) do { instance(out+n,(a),(x),(y),n,(h)); n++; } while(0)
-    if (g->boss_hp) PUT(GAME_ASSET_BOSS,448/(int)scale,64/(int)scale,0xff000001u);
+    if (g->boss_hp) PUT(GAME_ASSET_BOSS,448>>shift,64>>shift,0xff000001u);
     for (unsigned i=0;i<g->count;i++) {
         unsigned slot=g->active[i]; const game_bullet_t *b=&g->bullets[slot];
         unsigned a=b->kind==GAME_SHOT ? GAME_ASSET_SHOT : GAME_ASSET_BULLET+b->pattern;
         int x=pixel(b->x,scale)-assets[a].width/2, y=pixel(b->y,scale)-assets[a].height/2;
         /* Rendering culls only; the authoritative pool retains return bullets. */
-        if (x+assets[a].width<=0 || y+assets[a].height<=0 || x>=GAME_WIDTH/(int)scale || y>=GAME_HEIGHT/(int)scale) continue;
+        if (x+assets[a].width<=0 || y+assets[a].height<=0 || x>=(GAME_WIDTH>>shift) || y>=(GAME_HEIGHT>>shift)) continue;
         PUT(a,x,y,(b->generation<<GAME_SLOT_BITS)|slot);
     }
-    if (g->status==GAME_PLAYING && (!g->invincible || (g->logic_tick&4u)==0))
-        PUT(GAME_ASSET_PLAYER,pixel(g->player_x,scale)-16/(int)scale,pixel(g->player_y,scale)-16/(int)scale,0xff000002u);
-    PUT(GAME_ASSET_BORDER,960/(int)scale,0,0xff000003u);
-    for (unsigned i=0;i<g->lives;i++) PUT(GAME_ASSET_LIFE,(1000+24*i)/scale,40/scale,0xff000010u+i);
-    for (unsigned i=0;i<g->skills;i++) PUT(GAME_ASSET_SKILL,(1000+24*i)/scale,80/scale,0xff000020u+i);
+    if (g->status==GAME_PLAYING && (g->god_mode || !g->invincible || (g->logic_tick&4u)==0))
+        PUT(GAME_ASSET_PLAYER,pixel(g->player_x,scale)-(16>>shift),pixel(g->player_y,scale)-(16>>shift),0xff000002u);
+    PUT(GAME_ASSET_BORDER,960>>shift,0,0xff000003u);
+    for (unsigned i=0;i<g->lives;i++) PUT(GAME_ASSET_LIFE,(1000+24*i)>>shift,40>>shift,0xff000010u+i);
+    for (unsigned i=0;i<g->skills;i++) PUT(GAME_ASSET_SKILL,(1000+24*i)>>shift,80>>shift,0xff000020u+i);
     const uint32_t values[3]={g->score,g->grazes,g->boss_hp};
     for (unsigned row=0;row<3;row++) {
         uint32_t v=values[row]%1000000u, divisor=100000u;
         for (unsigned d=0;d<6;d++) {
-            PUT(GAME_ASSET_DIGIT+v/divisor,(1000+d*16)/scale,(136+row*40)/scale,0xff000030u+row*6+d);
+            PUT(GAME_ASSET_DIGIT+v/divisor,(1000+d*16)>>shift,(136+row*40)>>shift,0xff000030u+row*6+d);
             v%=divisor; divisor/=10;
         }
     }
     if (g->paused || g->status==GAME_OVER)
-        PUT(g->paused ? GAME_ASSET_PAUSE : GAME_ASSET_OVER,1100/scale,40/scale,0xff000060u);
-    PUT(GAME_ASSET_MODE_NATIVE,1000/scale,320/scale,0xff000061u);
+        PUT(g->paused ? GAME_ASSET_PAUSE : GAME_ASSET_OVER,1100>>shift,40>>shift,0xff000060u);
+    PUT(GAME_ASSET_MODE_NATIVE,1000>>shift,320>>shift,0xff000061u);
 #undef PUT
     return (int)n;
 }

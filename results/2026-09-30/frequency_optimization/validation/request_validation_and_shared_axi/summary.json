@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "result": "# SHARED_AXI_PASS checks=124 grants=59 simultaneous_requests=1 read_write_overlap=298 read_contentions=1 peak_reads=2 peak_writes=4",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "1de5ba38274e38dfcff80cdcb1a0e6eebb170c80734bb0105e710480043cc220",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_ddr_shared_tb.sv": "d74d1dd7d400beb614f596571b2bc59ad6b437344c389de1187d66798cc00bcb",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_outstanding_tb.sv": "f9bbc03a0842c5a9254d521b23cfb22a86229300df4d46ea32888e763e43cc31",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_priority_tb.sv": "106ce98b5f7c9428da55a00a4e08df42ac61041b637a8c3231fb84ee7148aa99",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_request_valid_tb.sv": "c673830b342f676d82b58c7b3ab52b44bc142c8f77b640108315ecdd319fcb53",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "b5723536cbf58aee8396eb2bb9b0bb4240b761e503457591ae1a07ac9cf2ef25",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_shared_axi.py": "4caf5860bad91971472c42d864d88480466dcf2da5945aacf2b049b7cda37518"
+  },
+  "waveform_sha256": "e3377d32d6a1c421b72a52752dd87bcc01cdb89e77ef7b4fbfaf29ca28d035f8",
+  "scope": "两写、两/三读、持续显示优先公平性及地址校验与原算法等价性；单AXI行为从端，未验证物理DDR、板级时序或显示带宽"
+}

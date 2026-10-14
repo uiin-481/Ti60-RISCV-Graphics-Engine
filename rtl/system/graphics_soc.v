@@ -1,7 +1,8 @@
 `default_nettype none
 // Sapphire、Engine、显示和共享DDR互连的唯一系统连接。
-// CPU/Engine/DDR使用clk；显示寄存器、扫描和视频使用独立pixel_clk。
+// CPU/Engine/DDR的AXI端使用clk；显示寄存器、扫描和视频使用独立pixel_clk。
 module graphics_soc #(
+    parameter CORE_CLOCK_HZ=100000000,
     parameter H_ACTIVE=1280, H_FRONT=110, H_SYNC=40, H_BACK=220,
     parameter V_ACTIVE=720, V_FRONT=5, V_SYNC=5, V_BACK=20,
     parameter H_POLARITY=1, V_POLARITY=1, PIXEL_CLOCK_HZ=74250000
@@ -191,16 +192,27 @@ module graphics_soc #(
         else urgency_sync<={urgency_sync[0],pixel_urgent};
     wire [31:0] engine_data, display_data, render_completed, render_result;
     wire render_busy;
-    graphics_apb_decode decode (.paddr(paddr),.psel(psel),.penable(penable),
+    wire [15:0] control_paddr;
+    wire control_psel,control_penable,control_pwrite,control_pready,control_pslverr;
+    wire [31:0] control_pwdata,control_prdata;
+    frame_dispatch frames (
+        .clk(clk),.rst_n(rst_n),
+        .s_paddr(paddr),.s_psel(psel),.s_penable(penable),.s_pwrite(pwrite),.s_pwdata(pwdata),
+        .s_prdata(prdata),.s_pready(pready),.s_pslverr(pslverr),
+        .m_paddr(control_paddr),.m_psel(control_psel),.m_penable(control_penable),
+        .m_pwrite(control_pwrite),.m_pwdata(control_pwdata),.m_prdata(control_prdata),
+        .m_pready(control_pready),.m_pslverr(control_pslverr),
+        .render_busy(render_busy),.render_completed(render_completed));
+    graphics_apb_decode decode (.paddr(control_paddr),.psel(control_psel),.penable(control_penable),
         .engine_select(engine_select),.display_select(display_select),
         .engine_data(engine_data),.display_data(display_data),.engine_ready(engine_ready),
         .display_ready(display_ready),.engine_error(engine_error),.display_error(display_error),
         .platform_select(platform_select),.platform_data(platform_data),.platform_ready(platform_ready),.platform_error(platform_error),
-        .prdata(prdata),.pready(pready),.pslverr(pslverr));
+        .prdata(control_prdata),.pready(control_pready),.pslverr(control_pslverr));
     Engine engine (
         .display_pressure(urgency_sync[1]),
-        .clk(clk), .rst_n(rst_n), .paddr(paddr), .psel(engine_select),
-        .penable(penable), .pwrite(pwrite), .pwdata(pwdata),
+        .clk(clk), .rst_n(rst_n), .paddr(control_paddr), .psel(engine_select),
+        .penable(control_penable), .pwrite(control_pwrite), .pwdata(control_pwdata),
         .prdata(engine_data), .pready(engine_ready), .pslverr(engine_error),
         .m_axi_arid(engine_read_id), .m_axi_araddr(engine_read_addr), .m_axi_arlen(arlen[1]),
         .m_axi_arsize(arsize[1]), .m_axi_arburst(arburst[1]), .m_axi_arvalid(arvalid[1]),
@@ -227,8 +239,8 @@ module graphics_soc #(
     wire pixel_render_busy;
     display_apb_cdc display_control (
         .core_clk(clk),.core_rst_n(rst_n),.pixel_clk(pixel_clk),.pixel_rst_n(pixel_rst_n),
-        .s_paddr({4'b0,paddr[11:0]}),.s_psel(display_select),.s_penable(penable),
-        .s_pwrite(pwrite),.s_pwdata(pwdata),.s_prdata(display_data),
+        .s_paddr({4'b0,control_paddr[11:0]}),.s_psel(display_select),.s_penable(control_penable),
+        .s_pwrite(control_pwrite),.s_pwdata(control_pwdata),.s_prdata(display_data),
         .s_pready(display_ready),.s_pslverr(display_error),
         .render_busy(render_busy),.render_completed(render_completed),.render_result(render_result),
         .p_paddr(pixel_paddr),.p_psel(pixel_psel),.p_penable(pixel_penable),
@@ -302,7 +314,7 @@ module graphics_soc #(
     wire [31:0] perf_events;
     assign perf_events={
         render_completed!=previous_completed,
-        engine_select && penable && pwrite && paddr==16'h0030 && !engine_error,
+        engine_select && control_penable && engine_ready && control_pwrite && control_paddr==16'h0030 && !engine_error,
         m_awvalid && !m_awready, m_arvalid && !m_arready,
         bvalid[1] && bready[1] && bresp[1]!=0,
         rvalid[1] && rready[1] && rresp[1]!=0,
@@ -317,9 +329,9 @@ module graphics_soc #(
         bready[1] && !bvalid[1], rready[1] && !rvalid[1],
         wvalid[1] && !wready[1], awvalid[1] && !awready[1], arvalid[1] && !arready[1],
         render_busy, 1'b1};
-    platform_apb platform (
-        .clk(clk),.rst_n(rst_n),.buttons(buttons),.paddr(paddr[11:0]),
-        .psel(platform_select),.penable(penable),.pwrite(pwrite),.pwdata(pwdata),
+    platform_apb #(.CLOCK_HZ(CORE_CLOCK_HZ)) platform (
+        .clk(clk),.rst_n(rst_n),.buttons(buttons),.paddr(control_paddr[15] ? control_paddr : {4'b0,control_paddr[11:0]}),
+        .psel(platform_select),.penable(control_penable),.pwrite(control_pwrite),.pwdata(control_pwdata),
         .prdata(platform_data),.pready(platform_ready),.pslverr(platform_error),
         .events(perf_events),.read_level(read_level),.write_level(write_level),
         .schedule_control(schedule_control),.batch_quota(batch_quota),.display_quota(display_quota),.max_wait(max_wait));

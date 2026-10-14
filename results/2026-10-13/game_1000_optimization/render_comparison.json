@@ -1,0 +1,69 @@
+{
+  "scope": "RTL Engine-only identical fixtures, not physical game FPS",
+  "results": [
+    {
+      "count": 1000,
+      "layout": "spread",
+      "stalled": false,
+      "before_ms": 11.682985585844778,
+      "after_ms": 9.065986690171076,
+      "speedup": 1.2886612329258027
+    },
+    {
+      "count": 1000,
+      "layout": "spread",
+      "stalled": true,
+      "before_ms": 13.319858923421856,
+      "after_ms": 10.178202248610154,
+      "speedup": 1.3086651844868478
+    },
+    {
+      "count": 2048,
+      "layout": "spread",
+      "stalled": false,
+      "before_ms": 14.303970037084367,
+      "after_ms": 11.689181141416396,
+      "speedup": 1.223693076874599
+    },
+    {
+      "count": 2048,
+      "layout": "spread",
+      "stalled": true,
+      "before_ms": 16.01167670817842,
+      "after_ms": 12.879048922279015,
+      "speedup": 1.24323440378275
+    },
+    {
+      "count": 1000,
+      "layout": "overlap",
+      "stalled": false,
+      "before_ms": 11.672181141372322,
+      "after_ms": 9.065627801281257,
+      "speedup": 1.2875204450509954
+    },
+    {
+      "count": 1000,
+      "layout": "overlap",
+      "stalled": true,
+      "before_ms": 13.2827611455479,
+      "after_ms": 10.172025581927473,
+      "speedup": 1.305812793977557
+    },
+    {
+      "count": 2048,
+      "layout": "overlap",
+      "stalled": false,
+      "before_ms": 14.271216703666118,
+      "after_ms": 11.661376696899865,
+      "speedup": 1.2238020496722373
+    },
+    {
+      "count": 2048,
+      "layout": "overlap",
+      "stalled": true,
+      "before_ms": 15.954783374697586,
+      "after_ms": 12.857421144445166,
+      "speedup": 1.240900737049481
+    }
+  ]
+}

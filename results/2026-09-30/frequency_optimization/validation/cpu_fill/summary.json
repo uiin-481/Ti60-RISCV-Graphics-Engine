@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "app": "soc_fill_smoke",
+  "cpu_metrics": [],
+  "result": "# SOC_PASS cycles=980999 reads=2091 cpu_write_beats=4948 engine_write_beats=117 contention_cycles=8 engine_read_beats=179 read_contention_cycles=1",
+  "firmware_sha256": "72d0ca257381e42d79d5eb98511942dc6239ced0010e7d7f2ad0d40d47e1a5ee",
+  "reset_result": null,
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\08_ti60f225_soc_demo\\09_Ti60F225_hardjtag_demo\\par\\ddr_demo_ti60\\ip\\soc\\source\\hardware\\netlist\\source_modelsim\\EfxSapphireSoc.v": "9b7a84454bfb9ea6773fec31598187f60550f8d913e41e4291be7891117889a6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\blend_rgb565.v": "a9e654ea2b4663cac067659e46077852ba0d3e48bedae0ff01e69b3299309d10",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\copy_axi128.v": "10ce457d16ec5cd1be0409675c99b7c967774a5d400dc78aa617d8f22ec7ed7e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "b1770344f928ade62c9e38f78de12c976fd9cb4bb46e5f0c35fcd005d5f84171",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\rect_engine.v": "9addcf07ca287ed5a3f7d36c1186fa92edb6149f63e2220bf33d6321541186d5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\scene_engine.v": "7e458260312f13c2dca76ddeeddde0cf68ad02e3c8efe5261c079c1a0b2b9a4f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\texture_cache.v": "7983449bad14e6d7fc1aa4e5530fe32d47ed82321a80911f4d06a23364fa191d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "c49c0b66af161d3144c56613c21d035df03cd3656abf8f29ffb0e6ffb23c9f73",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "1de5ba38274e38dfcff80cdcb1a0e6eebb170c80734bb0105e710480043cc220",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\soc_fill_tb.sv": "8ee2010afcb87803e6e6b48812d621b5a4e609e2600d1d7eeaf2233b1f475e83",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_soc.py": "15c75d1c86b5cbe25d1e24d8a8cd2c4092f8add1bceea83b46a8ec7ec93feba9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "d3b8a4b252f3b4b663f93c42bd138884cc71e14412de5bd2ec487ab80f6abe6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "b5723536cbf58aee8396eb2bb9b0bb4240b761e503457591ae1a07ac9cf2ef25",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\board_clock.py": "52f39b0462581532b9cd79a179a8aa791c48c71ae8d26cfde93451ed323270c2",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\board.json": "cbeab4150eecb50c020c378aae4ee3b15a4831e09a2b71bcd4ad793852968ca6"
+  },
+  "waveform_sha256": "4faed41e5b1c6727c7708b34240bce40116d6470d1a117dbbb54fcb60c2ef4ab",
+  "core_clock_hz": 158823529,
+  "scope": "真实Sapphire RTL执行C驱动；核心158823529Hz，显示用例使用独立74.25MHz、正式CDC连接、逐像素及TMDS字解码检查；存储体仍为AXI行为模型，无物理DDR、高速IO串行器或上板验证"
+}

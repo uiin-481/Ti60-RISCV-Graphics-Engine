@@ -1,0 +1,6 @@
+PUBLISH_ALONE_TOKEN = 0x2
+PUBLISH_ALONE_BEFORE = 0x460b 0x0 0x0
+PUBLISH_ALONE_AFTER = 0x4611 0x0 0x0
+PUBLISH_ALONE_PRESENTED = 0xc0000001 0x2
+Publication-only experiment complete; CPU remains halted.
+

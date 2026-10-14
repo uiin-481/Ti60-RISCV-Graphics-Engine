@@ -1,0 +1,3 @@
+Creating C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\frame_handoff_v5\build\board\work_map
+Running: efx_run_map.py ti60_board_top --family Titanium --device Ti60F225 --project_xml C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\frame_handoff_v5\ti60_board_top.xml --output_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\frame_handoff_v5\build\board --work_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\frame_handoff_v5\build\board\work_map --opt root=ti60_board_top --opt veri_options=verilog_mode=verilog_2k,vhdl_mode=vhdl_2008 I=rtl/include work-dir=C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\frame_handoff_v5\build\board\work_map write_efx_verilog=on
+   map :	PASS 

@@ -1,0 +1,28 @@
+{
+  "elf": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\download\\soc_render_benchmark\\soc_render_benchmark.elf",
+  "elf_sha256": "f5737da6310b01cee0cee0b1c18f6d560b2aaddce3104959b3e91a25354bba98",
+  "scope": "All nonempty SHF_ALLOC SHT_PROGBITS sections; BSS is initialized by startup code, not loaded by ELF.",
+  "sections": [
+    {
+      "name": ".init",
+      "address": 4096,
+      "size": 96,
+      "sha256": "2b74897b073748d8e9c444962abd6a4c1e06461c7fd5d5454804d323f6f984a6",
+      "dump": "section-0.bin"
+    },
+    {
+      "name": ".text",
+      "address": 4192,
+      "size": 9888,
+      "sha256": "16772674a92febd31dc41b4494153966a9ac29e823c927137cc8d0afe5b07393",
+      "dump": "section-1.bin"
+    },
+    {
+      "name": ".data",
+      "address": 14080,
+      "size": 818,
+      "sha256": "b4c2d01f41847b5b69277c63ed8332265e7aa08a2c9f6bc7d34da65687edbf03",
+      "dump": "section-2.bin"
+    }
+  ]
+}

@@ -3,7 +3,9 @@ static uint32_t rd(platform_t p,uint32_t a) { return *(volatile uint32_t *)(p.ba
 static void wr(platform_t p,uint32_t a,uint32_t v) { *(volatile uint32_t *)(p.base+a)=v; }
 static void fence(void) { __asm__ volatile ("fence iorw, iorw" ::: "memory"); }
 int platform_init(platform_t p) {
-    return rd(p,PLATFORM_REG_ID)==PLATFORM_ID_VALUE && rd(p,PLATFORM_REG_VERSION)==PLATFORM_VERSION_VALUE ? 0 : -3;
+    return rd(p,PLATFORM_REG_ID)==PLATFORM_ID_VALUE &&
+           rd(p,PLATFORM_REG_VERSION)==PLATFORM_VERSION_VALUE &&
+           rd(p,PLATFORM_REG_SCRATCH_BYTES)==PLATFORM_LAYOUT_SCRATCH_BYTES ? 0 : -3;
 }
 void platform_input(platform_t p,platform_input_t *out) {
     wr(p,PLATFORM_REG_INPUT_CAPTURE,1); fence();

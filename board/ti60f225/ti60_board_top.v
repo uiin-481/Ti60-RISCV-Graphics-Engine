@@ -2,7 +2,7 @@
 // Physical-interface wrapper. The peripheral XML supplies the PLLs, DDR IO
 // registers and four 10:1 TMDS serializers; none are implemented in fabric.
 module ti60_board_top (
-    input wire clk_25m, core_clk, hdmi_ref_clk, clk_100m,
+    input wire clk_25m, core_clk, ddr_core_clk, hdmi_ref_clk, clk_100m,
     input wire sdram_clk, rx_cal_clk, tx_cal_clk, tx_cal_clk_90edge,
     input wire pixel_clk, reset_n, pll_locked, user_pll_locked, pixel_pll_locked,
     output wire clock_pll_reset_n, ddr_pll_reset_n, pixel_pll_reset_n,
@@ -31,6 +31,19 @@ module ti60_board_top (
     `include "board_config.vh"
     wire [8:0] buttons=buttons_raw ^ BUTTON_ACTIVE_LOW;
     wire tmds_oe, tmds_reset;
+    wire cpu_jtag_tdo;
+    wire [9:0] startup_status;
+    reg [15:0] core_heartbeat, ddr_heartbeat, pixel_heartbeat;
+    always @(posedge core_clk or negedge reset_n)
+        if (!reset_n) core_heartbeat<=0; else core_heartbeat<=core_heartbeat+1'b1;
+    always @(posedge ddr_core_clk or negedge reset_n)
+        if (!reset_n) ddr_heartbeat<=0; else ddr_heartbeat<=ddr_heartbeat+1'b1;
+    always @(posedge pixel_clk or negedge reset_n)
+        if (!reset_n) pixel_heartbeat<=0; else pixel_heartbeat<=pixel_heartbeat+1'b1;
+    startup_jtag_status startup_monitor (
+        .tck(jtag_tck),.tdi(jtag_tdi),.enable(jtag_enable),.capture(jtag_capture),.shift(jtag_shift),
+        .cpu_tdo(cpu_jtag_tdo),.tdo(jtag_tdo),
+        .status({pixel_heartbeat[15],ddr_heartbeat[15],core_heartbeat[15],startup_status}));
     // Source PLLs follow the external reset. The cascaded PLL remains in reset
     // until its reference PLL is locked; its lock never resets that source PLL.
     assign clock_pll_reset_n=reset_n;
@@ -38,8 +51,8 @@ module ti60_board_top (
     assign pixel_pll_reset_n=reset_n && user_pll_locked;
     assign {tmds_data0_oe,tmds_data1_oe,tmds_data2_oe,tmds_clk_oe}={4{tmds_oe}};
     assign {tmds_data0_reset,tmds_data1_reset,tmds_data2_reset,tmds_clk_reset}={4{tmds_reset}};
-    ti60_graphics_top graphics (
-        .core_clk(core_clk),.sdram_clk(sdram_clk),.rx_cal_clk(rx_cal_clk),
+    ti60_graphics_top #(.CORE_CLOCK_HZ(CORE_CLOCK_HZ)) graphics (
+        .core_clk(core_clk),.ddr_clk(ddr_core_clk),.sdram_clk(sdram_clk),.rx_cal_clk(rx_cal_clk),
         .tx_cal_clk(tx_cal_clk),.tx_cal_clk_90edge(tx_cal_clk_90edge),
         .buttons(buttons),.reset_n(reset_n),.pll_locked(pll_locked),
         .user_pll_locked(user_pll_locked),.pixel_clk(pixel_clk),.pixel_pll_locked(pixel_pll_locked),
@@ -47,7 +60,7 @@ module ti60_board_top (
         .spi_d0_in(spi_d0_in),.spi_d1_in(spi_d1_in),.spi_clk(spi_clk),.spi_cs(spi_cs),
         .spi_d0_out(spi_d0_out),.spi_d1_out(spi_d1_out),.spi_d0_oe(spi_d0_oe),.spi_d1_oe(spi_d1_oe),
         .jtag_tck(jtag_tck),.jtag_tdi(jtag_tdi),.jtag_enable(jtag_enable),.jtag_capture(jtag_capture),
-        .jtag_shift(jtag_shift),.jtag_update(jtag_update),.jtag_reset(jtag_reset),.jtag_tdo(jtag_tdo),
+        .jtag_shift(jtag_shift),.jtag_update(jtag_update),.jtag_reset(jtag_reset),.jtag_tdo(cpu_jtag_tdo),
         .tmds_data0_o(tmds_data0_o),.tmds_data1_o(tmds_data1_o),.tmds_data2_o(tmds_data2_o),
         .tmds_clk_o(tmds_clk_o),.tmds_tx_oe(tmds_oe),.tmds_tx_reset(tmds_reset),
         .pll_shift(pll_shift),.pll_shift_sel(pll_shift_sel),.pll_shift_ena(pll_shift_ena),
@@ -60,7 +73,7 @@ module ti60_board_top (
         .ddr_dqs_out_hi(ddr_dqs_out_hi),.ddr_dqs_out_lo(ddr_dqs_out_lo),
         .ddr_dq_out_hi(ddr_dq_out_hi),.ddr_dq_out_lo(ddr_dq_out_lo),
         .ddr_dm_hi(ddr_dm_hi),.ddr_dm_lo(ddr_dm_lo),.ddr_odt(ddr_odt),
-        .ddr_cal_done(),.system_ready(),.ddr_controller_reset_n(),
+        .ddr_cal_done(),.system_ready(),.ddr_controller_reset_n(),.startup_status(startup_status),
         .de(),.hsync(),.vsync(),.rgb(),.px(),.py()
     );
 endmodule

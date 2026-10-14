@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 
 from build_board_reference import REFERENCE, PROJECT
 from build_system import HDMI_REFERENCE, HDMI_SOURCES
+from board_clock import core_clock_hz, core_frequency
 
 ROOT=Path(__file__).resolve().parents[1]
 BOARD=ROOT/'board/ti60f225'
@@ -64,7 +65,8 @@ def peripheral(profile):
         if node.get('type_name') in ('DRCK','RUNTEST','TMS'): node.set('name','')
     plls=root.find(P('pll_info'))
     core=next(n for n in plls if n.get('pll_def')=='PLL_TL0')
-    # Keep the known 100 MHz core feedback and DDR PLL configuration.
+    # Output 0 supplies the fixed 100 MHz DDR controller and PLL feedback.
+    # CLKOUT0 is limited to four times the reference; output 2 drives CPU/Engine.
     if (core.get('multiplier'),core.get('pre_divider'),core.get('post_divider'))!=('4','1','2'):
         raise ValueError('参考CPU PLL配置变化，不能继续生成')
     c0=core.find(P('comp_output_clock'))
@@ -75,6 +77,12 @@ def peripheral(profile):
     c1=deepcopy(c0)
     c1.attrib.update(name='hdmi_ref_clk',number='1',out_divider='80')
     core.insert(list(core).index(c0)+1,c1)
+    core_frequency(profile)
+    c2=deepcopy(c0)
+    c2.attrib.update(name='core_clk',number='2',out_divider=str(profile['core_clock_divider']))
+    c0.attrib.update(name='ddr_core_clk',conn_type='gclk')
+    core.find(P('adv_prop')).attrib.update(feedback_clock_name='ddr_core_clk',feedback_mode='core')
+    core.insert(list(core).index(c1)+1,c2)
     hdmi=ET.parse(HDMI_REFERENCE/'hdmi_tx.peri.xml').getroot()
     pixel=deepcopy(hdmi.find('./'+P('pll_info')+'/'+P('pll')))
     pixel.attrib.update(ref_clock_name='hdmi_ref_clk',ref_clock_freq='33.7500',
@@ -127,6 +135,12 @@ def peripheral(profile):
     pixel_hz=Fraction(25_000_000*4*27,80)*88/40
     fast_hz=Fraction(25_000_000*4*27,80)*88/8
     if pixel_hz!=74_250_000 or fast_hz!=371_250_000: raise ValueError('时钟算式不匹配')
+    # Write Interface Designer's explicit defaults so regeneration preserves
+    # the checked circuit, including new PLL outputs, in a single pass.
+    for clock in root.iter(P('comp_output_clock')):
+        clock.attrib.setdefault('conn_type','gclk')
+        for pins in list(clock.findall(P('gen_pin'))):
+            if not len(pins) and not pins.attrib: clock.remove(pins)
     return tree,pending,active_low
 
 
@@ -162,7 +176,7 @@ def main():
     for p in boot:
         shutil.copyfile(p,output/p.name); hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
     include=output/'source/engine/rtl/include/board_config.vh'
-    include.write_text(f"// Generated from board.json; unassigned inputs are listed in manifest.json.\nlocalparam [8:0] BUTTON_ACTIVE_LOW=9'h{active_low:03x};\n",encoding='utf-8')
+    include.write_text(f"// Generated from board.json; unassigned inputs are listed in manifest.json.\nlocalparam [8:0] BUTTON_ACTIVE_LOW=9'h{active_low:03x};\nlocalparam CORE_CLOCK_HZ={core_clock_hz(profile)};\n",encoding='utf-8')
     ET.register_namespace('efx',EN);ET.register_namespace('efxpt',PN)
     ET.register_namespace('xsi','http://www.w3.org/2001/XMLSchema-instance')
     project=ET.parse(ROOT/'Engine.xml'); root=project.getroot();root.set('name','ti60_board_top')
@@ -183,7 +197,7 @@ def main():
         hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
     manifest=dict(status='SOURCE_PREPARED_INPUTS_PENDING' if pending else 'SOURCE_PREPARED',
         project='ti60_board_top.xml',profile=profile,unassigned_button_bits=pending,
-        frequencies_hz=dict(reference=25000000,core=100000000,hdmi_reference=33750000,pixel=74250000,serializer=371250000),
+        frequencies_hz=dict(reference=25000000,core=float(core_frequency(profile)),ddr_controller=100000000,hdmi_reference=33750000,pixel=74250000,serializer=371250000),
         source_sha256=hashes,interface_checked=False,compiled=False,simulated=False,synthesized=False,
         timing_constraints_complete=False,hardware_tested=False,
         pending=(['控制器接线/电平/引脚'] if pending else [])+

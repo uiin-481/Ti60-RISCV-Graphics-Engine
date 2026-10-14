@@ -1,0 +1,52 @@
+Reading pref.tcl
+
+# 2020.4
+
+# do run.do
+# vsim -onfinish exit -wlf stress.wlf work.render_stress_tb -gCORE_CLOCK_HZ=158823529 
+# Start time: 14:46:31 on Oct 14,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.render_stress_tb(fast)
+# STRESS_METRIC case=0 cycles=522549 reads=543 writes=115200 texture_bytes=2816 hits=2887
+# STRESS_METRIC case=1 cycles=524421 reads=372 writes=115200 texture_bytes=0 hits=3015
+# STRESS_METRIC case=2 cycles=641496 reads=543 writes=115200 texture_bytes=2816 hits=2887
+# STRESS_METRIC case=3 cycles=642756 reads=372 writes=115200 texture_bytes=0 hits=3015
+# STRESS_METRIC case=4 cycles=845556 reads=2351 writes=115200 texture_bytes=2816 hits=47060
+# STRESS_METRIC case=5 cycles=843768 reads=2170 writes=115200 texture_bytes=0 hits=46796
+# STRESS_METRIC case=6 cycles=971283 reads=2351 writes=115200 texture_bytes=2816 hits=47060
+# STRESS_METRIC case=7 cycles=971139 reads=2170 writes=115200 texture_bytes=0 hits=46796
+# STRESS_METRIC case=8 cycles=1208481 reads=4361 writes=115200 texture_bytes=2816 hits=96659
+# STRESS_METRIC case=9 cycles=1205175 reads=4196 writes=115200 texture_bytes=0 hits=96264
+# STRESS_METRIC case=10 cycles=1343637 reads=4361 writes=115200 texture_bytes=2816 hits=96659
+# STRESS_METRIC case=11 cycles=1341123 reads=4196 writes=115200 texture_bytes=0 hits=96264
+# STRESS_METRIC case=12 cycles=527181 reads=558 writes=115200 texture_bytes=2816 hits=3324
+# STRESS_METRIC case=13 cycles=526488 reads=381 writes=115200 texture_bytes=0 hits=3240
+# STRESS_METRIC case=14 cycles=646425 reads=558 writes=115200 texture_bytes=2816 hits=3324
+# STRESS_METRIC case=15 cycles=645300 reads=381 writes=115200 texture_bytes=0 hits=3240
+# STRESS_METRIC case=16 cycles=879222 reads=2501 writes=115200 texture_bytes=2816 hits=51996
+# STRESS_METRIC case=17 cycles=870021 reads=2287 writes=115200 texture_bytes=0 hits=50400
+# STRESS_METRIC case=18 cycles=1006716 reads=2501 writes=115200 texture_bytes=2816 hits=51996
+# STRESS_METRIC case=19 cycles=999156 reads=2287 writes=115200 texture_bytes=0 hits=50400
+# STRESS_METRIC case=20 cycles=1275489 reads=4681 writes=115200 texture_bytes=2816 hits=106492
+# STRESS_METRIC case=21 cycles=1255410 reads=4425 writes=115200 texture_bytes=0 hits=103224
+# STRESS_METRIC case=22 cycles=1415712 reads=4681 writes=115200 texture_bytes=2816 hits=106492
+# STRESS_METRIC case=23 cycles=1395987 reads=4425 writes=115200 texture_bytes=0 hits=103224
+# STRESS_PASS frames=24 pixels=22118400
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/render_stress_tb.sv(119)
+#    Time: 141690497824 ps  Iteration: 1  Instance: /render_stress_tb
+# End time: 14:49:09 on Oct 14,2026, Elapsed time: 0:02:38
+# Errors: 0, Warnings: 0

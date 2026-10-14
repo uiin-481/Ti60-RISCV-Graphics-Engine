@@ -1,0 +1,20 @@
+Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+Start time: 22:00:24 on Oct 13,2026
+vlog -sv "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\rtl\include" "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\sim" "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-10-13\game_1000_optimization\tile64_native_render_stress\fixtures" C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\Engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\rtl\render\blend_rgb565.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\rtl\render\copy_axi128.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\rtl\render\fill_axi128.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\rtl\render\rect_engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\rtl\render\scene_engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\rtl\render\texture_cache.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\rtl\bus\axi_ddr_shared.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\sim\axi128_memory.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\scene_variant_64\sim\render_stress_tb.sv 
+-- Compiling module Engine
+-- Compiling module blend_rgb565
+-- Compiling module blend_rgb565_pipeline
+-- Compiling module copy_axi128
+-- Compiling module fill_axi128
+-- Compiling module rect_engine
+-- Compiling module scene_engine
+-- Compiling module texture_cache
+-- Compiling module axi_ddr_shared
+-- Compiling module axi128_memory
+-- Compiling module render_stress_tb
+
+Top level modules:
+	blend_rgb565
+	render_stress_tb
+End time: 22:00:24 on Oct 13,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

@@ -1,0 +1,29 @@
+{
+  "scope": "Physical stress frame records; CPU halted after capture",
+  "resolution": [
+    1280,
+    720
+  ],
+  "core_clock_hz": 158823529,
+  "pixel_clock_hz": 74250000,
+  "latest_serial": 3,
+  "captured_frames": 3,
+  "missing_serials": [],
+  "instance_count_min": 2049,
+  "instance_count_max": 2049,
+  "deadline_misses": 3,
+  "repeat_frames_last": 3,
+  "underflow_frames_last": 0,
+  "read_errors_last": 0,
+  "render_fps": 56.428354600379095,
+  "present_fps": 30.0,
+  "run_seconds_before_capture": 120.0005362033844,
+  "hardware_display_counts": [
+    7201,
+    1,
+    0
+  ],
+  "bitstream_sha256": "3d348a32df145e246cb2a7be8e3ad63ccb553c051fa1d4a5845ca559b9ca0229",
+  "elf_sha256": "5a9f46b4a6514e675207e3943282a0264ce500829a58e5951c4041e24e2ff6cf",
+  "status": "FAIL"
+}

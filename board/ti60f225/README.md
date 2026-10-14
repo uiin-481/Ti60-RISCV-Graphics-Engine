@@ -1,7 +1,10 @@
 # Ti60F225板级源工程
 
+2026-09-30：CPU/Engine 核心改为 PLL_TL0 输出 2，C=17，约 158.824 MHz；输出 0 继续提供 100 MHz DDR 内部时钟和反馈。
+DDR 使用厂商异步 AXI 模式，DDR PHY 400 MHz、像素 74.25 MHz 和串行器 371.25 MHz 保持原配置。当前证据见[频率优化记录](../../docs/frequency_optimization_20260930.md)。
+
 2026-09-26：正式入口是Engine根目录的ti60_board_top.xml和同名peri.xml，本目录保留board.json、板级顶层及board_timing.sdc。
-九路输入已分配，KEY1/KEY2纠正为P15/N13。更新命令为configure_board.py；综合后用prepare_board_constraints.py按实际映射端点生成SDC。
+九路输入已分配；2026-10-13按照片位置实测SW2后，确认旧N13暂停输入无按键响应，现按官方01_Ti60F225_key_demo改为KEY1=P14/GPIOR_22、KEY2=N14/GPIOR_21。新位流已通过时序检查并下载，空闲输入0，SW3重开、SW2暂停/恢复和SW1技能均经用户观察及按键事件记录确认，最新显示下溢、读取错误0。六路外接按键尚未接线验收。详见docs/board_bringup.md与results/2026-10-13/game_button_recovery/。更新命令为configure_board.py；综合后用prepare_board_constraints.py按实际映射端点生成SDC。
 当前连接、固件与调试步骤见[上板说明](../../docs/board_bringup.md)，工具结果见[本轮核验](../../docs/verification_20260926.md)。
 
 以下是2026-09-21生成式工程的历史说明，其待办、文件入口和权限状态不代表当前版本。

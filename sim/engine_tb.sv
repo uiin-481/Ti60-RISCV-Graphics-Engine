@@ -55,18 +55,22 @@ module engine_tb;
     );
 
     task automatic apb_write(input [15:0] a, input [31:0] d, input bit error_expected=0);
+        integer access_cycles;
         @(negedge clk); paddr=a; pwdata=d; pwrite=1; psel=1; penable=0;
         @(negedge clk); penable=1;
-        @(posedge clk);
-        if (!pready || pslverr !== error_expected) $fatal(1,"APB_WRITE %h err=%b expected=%b",a,pslverr,error_expected);
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if ( pslverr !== error_expected) $fatal(1,"APB_WRITE %h err=%b expected=%b",a,pslverr,error_expected);
         @(negedge clk); psel=0; penable=0; pwrite=0;
     endtask
 
     task automatic apb_read(input [15:0] a, output [31:0] d);
+        integer access_cycles;
         @(negedge clk); paddr=a; pwrite=0; psel=1; penable=0;
         @(negedge clk); penable=1;
-        @(posedge clk);
-        if (!pready || pslverr) $fatal(1,"APB_READ %h",a);
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if ( pslverr) $fatal(1,"APB_READ %h",a);
         d=prdata;
         @(negedge clk); psel=0; penable=0;
     endtask
@@ -205,6 +209,29 @@ module engine_tb;
             end else if(i>='h200 && i<'h206) begin
                 if(memory[i]!==8'hff) $fatal(1,"QUEUED_SNAPSHOT_CHANGED");
             end else if(memory[i]!==8'ha5) $fatal(1,"SNAPSHOT_OVERRUN");
+        end
+
+        // Fill all eight slots while B is withheld, reject the ninth without
+        // advancing its token, then reuse the ring after head/tail wrap.
+        for(j=0;j<2;j=j+1) begin
+            configure(1,'h400,1,1,2,0,'h100,'he000);
+            apb_read(`ENGINE_REG_ACCEPTED,old_completed);
+            hold_response=1;
+            for(i=0;i<8;i=i+1) begin
+                apb_write(`ENGINE_REG_DST,'h400+2*i);
+                apb_write(`ENGINE_REG_COLOR,'h100*j+i);
+                apb_write(`ENGINE_REG_SUBMIT,1);
+            end
+            apb_read(`ENGINE_REG_QUEUE_LEVEL,value);
+            if(value!=8) $fatal(1,"FULL_QUEUE_LEVEL");
+            apb_write(`ENGINE_REG_SUBMIT,1,1);
+            apb_read(`ENGINE_REG_ACCEPTED,value);
+            if(value!=old_completed+8) $fatal(1,"FULL_QUEUE_TOKEN");
+            hold_response=0;
+            wait_complete(0);
+            for(i=0;i<8;i=i+1)
+                if({memory['h401+2*i],memory['h400+2*i]}!==16'h100*j+i)
+                    $fatal(1,"QUEUE_RING_SNAPSHOT");
         end
 
         configure(1,'h100,300,1,600,'h4321,'h100,'he000);

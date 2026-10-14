@@ -1,5 +1,5 @@
 `default_nettype none
-// Sapphire窗口：Engine 0x0000，显示0x1000，输入/调度/统计0x2000。
+// Sapphire窗口：Engine 0x0000，显示0x1000，平台0x2000，片内工作区0x8000。
 module graphics_apb_decode (
     input wire [15:0] paddr, input wire psel, penable,
     output wire engine_select, display_select, platform_select,
@@ -8,7 +8,8 @@ module graphics_apb_decode (
     input wire engine_ready, display_ready, engine_error, display_error,
     output wire [31:0] prdata, output wire pready, pslverr
 );
-    wire engine_region=paddr[15:12]==0, display_region=paddr[15:12]==1, platform_region=paddr[15:12]==2;
+    wire engine_region=paddr[15:12]==0, display_region=paddr[15:12]==1;
+    wire platform_region=paddr[15:12]==2 || paddr[15];
     assign engine_select=psel && engine_region;
     assign display_select=psel && display_region;
     assign platform_select=psel && platform_region;

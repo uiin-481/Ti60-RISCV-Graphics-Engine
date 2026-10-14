@@ -1,0 +1,12 @@
+{
+  "status": "TIMING_FAIL",
+  "setup_min_ns": -0.207,
+  "hold_min_ns": 0.026,
+  "path_begin": "scene_engine.ty[8]",
+  "path_end": "shared_ddr.wbad[3]",
+  "problem": "Combinational multiply plus address arithmetic plus shared AXI validation in one cycle",
+  "change": "Compute initial write-row offset then base in separate cycles, increment rows by stride, register each planned burst address before AW",
+  "unchanged": "158823529 Hz core, write order, pixel arithmetic, tile capacity, DDR scheduler",
+  "validation": "scene_address_checks.json and frame_system_checks.json",
+  "loaded_to_board": false
+}

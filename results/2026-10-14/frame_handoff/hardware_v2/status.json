@@ -1,0 +1,5 @@
+{
+  "status": "CANCELLED_FOR_SOURCE_FIX",
+  "step": "map",
+  "reason": "Synthesis inferred logic memory instead of two RAM ports; share read/write address on each physical port"
+}

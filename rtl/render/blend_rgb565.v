@@ -22,4 +22,35 @@ module blend_rgb565 (
     wire [5:0] blue=mix_component({1'b0,src[4:0]},{1'b0,dst[4:0]},alpha);
     assign pixel={red[4:0],green,blue[4:0]};
 endmodule
+
+// One registered arithmetic stage. The caller registers pixel selection before
+// this stage and delays its destination tag alongside the numerator.
+module blend_rgb565_pipeline (
+    input wire clk, enable,
+    input wire [15:0] src, dst,
+    input wire [7:0] alpha,
+    output wire [15:0] pixel
+);
+    function [13:0] numerator;
+        input [5:0] s, d;
+        input [7:0] a;
+        begin numerator=s*a+d*(8'd255-a)+14'd127; end
+    endfunction
+    function [5:0] normalize;
+        input [13:0] n;
+        reg [14:0] scaled;
+        begin
+            scaled={1'b0,n}+15'd1+{9'b0,n[13:8]};
+            normalize=scaled[13:8];
+        end
+    endfunction
+    reg [13:0] red_sum, green_sum, blue_sum;
+    always @(posedge clk) if(enable) begin
+        red_sum<=numerator({1'b0,src[15:11]},{1'b0,dst[15:11]},alpha);
+        green_sum<=numerator(src[10:5],dst[10:5],alpha);
+        blue_sum<=numerator({1'b0,src[4:0]},{1'b0,dst[4:0]},alpha);
+    end
+    wire [5:0] red=normalize(red_sum), green=normalize(green_sum), blue=normalize(blue_sum);
+    assign pixel={red[4:0],green,blue[4:0]};
+endmodule
 `default_nettype wire

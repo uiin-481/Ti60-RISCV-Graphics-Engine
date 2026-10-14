@@ -1,0 +1,17 @@
+{
+  "scripts/check_game.py": "82f58c741f99aed2506fba1f15e913e557ffb79fa39fbf6e7f6c29da60968f45",
+  "scripts/check_hud.py": "8d9a20822273abf3f76d2ac6bdfa57b20a6541b664ec9b03ef4af817ef6fec35",
+  "tools/game_replay_host.c": "7f3284598283d8a0015ad2e2388fc9cd3d45084ed8ba23b45cdf671c5f8e2ba6",
+  "software/apps/game_runtime.c": "4ed1219abd616d987ea4e95d85ece38f7dcdcd45280a2cf87de62347b6519a99",
+  "software/drivers/scene_bins.c": "cec6d84cdb4a6e4a8540fd9b39a970615856bef77879605de0b67a470c580b9e",
+  "software/game/game_hud.c": "ec2e662e0b0eaf9af6107aedeea6499843d7e55b3e8c480a023b3db8c71a85b4",
+  "software/game/game_scene.c": "164623b9ae21e2c1eebd3a03fbda7edb9421dc4537dee0ef81bbd03c7ae312d3",
+  "software/include/game_hud.h": "357d0b19ea25316eae88f32a9469e43efc5fa3ca4b2ae1a19c441ffe5332c429",
+  "software/include/game_scene.h": "b9b14aa68c86ecd7c2871d33fe36588b573c499cd2ba03c3b5ceab91335532c7",
+  "software/include/scene.h": "87844e5530a24bf33408464b5e777a035634caf80b4541d42569916dd4d9b8bd",
+  "software/tests/game_checks.c": "920aa30562b8216a21f4a427077e160064bedbae14289363828d9a77d9a35975",
+  "software/tests/hud_checks.c": "43135ad0f8916904f5b419ded908ea3ace0df5fda7ca16b7595ba136a65bd378",
+  "software/apps/soc_game_replay/main.c": "a9caaac4b9d427f0c56671707f123607454891c1655a1b882163d6c5138b6185",
+  "software/include/scene_builder.h": "5d826f1f2722201f87c407533683f9b78a9af3387fc156fbafa9add2cbd702e1",
+  "software/tests/stream_bins_checks.c": "e19a9062ee61a34546612507efffccf94715cba1838153bd6a4b7d7398beaaf9"
+}

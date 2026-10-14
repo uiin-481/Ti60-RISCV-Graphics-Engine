@@ -29,7 +29,11 @@
     "UNDERFLOW_FRAMES": 92,
     "READ_ERRORS": 96,
     "LAST_PUBLISH_TOKEN": 100,
-    "CLOCK_HZ": 104
+    "CLOCK_HZ": 104,
+    "FAULT_SCAN": 108,
+    "FAULT_FETCH": 112,
+    "FAULT_DMA": 116,
+    "FAULT_FRAME_ID": 120
   },
   "status": {
     "ENABLED": 1,

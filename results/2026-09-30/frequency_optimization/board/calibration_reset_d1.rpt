@@ -1,0 +1,502 @@
+
+Efinix report_timing Report
+Version: 2026.1.132.4.5
+Date: Wed Sep 30 22:38:34 2026
+
+Copyright (C) 2013 - 2026 Efinix, Inc. All rights reserved.
+
+User command: report_timing -from {graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF} -npaths 10 -file calibration_reset_d1.rpt
+
+Timing Model: I3
+	process : typical
+	temperature : -40C to 100C
+	voltage : 0.95 +/-30mV
+	speedgrade : 3
+	technology : t16ff
+	status : final
+
+Summary:
+
+ Path #  | Slack(ns) |                   Start Pin                    |                                                     End Pin                                                     |  Launch Clock   |  Capture Clock
+===========================================================================================================================================================================================================================
+  1      |  3.126    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[26]~FF|SR | core_clk (RISE) | core_clk (RISE)
+  2      |  3.363    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[15]~FF|SR | core_clk (RISE) | core_clk (RISE)
+  3      |  3.363    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[22]~FF|SR | core_clk (RISE) | core_clk (RISE)
+  4      |  3.443    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[20]~FF|SR | core_clk (RISE) | core_clk (RISE)
+  5      |  3.503    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/state[0]~FF|SR                                                   | core_clk (RISE) | core_clk (RISE)
+  6      |  3.565    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[18]~FF|SR | core_clk (RISE) | core_clk (RISE)
+  7      |  3.565    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[21]~FF|SR | core_clk (RISE) | core_clk (RISE)
+  8      |  3.565    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[7]~FF|SR  | core_clk (RISE) | core_clk (RISE)
+  9      |  3.602    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[17]~FF|SR | core_clk (RISE) | core_clk (RISE)
+ 10      |  3.602    | graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK | graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/transaction_fifo_0/cnt_read[2]~FF|SR                             | core_clk (RISE) | core_clk (RISE)
+
+++++ Path 1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.126 ns (required time - arrival time)                                                                        
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                                                 
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[26]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Path Type       : Max at Slow Process Corner                                                                                     
+Data Path Delay : 2.940 ns                                                                                                       
+Logic Levels    : 0                                                                                                              
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.940
+--------------------------------------
+End-of-path arrival time       : 5.018
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+===================================================================================================================================================================
+  (192,65)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                                                   
+             net (fo=115)    2.810        2.940     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                                                        
+  (151,99)   EFX_FF          0.000        2.940     graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[26]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+======================================================================================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                                                                                        
+  (0,163)    input              0.126       0.126     core_clk                                                                                                        
+             net (fo=22195)     1.952       2.078     core_clk                                                                                                        
+  (151,99)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[26]~FF|CLK
+  (151,99)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[26]~FF    
+
+++++ Path 2 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.363 ns (required time - arrival time)                                                                        
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                                                 
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[15]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Path Type       : Max at Slow Process Corner                                                                                     
+Data Path Delay : 2.703 ns                                                                                                       
+Logic Levels    : 0                                                                                                              
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.703
+--------------------------------------
+End-of-path arrival time       : 4.781
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+===================================================================================================================================================================
+  (192,65)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                                                   
+             net (fo=115)    2.573        2.703     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                                                        
+  (174,95)   EFX_FF          0.000        2.703     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[15]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+======================================================================================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                                                                                        
+  (0,163)    input              0.126       0.126     core_clk                                                                                                        
+             net (fo=22195)     1.952       2.078     core_clk                                                                                                        
+  (174,95)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[15]~FF|CLK
+  (174,95)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[15]~FF    
+
+++++ Path 3 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.363 ns (required time - arrival time)                                                                        
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                                                 
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[22]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Path Type       : Max at Slow Process Corner                                                                                     
+Data Path Delay : 2.703 ns                                                                                                       
+Logic Levels    : 0                                                                                                              
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.703
+--------------------------------------
+End-of-path arrival time       : 4.781
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+===================================================================================================================================================================
+ (192,65)    EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                                                   
+             net (fo=115)    2.573        2.703     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                                                        
+ (174,105)   EFX_FF          0.000        2.703     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[22]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+======================================================================================================================================================================
+ (0,163)     input              0.000       0.000     core_clk                                                                                                        
+ (0,163)     input              0.126       0.126     core_clk                                                                                                        
+             net (fo=22195)     1.952       2.078     core_clk                                                                                                        
+ (174,105)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[22]~FF|CLK
+ (174,105)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[22]~FF    
+
+++++ Path 4 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.443 ns (required time - arrival time)                                                                        
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                                                 
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[20]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Path Type       : Max at Slow Process Corner                                                                                     
+Data Path Delay : 2.623 ns                                                                                                       
+Logic Levels    : 0                                                                                                              
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.623
+--------------------------------------
+End-of-path arrival time       : 4.701
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+===================================================================================================================================================================
+  (192,65)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                                                   
+             net (fo=115)    2.493        2.623     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                                                        
+  (158,95)   EFX_FF          0.000        2.623     graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[20]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+======================================================================================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                                                                                        
+  (0,163)    input              0.126       0.126     core_clk                                                                                                        
+             net (fo=22195)     1.952       2.078     core_clk                                                                                                        
+  (158,95)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[20]~FF|CLK
+  (158,95)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_aw_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[20]~FF    
+
+++++ Path 5 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.503 ns (required time - arrival time)                      
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK               
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/state[0]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)
+Path Type       : Max at Slow Process Corner                                   
+Data Path Delay : 2.563 ns                                                     
+Logic Levels    : 0                                                            
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.563
+--------------------------------------
+End-of-path arrival time       : 4.641
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                        Netlist Resource(s)
+=================================================================================================================
+  (192,65)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                 
+             net (fo=115)    2.433        2.563     graphics/ddr/u_axi4_bus_ctl/areset_1dly                      
+  (197,82)   EFX_FF          0.000        2.563     graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/state[0]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                        Netlist Resource(s)
+====================================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                                      
+  (0,163)    input              0.126       0.126     core_clk                                                      
+             net (fo=22195)     1.952       2.078     core_clk                                                      
+  (197,82)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/state[0]~FF|CLK
+  (197,82)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/state[0]~FF    
+
+++++ Path 6 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.565 ns (required time - arrival time)                                                                        
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                                                 
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[18]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Path Type       : Max at Slow Process Corner                                                                                     
+Data Path Delay : 2.501 ns                                                                                                       
+Logic Levels    : 0                                                                                                              
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.501
+--------------------------------------
+End-of-path arrival time       : 4.579
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+===================================================================================================================================================================
+  (192,65)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                                                   
+             net (fo=115)    2.371        2.501     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                                                        
+  (175,91)   EFX_FF          0.000        2.501     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[18]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+======================================================================================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                                                                                        
+  (0,163)    input              0.126       0.126     core_clk                                                                                                        
+             net (fo=22195)     1.952       2.078     core_clk                                                                                                        
+  (175,91)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[18]~FF|CLK
+  (175,91)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[18]~FF    
+
+++++ Path 7 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.565 ns (required time - arrival time)                                                                        
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                                                 
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[21]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Path Type       : Max at Slow Process Corner                                                                                     
+Data Path Delay : 2.501 ns                                                                                                       
+Logic Levels    : 0                                                                                                              
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.501
+--------------------------------------
+End-of-path arrival time       : 4.579
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+===================================================================================================================================================================
+ (192,65)    EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                                                   
+             net (fo=115)    2.371        2.501     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                                                        
+ (175,104)   EFX_FF          0.000        2.501     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[21]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+======================================================================================================================================================================
+ (0,163)     input              0.000       0.000     core_clk                                                                                                        
+ (0,163)     input              0.126       0.126     core_clk                                                                                                        
+             net (fo=22195)     1.952       2.078     core_clk                                                                                                        
+ (175,104)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[21]~FF|CLK
+ (175,104)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[21]~FF    
+
+++++ Path 8 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.565 ns (required time - arrival time)                                                                       
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                                                
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[7]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                 
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                 
+Path Type       : Max at Slow Process Corner                                                                                    
+Data Path Delay : 2.501 ns                                                                                                      
+Logic Levels    : 0                                                                                                             
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.501
+--------------------------------------
+End-of-path arrival time       : 4.579
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                                Netlist Resource(s)
+==================================================================================================================================================================
+  (192,65)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                                                  
+             net (fo=115)    2.371        2.501     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                                                       
+  (175,88)   EFX_FF          0.000        2.501     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[7]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+=====================================================================================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                                                                                       
+  (0,163)    input              0.126       0.126     core_clk                                                                                                       
+             net (fo=22195)     1.952       2.078     core_clk                                                                                                       
+  (175,88)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[7]~FF|CLK
+  (175,88)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[7]~FF    
+
+++++ Path 9 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.602 ns (required time - arrival time)                                                                        
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                                                 
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[17]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                                                  
+Path Type       : Max at Slow Process Corner                                                                                     
+Data Path Delay : 2.464 ns                                                                                                       
+Logic Levels    : 0                                                                                                              
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.464
+--------------------------------------
+End-of-path arrival time       : 4.542
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+===================================================================================================================================================================
+  (192,65)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                                                   
+             net (fo=115)    2.334        2.464     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                                                        
+  (192,96)   EFX_FF          0.000        2.464     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[17]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                                 Netlist Resource(s)
+======================================================================================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                                                                                        
+  (0,163)    input              0.126       0.126     core_clk                                                                                                        
+             net (fo=22195)     1.952       2.078     core_clk                                                                                                        
+  (192,96)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[17]~FF|CLK
+  (192,96)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_ar_channel_0/axi_mc_cmd_translator_0/axi_mc_incr_cmd_0/axaddr_incr[17]~FF    
+
+++++ Path 10 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Slack           : 3.602 ns (required time - arrival time)                                            
+Path Start      : graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK                                     
+Path End        : graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/transaction_fifo_0/cnt_read[2]~FF|SR
+Launch Clock    : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                      
+Capture Clock   : core_clk {rise@0.000 ns fall@3.148 ns period=6.296 ns} (RISE)                      
+Path Type       : Max at Slow Process Corner                                                         
+Data Path Delay : 2.464 ns                                                                           
+Logic Levels    : 0                                                                                  
+
+Launch Clock Path Delay        : 2.078
++ Clock To Q + Data Path Delay : 2.464
+--------------------------------------
+End-of-path arrival time       : 4.542
+
+Constraint                     : 6.296
++ Capture Clock Path Delay     : 2.078
+- Clock Uncertainty            : 0.126
+- Setup                        : 0.104
+--------------------------------------
+End-of-path required time      : 8.144
+
+Launch Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                Netlist Resource(s)
+====================================================================================================
+  (0,163)    input             0.000        0.000     core_clk                                      
+  (0,163)    input             0.126        0.126     core_clk                                      
+             net (fo=22195)    1.952        2.078     core_clk                                      
+  (192,65)   EFX_FF            0.000        2.078     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|CLK
+
+Data Path
+  Location    Delay Type    Incr(ns)     Path(ns)                                   Netlist Resource(s)
+=======================================================================================================================================
+  (192,65)   EFX_FF (Tco)    0.130        0.130     graphics/ddr/u_axi4_bus_ctl/areset_1dly~FF|Q                                       
+             net (fo=115)    2.334        2.464     graphics/ddr/u_axi4_bus_ctl/areset_1dly                                            
+  (192,86)   EFX_FF          0.000        2.464     graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/transaction_fifo_0/cnt_read[2]~FF|SR
+
+Capture Clock Path
+  Location     Delay Type     Incr(ns)     Path(ns)                                   Netlist Resource(s)
+==========================================================================================================================================
+  (0,163)    input              0.000       0.000     core_clk                                                                            
+  (0,163)    input              0.126       0.126     core_clk                                                                            
+             net (fo=22195)     1.952       2.078     core_clk                                                                            
+  (192,86)   EFX_FF             0.000       2.078     graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/transaction_fifo_0/cnt_read[2]~FF|CLK
+  (192,86)   EFX_FF (Setup)    -0.104       1.974     graphics/ddr/u_axi4_bus_ctl/axi_mc_r_channel_0/transaction_fifo_0/cnt_read[2]~FF    
+

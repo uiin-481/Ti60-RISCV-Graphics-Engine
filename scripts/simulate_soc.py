@@ -9,6 +9,7 @@ import subprocess
 
 from build_board_reference import REFERENCE
 from build_system import HDMI_SOURCES
+from board_clock import core_clock_hz
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -17,6 +18,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--app", choices=["soc_fill_smoke", "soc_display_smoke", "soc_scene_smoke", "soc_game_replay"], default="soc_fill_smoke")
     args = parser.parse_args()
+    clock_hz = core_clock_hz()
     scene = args.app == "soc_scene_smoke"
     game = args.app == "soc_game_replay"
     display = args.app in ("soc_display_smoke", "soc_scene_smoke", "soc_game_replay")
@@ -29,6 +31,8 @@ def main():
     firmware = ROOT / "build/platform_software" / args.app
     elf = firmware / (args.app + ".elf")
     compiled = json.loads((firmware / "summary.json").read_text(encoding="utf-8"))
+    if compiled['core_clock_hz'] != clock_hz:
+        raise RuntimeError('Firmware and hardware clocks differ; rebuild firmware')
     if compiled["status"] != "COMPILE_AND_LINK_PASS" or hashlib.sha256(elf.read_bytes()).hexdigest() != compiled["elf_sha256"]:
         raise RuntimeError(f"请先构建{args.app}程序")
     for name, digest in compiled["source_sha256"].items():
@@ -88,13 +92,14 @@ def main():
     sources = [soc, *sorted((ROOT / "rtl/render").glob("*.v")), ROOT / "Engine.v",
                ROOT / "rtl/bus/axi_ddr_shared.v", ROOT / "sim/axi128_memory.sv", ROOT / "sim" / (top + ".sv")]
     if display:
-        sources += [ROOT / "rtl/bus/graphics_apb_decode.v", *sorted((ROOT / "rtl/display").glob("*.v")),
+        sources += [ROOT / "rtl/bus/frame_dispatch.v", ROOT / "rtl/bus/graphics_apb_decode.v", *sorted((ROOT / "rtl/display").glob("*.v")),
                     ROOT / "rtl/bus/display_apb_cdc.v", ROOT / "rtl/bus/display_read_cdc.v",
                     *HDMI_SOURCES, ROOT / "sim/tmds_checker.sv",
                     ROOT / "rtl/system/graphics_soc.v", ROOT / "rtl/system/platform_apb.v", ROOT / "rtl/system/system_reset.v",
                     ROOT / "sim/system_reset_tb.sv"]
     recorded_sources = sources + [Path(__file__).resolve(), ROOT / "rtl/include/engine_regs.vh",
-                                  ROOT / "sim/axi_shared_bus.svh"]
+                                  ROOT / "sim/axi_shared_bus.svh", ROOT / 'scripts/board_clock.py',
+                                  ROOT / 'board/ti60f225/board.json']
     if display:
         recorded_sources += [ROOT / "rtl/include/display_regs.vh", ROOT / "rtl/include/platform_regs.vh", ROOT / "scripts/build_system.py"]
     source_hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in recorded_sources}
@@ -118,7 +123,7 @@ def main():
     hierarchy = f"/{top}/dut" if display else f"/{top}"
     (output / "run.do").write_text(
         "onerror {quit -code 1 -force}\n"
-        f"vsim -voptargs=+acc -onfinish stop -wlf {wave_name} work.{top} {'-gGAME=1' if game else '-gSCENE=1' if scene else ''}\n"
+        f"vsim -voptargs=+acc -onfinish stop -wlf {wave_name} work.{top} -gCORE_CLOCK_HZ={clock_hz} {'-gGAME=1' if game else '-gSCENE=1' if scene else ''}\n"
         f"log /{top}/clk /{top}/cpu_reset /{top}/uart_tx\n"
         f"log {hierarchy}/psel {hierarchy}/penable {hierarchy}/paddr {hierarchy}/pwdata {hierarchy}/prdata\n"
         + (f"log {hierarchy}/engine/accepted {hierarchy}/engine/completed {hierarchy}/display/presented_token /{top}/pixel_clk\n" if game else
@@ -144,7 +149,8 @@ def main():
                "reset_result": reset_result,
                "source_sha256": source_hashes,
                "waveform_sha256": hashlib.sha256(waveform.read_bytes()).hexdigest(),
-               "scope": "真实Sapphire RTL执行C驱动；显示用例使用100MHz/74.25MHz独立时钟、正式CDC连接、逐像素及TMDS字解码检查；存储体仍为AXI行为模型，无物理DDR、高速IO串行器或上板验证"}
+               "core_clock_hz": clock_hz,
+               "scope": f"真实Sapphire RTL执行C驱动；核心{clock_hz}Hz，显示用例使用独立74.25MHz、正式CDC连接、逐像素及TMDS字解码检查；存储体仍为AXI行为模型，无物理DDR、高速IO串行器或上板验证"}
     if game:
         summary["game_reference"] = game_reference
         summary["hardware_tested"] = False

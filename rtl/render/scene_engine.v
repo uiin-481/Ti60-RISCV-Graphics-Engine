@@ -40,9 +40,9 @@ module scene_engine (
         ASSET1=12,ASSET1_GOT=13,ASSET_CHECK=14,BOUNDS=15,
         LOAD_START=16,LOAD_GOT=17,LOAD_UNPACK=18,DRAW_SETUP=19,
         ROW_FETCH=20,ROW_GOT=21,DRAW=22,DRAIN=23,NEXT_ROW=24,NEXT_REF=25,
-        WRITE_START=26,WRITE_READ=27,WRITE_PACK=28,WRITE_AW=29,WRITE_W=30,
+        WRITE_START=26,WRITE_READ=27,WRITE_AW=29,WRITE_W=30,
         WRITE_B=31,ADVANCE_TILE=32,NEXT_INSTANCE=33,FINISH=34,RD_AR=35,RD_R=36,WRITE_PLAN=37,
-        GEOMETRY=38,RANGE_PREP=39,ASSET_PROBE=40;
+        GEOMETRY=38,RANGE_PREP=39,ASSET_PROBE=40,WRITE_BASE=41;
     reg [5:0] state, read_return;
     reg tiled, preserve;
     reg [31:0] dst, stride, dw, dh, assets, asset_count, instances, instance_count;
@@ -64,12 +64,16 @@ module scene_engine (
     reg [SHIFT-2:0] draw_pair;
     reg [SHIFT:0] left_local, right_local, bottom_local;
     reg [31:0] row_first, row_limit, fetch_address;
-    wire [TILE*16-1:0] row_source;
+    wire [127:0] row_source;
+    reg [1:0] source_pair;
     reg [27:0] read_address;
     reg [127:0] read_data;
-    reg [127:0] write_row [0:TILE/8-1];
+    reg [127:0] write_row_q;
+    reg write_bank;
     reg [SHIFT-4:0] write_send;
     reg [SHIFT-3:0] write_left, write_beats;
+    reg [31:0] write_row_address;
+    reg [27:0] write_burst_address;
     reg raw_bad;
     // Immutable command tables: retain a complete four-index beat and a small
     // direct-mapped descriptor RAM. Validity never crosses a command boundary.
@@ -91,7 +95,7 @@ module scene_engine (
         |asset_stride[3:0] || asset_stride<{16'b0,aw}*2 || asset_address<sbase ||
         asset_end>slimit || (asset_end>dst && asset_address<dst_end));
     wire [31:0] io_address=dst+(ty+{11'b0,io_y})*stride+{15'b0,tx,1'b0}+({{(32-(SHIFT-3)){1'b0}},io_block}<<4);
-    wire [31:0] write_address=dst+({16'b0,ty}+io_y)*stride+{15'b0,tx,1'b0}+(write_send*32'd16);
+    wire [31:0] write_address=write_row_address+(write_send*32'd16);
     wire [31:0] row_blocks=({16'b0,tile_w}+7)>>3;
     wire [31:0] write_page_left=256-{24'b0,write_address[11:4]};
     wire [31:0] row_beats_left=row_blocks-write_send;
@@ -139,42 +143,118 @@ module scene_engine (
         begin read_address<=address[27:0]&28'hffffff0; read_return<=resume_state; raw_bad<=0; state<=RD_AR; end
     endtask
 
-    // The local buffer has one 32-bit read and one 32-bit write per cycle.
-    // DRAW pipelines two pixels every cycle; DRAIN separates successive objects.
-    reg [31:0] tile_ram [0:TILE_WORDS-1];
-    reg [31:0] tile_q, pair_source;
+    // Four banks retain the same tile capacity. DRAW selects one pixel pair;
+    // clear and store use all eight pixels, matching the 128-bit memory bus.
+    // DRAIN still separates successive objects and preserves blend ordering.
+    wire [127:0] tile_bank_q;
+    reg [1:0] tile_read_lane;
+    wire [31:0] tile_q=tile_bank_q[tile_read_lane*32+:32];
+    wire [31:0] pair_source=row_source[source_pair*32+:32];
     reg [2*SHIFT-2:0] pair_address;
     reg [1:0] pair_mask;
     reg pair_valid;
+    reg pair_write_valid;
+    reg [2*SHIFT-2:0] pair_write_address;
+    reg [31:0] pair_bypass;
+    reg [1:0] pair_blend;
     wire [15:0] blended0, blended1;
-    blend_rgb565 blend0(.src(pair_source[15:0]),.dst(tile_q[15:0]),.alpha(alpha),.pixel(blended0));
-    blend_rgb565 blend1(.src(pair_source[31:16]),.dst(tile_q[31:16]),.alpha(alpha),.pixel(blended1));
     wire keep0=!pair_mask[0] || (mode[0] && pair_source[15:0]==key);
     wire keep1=!pair_mask[1] || (mode[0] && pair_source[31:16]==key);
-    wire [31:0] mixed_pair={keep1 ? tile_q[31:16] : (mode[1] ? blended1 : pair_source[31:16]),
-                            keep0 ? tile_q[15:0] : (mode[1] ? blended0 : pair_source[15:0])};
-    reg [SHIFT-2:0] pack_pair;
-    wire pack_more=({1'b0,pack_pair}+1)<row_blocks*4;
-    wire [2*SHIFT-2:0] tile_read_address=state==DRAW ? {row_y,draw_pair} : {io_y,io_block,io_pair};
-    wire tile_write_enable=state==CLEAR || state==LOAD_UNPACK || pair_valid;
-    wire [2*SHIFT-2:0] tile_write_address=pair_valid ? pair_address : state==CLEAR ? clear_index : {io_y,io_block,io_pair};
-    wire [31:0] tile_write_data=pair_valid ? mixed_pair : state==CLEAR ? {background,background} : read_data[io_pair*32+:32];
+    blend_rgb565_pipeline blend0(.clk(clk),.enable(pair_valid && mode[1] && !keep0),.src(pair_source[15:0]),.dst(tile_q[15:0]),.alpha(alpha),.pixel(blended0));
+    blend_rgb565_pipeline blend1(.clk(clk),.enable(pair_valid && mode[1] && !keep1),.src(pair_source[31:16]),.dst(tile_q[31:16]),.alpha(alpha),.pixel(blended1));
+    wire [31:0] mixed_pair={pair_blend[1] ? blended1 : pair_bypass[31:16],
+                            pair_blend[0] ? blended0 : pair_bypass[15:0]};
+    localparam PACK_IDLE=0,PACK_FIRST=1,PACK_FEED=2,PACK_WAIT=3;
+    reg [1:0] pack_state, write_ready;
+    reg pack_bank;
+    reg [SHIFT-1:0] pack_y;
+    reg [SHIFT-2:0] pack_pair, pack_read_pair;
+    wire pack_more=({1'b0,pack_pair}+4)<row_blocks*4;
+    wire pack_read=pack_state==PACK_FIRST || (pack_state==PACK_FEED && pack_more);
+    wire [2*SHIFT-2:0] tile_read_address=state==DRAW ? {row_y,draw_pair} : {pack_y,pack_read_pair};
+    wire write_row_done=state==WRITE_B && m_axi_bvalid && ({1'b0,write_send}+1>=row_blocks);
+    wire [SHIFT-4:0] write_read=(state==WRITE_W && m_axi_wready && write_left!=1) ?
+        write_send+1'b1 : write_send;
+    wire pair_write=pair_write_valid && state!=IDLE && state!=FINISH;
+    wire tile_write_enable=state==CLEAR || state==LOAD_UNPACK || pair_write;
+    wire [2*SHIFT-2:0] tile_write_address=pair_write ? pair_write_address : state==CLEAR ? clear_index : {io_y,io_block,io_pair};
+    wire [31:0] tile_write_data=pair_write ? mixed_pair : state==CLEAR ? {background,background} : read_data[io_pair*32+:32];
     always @(posedge clk) begin
-        if(state==DRAW || state==WRITE_READ || (state==WRITE_PACK && pack_more))
-            tile_q<=tile_ram[tile_read_address];
-        if(tile_write_enable) tile_ram[tile_write_address]<=tile_write_data;
+        if(state==DRAW || pack_read) tile_read_lane<=tile_read_address[1:0];
         if(state==ASSET0) descriptor_q<=descriptor_ram[asset_id[4:0]];
         if(state==ASSET_CHECK && descriptor_ok && !descriptor_hit)
             descriptor_ram[asset_id[4:0]]<={asset_id,descriptor_second,descriptor_first};
     end
+    genvar tile_lane;
+    generate for(tile_lane=0;tile_lane<4;tile_lane=tile_lane+1) begin: tile_banks
+        reg [31:0] words [0:TILE_WORDS/4-1];
+        reg [31:0] read_q;
+        always @(posedge clk) begin
+            if(state==DRAW || pack_read) read_q<=words[tile_read_address[2*SHIFT-2:2]];
+            if(tile_write_enable && (state==CLEAR || tile_write_address[1:0]==tile_lane))
+                words[tile_write_address[2*SHIFT-2:2]]<=tile_write_data;
+        end
+        assign tile_bank_q[tile_lane*32+:32]=read_q;
+    end endgenerate
+    // Pack the next row while AXI drains the current row. A bank stays immutable
+    // through all split bursts and is released only by the final B response.
     always @(posedge clk or negedge rst_n) begin
-        if(!rst_n) begin pair_valid<=0; pair_source<=0; pair_mask<=0; pair_address<=0; pair_cycles<=0; end
+        if(!rst_n) begin
+            pack_state<=PACK_IDLE; write_ready<=0; pack_bank<=0;
+            pack_y<=0; pack_pair<=0; pack_read_pair<=0;
+        end else if(state==WRITE_START) begin
+            pack_state<=PACK_FIRST; write_ready<=0; pack_bank<=0;
+            pack_y<=0; pack_pair<=0; pack_read_pair<=0;
+        end else if(state==IDLE || state==FINISH) begin
+            pack_state<=PACK_IDLE; write_ready<=0;
+        end else begin
+            if(write_row_done) write_ready[write_bank]<=0;
+            case(pack_state)
+                PACK_FIRST: begin pack_pair<=0; pack_read_pair<=4; pack_state<=PACK_FEED; end
+                PACK_FEED: begin
+                    if(!pack_more) begin write_ready[pack_bank]<=1; pack_state<=PACK_WAIT; end
+                    else begin pack_pair<=pack_pair+4; pack_read_pair<=pack_read_pair+4; end
+                end
+                PACK_WAIT: if({11'b0,pack_y}+1<tile_h && !write_ready[!pack_bank]) begin
+                    pack_y<=pack_y+1'b1; pack_bank<=!pack_bank;
+                    pack_read_pair<=0; pack_state<=PACK_FIRST;
+                end
+                default: pack_state<=PACK_IDLE;
+            endcase
+        end
+    end
+    // Four independent 32-bit lanes infer synchronous dual-port RAM, instead
+    // of a wide register mux. Fetch the next beat as the current beat transfers;
+    // hold the output under AXI backpressure. Address setup overlaps AW/PLAN.
+    genvar packed_lane;
+    generate for(packed_lane=0;packed_lane<4;packed_lane=packed_lane+1) begin: packed_rows
+        reg [31:0] words [0:2*TILE/8-1];
+        always @(posedge clk) begin
+            if(pack_state==PACK_FEED &&
+                state!=IDLE && state!=FINISH && state!=WRITE_START)
+                words[{pack_bank,pack_pair[SHIFT-2:2]}]<=tile_bank_q[packed_lane*32+:32];
+            if(state!=WRITE_W || m_axi_wready)
+                write_row_q[packed_lane*32+:32]<=words[{write_bank,write_read}];
+        end
+    end endgenerate
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin
+            pair_valid<=0; source_pair<=0; pair_mask<=0; pair_address<=0; pair_cycles<=0;
+            pair_write_valid<=0; pair_write_address<=0; pair_bypass<=0; pair_blend<=0;
+        end
         else begin
             pair_valid<=state==DRAW;
+            pair_write_valid<=pair_valid && !(keep0 && keep1) && state!=IDLE && state!=FINISH;
+            if(pair_valid) begin
+                pair_write_address<=pair_address;
+                pair_bypass<={keep1 ? tile_q[31:16] : pair_source[31:16],
+                              keep0 ? tile_q[15:0] : pair_source[15:0]};
+                pair_blend<={mode[1] && !keep1,mode[1] && !keep0};
+            end
             if(invalidate_cache) pair_cycles<=0;
             else if(state==DRAW) pair_cycles<=pair_cycles+1'b1;
             if(state==DRAW) begin
-                pair_address<={row_y,draw_pair}; pair_source<=row_source[draw_pair*32+:32];
+                pair_address<={row_y,draw_pair}; source_pair<=draw_pair[1:0];
                 pair_mask[0]<=({draw_pair,1'b0}>=left_local && {draw_pair,1'b0}<right_local);
                 pair_mask[1]<=({draw_pair,1'b1}>=left_local && {draw_pair,1'b1}<right_local);
             end
@@ -209,9 +289,11 @@ module scene_engine (
         endcase
     end
     reg row_loading, row_wait, load_bank, draw_bank;
-    reg [1:0] row_ready;
+    reg [1:0] row_ready, row_visible;
+    reg row_first_beat;
+    wire [7:0] fetch_visible;
     reg [SHIFT-1:0] load_y;
-    wire start_rows=state==DRAW_SETUP && right_edge>left_edge && bottom_edge>top_edge;
+    wire start_rows=state==DRAW_SETUP && right_edge>left_edge && bottom_edge>top_edge && !(mode[1] && alpha==0);
     wire row_request=row_loading && !row_wait && !row_ready[load_bank] && state!=FINISH;
     wire row_response=row_wait && cache_response;
     texture_cache cache (
@@ -230,10 +312,10 @@ module scene_engine (
         .requests(cache_requests),.hits(cache_hits),.misses(cache_misses),.replacements(cache_replacements),
         .prefetches(cache_prefetches),.useful(cache_useful),.source_bytes(cache_bytes)
     );
-    assign m_axi_awid=2; assign m_axi_awaddr=write_address[27:0];
+    assign m_axi_awid=2; assign m_axi_awaddr=write_burst_address;
     assign m_axi_awlen=write_beats-1'b1; assign m_axi_awsize=4; assign m_axi_awburst=1;
     assign m_axi_awvalid=state==WRITE_AW;
-    assign m_axi_wdata=write_row[write_send];
+    assign m_axi_wdata=write_row_q;
     genvar write_lane;
     generate for(write_lane=0;write_lane<16;write_lane=write_lane+1) begin: row_mask
         assign m_axi_wstrb[write_lane]=write_send*8+(write_lane/2)<tile_w;
@@ -246,18 +328,22 @@ module scene_engine (
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
             row_loading<=0; row_wait<=0; load_bank<=0; draw_bank<=0;
-            row_ready<=0; load_y<=0; row_first<=0; row_limit<=0; fetch_address<=0;
+            row_ready<=0; row_visible<=0; row_first_beat<=1;
+            load_y<=0; row_first<=0; row_limit<=0; fetch_address<=0;
         end else if(start_rows) begin
             row_loading<=1; row_wait<=0; load_bank<=0; draw_bank<=0; row_ready<=0;
+            row_visible<=0; row_first_beat<=1;
             load_y<=top_edge-$signed({2'b0,ty});
             row_first<=first_pixel_address; row_limit<=end_pixel_address;
             fetch_address<=first_pixel_address&32'hfffffff0;
         end else begin
-            if(state==DRAIN) row_ready[draw_bank]<=0;
+            if(state==DRAIN && !pair_valid) row_ready[draw_bank]<=0;
             if(state==NEXT_ROW && {1'b0,row_y}+1<bottom_local) draw_bank<=~draw_bank;
             if(row_request && cache_ready) row_wait<=1;
             if(row_response) begin
                 row_wait<=0;
+                row_visible[load_bank]<=(row_first_beat ? 1'b0 : row_visible[load_bank]) | (|fetch_visible);
+                row_first_beat<=fetch_address+16>=row_limit;
                 if(cache_error) row_loading<=0;
                 else if(fetch_address+16<row_limit) fetch_address<=fetch_address+16;
                 else begin
@@ -276,20 +362,24 @@ module scene_engine (
     // subsequent fetches stop at right_local. Keep that signed local range
     // [-7, TILE-1], rather than eight full-width dynamic partial writes.
     wire signed [SHIFT+1:0] fetch_local=((fetch_address-row_first)>>1)+left_local;
-    genvar row_bank, row_word;
+    genvar row_bank;
     generate for(row_bank=0;row_bank<8;row_bank=row_bank+1) begin: source_banks
         reg [15:0] data [0:TILE/4-1];
+        reg [15:0] source_q;
         wire [2:0] source_lane=row_bank-fetch_local[2:0];
         wire signed [SHIFT+1:0] destination=fetch_local+$signed({1'b0,source_lane});
+        assign fetch_visible[row_bank]=destination>=$signed({1'b0,left_local}) &&
+            destination<$signed({1'b0,right_local}) && (!mode[0] || cache_data[source_lane*16+:16]!=key);
         always @(posedge clk) begin
             if(row_response && !cache_error &&
                         destination>=$signed({1'b0,left_local}) &&
                         destination<$signed({1'b0,right_local}))
                 data[{load_bank,destination[SHIFT-1:3]}]<=cache_data[source_lane*16+:16];
+            // Read alongside tile RAM so both operands reach the blend stage
+            // together. Only one eight-pixel word is read, never the whole row.
+            if(state==DRAW) source_q<=data[{draw_bank,draw_pair[SHIFT-2:2]}];
         end
-        for(row_word=0;row_word<TILE/8;row_word=row_word+1) begin: words
-            assign row_source[(row_word*8+row_bank)*16+:16]=data[draw_bank*(TILE/8)+row_word];
-        end
+        assign row_source[row_bank*16+:16]=source_q;
     end endgenerate
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
@@ -302,8 +392,9 @@ module scene_engine (
             asset_version<=0; asset_limit<=0; mode<=0; instance_alpha<=0; instance_flags<=0;
             alpha_default<=0; alpha<=0; bad_asset<=0; tx<=0; ty<=0; first_tx<=0; last_tx<=0; last_ty<=0;
             clear_index<=0; io_y<=0; row_y<=0; io_block<=0; io_pair<=0; draw_pair<=0;
-            left_local<=0; right_local<=0; bottom_local<=0; pack_pair<=0;
-            read_address<=0; read_data<=0; write_send<=0; write_left<=0; write_beats<=0;
+            left_local<=0; right_local<=0; bottom_local<=0;
+            read_address<=0; read_data<=0; write_send<=0; write_left<=0; write_beats<=0; write_bank<=0;
+            write_row_address<=0; write_burst_address<=0;
             raw_bad<=0; read_return<=0;
             columns<=0; rows<=0; dst_span<=0; asset_span<=0;
             dst_end<=0; asset_end<=0; header_bytes<=0;
@@ -356,7 +447,7 @@ module scene_engine (
                     else state<=INSTANCE;
                 end
                 TILE_BEGIN: begin clear_index<=0; order_valid<=0; ref_valid<=0; state<=preserve ? BOUNDS : CLEAR; end
-                CLEAR: if(clear_index==TILE_WORDS-1) state<=HEADER; else clear_index<=clear_index+1'b1;
+                CLEAR: if(clear_index==TILE_WORDS-4) state<=HEADER; else clear_index<=clear_index+4;
                 HEADER: read_beat(headers+tile_index*8,HEADER_GOT);
                 HEADER_GOT: begin
                     if({32'b0,header_pair[31:0]}+{32'b0,header_pair[63:32]}>ref_count)
@@ -437,16 +528,19 @@ module scene_engine (
                     else state<=tiled ? HEADER : DRAW_SETUP;
                 end
                 DRAW_SETUP: begin
-                    if(right_edge<=left_edge || bottom_edge<=top_edge) state<=tiled ? NEXT_REF : WRITE_START;
+                    if(right_edge<=left_edge || bottom_edge<=top_edge || (mode[1] && alpha==0)) state<=tiled ? NEXT_REF : WRITE_START;
                     else begin
                         left_local<=left_edge-$signed({2'b0,tx}); right_local<=right_edge-$signed({2'b0,tx});
                         bottom_local<=bottom_edge-$signed({2'b0,ty}); row_y<=top_edge-$signed({2'b0,ty});
                         state<=ROW_FETCH;
                     end
                 end
-                ROW_FETCH: if(row_ready[draw_bank]) begin draw_pair<=left_local[SHIFT-1:1]; state<=DRAW; end
+                ROW_FETCH: if(row_ready[draw_bank]) begin
+                    draw_pair<=left_local[SHIFT-1:1]; state<=row_visible[draw_bank] ? DRAW : DRAIN;
+                end
                 DRAW: if(({2'b0,draw_pair}+1)*2>=right_local) state<=DRAIN; else draw_pair<=draw_pair+1'b1;
-                DRAIN: state<=NEXT_ROW;
+                // The final normalized write lands on this transition.
+                DRAIN: if(!pair_valid) state<=NEXT_ROW;
                 NEXT_ROW: if({1'b0,row_y}+1>=bottom_local) state<=tiled ? NEXT_REF : WRITE_START;
                 else begin
                     row_y<=row_y+1'b1; state<=ROW_FETCH;
@@ -455,18 +549,18 @@ module scene_engine (
                     ref_cursor<=ref_cursor+1; refs_left<=refs_left-1;
                     state<=refs_left==1 ? WRITE_START : REF;
                 end
-                WRITE_START: begin io_y<=0; io_block<=0; io_pair<=0; write_send<=0; state<=WRITE_READ; end
-                WRITE_READ: begin pack_pair<=0; io_pair<=1; state<=WRITE_PACK; end
-                WRITE_PACK: begin
-                    write_row[pack_pair[SHIFT-2:2]][pack_pair[1:0]*32+:32]<=tile_q;
-                    if(!pack_more) begin write_send<=0; state<=WRITE_PLAN; end
-                    else begin
-                        pack_pair<=pack_pair+1'b1;
-                        if(io_pair!=3) io_pair<=io_pair+1'b1;
-                        else begin io_block<=io_block+1'b1; io_pair<=0; end
-                    end
+                // Multiply once per tile, then advance rows by stride. Register
+                // the burst address before shared AXI validates and accepts it.
+                WRITE_START: begin
+                    io_y<=0; write_send<=0; write_bank<=0;
+                    write_row_address<=ty*stride; state<=WRITE_BASE;
                 end
+                WRITE_BASE: begin
+                    write_row_address<=dst+write_row_address+{15'b0,tx,1'b0}; state<=WRITE_READ;
+                end
+                WRITE_READ: if(write_ready[write_bank]) state<=WRITE_PLAN;
                 WRITE_PLAN: begin
+                    write_burst_address<=write_address[27:0];
                     write_left<=next_write_beats[SHIFT-3:0]; write_beats<=next_write_beats[SHIFT-3:0];
                     state<=WRITE_AW;
                 end
@@ -478,7 +572,10 @@ module scene_engine (
                 WRITE_B: if(m_axi_bvalid) begin
                     if(m_axi_bresp!=0 || m_axi_bid!=2) finish(`ENGINE_RESULT_AXI_ERROR);
                     else if({1'b0,write_send}+1<row_blocks) begin write_send<=write_send+1'b1; state<=WRITE_PLAN; end
-                    else if({11'b0,io_y}+1<tile_h) begin io_block<=0; io_y<=io_y+1'b1; io_pair<=0; write_send<=0; state<=WRITE_READ; end
+                    else if({11'b0,io_y}+1<tile_h) begin
+                        io_y<=io_y+1'b1; write_send<=0; write_bank<=!write_bank; state<=WRITE_READ;
+                        write_row_address<=write_row_address+stride;
+                    end
                     else state<=ADVANCE_TILE;
                 end
                 ADVANCE_TILE: begin

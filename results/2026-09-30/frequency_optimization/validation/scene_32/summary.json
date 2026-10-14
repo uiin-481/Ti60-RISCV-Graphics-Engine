@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "results": [
+    "# SCENE_CASE 0 bytes=8448 hits=0 reads=1719 writes=1504",
+    "# SCENE_CASE 1 bytes=6272 hits=479 reads=1583 writes=1504",
+    "# SCENE_CASE 2 bytes=0 hits=528 reads=1191 writes=1504",
+    "# SCENE_CASE 3 bytes=6272 hits=524 reads=428 writes=333",
+    "# SCENE_CASE 4 bytes=0 hits=528 reads=36 writes=333",
+    "# SCENE_CASE 5 bytes=5120 hits=527 reads=356 writes=333",
+    "# SCENE_CASE 6 bytes=5120 hits=527 reads=356 writes=333",
+    "# SCENE_CASE 7 bytes=0 hits=0 reads=6 writes=333",
+    "# SCENE_CASE 8 bytes=0 hits=528 reads=1191 writes=1504",
+    "# SCENE_CASE 9 bytes=0 hits=528 reads=369 writes=333",
+    "# METADATA_PASS descriptor_collision command_invalidation",
+    "# PIPELINE_PASS row_overlaps=1351 max_pack_run=16 descriptor_hits=112 reference_reuses=78",
+    "# SCENE_PASS scenes=10 checks=30 max_pair_run=16 overlapped_hits=506 useful=45"
+  ],
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "c49c0b66af161d3144c56613c21d035df03cd3656abf8f29ffb0e6ffb23c9f73",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\blend_rgb565.v": "a9e654ea2b4663cac067659e46077852ba0d3e48bedae0ff01e69b3299309d10",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\copy_axi128.v": "10ce457d16ec5cd1be0409675c99b7c967774a5d400dc78aa617d8f22ec7ed7e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "b1770344f928ade62c9e38f78de12c976fd9cb4bb46e5f0c35fcd005d5f84171",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\rect_engine.v": "9addcf07ca287ed5a3f7d36c1186fa92edb6149f63e2220bf33d6321541186d5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\scene_engine.v": "7e458260312f13c2dca76ddeeddde0cf68ad02e3c8efe5261c079c1a0b2b9a4f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\texture_cache.v": "7983449bad14e6d7fc1aa4e5530fe32d47ed82321a80911f4d06a23364fa191d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "1de5ba38274e38dfcff80cdcb1a0e6eebb170c80734bb0105e710480043cc220",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\scene_tb.sv": "11300d72be07a7ccda20c03e9160daa7232e07c7b3bf528963b2b04d96f3744e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "d3b8a4b252f3b4b663f93c42bd138884cc71e14412de5bd2ec487ab80f6abe6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "b5723536cbf58aee8396eb2bb9b0bb4240b761e503457591ae1a07ac9cf2ef25",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\scene_fixtures\\scene_config.vh": "6615a936c94d3bdb5cc15833880cd0adedc96efef7fa800c6fb3e6bacd307901",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\engine_regs.h": "c625254d0ed779f09d4d571fb6b205e84363335720a93a3f07c5509d541ee115",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c": "f7fafde9c01d42e5faa4d47884b786553f78d2a1507de6c09b6cfc1fdbb91a83",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\scene.h": "3cfcc74b5c9f53cda497f1c58313470a2cdd5fe48baac0a2b8b6bc947552491e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\generate_scene_fixtures.py": "e394b654847f5cee8b95f688c75a4262be5ee6b51c3784ebf4b81d5f3809f7b6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\scene_format.py": "78be3d454b15267a56dcfb1809d14bdeff6fa5663b1a0d84e2c49df98568da62",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\reference_renderer.py": "ade4acb0575d4c57a37f770c051b9218920e831773a9b63a8f0af27350dcbe9a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_scene.py": "d7dd88327076139fc3cd665b63c7779018c826cedee47b792d8669864a6959f4"
+  },
+  "scope": "C构表和Engine RTL经共享AXI访问行为DDR；像素及保护字节逐项比较；不代表实板时序或帧率"
+}

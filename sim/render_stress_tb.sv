@@ -1,11 +1,11 @@
 `timescale 1ns/1ps
 `default_nettype none
 `include "engine_regs.vh"
-module render_stress_tb;
+module render_stress_tb #(parameter CORE_CLOCK_HZ=100000000);
     `include "stress_config.vh"
     localparam READ_PORTS=2,LOAD_PROGRAM=0;
     reg clk=0,rst_n=0;
-    always #5 clk=~clk;
+    always #(500000000.0/CORE_CLOCK_HZ) clk=~clk;
     reg psel=0,penable=0,pwrite=0;
     reg [15:0] paddr=0;
     reg [31:0] pwdata=0;
@@ -33,15 +33,21 @@ module render_stress_tb;
         .m_axi_bresp(bresp[1]),.m_axi_bvalid(bvalid[1]),.m_axi_bready(bready[1])
     );
     task automatic apb_write(input [15:0] address,input [31:0] data);
+        integer access_cycles;
         @(negedge clk); paddr=address; pwdata=data; pwrite=1; psel=1; penable=0;
         @(negedge clk); penable=1;
-        @(posedge clk); if(!pready || pslverr) $fatal(1,"APB write error");
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if( pslverr) $fatal(1,"APB write error");
         @(negedge clk); psel=0; penable=0; pwrite=0;
     endtask
     task automatic apb_read(input [15:0] address,output [31:0] data);
+        integer access_cycles;
         @(negedge clk); paddr=address; pwrite=0; psel=1; penable=0;
         @(negedge clk); penable=1;
-        @(posedge clk); if(!pready || pslverr) $fatal(1,"APB read error");
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if( pslverr) $fatal(1,"APB read error");
         data=prdata;
         @(negedge clk); psel=0; penable=0;
     endtask

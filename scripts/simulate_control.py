@@ -17,6 +17,7 @@ def main():
     out=ROOT/'build'/top; out.mkdir(parents=True,exist_ok=True)
     summary=out/'summary.json'; summary.write_text('{"status":"RUNNING"}')
     sources=[ROOT/'rtl'/rtl,ROOT/'sim'/f'{top}.sv']
+    if args.suite=='platform': sources.insert(1,ROOT/'rtl/bus/graphics_apb_decode.v')
     inputs=sources+[Path(__file__).resolve(),ROOT/'rtl/include/platform_regs.vh']
     hashes={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
     def run(name,arguments,log):

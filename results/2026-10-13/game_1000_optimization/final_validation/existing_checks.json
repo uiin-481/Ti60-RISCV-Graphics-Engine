@@ -1,0 +1,30 @@
+[
+  {
+    "path": "build/platform_tb/summary.json",
+    "status": "PASS",
+    "inputs": 5,
+    "changed": [],
+    "summary_sha256": "6d28428d888787c83a3d4e86bd3ff01806e1ea86c63c26c6c72cde3788708977"
+  },
+  {
+    "path": "build/game_replay/summary.json",
+    "status": "PASS",
+    "inputs": 32,
+    "changed": [],
+    "summary_sha256": "26e37bea8ad9910daf4f4abd705741ed0139c223952cadd060fa367dd7fe9bee"
+  },
+  {
+    "path": "build/hud/summary.json",
+    "status": "PASS",
+    "inputs": 8,
+    "changed": [],
+    "summary_sha256": "766df788419b36c516d1283a5c38d9754a5ca1a083f27f59dac716dedd4876c7"
+  },
+  {
+    "path": "build/scene_simulation/summary.json",
+    "status": "PASS",
+    "inputs": 20,
+    "changed": [],
+    "summary_sha256": "fcdbc2b14bb50e4a741efdd41a79ffec5dc1400631a81dc87cc898efdf976c52"
+  }
+]

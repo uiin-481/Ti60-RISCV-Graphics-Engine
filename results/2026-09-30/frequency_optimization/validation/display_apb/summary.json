@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "result": "# DISPLAY_APB_PASS checks=40 wait_cycles=20",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\graphics_apb_decode.v": "f25e7c7f327641d70f597f6317df35e0420d156fa5bb09ba9f247095d1a897a5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\display_apb.v": "f19dde63200d4f98d536fe1f1f90b83666afcdfc2ad87d6762307139949da3d1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\frame_scanout.v": "f735c6d8f38d108700579881809986da837947bcbfb5e65cfadc7e14fced9d75",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\hdmi_tx.v": "45a44472ed7f66f25a859329d9317f69c2048d837d8e7b0d8f87fb5eb594a3d9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\video_timing.v": "6b722f0c489cfc48a930c37440cc5e550d58af7f5de1529615cf1ccbc8c73b4e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\display_apb_tb.sv": "ce37f22b51d86136838ffca0e8565393bd9f56a2784611e8e556b00b20676a2e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\display_regs.vh": "dff20a61a7da2c43e6256bdbde225c571dfb580ddc3346d9a88a30f6611e8603",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_display_apb.py": "a31bd1726d61ea62c04aa177192d659794d69c13018f3eda7adef04b1bca1749"
+  },
+  "waveform_sha256": "84b06f5a9e1418653e72cf42564b852d2aab894f9947af2603df6e0d756e46b2",
+  "scope": "显示APB与地址解码；不重复验证渲染算术或完整图像"
+}

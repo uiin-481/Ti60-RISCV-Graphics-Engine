@@ -37,7 +37,12 @@ typedef struct {
  * No modification/reallocation until reclaim succeeds; display owns targets. */
 typedef struct { uint32_t token, in_flight; } engine_scene_slot_t;
 
-/* Stable two-pass construction. scratch has one uint32_t per tile.
+typedef void (*engine_scene_progress_t)(void *context);
+/* Stable two-pass construction. scratch holds tile cursors and two packed
+ * bounds words per instance. Progress may service an older frame but must not
+ * mutate this build's input/output allocations. Called every 32 work items.
+ * Optional work_pixels receives background pixels plus clipped sprite areas,
+ * saturated to UINT32_MAX; includes transparent pixels for the budget model.
  * -4: insufficient reference capacity, no truncated scene may be submitted.
  * Caller selects whole-frame direct mode on -4; other negatives are errors. */
 int engine_build_tiles(const engine_asset_t *assets, uint32_t asset_count,
@@ -45,7 +50,8 @@ int engine_build_tiles(const engine_asset_t *assets, uint32_t asset_count,
                        uint32_t width, uint32_t height,
                        engine_tile_t *tiles, uint32_t tile_capacity,
                        uint32_t *references, uint32_t reference_capacity,
-                       uint32_t *scratch, uint32_t *reference_count);
+                       uint32_t *scratch, uint32_t scratch_words, uint32_t *reference_count, uint32_t *work_pixels,
+                       engine_scene_progress_t progress, void *context);
 int engine_scene_submit(engine_t engine, const engine_scene_t *scene,
                         engine_scene_slot_t *slot, uint32_t *token);
 /* Complete frame: tiled clear/composite, or queued clear + direct batch. */

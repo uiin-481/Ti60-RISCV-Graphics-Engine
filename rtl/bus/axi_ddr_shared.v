@@ -44,21 +44,29 @@ module axi_ddr_shared #(parameter READ_PORTS=3) (
     input wire [1:0] m_rresp, input wire m_rlast
 );
     // 当前系统仅产生普通INCR事务；不支持独占、FIXED和WRAP。
-    // 使用扩展位计算末地址，避免高地址回绕或32到28位截断产生别名。
+    // DDR窗口边界与4KiB页边界对齐。窗口内起点且传输不越页，
+    // 同时保证传输不越过DDR窗口；无需再次计算33位全局末地址。
     function request_valid;
         input [31:0] address;
         input [7:0] length;
         input [2:0] size;
         input [1:0] burst;
         input locked;
-        reg [32:0] aligned, span, limit_address;
+        reg page_ok;
         begin
-            aligned = {1'b0, address} & ~((33'd1 << size) - 1'b1);
-            span = ({25'b0, length} + 1'b1) << size;
-            limit_address = aligned + span;
+            // AXLEN <= 255. Outside the final 256 beats, any length fits.
+            // Within them, remaining beats minus one are the inverted low
+            // eight beat-address bits: no variable shift or wide addition.
+            case(size)
+                3'd0: page_ok = !(&address[11:8]) || length <= ~address[7:0];
+                3'd1: page_ok = !(&address[11:9]) || length <= ~address[8:1];
+                3'd2: page_ok = !(&address[11:10]) || length <= ~address[9:2];
+                3'd3: page_ok = !address[11] || length <= ~address[10:3];
+                3'd4: page_ok = length <= ~address[11:4];
+                default: page_ok = 0;
+            endcase
             request_valid = size <= 4 && burst == 1 && !locked &&
-                address < 32'h10000000 && limit_address <= 33'h010000000 &&
-                ({21'b0, aligned[11:0]} + span) <= 4096;
+                address[31:28] == 0 && page_ok;
         end
     endfunction
 
@@ -114,8 +122,12 @@ module axi_ddr_shared #(parameter READ_PORTS=3) (
     reg prefer_read, aw_held, ar_held;
     reg [7:0] batch_count;
     reg [15:0] direction_age;
-    wire allow_aw=aw_held || !batch_enable || !prefer_read || !pending_ar;
-    wire allow_ar=ar_held || !batch_enable || prefer_read || !pending_aw;
+    // Urgent display demand applies to DDR direction as well as read ownership.
+    // Keep the read turn until scanout finishes its urgent line prefetch,
+    // including in-flight responses and CDC gaps between bursts. Preserve an
+    // already asserted AW; accepted W/B traffic can still drain independently.
+    wire allow_aw=aw_held || (!urgent && (!batch_enable || !prefer_read || !pending_ar));
+    wire allow_ar=ar_held || urgent || !batch_enable || prefer_read || !pending_aw;
     // Only gate new addresses. An asserted VALID is held until its handshake;
     // accepted W/R/B traffic never waits for a direction turn.
     assign m_awvalid=rst_n && pending_aw && allow_aw;
@@ -126,13 +138,29 @@ module axi_ddr_shared #(parameter READ_PORTS=3) (
 
     wire data_active=rst_n && wv[w_data_head] && wi[w_data_head] && !wd[w_data_head];
     wire data_owner=w_owner[w_data_head];
-    assign m_wvalid=data_active && !wbad[w_data_head] && s_wvalid[data_owner];
-    assign m_wdata=s_wdata[data_owner*128 +: 128];
-    assign m_wstrb=s_wstrb[data_owner*16 +: 16];
-    assign m_wlast=w_left[w_data_head]==1;
-    wire data_ready=data_active && (wbad[w_data_head] || m_wready);
+    // A one-beat elastic stage separates master selection from the DDR FIFO
+    // input. Drain and refill may happen together, sustaining one beat/cycle.
+    reg write_buffer_valid, write_buffer_last;
+    reg [127:0] write_buffer_data;
+    reg [15:0] write_buffer_strb;
+    wire write_buffer_ready=!write_buffer_valid || m_wready;
+    assign m_wvalid=rst_n && write_buffer_valid;
+    assign m_wdata=write_buffer_data;
+    assign m_wstrb=write_buffer_strb;
+    assign m_wlast=write_buffer_last;
+    wire data_ready=data_active && (wbad[w_data_head] || write_buffer_ready);
     assign s_wready=(2'b01<<data_owner)&{2{data_ready}};
     wire take_w=data_ready && s_wvalid[data_owner];
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n) write_buffer_valid<=0;
+        else if(write_buffer_ready)
+            write_buffer_valid<=take_w && !wbad[w_data_head];
+    end
+    always @(posedge clk) if(rst_n && take_w && !wbad[w_data_head]) begin
+        write_buffer_data<=s_wdata[data_owner*128 +: 128];
+        write_buffer_strb<=s_wstrb[data_owner*16 +: 16];
+        write_buffer_last<=w_left[w_data_head]==1;
+    end
 
     // B responses are buffered per request, freeing DDR to process later writes
     // even while the oldest upstream master is not accepting its response.

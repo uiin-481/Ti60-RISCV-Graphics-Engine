@@ -1,10 +1,10 @@
 `timescale 1ns/1ps
 `default_nettype none
-module soc_application_tb #(parameter LIVE=0);
+module soc_application_tb #(parameter LIVE=0, CORE_CLOCK_HZ=100000000);
     localparam W=320,H=180;
     reg [8:0] buttons=0;
     reg clk=0, reset=1, cal_done=0;
-    always #5 clk=~clk;
+    always #(500000000.0/CORE_CLOCK_HZ) clk=~clk;
     wire cpu_reset, memory_reset, uart_tx, soc_async_reset, ddr_reset_n, fabric_reset_n;
     wire rst_n=fabric_reset_n && !cpu_reset && !memory_reset;
     localparam LOAD_PROGRAM=1;
@@ -35,7 +35,7 @@ logic inject_bad_bid = 0, inject_bad_rid = 0;
 logic pause_aw = 0, pause_w = 0, pause_ar = 0, pause_r = 0;
 
 
-    graphics_soc #(.H_ACTIVE(W),.H_FRONT(1070),.H_SYNC(40),.H_BACK(220),
+    graphics_soc #(.CORE_CLOCK_HZ(CORE_CLOCK_HZ),.H_ACTIVE(W),.H_FRONT(1070),.H_SYNC(40),.H_BACK(220),
         .V_ACTIVE(H),.V_FRONT(565),.V_SYNC(5),.V_BACK(0)) dut (
         .buttons(buttons),.clk(clk),.async_reset(soc_async_reset),.fabric_reset_n(fabric_reset_n),
         .cpu_reset(cpu_reset),.memory_reset(memory_reset),.uart_rx(1'b1),.uart_tx(uart_tx),
@@ -186,10 +186,10 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
     reg [7:0] uart_byte;
     string uart_line="";
     initial forever begin
-        @(negedge uart_tx); #4320;
+        @(negedge uart_tx); #(500000000.0/115200);
         if(uart_tx!==0) $fatal(1,"UART start");
-        for(integer i=0;i<8;i++) begin #8640;uart_byte[i]=uart_tx;end
-        #8640;if(uart_tx!==1) $fatal(1,"UART stop");
+        for(integer i=0;i<8;i++) begin #(1000000000.0/115200);uart_byte[i]=uart_tx;end
+        #(1000000000.0/115200);if(uart_tx!==1) $fatal(1,"UART stop");
         if(uart_byte==10) begin
             $display("CPU_UART: %s",uart_line);
             if((uart_line.len()>=10 && uart_line.substr(0,9)=="BENCH_FAIL") ||

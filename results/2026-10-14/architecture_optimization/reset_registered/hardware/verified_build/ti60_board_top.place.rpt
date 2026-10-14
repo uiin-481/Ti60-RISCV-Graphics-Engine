@@ -1,0 +1,55 @@
+
+Elitestek FPGA Placement and Routing.
+Version: 2026.1.132.4.5 
+Date: Wed Oct 14 16:03:09 2026
+
+Copyright (C) 2013 - 2026 Efinix, Inc. All rights reserved.
+ 
+Family: Titanium 
+Device: Ti60F225
+Top-level Entity Name: ti60_board_top
+
+---------- IO Interface Summary (begin) ----------
+
++------------------------+--------------+
+| Missing Interface Pins | Input/Output |
++------------------------+--------------+
+|       jtag_reset       |    Input     |
+|      jtag_update       |    Input     |
+|     hdmi_feedback      |    Input     |
++------------------------+--------------+
+
+----------- IO Interface Summary (end) ----------
+
+
+---------- Module Resource Usage Distribution Estimates (begin) ----------
+
+'Module Resource Usage Distribution Estimates' table printed in: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\reset_registered\build\board\ti60_board_top.hier_util.rpt
+
+----------- Module Resource Usage Distribution Estimates (end) ----------
+
+Elapsed time for packing: 0 hours 0 minutes 5 seconds
+---------- Resource Summary (begin) ----------
+Inputs: 68 / 1703 (3.99%)
+Outputs: 238 / 2267 (10.50%)
+Global Clocks (GBUF): 11 / 32 (34.38%)
+Regional Clocks (RBUF): 1 / 32 (3.12%)
+	RBUF: Core: 0 / 16 (0.00%)
+	RBUF: Periphery: 1 / 8 (12.50%)
+	RBUF: Multi-Region: 0 / 8 (0.00%)
+XLRs: 56362 / 60800 (92.70%)
+	XLRs needed for LUT4: 27326 / 60800 (44.94%)
+	XLRs needed for LUT4 + FF: 8891 / 60800 (14.62%)
+	XLRs needed for COMB4: 0 / 60800 (0.00%)
+	XLRs needed for COMB4 + FF: 0 / 60800 (0.00%)
+	XLRs needed for Adder: 3609 / 60800 (5.94%)
+	XLRs needed for Adder + FF: 1500 / 60800 (2.47%)
+	XLRs needed for SRL8: 783 / 14720 (5.32%)
+	XLRs needed for SRL8 + FF: 0 / 14720 (0.00%)
+	XLRs needed for FF: 14253 / 60800 (23.44%)
+	XLRs needed for Routing: 0 / 60800 (0.00%)
+Memory Blocks: 208 / 256 (81.25%)
+DSP Blocks: 61 / 160 (38.12%)
+---------- Resource Summary (end) ----------
+
+Elapsed time for placement: 0 hours 1 minutes 57 seconds

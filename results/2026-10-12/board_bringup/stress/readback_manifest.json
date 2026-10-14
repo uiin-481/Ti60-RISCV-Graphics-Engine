@@ -1,0 +1,27 @@
+{
+  "elf": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\download\\soc_game_stress\\soc_game_stress.elf",
+  "elf_sha256": "8b6aeabc34274eee8522590fdb9c64666ad9be16b63de8bc444ac640dcb0ff02",
+  "sections": [
+    {
+      "name": ".init",
+      "address": 4096,
+      "size": 100,
+      "sha256": "4b804888c1bd9fde4b325a309634e242be1ade71ca4016ff19f785dd61f85576",
+      "dump": "section-0.bin"
+    },
+    {
+      "name": ".text",
+      "address": 4196,
+      "size": 22636,
+      "sha256": "ea6c608c75ea136d60fdd3df0633e4c6bdf3f2dff9fe46c6ff59b3b55307488f",
+      "dump": "section-1.bin"
+    },
+    {
+      "name": ".data",
+      "address": 26832,
+      "size": 1186,
+      "sha256": "be411446a96bbd82899df4138cd4bc1abc8d750a516f425db989840be1e14732",
+      "dump": "section-2.bin"
+    }
+  ]
+}

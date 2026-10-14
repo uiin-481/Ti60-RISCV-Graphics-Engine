@@ -1,0 +1,31 @@
+{
+  "official": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\01_Ti60F225_Key_led_osc_demo\\01_Ti60F225_key_demo\\LED_8bit_Test.peri.xml",
+  "official_sha256": "021267a827233684fce6109b6dd8755d95d77b85b5997f8f1fd0e150936cd67e",
+  "matches": [
+    {
+      "official": "key_i[1]",
+      "project": "buttons_raw[6]",
+      "resource": "GPIOR_22",
+      "matches": true
+    },
+    {
+      "official": "key_i[2]",
+      "project": "buttons_raw[7]",
+      "resource": "GPIOR_21",
+      "matches": true
+    },
+    {
+      "official": "key_i[3]",
+      "project": "buttons_raw[8]",
+      "resource": "GPIOL_03",
+      "matches": true
+    },
+    {
+      "official": "key_i[0]",
+      "project": "reset_n",
+      "resource": "GPIOL_07",
+      "matches": true
+    }
+  ],
+  "old_pause_pin_use_in_demo": "GPIOR_24"
+}

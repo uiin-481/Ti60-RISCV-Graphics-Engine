@@ -1,0 +1,38 @@
+
+Elitestek FPGA Placement and Routing.
+Version: 2026.1.132.4.5 
+Date: Tue Oct 13 21:49:49 2026
+
+Copyright (C) 2013 - 2026 Efinix, Inc. All rights reserved.
+ 
+Family: Titanium 
+Device: Ti60F225
+Top-level Entity Name: ti60_board_top
+Elapsed time for routing: 0 hours 5 minutes 45 seconds
+
+
+---------- GBUFCE Assignments (begin) ----------
+
+
++-------------------+----------+----------+
+|     Clock Net     | GBUFCE_X | GBUFCE_Y |
++-------------------+----------+----------+
+|     clk_100m      |   115    |   322    |
+|      clk_25m      |    1     |   164    |
+|     core_clk      |    1     |   163    |
+|   ddr_core_clk    |    1     |   162    |
+|   hdmi_fast_clk   |   111    |    1     |
+|   hdmi_ref_clk    |    1     |   159    |
+|     jtag_tck      |   106    |    1     |
+|     pixel_clk     |   107    |    1     |
+|    rx_cal_clk     |   218    |   163    |
+|     sdram_clk     |   218    |   159    |
+|    tx_cal_clk     |   218    |   164    |
+| tx_cal_clk_90edge |   218    |   162    |
++-------------------+----------+----------+
+
+
+----------- GBUFCE Assignments (end) ----------
+
+
+Elapsed time for Latest PnR Run: 0 hours 8 minutes 52 seconds

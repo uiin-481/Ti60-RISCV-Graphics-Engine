@@ -92,6 +92,25 @@ module display_tb;
     reg [2:0] active_reads=0;
     integer held_front,old_underflows,old_errors;
     reg allow_faults=0, inject_display_error=0, done=0;
+    reg fault_observed=0;
+    integer blank_prefetch_cycles=0;
+    // A released line buffer starts filling in horizontal blanking, before
+    // visible pixels of the next line. Its deadline service must already apply.
+    always @(posedge clk) if(rst_n && !display.active && !display.vblank &&
+        display.fetch_row>=2 && display.dma_state!=0 && !display.flushing && !display.frame_fault) begin
+        blank_prefetch_cycles++;
+        if(!display.urgent) $fatal(1,"horizontal blank prefetch lost deadline priority");
+    end
+    reg [23:0] first_fault_xy;
+    reg [31:0] first_fault_frame;
+    always @(posedge clk) if(rst_n && pixel_ce && display.active &&
+                            !display.current_line_ready && !display.frame_fault && underflow_frames==0) begin
+        first_fault_xy={display.y,display.x}; first_fault_frame=front_frame_id;
+        #1;
+        if(display.fault_scan[23:0]!==first_fault_xy || display.fault_frame_id!==first_fault_frame)
+            $fatal(1,"first underflow position not captured");
+        fault_observed=1;
+    end
     reg hold_ar=0,previous_front=0;
     reg [39:0] saved_ar;
     always @(negedge clk)
@@ -160,9 +179,12 @@ module display_tb;
         previous_front=front_buffer;
     end
     task automatic apb_write(input [15:0] address,input [31:0] data);
+        integer access_cycles;
         @(negedge clk); psel=1; penable=0; pwrite=1; paddr=address; pwdata=data;
         @(negedge clk); penable=1;
-        @(posedge clk); if (!pready || pslverr) $fatal(1,"APB提交失败");
+        access_cycles=0;
+        do begin @(posedge clk); access_cycles++; if(access_cycles>128) $fatal(1,"APB_TIMEOUT"); end while(!pready);
+        if ( pslverr) $fatal(1,"APB提交失败");
         @(negedge clk); psel=0; penable=0; pwrite=0;
     endtask
     task automatic render(input integer op,input [15:0] color);
@@ -223,6 +245,9 @@ module display_tb;
         wait(presented_event && presented_frame_id==12);
         wait(de && py==HEIGHT-1 && px==WIDTH-1); @(negedge clk);
         // RGB565 source coverage is measured in bytes, independent of narrow/wide AXI reads.
+        if(blank_prefetch_cycles==0) $fatal(1,"horizontal blank prefetch not exercised");
+        if(!fault_observed || display.fault_scan[23:0]!==first_fault_xy ||
+            display.fault_frame_id!==first_fault_frame) $fatal(1,"first underflow position not retained");
         if (three_outstanding_cycles==0 || engine_read_bytes!=WIDTH*HEIGHT*2 ||
             engine_reads!=engine_requested_beats || cpu_reads==0 || display_reads==0 || pixels<WIDTH*HEIGHT*3)
             $fatal(1,"DISPLAY_COVERAGE bytes=%0d returned=%0d requested=%0d overlap=%0d pixels=%0d",

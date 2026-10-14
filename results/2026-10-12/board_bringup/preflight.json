@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-10-12T10:57:53.210298+00:00",
+  "status": "PASS",
+  "checks": [
+    {
+      "record": "build/board/pnr_summary.json",
+      "errors": [],
+      "timing_passed": true
+    },
+    {
+      "record": "build/board/pgm_summary.json",
+      "errors": [],
+      "timing_passed": null
+    },
+    {
+      "record": "build/download/soc_render_benchmark/manifest.json",
+      "errors": [],
+      "timing_passed": null
+    }
+  ],
+  "artifacts": {
+    "build\\board\\ti60_board_top.hex": "ed58d99a473164c265fd5df9a23a46fb4497a794d5b4439d45981185b008cf0e",
+    "build\\board\\ti60_board_top.bit": "647cf81ae13c3fc36c95c3970b8a7e31f3c1d0bbd1d5076691fa5c0b540bc054",
+    "build\\download\\soc_render_benchmark\\soc_render_benchmark.elf": "f5737da6310b01cee0cee0b1c18f6d560b2aaddce3104959b3e91a25354bba98",
+    "results\\2026-10-12\\board_bringup\\ti60_board_top.svf": "fe298d6f219a4b88c95b0eecd5cd5223e697e662f28e95bbbfda2e7b2ebf4dee"
+  },
+  "scope": "Current board PNR/PGM sources and artifacts, benchmark download package. Not full historical simulation or clean-rebuild acceptance.",
+  "svf_payload_matches_bit": true
+}

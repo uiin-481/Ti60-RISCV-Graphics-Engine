@@ -1,0 +1,5 @@
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/raw_debug_probe.tcl:15: Error: Raw JTAG response not complete: header=00, packet=0x140800000042e0000000
+in procedure 'game_hud_capture' called at file "command.c", line 721
+in procedure 'engine_raw_debug_write' called at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-13/game_hud/capture.tcl", line 16
+in procedure 'engine_raw_debug_transfer' called at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/raw_debug_probe.tcl", line 39
+at file "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/results/2026-10-12/board_bringup/raw_debug_probe.tcl", line 15

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "result": "# PLATFORM_PASS checks=22 debounce/edges/capture/counters/scheduler",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\platform_apb.v": "fea89b0559e7193d3300e57d731cd2b691b98d1e97c2742fe1b719e471db2c89",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\platform_tb.sv": "7cdd751b65025e635b34fde46766f4d2b67703a32da1c6da9b373c4183ff1eac",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_control.py": "6eb14d97a17d57484a568ce5e7fbacd43557f90ff31fc7b5ae1165402feb2f85",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\platform_regs.vh": "de42de2a8551ed25b52fda4b53647b75937c402f3ec671ce5d54a76a94e922c8"
+  },
+  "waveform_sha256": "bd1e79942a64a27be0c955e8c92bd322839a26022175aea0e6ace5937149b75d"
+}

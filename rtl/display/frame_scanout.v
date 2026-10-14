@@ -20,6 +20,7 @@ module frame_scanout #(
     output reg presented_event,
     output reg [63:0] accepted_time, presented_time,
     output reg [31:0] repeat_frames, underflow_frames, read_errors,
+    output reg [31:0] fault_scan, fault_fetch, fault_dma, fault_frame_id,
     output reg de, hsync, vsync,
     output wire [23:0] rgb,
     output wire urgent,
@@ -49,6 +50,7 @@ module frame_scanout #(
     reg pending, flushing, swap_requested, front_is_new;
     reg [31:0] pending_id, boundary_id, last_publish_token;
     reg [63:0] cycles;
+    reg [15:0] dma_age;
     wire [11:0] x,y;
     wire active, hs, vs, vblank, blank_start, frame_start;
     video_timing #(
@@ -72,8 +74,10 @@ module frame_scanout #(
         publish_token==render_completed && publish_token!=last_publish_token;
     wire current_line_ready=line_valid[y[0]] && line_tag[y[0]]==y && !frame_fault && !flushing;
     wire next_line_ready=line_valid[!y[0]] && line_tag[!y[0]]==y+12'd1;
-    assign urgent=enabled && !flushing && !frame_fault && active &&
-        (!current_line_ready || (y<V_ACTIVE-1 && x>=H_ACTIVE/2 && !next_line_ready));
+    // A free line slot starts prefetch immediately, including horizontal blank.
+    // Keep deadline service until that complete line is buffered, across CDC gaps.
+    assign urgent=enabled && !flushing && !frame_fault &&
+        fetch_row<V_ACTIVE && !line_valid[fetch_row[0]];
     // 只有有效像素/合法响应才访问RAM；显式截取已限定范围的索引。
     wire [31:0] video_index=(y[0] ? LINE_WORDS : 0)+({20'b0,x}>>3);
     wire [31:0] write_index=(fetch_row[0] ? LINE_WORDS : 0)+{20'b0,word_offset}+{27'b0,received};
@@ -109,6 +113,7 @@ module frame_scanout #(
             flushing<=0; swap_requested<=0; release_event<=0; front_is_new<=1;
             presented_event<=0; accepted_time<=0; presented_time<=0; cycles<=0;
             repeat_frames<=0; underflow_frames<=0; read_errors<=0;
+            fault_scan<=0; fault_fetch<=0; fault_dma<=0; fault_frame_id<=0; dma_age<=0;
             de<=0; hsync<=!H_POLARITY; vsync<=!V_POLARITY;
             pixel_x<=0; pixel_y<=0; video_lane<=0; video_good<=0;
             dma_state<=IDLE; row_address<=0; fetch_row<=0; word_offset<=0;
@@ -116,6 +121,8 @@ module frame_scanout #(
             m_araddr<=0; line_valid<=0; line_tag[0]<=0; line_tag[1]<=0;
         end else begin
             cycles<=cycles+1'b1;
+            if(dma_state==IDLE) dma_age<=0;
+            else if(dma_age!=16'hffff) dma_age<=dma_age+1'b1;
             config_error<=0; release_event<=0; presented_event<=0;
             if (configure) begin
                 if (enabled || !config_valid) config_error<=1;
@@ -132,6 +139,12 @@ module frame_scanout #(
                 video_lane<=x[2:0]; video_good<=current_line_ready;
                 if (active && !current_line_ready && !frame_fault) begin
                     underflow_frames<=underflow_frames+1'b1; frame_fault<=1;
+                    if(underflow_frames==0) begin
+                        fault_scan<={dma_state,flushing,current_line_ready,next_line_ready,line_valid,urgent,y,x};
+                        fault_fetch<={8'b0,fetch_row,word_offset};
+                        fault_dma<={6'b0,burst_beats,received,dma_age};
+                        fault_frame_id<=front_frame_id;
+                    end
                 end
                 if (active && x==H_ACTIVE-1) line_valid[y[0]]<=0;
                 if (frame_start && current_line_ready) begin

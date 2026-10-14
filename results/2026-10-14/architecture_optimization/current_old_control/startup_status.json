@@ -1,0 +1,236 @@
+{
+  "monitor_detected": false,
+  "samples": [
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    },
+    {
+      "raw": [
+        "00",
+        "00000000",
+        "00000000"
+      ],
+      "signature": 0,
+      "value": 0
+    }
+  ],
+  "bits": [
+    "reset_n",
+    "ddr_pll_locked",
+    "user_pll_locked",
+    "pixel_pll_locked",
+    "ddr_controller_reset_n",
+    "ddr_cal_done",
+    "system_ready",
+    "soc_async_reset",
+    "cpu_reset",
+    "memory_reset",
+    "core_heartbeat",
+    "ddr_heartbeat",
+    "pixel_heartbeat"
+  ]
+}

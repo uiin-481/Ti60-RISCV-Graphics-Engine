@@ -1,0 +1,7 @@
+{
+  "status": "CANCELLED_BY_USER",
+  "hardware_tested": false,
+  "app": "soc_render_benchmark",
+  "reason": "User requested no long-duration testing",
+  "runtime_tested": false
+}

@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "app": "soc_render_benchmark",
+  "result": "# BENCH_PASS cycles=25227380 publishes=8 full_frames=14 pixels=806400 tmds=806400",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\08_ti60f225_soc_demo\\09_Ti60F225_hardjtag_demo\\par\\ddr_demo_ti60\\ip\\soc\\source\\hardware\\netlist\\source_modelsim\\EfxSapphireSoc.v": "9b7a84454bfb9ea6773fec31598187f60550f8d913e41e4291be7891117889a6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\Engine.v": "14e667bfd2b79d0ef8e70f9ea21d6d8f2a76d9bcbde10d708060e91becfdbc2e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\render\\blend_rgb565.v": "cec1a91f856d432fbcd5f27de92c530e0c0638aa3bc308c20343b284269d3085",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\render\\copy_axi128.v": "64cacc11160bc574bd265c8d820161fe49f0eebf2a5f6ca8412f398b925c62f0",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\render\\fill_axi128.v": "1e706bb65961656e894de3272a04b1f20133b83c36e9bd7831e03826dbe471f3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\render\\rect_engine.v": "8e6671b334d1e066926033eeeff7f8ace57a5547cb531ff0f1e5c680de0fdd0d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\render\\scene_engine.v": "98ca4f49fd44c2f7786d96072c3b0858624110c6f4c8c1c2d1dc708d995128b2",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\render\\texture_cache.v": "cf0a564c7caebcf3bd34e1463c87c29e3a5b08a18ed71e52f613a979650f9055",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\bus\\axi_ddr_shared.v": "c3943fb42823efba10c8f7244e6a1df81744f1dca411f1a83fbb6967915a69f1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\bus\\display_apb_cdc.v": "6aa9f2db163c6c0bde8006b4c82a896e1b66ae556a6043aa8b090541fc68c113",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\bus\\display_read_cdc.v": "914c75dcb00ee91c1b4971d1306098cfd6b805d2626e6a9d503ec2a7ba82563a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\bus\\graphics_apb_decode.v": "f25e7c7f327641d70f597f6317df35e0420d156fa5bb09ba9f247095d1a897a5",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\display\\display_apb.v": "f19dde63200d4f98d536fe1f1f90b83666afcdfc2ad87d6762307139949da3d1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\display\\frame_scanout.v": "f735c6d8f38d108700579881809986da837947bcbfb5e65cfadc7e14fced9d75",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\display\\hdmi_tx.v": "45a44472ed7f66f25a859329d9317f69c2048d837d8e7b0d8f87fb5eb594a3d9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\display\\video_timing.v": "6b722f0c489cfc48a930c37440cc5e550d58af7f5de1529615cf1ccbc8c73b4e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\system\\graphics_soc.v": "5baaa860b8cf7cae3747578b8f1ac84334409a6081e5152a2bf3745e48569f5f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\system\\platform_apb.v": "5d23c0af0d5c1e03d03c1cc1b8efd6dfc2cc2894dcc973700cb54b768c2c3125",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\system\\system_reset.v": "45fe4c06d325d4582c68db62bc95f316ead83aafc7b84836c9e1f630074bfe59",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\03_hdmi_tx_demo\\hdmi_tx_demo_v2\\rtl\\hdmi_src\\dvi_tx\\encode.v": "1ce86cfe0d112c5de3c022366e4e8a060f27dfc3b303e6429cb93f386fbedc6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Ti60F225_DemoBoard_v4\\03_hdmi_tx_demo\\hdmi_tx_demo_v2\\rtl\\hdmi_src\\dvi_tx\\dvi_encoder.v": "fd82889ac3b607a68c960170893d1afd78dcc7bcc194695e6b0fb3f2ab7822d3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\tmds_checker.sv": "9fd2b497782d89ead7198d646980f5b24ce85e40610791d8b7cb134cf4c708f4",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\soc_application_tb.sv": "c291297eaa2f166de49aa620c85c6d7567de7fc060b4d2f266478fddd98e1159",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\include\\board_config.vh": "9f5be2cc5d2e0b0de43cfe4fad4b7e84426fc9a45b1235c28021ae0ba3e50464",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\include\\display_regs.vh": "dff20a61a7da2c43e6256bdbde225c571dfb580ddc3346d9a88a30f6611e8603",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\include\\engine_regs.vh": "d3b8a4b252f3b4b663f93c42bd138884cc71e14412de5bd2ec487ab80f6abe6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\before_20260930\\source\\rtl\\include\\platform_regs.vh": "de42de2a8551ed25b52fda4b53647b75937c402f3ec671ce5d54a76a94e922c8",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\run_baseline_benchmark.py": "e7d1f277f6ae5e8f667eaee480d14f1d5c3f4209cc5fb93790448fd567dcbdb4"
+  },
+  "firmware_sha256": "b8a21e708c3d35778f5af765a9e15bb0a28d04142bbd1ddacfb337f9b7fb72f8",
+  "scope": "320x180 @ 60Hz timing, real Sapphire RTL at 100MHz, AXI behavioral memory; not board FPS",
+  "waveform": "application_1790771822424704000.wlf",
+  "waveform_sha256": "79c47d455e974e51bac7fbda1ed60bdab986ede800a3d5d58e91b6827563e997",
+  "pixel_checks": 460800,
+  "actual_frame_sha256": {
+    "1": "7dda3852f8fa53bb72f57aa611cb9c9d0d8a2174ea4a79224591dd1d6ca52e14",
+    "2": "c196465448d72617008e7634eb586b91680467ec31ff5d1e6e3ace29a1de4615",
+    "3": "4a6737aa5221bc04dd59ad9abf79ddb66aa2476e8cedd8d9c029c8eb3186f795",
+    "4": "93b53ea0ab6f4e3f0ea6adc98b3fae5d67d0cd379cda85ab5e37cfdf1977e576",
+    "5": "7dda3852f8fa53bb72f57aa611cb9c9d0d8a2174ea4a79224591dd1d6ca52e14",
+    "6": "c196465448d72617008e7634eb586b91680467ec31ff5d1e6e3ace29a1de4615",
+    "7": "4a6737aa5221bc04dd59ad9abf79ddb66aa2476e8cedd8d9c029c8eb3186f795",
+    "8": "93b53ea0ab6f4e3f0ea6adc98b3fae5d67d0cd379cda85ab5e37cfdf1977e576"
+  },
+  "metrics": [
+    {
+      "backend": "cpu",
+      "frame": 0,
+      "render_cycles": 747500,
+      "render_ms": 7.475,
+      "render_fps": 133.77926421404683,
+      "through_first_pixel_cycles": 2926381,
+      "presented_time": 2785377
+    },
+    {
+      "backend": "cpu",
+      "frame": 1,
+      "render_cycles": 748018,
+      "render_ms": 7.48018,
+      "render_fps": 133.68662251443146,
+      "through_first_pixel_cycles": 3326637,
+      "presented_time": 5260377
+    },
+    {
+      "backend": "cpu",
+      "frame": 2,
+      "render_cycles": 746799,
+      "render_ms": 7.46799,
+      "render_fps": 133.90483918698337,
+      "through_first_pixel_cycles": 3326544,
+      "presented_time": 7735377
+    },
+    {
+      "backend": "cpu",
+      "frame": 3,
+      "render_cycles": 744731,
+      "render_ms": 7.44731,
+      "render_fps": 134.27667171099364,
+      "through_first_pixel_cycles": 3326703,
+      "presented_time": 10210377
+    },
+    {
+      "backend": "fpga",
+      "frame": 0,
+      "render_cycles": 133566,
+      "render_ms": 1.33566,
+      "render_fps": 748.6935297905155,
+      "through_first_pixel_cycles": 1659647,
+      "presented_time": 11447877
+    },
+    {
+      "backend": "fpga",
+      "frame": 1,
+      "render_cycles": 131599,
+      "render_ms": 1.31599,
+      "render_fps": 759.884193648888,
+      "through_first_pixel_cycles": 1659681,
+      "presented_time": 12685377
+    },
+    {
+      "backend": "fpga",
+      "frame": 2,
+      "render_cycles": 131703,
+      "render_ms": 1.31703,
+      "render_fps": 759.2841469062968,
+      "through_first_pixel_cycles": 1659683,
+      "presented_time": 13922877
+    },
+    {
+      "backend": "fpga",
+      "frame": 3,
+      "render_cycles": 132243,
+      "render_ms": 1.32243,
+      "render_fps": 756.1836921424953,
+      "through_first_pixel_cycles": 1659671,
+      "presented_time": 15160377
+    }
+  ],
+  "steady_presented_fps": {
+    "cpu": 30.0,
+    "fpga": 60.0
+  },
+  "output_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\simulation.log": "4dab6cd80603fd6617ff357a31f361c392b09795a0a741e0ac6c03146e339e34",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\application_1790771822424704000.wlf": "79c47d455e974e51bac7fbda1ed60bdab986ede800a3d5d58e91b6827563e997",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\frame_1.bin": "7dda3852f8fa53bb72f57aa611cb9c9d0d8a2174ea4a79224591dd1d6ca52e14",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\frame_2.bin": "c196465448d72617008e7634eb586b91680467ec31ff5d1e6e3ace29a1de4615",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\frame_3.bin": "4a6737aa5221bc04dd59ad9abf79ddb66aa2476e8cedd8d9c029c8eb3186f795",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\frame_4.bin": "93b53ea0ab6f4e3f0ea6adc98b3fae5d67d0cd379cda85ab5e37cfdf1977e576",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\frame_5.bin": "7dda3852f8fa53bb72f57aa611cb9c9d0d8a2174ea4a79224591dd1d6ca52e14",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\frame_6.bin": "c196465448d72617008e7634eb586b91680467ec31ff5d1e6e3ace29a1de4615",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\frame_7.bin": "4a6737aa5221bc04dd59ad9abf79ddb66aa2476e8cedd8d9c029c8eb3186f795",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\frequency_optimization\\baseline_benchmark\\frame_8.bin": "93b53ea0ab6f4e3f0ea6adc98b3fae5d67d0cd379cda85ab5e37cfdf1977e576"
+  },
+  "elapsed_seconds": 410.88
+}

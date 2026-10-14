@@ -1,9 +1,9 @@
 `default_nettype none
 `include "platform_regs.vh"
 // Core-domain input capture, scheduler control and atomic performance snapshots.
-module platform_apb #(parameter CLOCK_HZ=100000000, DEBOUNCE_CYCLES=500000) (
+module platform_apb #(parameter CLOCK_HZ=100000000, DEBOUNCE_CYCLES=CLOCK_HZ/200) (
     input wire clk, rst_n, input wire [8:0] buttons,
-    input wire [11:0] paddr, input wire psel, penable, pwrite,
+    input wire [15:0] paddr, input wire psel, penable, pwrite,
     input wire [31:0] pwdata, output reg [31:0] prdata,
     output wire pready, pslverr,
     input wire [31:0] events, input wire [2:0] read_level, write_level,
@@ -30,6 +30,19 @@ module platform_apb #(parameter CLOCK_HZ=100000000, DEBOUNCE_CYCLES=500000) (
     reg [31:0] live[0:31], snapshot[0:31], snapshot_id;
     reg [2:0] read_peak, write_peak, read_peak_snapshot, write_peak_snapshot;
     wire transfer=psel && penable;
+    // CPU-only binning workspace. A setup-phase synchronous read supplies the
+    // following APB access cycle. No reset/clear sweep and no DDR transactions.
+    localparam SCRATCH_WORDS=`PLATFORM_LAYOUT_SCRATCH_BYTES/4;
+    reg [31:0] scratch_ram [0:SCRATCH_WORDS-1];
+    reg [31:0] scratch_q;
+    wire scratch_select=paddr[15];
+    wire scratch_valid=paddr[14:0]<`PLATFORM_LAYOUT_SCRATCH_BYTES && paddr[1:0]==0;
+    always @(posedge clk) begin
+        if(psel && !penable && scratch_select && scratch_valid)
+            scratch_q<=scratch_ram[paddr[14:2]];
+        if(transfer && pwrite && scratch_select && scratch_valid)
+            scratch_ram[paddr[14:2]]<=pwdata;
+    end
     reg access_error;
     assign pready=1;
     assign pslverr=transfer && access_error;
@@ -55,12 +68,17 @@ module platform_apb #(parameter CLOCK_HZ=100000000, DEBOUNCE_CYCLES=500000) (
             `PLATFORM_REG_TIME_LO: prdata=time_snapshot[31:0];
             `PLATFORM_REG_TIME_HI: prdata=time_snapshot[63:32];
             `PLATFORM_REG_QUEUE_PEAK: prdata={21'b0,write_peak_snapshot,5'b0,read_peak_snapshot};
+            `PLATFORM_REG_SCRATCH_BYTES: prdata=`PLATFORM_LAYOUT_SCRATCH_BYTES;
             default: begin
                 if(paddr>=12'h100 && paddr<12'h180 && paddr[1:0]==0) prdata=snapshot[paddr[6:2]];
                 else access_error=1;
             end
         endcase
-        if(pwrite) case(paddr)
+        if(scratch_select) begin
+            prdata=scratch_q;
+            access_error=!scratch_valid;
+        end
+        if(pwrite && !scratch_select) case(paddr)
             `PLATFORM_REG_INPUT_CAPTURE, `PLATFORM_REG_PERF_SNAPSHOT, `PLATFORM_REG_PERF_CLEAR: access_error=pwdata!=1;
             `PLATFORM_REG_SCHEDULE: access_error=|pwdata[31:2];
             `PLATFORM_REG_BATCH_QUOTA, `PLATFORM_REG_DISPLAY_QUOTA: access_error=|pwdata[31:8] || pwdata==0;

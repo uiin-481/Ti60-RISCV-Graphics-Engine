@@ -1,0 +1,122 @@
+[
+  {
+    "count": 64,
+    "layout": "spread",
+    "stalled": false,
+    "before_ms": 6.379514460983926,
+    "after_ms": 3.3019100085605073,
+    "before_fps": 156.7517412360827,
+    "after_fps": 302.85501343386323,
+    "speedup": 1.9320679377828118
+  },
+  {
+    "count": 64,
+    "layout": "spread",
+    "stalled": true,
+    "before_ms": 7.035733351574123,
+    "after_ms": 4.046982232714399,
+    "before_fps": 142.13159453751433,
+    "after_fps": 247.09769959362492,
+    "speedup": 1.7385135261281106
+  },
+  {
+    "count": 1000,
+    "layout": "spread",
+    "stalled": false,
+    "before_ms": 8.394203355096083,
+    "after_ms": 5.312613347106775,
+    "before_fps": 119.12982777488997,
+    "after_fps": 188.23127802903167,
+    "speedup": 1.5800516255653214
+  },
+  {
+    "count": 1000,
+    "layout": "spread",
+    "stalled": true,
+    "before_ms": 9.100780023594615,
+    "after_ms": 6.114578904741501,
+    "before_fps": 109.88069126024445,
+    "after_fps": 163.54355967580335,
+    "speedup": 1.488373960885105
+  },
+  {
+    "count": 2048,
+    "layout": "spread",
+    "stalled": false,
+    "before_ms": 10.668576694325939,
+    "after_ms": 7.588138908561842,
+    "before_fps": 93.73321565301659,
+    "after_fps": 131.78461966104507,
+    "speedup": 1.4059543219864334
+  },
+  {
+    "count": 2048,
+    "layout": "spread",
+    "stalled": true,
+    "before_ms": 11.439262251879569,
+    "after_ms": 8.44410779966991,
+    "before_fps": 87.41822488034063,
+    "after_fps": 118.42577377317367,
+    "speedup": 1.3547034835730951
+  },
+  {
+    "count": 64,
+    "layout": "overlap",
+    "stalled": false,
+    "before_ms": 6.389317794342675,
+    "after_ms": 3.314924453038693,
+    "before_fps": 156.5112320575813,
+    "after_fps": 301.66599998480496,
+    "speedup": 1.9274399416510914
+  },
+  {
+    "count": 64,
+    "layout": "overlap",
+    "stalled": true,
+    "before_ms": 7.045517796043935,
+    "after_ms": 4.063000010533703,
+    "before_fps": 141.93420965617332,
+    "after_fps": 246.12355338602202,
+    "speedup": 1.7340678754067878
+  },
+  {
+    "count": 1000,
+    "layout": "overlap",
+    "stalled": false,
+    "before_ms": 8.557214466629816,
+    "after_ms": 5.4779100142019885,
+    "before_fps": 116.86045779262106,
+    "after_fps": 182.55137404729314,
+    "speedup": 1.5621312589006475
+  },
+  {
+    "count": 1000,
+    "layout": "overlap",
+    "stalled": true,
+    "before_ms": 9.288195579636062,
+    "after_ms": 6.290982238532176,
+    "before_fps": 107.66353824336491,
+    "after_fps": 158.95768928976057,
+    "speedup": 1.4764301070103167
+  },
+  {
+    "count": 2048,
+    "layout": "overlap",
+    "stalled": false,
+    "before_ms": 10.984417806255898,
+    "after_ms": 7.904433353826309,
+    "before_fps": 91.03805205137729,
+    "after_fps": 126.51128236990306,
+    "speedup": 1.389652782756231
+  },
+  {
+    "count": 2048,
+    "layout": "overlap",
+    "stalled": true,
+    "before_ms": 11.780924474987582,
+    "after_ms": 8.789547800565494,
+    "before_fps": 84.88298198695091,
+    "after_fps": 113.77149572309771,
+    "speedup": 1.3403333985201868
+  }
+]

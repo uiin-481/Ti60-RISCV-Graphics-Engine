@@ -38,7 +38,7 @@ module rect_engine (
     reg reverse;
     reg signed [32:0] left_edge, top_edge, right_edge, bottom_edge;
     reg signed [32:0] left_saved, top_saved, right_saved, bottom_saved;
-    wire is_copy = op==`ENGINE_OP_COPY || op==`ENGINE_OP_KEY || op==`ENGINE_OP_ALPHA;
+    reg is_copy;
     wire empty = right_saved<=left_saved || bottom_saved<=top_saved;
     wire signed [32:0] src_column=sx+left_saved, src_line=sy+top_saved;
     wire signed [32:0] dst_column=dx+left_saved, dst_line=dy+top_saved;
@@ -68,7 +68,7 @@ module rect_engine (
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state<=IDLE; done<=0; result<=0;
-            op<=0; src<=0; dst<=0; width<=0; height<=0; src_stride<=0; dst_stride<=0;
+            op<=0; is_copy<=0; src<=0; dst<=0; width<=0; height<=0; src_stride<=0; dst_stride<=0;
             sw<=0; sh<=0; dw<=0; dh<=0; sx<=0; sy<=0; dx<=0; dy<=0;
             base<=0; limit<=0; sbase<=0; slimit<=0; color<=0; key<=0; alpha<=255; use_key<=0;
             clipped_src<=0; clipped_dst<=0; clipped_width<=0; clipped_height<=0; reverse<=0;
@@ -81,6 +81,7 @@ module rect_engine (
             case (state)
                 IDLE: if (cmd_valid) begin
                     op<=cmd_op; src<=cmd_src; dst<=cmd_dst; width<=cmd_width; height<=cmd_height;
+                    is_copy<=cmd_op==`ENGINE_OP_COPY || cmd_op==`ENGINE_OP_KEY || cmd_op==`ENGINE_OP_ALPHA;
                     src_stride<=cmd_src_stride; dst_stride<=cmd_dst_stride;
                     sw<=cmd_src_surface_width; sh<=cmd_src_surface_height;
                     dw<=cmd_dst_surface_width; dh<=cmd_dst_surface_height;

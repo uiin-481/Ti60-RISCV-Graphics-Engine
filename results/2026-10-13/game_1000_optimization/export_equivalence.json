@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "result": "EXPORT_EQUIVALENCE_PASS cases=47934 scales=1,4 capacity=2048",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c": "c8d8cf933287ad1c3ef0bcb2f44c1a524d29b206c8918d14681bcc827757975a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c": "4f1e5d70002284a3b23c64e93151ede543fdcbb18a88514af3b48f6533b0741e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-13\\game_1000_optimization\\check_exports.c": "9f95ed43c836757b4e2a0e61d1dde29e9b3dc21cc75d3351a32081c27467725a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-13\\game_1000_optimization\\stage2_reload\\source\\software\\game\\game_scene.c": "03d601f3e3049f64ffbf26d6a79408c9dbd1cd93528bdeece985dff77fb99575"
+  }
+}

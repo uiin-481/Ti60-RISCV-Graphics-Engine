@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-10-12\board_bringup\openocd_rpc.py", line 6, in <module>
+    with socket.create_connection(('127.0.0.1', 6666), timeout=10) as connection:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python312\Lib\socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "C:\Python312\Lib\socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。

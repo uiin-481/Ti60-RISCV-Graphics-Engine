@@ -1,0 +1,182 @@
+[
+  {
+    "command": [
+      "C:/msys64/ucrt64/bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\frame_budget.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_hud.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_replay.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_visual.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\game_checks.c",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\game_checks.exe"
+    ],
+    "output": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\game_checks.exe"
+    ],
+    "output": "SWEEP_EQUIVALENCE_PASS random=1000000 tangent=24579 exact_integer=PASS\nGAME_CORE_PASS pool/reuse/full sweep/graze/invulnerability return/lifetime input/pause/restart shot/boss emitters clock\n"
+  },
+  {
+    "command": [
+      "C:/msys64/ucrt64/bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_stubs",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\frame_budget.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_hud.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_replay.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_visual.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_checks.c",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\runtime_checks.exe"
+    ],
+    "output": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\runtime_checks.exe"
+    ],
+    "output": "RUNTIME_PASS frames=40 predictions=19 publication_retries=80 logic=21 controls=0 interpolated=0 extra_samples=0 authority=unchanged\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\runtime_checks.exe",
+      "controls"
+    ],
+    "output": "RUNTIME_PASS frames=40 predictions=0 publication_retries=80 logic=33 controls=5 interpolated=0 extra_samples=0 authority=unchanged\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\runtime_checks.exe",
+      "interpolate"
+    ],
+    "output": "RUNTIME_PASS frames=40 predictions=0 publication_retries=80 logic=40 controls=0 interpolated=38 extra_samples=18 authority=unchanged\n"
+  },
+  {
+    "command": [
+      "C:/msys64/ucrt64/bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+      "-DSTRESS_COUNT=2048",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_stubs",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\frame_budget.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_hud.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_replay.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_visual.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_checks.c",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\runtime_stress_checks.exe"
+    ],
+    "output": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\runtime_stress_checks.exe",
+      "stress"
+    ],
+    "output": "RUNTIME_PASS frames=40 predictions=0 publication_retries=80 logic=39 controls=0 interpolated=0 extra_samples=0 authority=unchanged\n"
+  },
+  {
+    "command": [
+      "C:/msys64/ucrt64/bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+      "-DGAME_GOD_MODE=1",
+      "-DGAME_BULLET_DENSITY=400",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_stubs",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\frame_budget.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_hud.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_replay.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_visual.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\runtime_checks.c",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\runtime_dense_checks.exe"
+    ],
+    "output": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\runtime_dense_checks.exe",
+      "controls"
+    ],
+    "output": "RUNTIME_PASS frames=40 predictions=0 publication_retries=80 logic=33 controls=5 interpolated=0 extra_samples=0 authority=unchanged\n"
+  },
+  {
+    "command": [
+      "C:/msys64/ucrt64/bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\frame_budget.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_hud.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_replay.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_scene.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game_visual.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\game_replay_host.c",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\game_replay_host.exe"
+    ],
+    "output": ""
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\game_replay_host.exe",
+      "record",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\demo.gmr",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\record"
+    ],
+    "output": "GAME_REPLAY_PASS ticks=1800 logic=1392 hash=eac3c0a9 active=106 hits=3 grazes=20 dropped=0\n"
+  },
+  {
+    "command": [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\game_replay_host.exe",
+      "replay",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\demo.gmr",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\game_replay\\replay"
+    ],
+    "output": "GAME_REPLAY_PASS ticks=1800 logic=1392 hash=eac3c0a9 active=106 hits=3 grazes=20 dropped=0\n"
+  }
+]

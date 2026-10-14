@@ -1,6 +1,6 @@
 {
   "device_id": 1347174740,
-  "version": 65536,
+  "version": 65537,
   "apb_offset": 8192,
   "registers": {
     "ID": 0,
@@ -20,6 +20,11 @@
     "TIME_LO": 60,
     "TIME_HI": 64,
     "QUEUE_PEAK": 68,
+    "SCRATCH_BYTES": 72,
     "COUNTERS": 256
+  },
+  "layout": {
+    "SCRATCH_APB_OFFSET": 32768,
+    "SCRATCH_BYTES": 20480
   }
 }

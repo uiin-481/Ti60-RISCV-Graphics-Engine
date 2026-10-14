@@ -1,0 +1,131 @@
+{
+  "count": 11391,
+  "first": 24929,
+  "last": 36319,
+  "fields": [
+    "sequence",
+    "held",
+    "pressed",
+    "released"
+  ],
+  "events": [
+    [
+      33548,
+      128,
+      128,
+      0
+    ],
+    [
+      33562,
+      0,
+      0,
+      128
+    ],
+    [
+      33606,
+      64,
+      64,
+      0
+    ],
+    [
+      33617,
+      0,
+      0,
+      64
+    ],
+    [
+      33721,
+      64,
+      64,
+      0
+    ],
+    [
+      33734,
+      0,
+      0,
+      64
+    ],
+    [
+      33770,
+      256,
+      256,
+      0
+    ],
+    [
+      33782,
+      0,
+      0,
+      256
+    ],
+    [
+      33806,
+      256,
+      256,
+      0
+    ],
+    [
+      33816,
+      0,
+      0,
+      256
+    ],
+    [
+      34051,
+      64,
+      64,
+      0
+    ],
+    [
+      34066,
+      0,
+      0,
+      64
+    ],
+    [
+      34155,
+      64,
+      64,
+      0
+    ],
+    [
+      34169,
+      0,
+      0,
+      64
+    ],
+    [
+      34231,
+      256,
+      256,
+      0
+    ],
+    [
+      34241,
+      0,
+      0,
+      256
+    ]
+  ],
+  "held_counts": {
+    "0": 11292,
+    "128": 14,
+    "64": 53,
+    "256": 32
+  },
+  "final_state": {
+    "logic_tick": 393,
+    "paused": false,
+    "status": "GAME_OVER",
+    "lives": 0,
+    "skills": 3
+  },
+  "display_frames": 36314,
+  "display_underflows": 0,
+  "display_read_errors": 0,
+  "input_snapshot": [
+    0,
+    0,
+    0
+  ],
+  "skill_effect_evidence": "User observed skill effect. Later restart events precede final snapshot; final skill balance is not a measurement of skill consumption."
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "Engine-only RTL simulation, not physical FPS; 16 frames and 14745600 checked pixels per matrix",
+  "configurations": [
+    {
+      "profile": "spread",
+      "count": 1000,
+      "stalled": false,
+      "before_ms": 11.682985585844778,
+      "after_ms": 8.39503446620935,
+      "reduction_percent": 28.14307263735002
+    },
+    {
+      "profile": "spread",
+      "count": 1000,
+      "stalled": true,
+      "before_ms": 13.319858923421856,
+      "after_ms": 9.096662245806161,
+      "reduction_percent": 31.706016571913963
+    },
+    {
+      "profile": "spread",
+      "count": 2048,
+      "stalled": false,
+      "before_ms": 14.303970037084367,
+      "after_ms": 10.669256694327702,
+      "reduction_percent": 25.410521228255757
+    },
+    {
+      "profile": "spread",
+      "count": 2048,
+      "stalled": true,
+      "before_ms": 16.01167670817842,
+      "after_ms": 11.437014474095964,
+      "reduction_percent": 28.570788165775408
+    },
+    {
+      "profile": "overlap",
+      "count": 1000,
+      "stalled": false,
+      "before_ms": 11.672181141372322,
+      "after_ms": 8.556326688849737,
+      "reduction_percent": 26.69470611176831
+    },
+    {
+      "profile": "overlap",
+      "count": 1000,
+      "stalled": true,
+      "before_ms": 13.2827611455479,
+      "after_ms": 9.274576690711866,
+      "reduction_percent": 30.175837771346902
+    },
+    {
+      "profile": "overlap",
+      "count": 2048,
+      "stalled": false,
+      "before_ms": 14.271216703666118,
+      "after_ms": 10.984247806255457,
+      "reduction_percent": 23.03215602189178
+    },
+    {
+      "profile": "overlap",
+      "count": 2048,
+      "stalled": true,
+      "before_ms": 15.954783374697586,
+      "after_ms": 11.77080003051689,
+      "reduction_percent": 26.224005966862595
+    }
+  ]
+}

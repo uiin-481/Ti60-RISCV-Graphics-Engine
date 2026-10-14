@@ -1,0 +1,29 @@
+Reading pref.tcl
+
+# 2020.4
+
+# vsim -c -onfinish exit work.axi_urgent_direction_tb -do "run -all; quit -force" 
+# Start time: 17:29:49 on Oct 13,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.axi_urgent_direction_tb(fast)
+# run -all
+# ** Fatal: urgent read blocked by write direction
+#    Time: 110 ns  Scope: axi_urgent_direction_tb File: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/axi_urgent_direction_tb.sv Line: 46
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/axi_urgent_direction_tb.sv(46)
+#    Time: 110 ns  Iteration: 1  Instance: /axi_urgent_direction_tb
+# End time: 17:29:51 on Oct 13,2026, Elapsed time: 0:00:02
+# Errors: 1, Warnings: 0

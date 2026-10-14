@@ -1,0 +1,30 @@
+{
+  "status": "READBACK_PASS_AND_USER_VISUAL_CONFIRMATION",
+  "app": "soc_game_live",
+  "elf_sha256": "69278f77a3c2253bd45b3df48ef65e121b2b0fb108151e999229074c5afa6d65",
+  "bitstream_sha256": "3fb6108425cfaf116ef218cfbf7b2581c3304d5cd33d669ddaa40f03d94ecf84",
+  "host_hud_checks": "PASS",
+  "host_game_checks": "PASS",
+  "download_readback": "PASS",
+  "user_confirmations": [
+    "游戏和数据都看到了",
+    "SW0复位后重新加载；松开按键并短按SW2，用户确认：开始运动了"
+  ],
+  "captured_before_sw2": {
+    "hud_frames": 2,
+    "game_paused": true,
+    "input_held": "0x80",
+    "display_frame_count": 1862,
+    "underflows": 0,
+    "read_errors": 0,
+    "source": "openocd_snapshot.log"
+  },
+  "after_sw2": {
+    "motion": "USER_CONFIRMED",
+    "jtag_capture": "FAILED_RESPONSE_HEADER_00",
+    "fps": null,
+    "underflows": null,
+    "read_errors": null
+  },
+  "scope": "Visual game/HUD and SW2 resume; no long-duration stability or full control acceptance"
+}

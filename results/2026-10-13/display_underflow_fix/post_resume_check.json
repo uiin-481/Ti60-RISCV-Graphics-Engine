@@ -1,0 +1,12 @@
+{
+  "latest_serial": 7683,
+  "underflow_frames": 0,
+  "read_errors": 0,
+  "first_fault_registers": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "cpu_resumed": true
+}

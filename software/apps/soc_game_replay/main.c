@@ -22,7 +22,7 @@
 
 static game_t game;
 static engine_scene_slot_t slots[2];
-static uint32_t scratch[TILES];
+static uint32_t scratch[TILES+2u*GAME_INSTANCE_CAPACITY];
 static uint32_t metrics[4][7];
 static uint32_t now(void) { return clint_getTimeLow(SYSTEM_CLINT_CTRL); }
 static void fail(unsigned code) {
@@ -87,7 +87,7 @@ int main(void) {
         scene.background=GAME_BACKGROUND; scene.preserve=0;
         int built=engine_build_tiles(assets,GAME_ASSET_COUNT,instances,(uint32_t)count,WIDTH,HEIGHT,
             (engine_tile_t *)(uintptr_t)scene.tile_headers,TILES,
-            (uint32_t *)(uintptr_t)scene.tile_refs,REFS,scratch,&scene.ref_count);
+            (uint32_t *)(uintptr_t)scene.tile_refs,REFS,scratch,sizeof(scratch)/sizeof(*scratch),&scene.ref_count,0,0,0);
         if (built && built!=-4) fail(10);
         scene.tiled=(built==0);
         metrics[frame][3]=now()-start;

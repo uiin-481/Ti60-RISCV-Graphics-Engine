@@ -2,10 +2,10 @@
 `default_nettype none
 
 // 真实Sapphire CPU和Engine经共享互连访问一个AXI行为内存从端。
-module soc_fill_tb;
+module soc_fill_tb #(parameter CORE_CLOCK_HZ=100000000);
     localparam READ_PORTS=2;
     reg clk = 0;
-    always #5 clk = ~clk;
+    always #(500000000.0/CORE_CLOCK_HZ) clk = ~clk;
     reg reset = 1;
     wire cpu_reset, memory_reset, uart_tx;
     wire [15:0] paddr;
@@ -143,18 +143,18 @@ module soc_fill_tb;
         end
     end
 
-    // BSP的100MHz/115200配置使用108分频、每位8次采样，实际每位8640ns。
+    // 按串口波特率采样，独立于可配置的CPU时钟。
     reg [7:0] uart_byte;
     string uart_line = "";
     reg done = 0;
     initial forever begin
         @(negedge uart_tx);
-        #4320;
+        #(500000000.0/115200.0);
         if (uart_tx !== 0) $fatal(1, "UART起始位错误");
         for (integer bit_index = 0; bit_index < 8; bit_index = bit_index + 1) begin
-            #8640; uart_byte[bit_index] = uart_tx;
+            #(1000000000.0/115200.0); uart_byte[bit_index] = uart_tx;
         end
-        #8640;
+        #(1000000000.0/115200.0);
         if (uart_tx !== 1) $fatal(1, "UART停止位错误");
         if (uart_byte == 10) begin
             $display("CPU_UART: %s", uart_line);
@@ -167,7 +167,9 @@ module soc_fill_tb;
                     end else if ({ram.peek(32768+offset+1), ram.peek(32768+offset)} !== 16'ha55a)
                         $fatal(1, "哨兵检查失败 offset=%0d", offset);
                 end
-                if (engine.accepted != 5 || engine.completed != 5 || engine.last_result != 0 || engine_writes != 117 || contention == 0 || read_contention == 0 || engine_reads != 532)
+                // 两次32x8非对齐复制各读88拍（首尾16位，中段128位）；
+                // KEY素材、ALPHA素材和背景各读一拍，共179拍。
+                if (engine.accepted != 5 || engine.completed != 5 || engine.last_result != 0 || engine_writes != 117 || contention == 0 || read_contention == 0 || engine_reads != 2*88+3)
                     $fatal(1, "命令执行证据不完整");
                 for (integer i = 0; i < 64; i++)
                     if ({ram.peek(28'h9013+2*i), ram.peek(28'h9012+2*i)} !== (16'h6200+i))

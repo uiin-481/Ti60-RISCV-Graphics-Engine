@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "random_scenes": 240,
+  "invalid_cases": 36,
+  "source_sha256": {
+    "original": "850b52ec5c5daf1eaeb53635a8582072bf371f101d3af89c9018129d17f42638",
+    "candidate": "1fb96c4583656613ca1717528da4a4b7ba0d82398695af23ac4974a7e3188f74"
+  }
+}

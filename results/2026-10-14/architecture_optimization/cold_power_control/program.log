@@ -1,0 +1,6 @@
+Using board profile: 'Generic Board Profile Using FT4232H' for pinout connection
+Connecting to JTAG_TAP: efx
+jtag programming started!
+JTAG Programming on ftdi://0x0403:0x6011:2:7/2
+Programming 'C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-10-13\game_1000_optimization\hardware_v3\verified_build\ti60_board_top.bit' via JTAG at freq 6.0 MHz
+... finished with JTAG programming

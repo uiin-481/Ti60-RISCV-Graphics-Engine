@@ -30,19 +30,22 @@ def main():
     run([binaries["vmap"], "-modelsimini", str(ini), "work", "work"], "map.log")
     sources = [ROOT / "rtl/bus/axi_ddr_shared.v", ROOT / "sim/axi128_memory.sv", ROOT / "sim/axi_ddr_shared_tb.sv", ROOT / "sim/axi_outstanding_tb.sv"]
     sources.append(ROOT / "sim/axi_priority_tb.sv")
+    sources.append(ROOT / "sim/axi_urgent_direction_tb.sv")
+    sources.append(ROOT / "sim/axi_request_valid_tb.sv")
     inputs = sources + [ROOT / "sim/axi_shared_bus.svh", Path(__file__).resolve()]
     hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
     run([binaries["vlog"], "-modelsimini", str(ini), "-sv", "+incdir+" + str(ROOT / "sim"),
          "-work", "work", *map(str, sources)], "compile.log")
     logs=[]
-    for top,name in [('axi_ddr_shared_tb','shared_axi'),('axi_outstanding_tb','outstanding'),('axi_priority_tb','priority')]:
+    for top,name in [('axi_ddr_shared_tb','shared_axi'),('axi_outstanding_tb','outstanding'),('axi_priority_tb','priority'),
+                     ('axi_request_valid_tb','request_valid'), ('axi_urgent_direction_tb','urgent_direction')]:
         (output/(name+'.do')).write_text('onerror {quit -code 1 -force}\n'
             f'vsim -voptargs=+acc -onfinish exit -wlf {name}.wlf work.{top}\nlog /{top}/shared_ddr/*\nrun -all\n')
         run([binaries['vsim'],'-c','-modelsimini',str(ini),'-l',name+'.log','-do','do '+name+'.do'],name+'_console.log')
         logs.append((output/(name+'.log')).read_text(encoding='utf-8',errors='replace'))
     log='\n'.join(logs)
     (output/'simulation.log').write_text(log,encoding='utf-8')
-    if any(marker not in log for marker in ("SHARED_AXI_PASS ", "OUTSTANDING_PASS ", "PRIORITY_PASS ")) or "** Error:" in log or "** Fatal:" in log:
+    if any(marker not in log for marker in ("SHARED_AXI_PASS ", "OUTSTANDING_PASS ", "PRIORITY_PASS ", "REQUEST_VALID_PASS ", "URGENT_DIRECTION_PASS ")) or "** Error:" in log or "** Fatal:" in log:
         raise RuntimeError(f"共享AXI仿真未通过：{output / 'simulation.log'}")
     for name, digest in hashes.items():
         if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
@@ -54,7 +57,7 @@ def main():
     (output / "summary.json").write_text(json.dumps({
         "status": "PASS", "result": result, "source_sha256": hashes,
         "waveform_sha256": hashlib.sha256(waveform.read_bytes()).hexdigest(),
-        "scope": "两写、两/三读及持续显示优先公平性；单AXI行为从端，未验证物理DDR、板级时序或显示带宽"
+        "scope": "两写、两/三读、持续显示优先公平性、紧急读跨写方向且保留背压AW、地址校验与原算法等价性；单AXI行为从端，未验证物理DDR、板级时序或显示带宽"
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(result)
 
