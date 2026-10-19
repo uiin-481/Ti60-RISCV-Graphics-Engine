@@ -1,0 +1,10 @@
+Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+Start time: 15:36:07 on Oct 17,2026
+vlog -sv "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\include" C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\texture_cache.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\cache_policy_tb.sv 
+-- Compiling module texture_cache
+-- Compiling module cache_policy_tb
+
+Top level modules:
+	cache_policy_tb
+End time: 15:36:07 on Oct 17,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

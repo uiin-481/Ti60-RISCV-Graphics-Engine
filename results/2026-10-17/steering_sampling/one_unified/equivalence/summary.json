@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "samples": 848,
+  "reference": "results\\2026-10-17\\steering_sampling\\oracle_one",
+  "scope": "64/128/256/512/4096 target enemies, fixed and variable Q8 durations, movement, attacks, pause, population changes; gameplay and draw lists",
+  "sha256": "98415a24db80a638117628a10af788717384f2428d031900a2422adaf4a05ea7"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "LINK_MAP_PASS",
+  "elf_sha256": "46340bc130eef1073445a9815f9ea26cf2bc56e5737d4275bf7077d4b2e12720",
+  "local_memory": {
+    "stack_address": 4177571840,
+    "stack_bytes": 4096,
+    "workspace_address": 4177530880,
+    "workspace_bytes": 40960
+  },
+  "symbols": {
+    "_sp": [
+      4177575936,
+      0
+    ],
+    "__stack_bottom": [
+      4177571840,
+      0
+    ],
+    "__freertos_irq_stack_top": [
+      4177575936,
+      0
+    ]
+  },
+  "max_application_function_stack_bytes": 320,
+  "scope": "Link placement and application function stack sizes. Existing 4KiB stack preserved; not a dynamic maximum-depth proof."
+}

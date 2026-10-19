@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "hardware_source_count": 54,
+  "archive_files": 76,
+  "firmware_source_count": 72,
+  "bitstream_sha256": "00d9426b67c5c2ff2ca57c05e577b678ad5866de37fcb41afe2794fa4ffde63f",
+  "elf_sha256": "5a294c445e59936fadd3d944edce5e763c43629d0b186802517c5ec591afc32b"
+}

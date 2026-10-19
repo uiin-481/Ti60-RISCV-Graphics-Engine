@@ -87,27 +87,32 @@ module axi_ddr_shared #(parameter READ_PORTS=3) (
     reg [3:0] r_cache[0:3], r_qos[0:3], w_cache[0:3], w_qos[0:3];
     reg [1:0] w_response[0:3];
     reg next_owner;
-    reg [READER_BITS-1:0] next_reader, read_selected;
-    integer reader_offset, candidate;
-    reg reader_found;
+    reg [READER_BITS-1:0] next_reader;
     reg [7:0] display_streak;
     wire other_reader=|s_arvalid[1:0];
     wire urgent=READ_PORTS==3 && display_urgent && priority_enable;
     wire display_waiting=s_arvalid[READ_PORTS-1] && READ_PORTS==3;
-    always @* begin
-        read_selected=next_reader; reader_found=0; candidate=0;
-        for(reader_offset=0;reader_offset<READ_PORTS;reader_offset=reader_offset+1) begin
-            candidate=next_reader+reader_offset;
-            if(candidate>=READ_PORTS) candidate=candidate-READ_PORTS;
-            if(!reader_found && s_arvalid[candidate] &&
-               !(urgent && candidate==2 && display_streak>=display_quota && other_reader)) begin
-                read_selected=candidate[READER_BITS-1:0]; reader_found=1;
-            end
+    wire display_turn=urgent && (display_streak<display_quota || !other_reader);
+    wire [READ_PORTS-1:0] read_eligible;
+    wire [READ_PORTS*READER_BITS-1:0] read_choices;
+    // Each rotation has fixed port indices. No run-time add/wrap or dynamic
+    // VALID indexing lies ahead of the request descriptor multiplexer.
+    genvar start;
+    generate for(start=0;start<READ_PORTS;start=start+1) begin: reader_priority
+        assign read_eligible[start]=s_arvalid[start] &&
+            !(urgent && start==2 && !display_turn);
+        reg [READER_BITS-1:0] choice;
+        integer offset;
+        always @* begin
+            choice=start;
+            for(offset=READ_PORTS-1;offset>=0;offset=offset-1)
+                if(read_eligible[(start+offset)%READ_PORTS])
+                    choice=(start+offset)%READ_PORTS;
         end
-        if(urgent && display_waiting && (display_streak<display_quota || !other_reader)) begin
-            read_selected=2; reader_found=1;
-        end
-    end
+        assign read_choices[start*READER_BITS+:READER_BITS]=choice;
+    end endgenerate
+    wire [READER_BITS-1:0] read_selected=display_turn && display_waiting ? 2 :
+        read_choices[next_reader*READER_BITS+:READER_BITS];
     wire selected=s_awvalid[next_owner] ? next_owner : !next_owner;
     assign s_awready=(!rst_n || write_count==4) ? 2'b0 : (2'b01<<selected);
     assign s_arready=(!rst_n || read_count==4) ? {READ_PORTS{1'b0}} :
@@ -136,7 +141,6 @@ module axi_ddr_shared #(parameter READ_PORTS=3) (
     assign m_awid=0; assign m_awburst=1; assign m_awlock=0;
     wire issue_aw=rst_n && wv[w_issue] && !wi[w_issue] && (wbad[w_issue] || (m_awvalid && m_awready));
 
-    wire data_active=rst_n && wv[w_data_head] && wi[w_data_head] && !wd[w_data_head];
     wire data_owner=w_owner[w_data_head];
     // A one-beat elastic stage separates master selection from the DDR FIFO
     // input. Drain and refill may happen together, sustaining one beat/cycle.
@@ -148,15 +152,32 @@ module axi_ddr_shared #(parameter READ_PORTS=3) (
     assign m_wdata=write_buffer_data;
     assign m_wstrb=write_buffer_strb;
     assign m_wlast=write_buffer_last;
-    wire data_ready=data_active && (wbad[w_data_head] || write_buffer_ready);
-    assign s_wready=(2'b01<<data_owner)&{2{data_ready}};
-    wire take_w=data_ready && s_wvalid[data_owner];
+    // Resolve each queue slot and owner before the late data-done bits arrive.
+    // The head comparison selects exactly one slot; no queue/state changes.
+    (* keep, syn_keep *) wire [3:0] write_ready_owner0, write_ready_owner1;
+    (* keep, syn_keep *) wire [3:0] write_good_owner0, write_good_owner1;
+    genvar write_slot;
+    generate for(write_slot=0;write_slot<4;write_slot=write_slot+1) begin: write_data_decode
+        wire available=(w_data_head==write_slot) && wv[write_slot] && wi[write_slot];
+        assign write_ready_owner0[write_slot]=available && !w_owner[write_slot] &&
+            (wbad[write_slot] || write_buffer_ready);
+        assign write_ready_owner1[write_slot]=available && w_owner[write_slot] &&
+            (wbad[write_slot] || write_buffer_ready);
+        assign write_good_owner0[write_slot]=available && !w_owner[write_slot] && !wbad[write_slot];
+        assign write_good_owner1[write_slot]=available && w_owner[write_slot] && !wbad[write_slot];
+    end endgenerate
+    assign s_wready={rst_n && (|(write_ready_owner1 & ~wd)),
+                     rst_n && (|(write_ready_owner0 & ~wd))};
+    wire take_w=|(s_wready & s_wvalid);
+    wire write_capture_good=rst_n && write_buffer_ready &&
+        ((s_wvalid[0] && (|(write_good_owner0 & ~wd))) ||
+         (s_wvalid[1] && (|(write_good_owner1 & ~wd))));
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) write_buffer_valid<=0;
         else if(write_buffer_ready)
-            write_buffer_valid<=take_w && !wbad[w_data_head];
+            write_buffer_valid<=write_capture_good;
     end
-    always @(posedge clk) if(rst_n && take_w && !wbad[w_data_head]) begin
+    always @(posedge clk) if(write_capture_good) begin
         write_buffer_data<=s_wdata[data_owner*128 +: 128];
         write_buffer_strb<=s_wstrb[data_owner*16 +: 16];
         write_buffer_last<=w_left[w_data_head]==1;

@@ -178,7 +178,23 @@ module scene_tb;
             wait_command(0); compare_image();
             bytes_by_case[case_index]=engine.cache_bytes-old_bytes;
             writes_by_case[case_index]=ram.writes-old_writes;
-            $display("SCENE_CASE %0d bytes=%0d hits=%0d reads=%0d writes=%0d",case_index,bytes_by_case[case_index],engine.cache_hits-old_hits,ram.reads-old_reads,writes_by_case[case_index]);
+            $display("SCENE_CASE %0d bytes=%0d hits=%0d reads=%0d writes=%0d cycles=%0d",case_index,bytes_by_case[case_index],engine.cache_hits-old_hits,ram.reads-old_reads,writes_by_case[case_index],cycles-started);
+            if(case_index==0) begin
+                // Switch scene -> copy -> next scene without reset. The copy
+                // spans every workspace bank and checks destination guards.
+                for(integer i=0;i<MEMORY_BYTES;i++) expected[i]=ram.peek(i);
+                for(integer i=0;i<256;i++) expected[32'h10006+i]=ram.peek(32'h8002+i);
+                apb_write(`ENGINE_REG_OP,`ENGINE_OP_COPY);
+                apb_write(`ENGINE_REG_SRC,32'h8002); apb_write(`ENGINE_REG_DST,32'h10006);
+                apb_write(`ENGINE_REG_SRC_STRIDE,256); apb_write(`ENGINE_REG_DST_STRIDE,256);
+                apb_write(`ENGINE_REG_WIDTH,128); apb_write(`ENGINE_REG_HEIGHT,1);
+                apb_write(`ENGINE_REG_SRC_SURFACE_WIDTH,128); apb_write(`ENGINE_REG_SRC_SURFACE_HEIGHT,1);
+                apb_write(`ENGINE_REG_DST_SURFACE_WIDTH,128); apb_write(`ENGINE_REG_DST_SURFACE_HEIGHT,1);
+                apb_write(`ENGINE_REG_SRC_X,0); apb_write(`ENGINE_REG_SRC_Y,0);
+                apb_write(`ENGINE_REG_SUBMIT,1); wait_command(0); compare_image();
+                $display("WORKSPACE_PASS scene_to_copy");
+            end
+            if(case_index==1) $display("WORKSPACE_PASS copy_to_scene");
         end
         $fclose(f);
         if(bytes_by_case[2]>=bytes_by_case[1] || bytes_by_case[4]>=bytes_by_case[3] ||

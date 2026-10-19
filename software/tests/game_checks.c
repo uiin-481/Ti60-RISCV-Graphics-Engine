@@ -15,12 +15,12 @@ static void invariant(void) {
     unsigned seen[GAME_CAPACITY]={0};
     assert(g.count+g.free_count==GAME_CAPACITY);
     for (unsigned i=0;i<g.count;i++) {
-        unsigned slot=g.active[i]; assert(slot<GAME_CAPACITY && !seen[slot]++);
-        assert(g.bullets[slot].alive && g.bullets[slot].position==i);
+        unsigned slot=g.active[i]&GAME_SLOT_MASK; assert(slot<GAME_CAPACITY && !seen[slot]++);
+        assert((g.slot_state[slot]&GAME_SLOT_MASK)==i && game_resolve(&g,game_handle_at(&g,i))==&g.bullets[i]);
     }
     for (unsigned i=0;i<g.free_count;i++) {
         unsigned slot=g.free_slots[i]; assert(slot<GAME_CAPACITY && !seen[slot]++);
-        assert(!g.bullets[slot].alive);
+        assert(!game_resolve(&g,(g.slot_state[slot]&~GAME_SLOT_MASK)|slot));
     }
 }
 /* Wide-arithmetic oracle retains the original sweep calculation. */
@@ -71,12 +71,12 @@ int main(void) {
     uint32_t reuse=enemy(130,100,0,0,0);
     assert((reuse&GAME_SLOT_MASK)==(middle&GAME_SLOT_MASK) && reuse!=middle && !game_resolve(&g,middle));
     while (g.free_count) assert(enemy(100,100,0,0,0)!=GAME_INVALID_HANDLE);
-    assert(g.count==2048);
-    uint32_t high=(g.bullets[2047].generation<<GAME_SLOT_BITS)|2047u;
-    assert(game_resolve(&g,high)==&g.bullets[2047]);
+    assert(g.count==GAME_CAPACITY);
+    uint32_t high=(g.slot_state[GAME_SLOT_MASK]&~GAME_SLOT_MASK)|GAME_SLOT_MASK;
+    assert(game_resolve(&g,high)==&g.bullets[g.slot_state[GAME_SLOT_MASK]&GAME_SLOT_MASK]);
     assert(game_resolve(&g,high)!=game_resolve(&g,first));
     assert(enemy(100,100,0,0,0)==GAME_INVALID_HANDLE && g.dropped==1); invariant();
-    while (g.count) assert(game_remove(&g,(g.bullets[g.active[0]].generation<<GAME_SLOT_BITS)|g.active[0]));
+    while (g.count) assert(game_remove(&g,game_handle_at(&g,0)));
     invariant();
     assert(!game_resolve(&g,high) && !game_resolve(&g,GAME_INVALID_HANDLE));
 
@@ -127,7 +127,7 @@ int main(void) {
     game_init(&g,123); game_step(&g,GAME_SHOOT,0,0);
     unsigned mask=0, shots=0;
     for (unsigned i=0;i<g.count;i++) {
-        game_bullet_t *b=&g.bullets[g.active[i]];
+        game_bullet_t *b=&g.bullets[i];
         if (b->kind==GAME_ENEMY) mask|=1u<<b->pattern; else shots++;
     }
     assert(mask==15 && shots==1); invariant();

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "elf_sha256": "33e029d212c1c93eb7c5d8fcb079bf89124fed9cbc691b5472f932d10971a770",
+  "sections": [
+    {
+      "name": ".init",
+      "address": 4096,
+      "size": 100,
+      "sha256": "9f7da11d4378d11ce1cf7dfdb819ddf320fbfb58558eb52d22954332b24be8fa"
+    },
+    {
+      "name": ".text",
+      "address": 4196,
+      "size": 23528,
+      "sha256": "143db85c31931d1bb89133ac25509f5add5ebbf09f924c52115a7bf83b9f70e5"
+    },
+    {
+      "name": ".data",
+      "address": 27724,
+      "size": 1350,
+      "sha256": "381ed52ba27d0652d1f489f59ac02c1e39ed8ca69011517b087879290c5f3260"
+    }
+  ]
+}

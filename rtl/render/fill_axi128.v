@@ -29,7 +29,7 @@ module fill_axi128 (
     reg [7:0] beats, beat_index;
     wire [63:0] row_bytes = {32'b0, width} << 1;
     // 高16位非零的高度在CHECK拒绝，合法范围只需16x32位乘法。
-    wire [15:0] height_minus_one = height[15:0] - 16'd1;
+    reg [15:0] height_minus_one;
     reg [47:0] last_row_offset;
     reg [63:0] span_end;
     wire [31:0] remaining_beats = (row_end - cursor + 32'd15) >> 4;
@@ -38,6 +38,9 @@ module fill_axi128 (
     wire [31:0] next_beats = capped_beats > boundary_beats ? boundary_beats : capped_beats;
     wire [31:0] beat_address = cursor + {20'b0, beat_index, 4'b0};
     wire [31:0] burst_end = cursor + {20'b0, beats, 4'b0};
+    // Every beat is aligned. Compare its word once, then mask only the edges.
+    wire first_word=beat_address[31:4]==row_start[31:4];
+    wire end_word=beat_address[31:4]==row_end[31:4];
     integer lane;
 
     assign cmd_ready = state == IDLE;
@@ -55,7 +58,8 @@ module fill_axi128 (
     always @* begin
         m_axi_wstrb = 16'b0;
         for (lane=0; lane<16; lane=lane+1)
-            if (beat_address + lane >= row_start && beat_address + lane < row_end)
+            if ((!first_word || lane>=row_start[3:0]) &&
+                (!end_word || lane<row_end[3:0]))
                 m_axi_wstrb[lane] = 1'b1;
     end
 
@@ -68,7 +72,7 @@ module fill_axi128 (
             base <= 0; limit <= 0; color <= 0;
             row_start <= 0; row_end <= 0; cursor <= 0; rows_left <= 0;
             beats <= 1; beat_index <= 0;
-            last_row_offset <= 0; span_end <= 0;
+            height_minus_one <= 0; last_row_offset <= 0; span_end <= 0;
         end else begin
             done <= 1'b0;
             case (state)
@@ -76,6 +80,7 @@ module fill_axi128 (
                     // 提交时锁存全部参数，后续影子寄存器写入不影响当前命令。
                     op <= cmd_op; dst <= cmd_dst; width <= cmd_width;
                     height <= cmd_height; stride <= cmd_stride; color <= cmd_color;
+                    height_minus_one <= cmd_height[15:0] - 16'd1;
                     base <= window_base; limit <= window_limit;
                     state <= CHECK;
                 end

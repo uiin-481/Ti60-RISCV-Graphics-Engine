@@ -1,0 +1,68 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+[Runtime] SpinalHDL dev    git head : a69f4b9a329be784802c37cd8038b7dc9aec3094
+[Runtime] JVM max memory : 7161.0MiB
+[Runtime] Current date : 2026.10.15 16:30:50
+[Progress] at 0.000 : Elaborate components
+[main] WARN oshi.util.platform.windows.WmiQueryHandler - COM exception querying Win32_Processor, which might not be on your system. Will not attempt to query it again. Error was -2147024891: 拒绝访问。(HRESULT: 80070005)
+scala.Predef$.assert(Predef.scala:223)
+spinal.core.package$.assert(core.scala:501)
+vexriscv.demo.smp.VexRiscvSmpClusterGen$.vexRiscvConfig(VexRiscvSmpCluster.scala:279)
+saxon.board.efinix.EfxVexRiscvCluster.$anonfun$new$7(EfxRiscvBmbDdrSoc.scala:107)
+scala.collection.TraversableLike$WithFilter.$anonfun$foreach$1(TraversableLike.scala:985)
+scala.collection.Iterator.foreach(Iterator.scala:943)
+scala.collection.Iterator.foreach$(Iterator.scala:943)
+scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+scala.collection.IterableLike.foreach(IterableLike.scala:74)
+scala.collection.IterableLike.foreach$(IterableLike.scala:73)
+scala.collection.AbstractIterable.foreach(Iterable.scala:56)
+scala.collection.TraversableLike$WithFilter.foreach(TraversableLike.scala:984)
+saxon.board.efinix.EfxVexRiscvCluster.<init>(EfxRiscvBmbDdrSoc.scala:106)
+saxon.board.efinix.EfxRiscvBmbDdrSoc$$anon$12.$anonfun$vexCluster$1(EfxRiscvBmbDdrSoc.scala:334)
+spinal.core.internals.BooleanPimped.generate(Misc.scala:285)
+saxon.board.efinix.EfxRiscvBmbDdrSoc$$anon$12.<init>(EfxRiscvBmbDdrSoc.scala:330)
+saxon.board.efinix.EfxRiscvBmbDdrSoc.$anonfun$system$1(EfxRiscvBmbDdrSoc.scala:325)
+spinal.lib.generator.package$HandleClockDomainPimper.apply(package.scala:17)
+spinal.lib.generator.package$HandleClockDomainPimper.on(package.scala:22)
+saxon.board.efinix.EfxRiscvBmbDdrSoc.<init>(EfxRiscvBmbDdrSoc.scala:325)
+saxon.board.efinix.EfxSapphireSoc$$anon$15.<init>(EfxRiscvBmbDdrSoc.scala:421)
+saxon.board.efinix.EfxSapphireSoc$.$anonfun$main$1(EfxRiscvBmbDdrSoc.scala:421)
+spinal.core.internals.PhaseCreateComponent.$anonfun$impl$284(Phase.scala:2608)
+spinal.core.fiber.Engine$.$anonfun$create$1(AsyncCtrl.scala:173)
+spinal.core.fiber.AsyncThread.$anonfun$jvmThread$1(AsyncThread.scala:60)
+spinal.core.fiber.EngineContext.$anonfun$newJvmThread$1(AsyncCtrl.scala:39)
+spinal.sim.JvmThread.run(SimManager.scala:51)
+
+**********************************************************************************************
+[Warning] Elaboration failed (0 error).
+          Spinal will restart with scala trace to help you to find the problem.
+**********************************************************************************************
+
+[Progress] at 1.102 : Elaborate components
+Exception in thread "main" java.lang.AssertionError: assertion failed: Instruction cache ways can't be bigger than 4096 bytes
+	at scala.Predef$.assert(Predef.scala:223)
+	at spinal.core.package$.assert(core.scala:501)
+	at vexriscv.demo.smp.VexRiscvSmpClusterGen$.vexRiscvConfig(VexRiscvSmpCluster.scala:279)
+	at saxon.board.efinix.EfxVexRiscvCluster.$anonfun$new$7(EfxRiscvBmbDdrSoc.scala:107)
+	at scala.collection.TraversableLike$WithFilter.$anonfun$foreach$1(TraversableLike.scala:985)
+	at scala.collection.Iterator.foreach(Iterator.scala:943)
+	at scala.collection.Iterator.foreach$(Iterator.scala:943)
+	at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+	at scala.collection.IterableLike.foreach(IterableLike.scala:74)
+	at scala.collection.IterableLike.foreach$(IterableLike.scala:73)
+	at scala.collection.AbstractIterable.foreach(Iterable.scala:56)
+	at scala.collection.TraversableLike$WithFilter.foreach(TraversableLike.scala:984)
+	at saxon.board.efinix.EfxVexRiscvCluster.<init>(EfxRiscvBmbDdrSoc.scala:106)
+	at saxon.board.efinix.EfxRiscvBmbDdrSoc$$anon$12.$anonfun$vexCluster$1(EfxRiscvBmbDdrSoc.scala:334)
+	at spinal.core.internals.BooleanPimped.generate(Misc.scala:285)
+	at saxon.board.efinix.EfxRiscvBmbDdrSoc$$anon$12.<init>(EfxRiscvBmbDdrSoc.scala:330)
+	at saxon.board.efinix.EfxRiscvBmbDdrSoc.$anonfun$system$1(EfxRiscvBmbDdrSoc.scala:325)
+	at spinal.lib.generator.package$HandleClockDomainPimper.apply(package.scala:17)
+	at spinal.lib.generator.package$HandleClockDomainPimper.on(package.scala:22)
+	at saxon.board.efinix.EfxRiscvBmbDdrSoc.<init>(EfxRiscvBmbDdrSoc.scala:325)
+	at saxon.board.efinix.EfxSapphireSoc$$anon$15.<init>(EfxRiscvBmbDdrSoc.scala:421)
+	at saxon.board.efinix.EfxSapphireSoc$.$anonfun$main$1(EfxRiscvBmbDdrSoc.scala:421)
+	at spinal.core.internals.PhaseCreateComponent.$anonfun$impl$284(Phase.scala:2608)
+	at spinal.core.fiber.Engine$.$anonfun$create$1(AsyncCtrl.scala:173)
+	at spinal.core.fiber.AsyncThread.$anonfun$jvmThread$1(AsyncThread.scala:60)
+	at spinal.core.fiber.EngineContext.$anonfun$newJvmThread$1(AsyncCtrl.scala:39)
+	at spinal.sim.JvmThread.run(SimManager.scala:51)

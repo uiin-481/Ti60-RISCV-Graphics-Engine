@@ -1,0 +1,191 @@
+{
+  "status": "PASS",
+  "header": {
+    "magic": 1347569201,
+    "version": 2,
+    "state": 2,
+    "error": 0,
+    "hz": 200000000,
+    "repeats": 3,
+    "completed": 48,
+    "count": 48
+  },
+  "groups": [
+    {
+      "objects": 64,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "export_ms_mean": 0.14350333333333334,
+      "bin_ms_mean": 0.24569666666666667,
+      "total_ms_mean": 0.39005666666666666,
+      "busy_ms_mean": 0.0,
+      "cpu_aw_wait_ms_mean": 0.012538333333333332
+    },
+    {
+      "objects": 64,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "export_ms_mean": 0.37280166666666664,
+      "bin_ms_mean": 0.48280333333333336,
+      "total_ms_mean": 0.8591766666666667,
+      "busy_ms_mean": 0.8644283333333332,
+      "cpu_aw_wait_ms_mean": 0.11854833333333334
+    },
+    {
+      "objects": 64,
+      "mode": 2,
+      "concurrent": false,
+      "scratch": "DDR",
+      "export_ms_mean": 0.14145666666666665,
+      "bin_ms_mean": 0.3153616666666667,
+      "total_ms_mean": 0.45765666666666666,
+      "busy_ms_mean": 0.0,
+      "cpu_aw_wait_ms_mean": 0.099555
+    },
+    {
+      "objects": 64,
+      "mode": 3,
+      "concurrent": true,
+      "scratch": "DDR",
+      "export_ms_mean": 0.33755833333333335,
+      "bin_ms_mean": 0.78322,
+      "total_ms_mean": 1.1268383333333334,
+      "busy_ms_mean": 1.1318816666666667,
+      "cpu_aw_wait_ms_mean": 0.31786166666666665
+    },
+    {
+      "objects": 1000,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "export_ms_mean": 1.161535,
+      "bin_ms_mean": 1.8555016666666666,
+      "total_ms_mean": 3.017968333333333,
+      "busy_ms_mean": 0.0,
+      "cpu_aw_wait_ms_mean": 0.206575
+    },
+    {
+      "objects": 1000,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "export_ms_mean": 2.3787833333333332,
+      "bin_ms_mean": 3.128905,
+      "total_ms_mean": 5.510096666666667,
+      "busy_ms_mean": 5.516705,
+      "cpu_aw_wait_ms_mean": 0.5731933333333333
+    },
+    {
+      "objects": 1000,
+      "mode": 2,
+      "concurrent": false,
+      "scratch": "DDR",
+      "export_ms_mean": 1.1155483333333334,
+      "bin_ms_mean": 2.240315,
+      "total_ms_mean": 3.356701666666667,
+      "busy_ms_mean": 0.0,
+      "cpu_aw_wait_ms_mean": 0.6380216666666666
+    },
+    {
+      "objects": 1000,
+      "mode": 3,
+      "concurrent": true,
+      "scratch": "DDR",
+      "export_ms_mean": 2.4262383333333335,
+      "bin_ms_mean": 4.198191666666667,
+      "total_ms_mean": 6.625373333333334,
+      "busy_ms_mean": 6.30516,
+      "cpu_aw_wait_ms_mean": 1.5467383333333333
+    },
+    {
+      "objects": 1800,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "export_ms_mean": 2.0502233333333333,
+      "bin_ms_mean": 3.149081666666667,
+      "total_ms_mean": 5.200163333333333,
+      "busy_ms_mean": 0.0,
+      "cpu_aw_wait_ms_mean": 0.34121166666666664
+    },
+    {
+      "objects": 1800,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "export_ms_mean": 3.36923,
+      "bin_ms_mean": 4.466688333333333,
+      "total_ms_mean": 7.836893333333334,
+      "busy_ms_mean": 7.840845,
+      "cpu_aw_wait_ms_mean": 0.87441
+    },
+    {
+      "objects": 1800,
+      "mode": 2,
+      "concurrent": false,
+      "scratch": "DDR",
+      "export_ms_mean": 1.9593,
+      "bin_ms_mean": 4.0454,
+      "total_ms_mean": 6.005541666666666,
+      "busy_ms_mean": 0.0,
+      "cpu_aw_wait_ms_mean": 1.1364233333333333
+    },
+    {
+      "objects": 1800,
+      "mode": 3,
+      "concurrent": true,
+      "scratch": "DDR",
+      "export_ms_mean": 3.2553533333333333,
+      "bin_ms_mean": 5.974006666666666,
+      "total_ms_mean": 9.230303333333334,
+      "busy_ms_mean": 8.487386666666666,
+      "cpu_aw_wait_ms_mean": 2.0741716666666665
+    },
+    {
+      "objects": 2048,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "export_ms_mean": 2.3322233333333333,
+      "bin_ms_mean": 3.538175,
+      "total_ms_mean": 5.871251666666666,
+      "busy_ms_mean": 0.0,
+      "cpu_aw_wait_ms_mean": 0.39673833333333336
+    },
+    {
+      "objects": 2048,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "export_ms_mean": 3.598146666666667,
+      "bin_ms_mean": 4.97192,
+      "total_ms_mean": 8.571025,
+      "busy_ms_mean": 8.572875,
+      "cpu_aw_wait_ms_mean": 0.9640116666666667
+    },
+    {
+      "objects": 2048,
+      "mode": 2,
+      "concurrent": false,
+      "scratch": "DDR",
+      "export_ms_mean": 2.320625,
+      "bin_ms_mean": 4.571068333333333,
+      "total_ms_mean": 6.89253,
+      "busy_ms_mean": 0.0,
+      "cpu_aw_wait_ms_mean": 1.3725333333333334
+    },
+    {
+      "objects": 2048,
+      "mode": 3,
+      "concurrent": true,
+      "scratch": "DDR",
+      "export_ms_mean": 3.615496666666667,
+      "bin_ms_mean": 6.500745,
+      "total_ms_mean": 10.117216666666666,
+      "busy_ms_mean": 9.054601666666667,
+      "cpu_aw_wait_ms_mean": 2.3067383333333336
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "Engine-only 1280x720, 2048 objects, behavioral memory; two warm frames per configuration; not physical FPS",
+  "baseline_commit": "de823c59c5f674c56bd43a560e1359efa11b6318",
+  "baseline_hz": 158823529,
+  "candidate_hz": 200000000,
+  "hardware_tested": false,
+  "rows": [
+    {
+      "layout": "spread",
+      "axi_stalls": false,
+      "baseline_ms": 7.5811752048400844,
+      "candidate_ms": 6.696905,
+      "modeled_speedup": 1.1320416229347863,
+      "cycle_ratio": 1.1123789417383887
+    },
+    {
+      "layout": "spread",
+      "axi_stalls": true,
+      "baseline_ms": 8.434612984830478,
+      "candidate_ms": 7.3675175,
+      "modeled_speedup": 1.1448378622555668,
+      "cycle_ratio": 1.0999455067314117
+    },
+    {
+      "layout": "overlap",
+      "axi_stalls": false,
+      "baseline_ms": 7.937702983542193,
+      "candidate_ms": 7.048655,
+      "modeled_speedup": 1.1261301600861715,
+      "cycle_ratio": 1.1182182194886308
+    },
+    {
+      "layout": "overlap",
+      "axi_stalls": true,
+      "baseline_ms": 8.822647430280938,
+      "candidate_ms": 7.737905,
+      "modeled_speedup": 1.1401855450901683,
+      "cycle_ratio": 1.1044336318300025
+    }
+  ]
+}

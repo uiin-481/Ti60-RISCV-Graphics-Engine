@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "scope": "direct static-cache invalidation assertions plus 120 nominal steps from board-state fixture; host execution only",
+  "production_source_sha256": "d6743321c8e4c4bedf9ae1be077f8b637c131228053de314f10e3f28efd0dabe",
+  "fixture_sha256": "9fb6a9b155275108f013bb8fe6d91f2519448c50118acae5917e7b68087029d0",
+  "steps": 120,
+  "final_population": 1952,
+  "steer_calls": 234240,
+  "hits": 232288,
+  "misses": 1952,
+  "failure_stores": 1952,
+  "hit_ratio": 0.9916666666666667,
+  "first_step": [
+    0,
+    1952,
+    1952,
+    0,
+    1952,
+    1952
+  ],
+  "last_step": [
+    119,
+    1952,
+    1952,
+    1952,
+    0,
+    0
+  ]
+}

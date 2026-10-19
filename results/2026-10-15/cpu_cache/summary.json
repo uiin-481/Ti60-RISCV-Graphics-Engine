@@ -1,0 +1,347 @@
+{
+  "status": "PASS",
+  "selected_cache": "8 KiB two-way instruction and data caches",
+  "cpu_clock_hz": 230769231,
+  "core_clock_hz": 214285714,
+  "hardware_archive": "hardware_8k",
+  "resources": {
+    "xlr": 49917,
+    "ram": 220,
+    "dsp": 49
+  },
+  "resource_change": {
+    "xlr": -68,
+    "ram": 12,
+    "dsp": 0
+  },
+  "setup": [
+    {
+      "launch": "core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 4.667,
+      "slack_ns": 0.086
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 4.333,
+      "slack_ns": 0.225
+    }
+  ],
+  "minimum_hold_ns": 0.02,
+  "hardware_source_count": 54,
+  "firmware_source_count": 72,
+  "bitstream_sha256": "95b8ca62157ed1edc73cd4e72d349459e50c69a573e01e027f103a280e52b1fb",
+  "elf_sha256": "9b7034ea490a1b93db4a2d51acb4d9ef38ed78b2b22416c0d1760a1aa485bb6e",
+  "identical_machine_program": true,
+  "equal_output_records": 48,
+  "cpu_performance": [
+    {
+      "objects": 64,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "before_ms": 0.3287386671049849,
+      "after_ms": 0.25041800033389067,
+      "time_reduction_percent": 23.824598262449605,
+      "before_export_ms": 0.13793577796169215,
+      "after_export_ms": 0.0750275556555923,
+      "before_bin_ms": 0.18878222247393187,
+      "after_bin_ms": 0.1723431113409019
+    },
+    {
+      "objects": 64,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "before_ms": 0.6790342231276012,
+      "after_ms": 0.4988402228873425,
+      "time_reduction_percent": 26.536806850513837,
+      "before_export_ms": 0.36537666715383554,
+      "after_export_ms": 0.2070335558316003,
+      "before_bin_ms": 0.30517355596245366,
+      "after_bin_ms": 0.2908033337210711
+    },
+    {
+      "objects": 1000,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "before_ms": 2.3622402253718757,
+      "after_ms": 2.091516002788688,
+      "time_reduction_percent": 11.46048651934073,
+      "before_export_ms": 1.0334784458224158,
+      "after_export_ms": 0.9503200012670934,
+      "before_bin_ms": 1.3266462239910837,
+      "after_bin_ms": 1.1408646681878196
+    },
+    {
+      "objects": 1000,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "before_ms": 4.331477116886414,
+      "after_ms": 3.863142894039746,
+      "time_reduction_percent": 10.812344385264105,
+      "before_export_ms": 2.4416746699222327,
+      "after_export_ms": 2.1415831139665555,
+      "before_bin_ms": 1.8861640025148854,
+      "after_bin_ms": 1.719102002292136
+    },
+    {
+      "objects": 1800,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "before_ms": 4.1212017832727135,
+      "after_ms": 3.653492893760213,
+      "time_reduction_percent": 11.348847110831962,
+      "before_export_ms": 1.8200964468712397,
+      "after_export_ms": 1.5885986687847982,
+      "before_bin_ms": 2.296458891950834,
+      "after_bin_ms": 2.0640822249743316
+    },
+    {
+      "objects": 1800,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "before_ms": 6.121976008162635,
+      "after_ms": 5.454998896162221,
+      "time_reduction_percent": 10.894801141185651,
+      "before_export_ms": 3.2273577820809214,
+      "after_export_ms": 2.830271114884806,
+      "before_bin_ms": 2.892354892745362,
+      "after_bin_ms": 2.6229404479416982
+    },
+    {
+      "objects": 2048,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "before_ms": 4.777097117480574,
+      "after_ms": 4.254939116784363,
+      "time_reduction_percent": 10.930445579293469,
+      "before_export_ms": 2.1807628917965727,
+      "after_export_ms": 1.9275153359033539,
+      "before_bin_ms": 2.594310447903525,
+      "after_bin_ms": 2.326614891991042
+    },
+    {
+      "objects": 2048,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "before_ms": 6.481900453086979,
+      "after_ms": 5.922208452340723,
+      "time_reduction_percent": 8.63468985364787,
+      "before_export_ms": 3.2230364487418264,
+      "after_export_ms": 3.0674855596455366,
+      "before_bin_ms": 3.247284448774157,
+      "after_bin_ms": 2.8510533371347377
+    }
+  ],
+  "game_check": {
+    "status": "PASS",
+    "elf_sha256": "9b7034ea490a1b93db4a2d51acb4d9ef38ed78b2b22416c0d1760a1aa485bb6e",
+    "bullet_assets": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "scene_slots": [
+      "A",
+      "B"
+    ],
+    "mode": 3,
+    "alpha": 128,
+    "color_key": "0xf81f",
+    "density_percent": 2000,
+    "god_mode": true,
+    "cpu_resumed": true,
+    "snapshots": [
+      {
+        "GAME_STATE": [
+          20260921,
+          1132569794,
+          126,
+          126,
+          0,
+          20,
+          2,
+          1580,
+          0,
+          0,
+          0,
+          122880,
+          147456,
+          173606311,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          126,
+          214285714,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          4,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ],
+        "ASSET_A2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ]
+      },
+      {
+        "GAME_STATE": [
+          20260921,
+          2279449705,
+          259,
+          258,
+          0,
+          670,
+          67,
+          2720,
+          0,
+          0,
+          0,
+          122880,
+          147456,
+          143525746,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          246,
+          214285714,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          16,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ],
+        "ASSET_A2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ]
+      }
+    ],
+    "scope": "Both scene slots use hardware Alpha plus Color Keying for all four enemy-bullet assets; two brief snapshots show advancing native game logic and frames with zero display/engine errors. No FPS, capacity, HDMI visual or long-duration acceptance claim."
+  },
+  "selection_reason": "Compared with 16 KiB four-way caches, saves 24 RAM blocks while 2048-object concurrent preparation is 0.220 ms longer; retains more RAM and CPU timing margin.",
+  "scope": "Physical paired CPU export/binning measurements and short Alpha+Key game progress/error checks. No new game FPS/capacity, input, HDMI visual or long-run claim."
+}

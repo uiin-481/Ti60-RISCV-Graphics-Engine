@@ -1,0 +1,14 @@
+{
+  "raw": "0x2d797",
+  "bits": {
+    "in_user": true,
+    "cdone": true,
+    "nstatus": true,
+    "crc_error_core": false,
+    "remote_update_error": false,
+    "config_end": true,
+    "sync_found": true,
+    "seu_error": false,
+    "crc_error_periphery": false
+  }
+}

@@ -1,0 +1,122 @@
+Open On-Chip Debugger 0.11.0+dev-04060-g967f8f6f0-dirty (2026-03-24-19:56)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+Info : auto-selecting first available session transport "jtag". To override use 'transport select <transport>'.
+Info : set servers polling period to 50ms
+Info : Listening on port 16666 for tcl connections
+Info : telnet server disabled
+Info : clock speed 800 kHz
+Info : JTAG tap: fpga_spinal.bridge tap/device found: 0x10660a79 (mfg: 0x53c (Efinix Inc), part: 0x0660, ver: 0x1)
+[fpga_spinal.cpu0] Target successfully examined.
+Info : starting gdb server for fpga_spinal.cpu0 on 3333
+Error: couldn't bind gdb to socket on port 3333: No error
+Info : accepting 'tcl' connection on tcp/16666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+FPGA_CONFIG_STATUS:0002d797
+FPGA_CONFIG_STATUS:0002d797
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+STARTUP_STATUS 00 0100187f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100047f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100187f 53544154
+STARTUP_STATUS 00 0100107f 53544154
+STARTUP_STATUS 00 0100007f 53544154
+STARTUP_STATUS 00 01001c7f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100147f 53544154
+STARTUP_STATUS 00 0100047f 53544154
+STARTUP_STATUS 00 0100107f 53544154
+STARTUP_STATUS 00 01000c7f 53544154
+STARTUP_STATUS 00 01001c7f 53544154
+STARTUP_STATUS 00 01001c7f 53544154
+STARTUP_STATUS 00 01001c7f 53544154
+STARTUP_STATUS 00 0100147f 53544154
+STARTUP_STATUS 00 0100187f 53544154
+STARTUP_STATUS 00 0100147f 53544154
+STARTUP_STATUS 00 01000c7f 53544154
+STARTUP_STATUS 00 0100187f 53544154
+STARTUP_STATUS 00 0100047f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100187f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100047f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100187f 53544154
+STARTUP_STATUS 00 0100107f 53544154
+STARTUP_STATUS 00 0100007f 53544154
+STARTUP_STATUS 00 01001c7f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+STARTUP_STATUS 00 0100147f 53544154
+STARTUP_STATUS 00 0100047f 53544154
+STARTUP_STATUS 00 0100107f 53544154
+STARTUP_STATUS 00 01000c7f 53544154
+STARTUP_STATUS 00 01001c7f 53544154
+STARTUP_STATUS 00 01001c7f 53544154
+STARTUP_STATUS 00 01001c7f 53544154
+STARTUP_STATUS 00 0100147f 53544154
+STARTUP_STATUS 00 0100187f 53544154
+STARTUP_STATUS 00 0100147f 53544154
+STARTUP_STATUS 00 01000c7f 53544154
+STARTUP_STATUS 00 0100187f 53544154
+STARTUP_STATUS 00 0100047f 53544154
+STARTUP_STATUS 00 0100087f 53544154
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+JTAG_BOOT_PC:f9000050 MTVEC:f9000050
+JTAG_BOOT_PC:f9000050 MTVEC:f9000050
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+Info : accepting 'tcl' connection on tcp/16666
+Info : dropped 'tcl' connection
+FRAME_DISPATCH_READBACK_PASS
+FRAME_DISPATCH_READBACK_PASS
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+WORKSPACE_READBACK_PASS
+WORKSPACE_READBACK_PASS
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+ONCHIP_START_READBACK_PASS
+ONCHIP_START_READBACK_PASS
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+FIRMWARE_START_PC = 0xf9000fc0
+FIRMWARE_RESUME_SENT
+FIRMWARE_START_PC = 0xf9000fc0
+FIRMWARE_RESUME_SENT
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+survivor_snapshot
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+SURVIVOR_STATUS = 0x53565231 0x1933 0x1933 0x64 0x80 0x13 0x3 0x2 0x80 0x167fb 0x101dbc 0x0 0x0 0xf7ac4dd5 0x0 0x0 0x0 0x38948 0xf218 0x5 0x0 0x3e 0x129 0x400000 0x258 0x1d7 0x282 0x350 0x80 0x1 0x8d7ea 0x0
+DISPLAY = 0x3 0x0 0x0
+SURVIVOR_SNAPSHOT_PASS
+SURVIVOR_STATUS = 0x53565231 0x1933 0x1933 0x64 0x80 0x13 0x3 0x2 0x80 0x167fb 0x101dbc 0x0 0x0 0xf7ac4dd5 0x0 0x0 0x0 0x38948 0xf218 0x5 0x0 0x3e 0x129 0x400000 0x258 0x1d7 0x282 0x350 0x80 0x1 0x8d7ea 0x0
+DISPLAY = 0x3 0x0 0x0
+SURVIVOR_SNAPSHOT_PASS
+
+Info : dropped 'tcl' connection
+Info : accepting 'tcl' connection on tcp/16666
+shutdown command invoked

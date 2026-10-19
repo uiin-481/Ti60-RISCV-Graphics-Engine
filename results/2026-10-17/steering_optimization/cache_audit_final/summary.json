@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "final early-predicate invalidation assertions and baseline-caged-advance comparison plus 120 nominal steps from board-state fixture; host execution only",
+  "production_source_sha256": "515e703b835f44e05945eeb35a6387d50c776ac9d8574c6ef4fccaa1baa34af2",
+  "fixture_sha256": "9fb6a9b155275108f013bb8fe6d91f2519448c50118acae5917e7b68087029d0",
+  "steps": 120,
+  "final_population": 1952,
+  "predicate_calls": 234240,
+  "hits": 230336,
+  "misses": 3904,
+  "failure_stores": 1952,
+  "global_hits": 230336,
+  "steer_calls": 3904,
+  "step_calls": 120,
+  "hit_ratio": 0.9833333333333333,
+  "first_step": [
+    0,
+    1952,
+    1952,
+    0,
+    1952,
+    0,
+    0,
+    1952,
+    1
+  ],
+  "last_step": [
+    119,
+    1952,
+    1952,
+    1952,
+    0,
+    0,
+    1952,
+    0,
+    1
+  ]
+}

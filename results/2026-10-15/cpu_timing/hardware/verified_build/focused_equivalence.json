@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "original_sha256": "24ffacac57cd09cecbd7a56c47d7fae80b99b7280e744f34271ae3577f7407f2",
+  "optimized_sha256": "89ad96f1d4ac8c97170af2edebf1110bc6ca06a59ee6d73feac7671007acab1b",
+  "unrelated_rtl_unchanged": true,
+  "whole_soc_equals_reviewed_transforms": true,
+  "decoder_actual_rtl_cases": 196608,
+  "multiply_actual_rtl_cases": 21770,
+  "alu_actual_rtl_cases": 42048,
+  "scope": "Focused changed-cone check plus algebraic/address-partition proof; not a whole-system formal verification or a game performance matrix.",
+  "fetch_next_state_cases": 32768,
+  "arithmetic_decoder_simulation_reused": true,
+  "reuse_reason": "Actual full decoder module and arithmetic cone assignments are unchanged; fetch increment next state is separately exhaustively proven."
+}

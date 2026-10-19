@@ -1,0 +1,50 @@
+# do run.do
+# vsim -voptargs="+acc" -onfinish exit -wlf scene.wlf work.scene_tb 
+# Start time: 10:21:34 on Oct 15,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.scene_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.axi128_memory(fast)
+# Loading work.Engine(fast)
+# Loading work.pixel_workspace(fast)
+# Loading work.rect_engine(fast)
+# Loading work.fill_axi128(fast)
+# Loading work.copy_axi128(fast)
+# Loading work.blend_rgb565_pipeline(fast)
+# Loading work.scene_engine(fast)
+# Loading work.texture_cache(fast)
+# SCENE_CASE 0 bytes=22576 hits=0 reads=7212 writes=6954
+# WORKSPACE_PASS scene_to_copy
+# SCENE_CASE 1 bytes=19456 hits=1259 reads=7017 writes=6954
+# WORKSPACE_PASS copy_to_scene
+# SCENE_CASE 2 bytes=0 hits=1411 reads=5801 writes=6954
+# SCENE_CASE 3 bytes=19456 hits=1323 reads=1249 writes=1173
+# SCENE_CASE 4 bytes=0 hits=1411 reads=33 writes=1173
+# SCENE_CASE 5 bytes=18304 hits=1332 reads=1177 writes=1173
+# SCENE_CASE 6 bytes=18304 hits=1332 reads=1177 writes=1173
+# SCENE_CASE 7 bytes=0 hits=0 reads=6 writes=1173
+# SCENE_CASE 8 bytes=0 hits=1411 reads=5801 writes=6954
+# SCENE_CASE 9 bytes=0 hits=1411 reads=1206 writes=1173
+# METADATA_PASS descriptor_collision command_invalidation
+# PIPELINE_PASS row_overlaps=3725 max_pack_run=8 descriptor_hits=102 reference_reuses=75
+# WRITE_PIPELINE_PASS overlap_cycles=31820
+# TRANSPARENT_ROW_PASS skipped=427
+# SCENE_PASS scenes=10 checks=32 max_pair_run=32 overlapped_hits=688 useful=76
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/scene_tb.sv(282)
+#    Time: 5944100 ns  Iteration: 1  Instance: /scene_tb
+# End time: 10:21:40 on Oct 15,2026, Elapsed time: 0:00:06
+# Errors: 0, Warnings: 0

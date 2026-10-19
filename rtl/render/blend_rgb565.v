@@ -10,8 +10,12 @@ module blend_rgb565 (
         input [7:0] a;
         reg [13:0] numerator;
         reg [14:0] quotient_scaled;
+        reg signed [6:0] delta;
+        reg signed [15:0] product;
         begin
-            numerator=s*a+d*(8'd255-a)+14'd127;
+            delta=$signed({1'b0,s})-$signed({1'b0,d});
+            product=delta*$signed({1'b0,a});
+            numerator=product+{d,8'b0}-{8'b0,d}+14'd127;
             // numerator不超过16192，以下移位形式在此范围与除255完全一致。
             quotient_scaled={1'b0,numerator}+15'd1+{9'b0,numerator[13:8]};
             mix_component=quotient_scaled[13:8];
@@ -34,7 +38,14 @@ module blend_rgb565_pipeline (
     function [13:0] numerator;
         input [5:0] s, d;
         input [7:0] a;
-        begin numerator=s*a+d*(8'd255-a)+14'd127; end
+        reg signed [6:0] delta;
+        reg signed [15:0] product;
+        begin
+            // s*a+d*(255-a) = (s-d)*a+256*d-d: one exact multiply.
+            delta=$signed({1'b0,s})-$signed({1'b0,d});
+            product=delta*$signed({1'b0,a});
+            numerator=product+{d,8'b0}-{8'b0,d}+14'd127;
+        end
     endfunction
     function [5:0] normalize;
         input [13:0] n;

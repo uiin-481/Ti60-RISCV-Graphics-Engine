@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "core_clock_hz": 200000000,
+  "frames": 12,
+  "checked_pixels": 11059200,
+  "configurations": [
+    {
+      "id": 0,
+      "profile": "spread",
+      "count": 2048,
+      "stalled": false,
+      "path": "tiled",
+      "samples": 2,
+      "mean_ms": 6.6471725,
+      "render_fps": 150.43990508746387,
+      "min_ms": 6.63533,
+      "median_ms": 6.6471725,
+      "cold_mean_ms": 6.662675,
+      "cold_max_ms": 6.662675,
+      "p95_ms": 6.659015,
+      "p99_ms": 6.659015,
+      "max_ms": 6.659015,
+      "mean_read_beats": 4190.5,
+      "mean_write_beats": 115200,
+      "all_render_intervals_below_16_6667ms": true
+    },
+    {
+      "id": 1,
+      "profile": "spread",
+      "count": 2048,
+      "stalled": true,
+      "path": "tiled",
+      "samples": 2,
+      "mean_ms": 7.3086649999999995,
+      "render_fps": 136.8238932828362,
+      "min_ms": 7.30286,
+      "median_ms": 7.3086649999999995,
+      "cold_mean_ms": 7.32671,
+      "cold_max_ms": 7.32671,
+      "p95_ms": 7.31447,
+      "p99_ms": 7.31447,
+      "max_ms": 7.31447,
+      "mean_read_beats": 4190.5,
+      "mean_write_beats": 115200,
+      "all_render_intervals_below_16_6667ms": true
+    },
+    {
+      "id": 2,
+      "profile": "overlap",
+      "count": 2048,
+      "stalled": false,
+      "path": "tiled",
+      "samples": 2,
+      "mean_ms": 6.989682500000001,
+      "render_fps": 143.06801489194964,
+      "min_ms": 6.9659,
+      "median_ms": 6.989682500000001,
+      "cold_mean_ms": 7.07387,
+      "cold_max_ms": 7.07387,
+      "p95_ms": 7.013465,
+      "p99_ms": 7.013465,
+      "max_ms": 7.013465,
+      "mean_read_beats": 4466.5,
+      "mean_write_beats": 115200,
+      "all_render_intervals_below_16_6667ms": true
+    },
+    {
+      "id": 3,
+      "profile": "overlap",
+      "count": 2048,
+      "stalled": true,
+      "path": "tiled",
+      "samples": 2,
+      "mean_ms": 7.6753025,
+      "render_fps": 130.28802447851405,
+      "min_ms": 7.640165,
+      "median_ms": 7.6753025,
+      "cold_mean_ms": 7.768955,
+      "cold_max_ms": 7.768955,
+      "p95_ms": 7.71044,
+      "p99_ms": 7.71044,
+      "max_ms": 7.71044,
+      "mean_read_beats": 4466.5,
+      "mean_write_beats": 115200,
+      "all_render_intervals_below_16_6667ms": true
+    }
+  ],
+  "test_definition": {
+    "width": 1280,
+    "height": 720,
+    "frames_per_repeat": 3,
+    "repeats": 1,
+    "profile": "custom",
+    "warmup": "Each repeat starts with invalidated cache; frame 0 cold, frames 1..2 measured",
+    "sprite_sizes": [
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        24,
+        16
+      ],
+      [
+        32,
+        24
+      ]
+    ],
+    "memory": "AXI behavioral memory LFSR stalls; stressed profile additionally pauses AW/W/AR/R for 32 of each 128 cycles",
+    "scope": "Engine render only, no CPU timing or display; not board FPS or stable 60FPS capacity",
+    "configurations": [
+      {
+        "id": 0,
+        "profile": "spread",
+        "count": 2048,
+        "stalled": false,
+        "path": "tiled"
+      },
+      {
+        "id": 1,
+        "profile": "spread",
+        "count": 2048,
+        "stalled": true,
+        "path": "tiled"
+      },
+      {
+        "id": 2,
+        "profile": "overlap",
+        "count": 2048,
+        "stalled": false,
+        "path": "tiled"
+      },
+      {
+        "id": 3,
+        "profile": "overlap",
+        "count": 2048,
+        "stalled": true,
+        "path": "tiled"
+      }
+    ]
+  },
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "276eb99f7c8b58f228cadada56d0b7b61ebe3f15ada688b21571e6ce9a55953c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\blend_rgb565.v": "a9e654ea2b4663cac067659e46077852ba0d3e48bedae0ff01e69b3299309d10",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\copy_axi128.v": "f98589ed3a786cd8b86b1df04c74e8b2a38e8d76713629c8577f993027f4b0ab",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "37c24835e5dcc6b8c884b28750115f852a08ae507ca8f7d263dc453f3cee2ccb",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\rect_engine.v": "1a1f24199db6e64a4a5af477166619a8b38a773bf8d8a28fcb7ba049fb334e71",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\scene_engine.v": "f21b8b83ea79f8f16f09975b1515da5df9bf3880796a423c87443f480e2994e1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\texture_cache.v": "c657acfe7b26f9689c11cccc87141012861cdbd2df937a5a1ac1814af8ab344a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "3d20b97c9f7998b7c38d5bff9858f9baae3b1f76f434d5390fa48c60d0379982",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "bc11b84026cb03ce268733a42f8e87786c807d82799bb22014ca47b664ebd226",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\render_stress_tb.sv": "b4ba5baba3d4dfa8912b8588bd0b7ed37fb49c368d66969e3eb5e609c5a4fcae",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\board_config.vh": "cf69031dfc18b41c93b47524e7be8fe9bc32993ba068f020215565cdd9923fee",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\display_regs.vh": "1fd22c3ca01edfe17429c8bca31ae43e5294e0fa9c209d21e82a2c564c95b654",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "04118ce5f0c026c2d3e12aa700831fb7ff20ff90632d440408ff818c6cee4a41",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\platform_regs.vh": "ab05ddf281edc5e362fb0f9934875b8e26d249f41262f238ce76d645f0879c18",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "b5723536cbf58aee8396eb2bb9b0bb4240b761e503457591ae1a07ac9cf2ef25",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c": "1fb96c4583656613ca1717528da4a4b7ba0d82398695af23ac4974a7e3188f74",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\scene.h": "6e7129e834929c8d3bef386e47fd497a3404b7cfaaf687aa2c9b43b4c839526e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\engine.h": "4dd2ac876cd81ac18e953e938064bc283f02a5ade78086439a8a5c0533500928",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\engine_regs.h": "9b38b32f6e5030be9f573d4014a3039bd39a446898acb81f48d71efe8498dfcc",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\generate_render_stress.py": "63ae3142ad6484f22cb35519a01659ffe8a1ac3334414734dadc4e89a355c491",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\scene_format.py": "78be3d454b15267a56dcfb1809d14bdeff6fa5663b1a0d84e2c49df98568da62",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\tools\\reference_renderer.py": "ade4acb0575d4c57a37f770c051b9218920e831773a9b63a8f0af27350dcbe9a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_render_stress.py": "7aeae61938d7fcbeed01a6383511e2982cfb8e69c52de4172272ba93c25ced33",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\board_clock.py": "88c4e5163056b0c0f3c6116ea12f436fd37cb40e942370ed17e8f763f1d86cfd",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\board.json": "4caa88899ff0d5c7a4694c3411d46b4599b5de16e25ed6fc3f1eec42cfc580f4"
+  },
+  "input_artifact_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\cases.txt": "8d51273abf4ce4230a1d641a9657ffc6c8488f75c66ce14a6c9a70fa2eb97bc7",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\expected_0.mem": "bd0189a18dcac51f30d54bf0b125bf00122c8e35ae6180e87ad866b9c36420cd",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\expected_1.mem": "1e1d9af1e7f7145fe7af725f4840f09815a7f9bb7105817cfc9f4355013286da",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\expected_2.mem": "3aa7f94287648263949c7b530d8df85e8a530c96ccfb605c569cd33f6a2d5f1c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\expected_3.mem": "7c0d6190b77456b9263b9e129d3aa68ea677fe7d39dea8601e189357e93c9d36",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\expected_4.mem": "2d68bf5ef71dea0c4aa8fb48e8f329f7f13a07b6fd43af08feee2f53cbfc0c5a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\expected_5.mem": "9b56e88e38ee4cd428ba2c4ec9540e34262147a49b40a9f628b26fedd8c2cf1c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\initial_0.mem": "93afbb1ddf686ecb81a8fcbfd9784eb0c3112d7cd7ac8ca27bc5a7793f54c1dc",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\initial_1.mem": "70c798ea707b638bb3788b107b5ef8237f18201d3a13e2ccd3aa78ee8f4fa67d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\initial_2.mem": "83a76b92724fb7888a5cd97b54edc0cbefe4282b334599c3e9fa36e38a3f2ef3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\initial_3.mem": "c97373d7bb1c1f40142e864d567012d85529a3d905152c92e640c08623fab0db",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\initial_4.mem": "4b1ec9753c7f315caf7d3a282ac4241a9942d00bd9d5993d0b967636d81c83bc",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\initial_5.mem": "5a4f890500393863a294e068b73154924ae0594fab3153da72dda3b7fd322e26",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\manifest.json": "d2e5f78263b328b5c1f23db7f5ae68884824d88a053486f17ad73a91a60a0d8d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\fixtures\\stress_config.vh": "e74c722a62f6c4b988a556d3eceb6a7c3dd78608822c657e83e7dfdd758f968c"
+  },
+  "output_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\frames.csv": "66815abb7674c1abb3e1c2dcebc20d19d9edc9845737f52a2a576830c5777f21",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\core200_stress\\simulation.log": "0b36d67be3ef62692d78cab181815bd186d5ca42397d403c492f15c5416f0260"
+  },
+  "percentile_method": "nearest rank; 2 warm frames per config; empirical percentiles are not a long-run tail guarantee",
+  "scope": "Engine render only, no CPU timing or display; not board FPS or stable 60FPS capacity",
+  "elapsed_seconds": 126.08
+}

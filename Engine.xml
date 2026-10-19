@@ -10,6 +10,7 @@
         <efx:design_file name="Engine.v" version="default" library="default"/>
         <efx:design_file name="rtl/render/fill_axi128.v" version="default" library="default"/>
         <efx:design_file name="rtl/render/copy_axi128.v" version="default" library="default"/>
+        <efx:design_file name="rtl/render/pixel_workspace.v" version="default" library="default"/>
         <efx:design_file name="rtl/render/rect_engine.v" version="default" library="default"/>
         <efx:design_file name="rtl/render/blend_rgb565.v" version="default" library="default"/>
         <efx:design_file name="rtl/render/scene_engine.v" version="default" library="default"/>

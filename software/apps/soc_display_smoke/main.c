@@ -6,6 +6,7 @@
 
 #define BASE0 0x8000u
 #define BASE1 0x9000u
+#define BASE2 0xf000u
 #define WIDTH 256u
 #define HEIGHT 4u
 #define STRIDE 544u
@@ -35,21 +36,21 @@ int main(void) {
     bsp_init();
     volatile uint16_t *front=(volatile uint16_t *)BASE0, *back=(volatile uint16_t *)BASE1;
     volatile uint16_t *source=(volatile uint16_t *)0xa000u;
-    for (unsigned i=0;i<HEIGHT*STRIDE/2;i++) front[i]=back[i]=0xa55a;
+    for (unsigned i=0;i<HEIGHT*STRIDE/2;i++) front[i]=back[i]=((volatile uint16_t *)BASE2)[i]=0xa55a;
     for (unsigned y=0;y<HEIGHT;y++) for (unsigned x=0;x<WIDTH;x++) {
         front[y*STRIDE/2+x]=0x001f;
         source[y*WIDTH+x]=(uint16_t)(0xf800u|((x+y)&31u));
     }
     synchronize();
-    if (display_configure(d,BASE0,BASE0,STRIDE,100)!=-2) fail(1);
-    if (display_configure(d,BASE0,BASE1,STRIDE,100)) fail(2);
+    if (display_configure(d,BASE0,BASE0,BASE2,STRIDE,100)!=-2) fail(1);
+    if (display_configure(d,BASE0,BASE1,BASE2,STRIDE,100)) fail(2);
     unsigned i;
     for (i=0;i<100000;i++) {
         int ready=display_config_poll(d);
         if (ready<0) fail(3);
         if (ready==1) break;
     }
-    if (i==100000 || display_configure(d,BASE0,BASE1,STRIDE,100)!=-2) fail(4);
+    if (i==100000 || display_configure(d,BASE0,BASE1,BASE2,STRIDE,100)!=-2) fail(4);
     static const engine_surface_t src={0xa000u,WIDTH,HEIGHT,WIDTH*2};
     uint64_t last_presented=0;
     for (unsigned frame=1;frame<=2;frame++) {
@@ -59,7 +60,7 @@ int main(void) {
             if (acquired==0) break;
             if (acquired!=-1) fail(5);
         }
-        if (i==100000 || dst.address!=(frame==1 ? BASE1 : BASE0) ||
+        if (i==100000 || dst.address!=(frame==1 ? BASE1 : BASE2) ||
             dst.width!=WIDTH || dst.height!=HEIGHT || dst.stride!=STRIDE) fail(6);
         uint32_t token;
         if (frame==1) {

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "game_state_and_scene": "identical over 384 logic samples; raw storage layout intentionally changed",
+  "paired_sha256": "9e59399ef75b3f3adb46f322bfee955ef0b62ae7b5cdab77a9c9ecf4351badce",
+  "scene_oracle": "clipping, stable equal order, 4096 instances, 65535 dimension, capacity, saturated work",
+  "source_sha256": {
+    "software\\include\\game.h": "e3ba873635b99ad107ea9c81530bb917de1cad195ab01fb4724b9fce87d5b2e8",
+    "software\\game\\game.c": "f2d27a76d0ee2d72c7b335bc133c29b84100d39228ade4f061d914ee902d3520",
+    "software\\game\\game_scene.c": "18eccf9bb96c9ad9e65ce895357c31c7d9b831e5c9b71715764099403480a07e",
+    "software\\game\\game_visual.c": "2f3cce064706e57bac4bb85da6b2ae548af220170f22f8b8502a227151c08630",
+    "software\\drivers\\scene_bins.c": "49b97f07ba5e0655f1193efc218357e5ad43e120aef715ce740e72dd0ad87a07",
+    "software\\apps\\game_runtime.c": "6182b0b91e5284ad1e60e6a5fcfab8e8e662a09d3364a9d5189c78e369c40653"
+  }
+}

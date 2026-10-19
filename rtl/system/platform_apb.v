@@ -28,21 +28,14 @@ module platform_apb #(parameter CLOCK_HZ=100000000, DEBOUNCE_CYCLES=CLOCK_HZ/200
     end endgenerate
     reg [63:0] cycles, time_snapshot;
     reg [31:0] live[0:31], snapshot[0:31], snapshot_id;
+    (* syn_preserve = 1 *) reg [31:0] events_q;
+    wire [31:0] accounted [0:31];
+    genvar counter;
+    generate for(counter=0;counter<32;counter=counter+1) begin: event_counts
+        assign accounted[counter]=live[counter]+{31'b0,events_q[counter]};
+    end endgenerate
     reg [2:0] read_peak, write_peak, read_peak_snapshot, write_peak_snapshot;
     wire transfer=psel && penable;
-    // CPU-only binning workspace. A setup-phase synchronous read supplies the
-    // following APB access cycle. No reset/clear sweep and no DDR transactions.
-    localparam SCRATCH_WORDS=`PLATFORM_LAYOUT_SCRATCH_BYTES/4;
-    reg [31:0] scratch_ram [0:SCRATCH_WORDS-1];
-    reg [31:0] scratch_q;
-    wire scratch_select=paddr[15];
-    wire scratch_valid=paddr[14:0]<`PLATFORM_LAYOUT_SCRATCH_BYTES && paddr[1:0]==0;
-    always @(posedge clk) begin
-        if(psel && !penable && scratch_select && scratch_valid)
-            scratch_q<=scratch_ram[paddr[14:2]];
-        if(transfer && pwrite && scratch_select && scratch_valid)
-            scratch_ram[paddr[14:2]]<=pwdata;
-    end
     reg access_error;
     assign pready=1;
     assign pslverr=transfer && access_error;
@@ -74,11 +67,7 @@ module platform_apb #(parameter CLOCK_HZ=100000000, DEBOUNCE_CYCLES=CLOCK_HZ/200
                 else access_error=1;
             end
         endcase
-        if(scratch_select) begin
-            prdata=scratch_q;
-            access_error=!scratch_valid;
-        end
-        if(pwrite && !scratch_select) case(paddr)
+        if(pwrite) case(paddr)
             `PLATFORM_REG_INPUT_CAPTURE, `PLATFORM_REG_PERF_SNAPSHOT, `PLATFORM_REG_PERF_CLEAR: access_error=pwdata!=1;
             `PLATFORM_REG_SCHEDULE: access_error=|pwdata[31:2];
             `PLATFORM_REG_BATCH_QUOTA, `PLATFORM_REG_DISPLAY_QUOTA: access_error=|pwdata[31:8] || pwdata==0;
@@ -91,20 +80,23 @@ module platform_apb #(parameter CLOCK_HZ=100000000, DEBOUNCE_CYCLES=CLOCK_HZ/200
         if(!rst_n) begin
             sync1<=0; sync2<=0; pressed<=0; released<=0;
             held_snapshot<=0; press_snapshot<=0; release_snapshot<=0;
-            cycles<=0; time_snapshot<=0; snapshot_id<=0;
+            cycles<=0; time_snapshot<=0; snapshot_id<=0; events_q<=0;
             read_peak<=0; write_peak<=0; read_peak_snapshot<=0; write_peak_snapshot<=0;
             schedule_control<=3; batch_quota<=4; display_quota<=2; max_wait<=256;
             for(i=0;i<32;i=i+1) begin live[i]<=0; snapshot[i]<=0; end
         end else begin
             sync1<=buttons; sync2<=sync1; cycles<=cycles+1'b1;
+            events_q<=clear ? 32'b0 : events;
             // Capture consumes the old pending set; coincident new edges survive.
             pressed<=(capture ? 9'b0 : pressed)|rising;
             released<=(capture ? 9'b0 : released)|falling;
             if(capture) begin held_snapshot<=held; press_snapshot<=pressed; release_snapshot<=released; end
             for(i=0;i<32;i=i+1) begin
                 if(clear) live[i]<=0;
-                else if(events[i]) live[i]<=live[i]+1'b1;
-                if(snap) snapshot[i]<=live[i];
+                else live[i]<=accounted[i];
+                // Include the pending event so snapshots retain their exact
+                // original clock boundary despite the registered event input.
+                if(snap) snapshot[i]<=accounted[i];
             end
             if(clear) begin read_peak<=read_level; write_peak<=write_level; end
             else begin

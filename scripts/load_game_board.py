@@ -16,14 +16,15 @@ root=Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
 parser.add_argument('--output',type=Path,required=True)
 parser.add_argument('--ftdi-url',required=True)
-parser.add_argument('--app',choices=['soc_game_live','soc_scene_throughput','soc_scene_profile','soc_render_benchmark'],default='soc_game_live')
+parser.add_argument('--app',choices=['soc_game_live','soc_game_stress','soc_scene_throughput','soc_scene_profile','soc_render_benchmark','soc_controller'],default='soc_controller')
 parser.add_argument('--hardware-archive',type=Path,required=True)
+parser.add_argument('--firmware-package',type=Path)
 args=parser.parse_args()
 base=args.output.resolve()
 base.mkdir(parents=True,exist_ok=False)
 (base/'loader.py').write_bytes(Path(__file__).read_bytes())
 bringup=root/'results/2026-10-12/board_bringup'
-package=root/'build/download'/args.app
+package=args.firmware_package.resolve() if args.firmware_package else root/'build/download'/args.app
 elf=package/(args.app+'.elf')
 archive=args.hardware_archive.resolve()
 build=archive/'verified_build'
@@ -55,16 +56,25 @@ assert hashlib.sha256(data).hexdigest()==manifest['firmware_source']['elf_sha256
 for name,digest in manifest['firmware_source']['source_sha256'].items():
     assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==digest,name
 hardware_constants=(build/'source/rtl/include/engine_regs.vh').read_text(encoding='utf-8')
-software_constants=(root/'software/include/engine_regs.h').read_text(encoding='utf-8')
+def firmware_header(name):
+    paths=[Path(n) for n in manifest['firmware_source']['source_sha256'] if Path(n).name==name]
+    assert len(paths)==1, 'Expected one pinned firmware header: '+name
+    return paths[0].read_text(encoding='utf-8')
+software_constants=firmware_header('engine_regs.h')
 hardware_tile=int(re.search(r"`define\s+ENGINE_LAYOUT_TILE_SIZE\s+32'h([0-9a-fA-F]+)",hardware_constants).group(1),16)
 software_tile=int(re.search(r'#define\s+ENGINE_LAYOUT_TILE_SIZE\s+0x([0-9a-fA-F]+)u',software_constants).group(1),16)
 assert hardware_tile==software_tile, 'Hardware/firmware tile sizes differ'
 hardware_platform=(build/'source/rtl/include/platform_regs.vh').read_text(encoding='utf-8')
-software_platform=(root/'software/include/platform_regs.h').read_text(encoding='utf-8')
-for constant in ('PLATFORM_VERSION_VALUE','PLATFORM_LAYOUT_SCRATCH_BYTES','PLATFORM_LAYOUT_SCRATCH_APB_OFFSET'):
+software_platform=firmware_header('platform_regs.h')
+for constant in ('PLATFORM_VERSION_VALUE','PLATFORM_LAYOUT_SCRATCH_BYTES','PLATFORM_LAYOUT_SCRATCH_ADDRESS'):
     rtl_value=int(re.search(r'`define\s+'+constant+r"\s+32'h([0-9a-fA-F]+)",hardware_platform).group(1),16)
     c_value=int(re.search(r'#define\s+'+constant+r'\s+0x([0-9a-fA-F]+)u',software_platform).group(1),16)
     assert rtl_value==c_value, 'Hardware/firmware platform mismatch: '+constant
+hardware_display=(build/'source/rtl/include/display_regs.vh').read_text(encoding='utf-8')
+software_display=firmware_header('display_regs.h')
+rtl_version=int(re.search(r"`define\s+DISPLAY_VERSION_VALUE\s+32'h([0-9a-fA-F]+)",hardware_display).group(1),16)
+c_version=int(re.search(r'#define\s+DISPLAY_VERSION_VALUE\s+0x([0-9a-fA-F]+)u',software_display).group(1),16)
+assert rtl_version==c_version, 'Hardware/firmware display contract mismatch'
 shutil.copytree(package,base/'package')
 source_hashes={}
 for name,digest in manifest['firmware_source']['source_sha256'].items():
@@ -183,22 +193,31 @@ ready=bool(valid) and len(valid)==len(samples) and all((s['value']&0x3ff)==0x7f 
           'cpu_reset','memory_reset','core_heartbeat','ddr_heartbeat','pixel_heartbeat']),indent=2))
 if valid and not ready:
     raise RuntimeError('Startup did not remain ready; see startup_status.json')
-rpc(f'halt; wait_halt 2000; load_image {elf.as_posix()}')
+rpc('halt; wait_halt 2000; source {'+(bringup/'raw_debug_probe.tcl').as_posix()+'}; '
+    'engine_raw_wait_halted; set boot_pc [engine_raw_inject 0x17]; '
+    'set boot_vector [engine_raw_inject 0x30502073]; '
+    'echo "JTAG_BOOT_PC:$boot_pc MTVEC:$boot_vector"; '
+    'if {[expr "0x$boot_pc"] != 0xf9000050 || [expr "0x$boot_vector"] != 0xf9000050} '
+    '{error "CPU is not at the JTAG boot wait loop"}')
+rpc(f'load_image {elf.as_posix()}')
 if managed_frames:
     rpc('if {[lindex [read_memory 0xf8103000 32 1] 0] != 0x4652414d || '
         '[lindex [read_memory 0xf8103004 32 1] 0] != 1} {error "Frame dispatcher version differs"}; '
         'echo FRAME_DISPATCH_READBACK_PASS')
+workspace_address=int(re.search(r'#define\s+PLATFORM_LAYOUT_SCRATCH_ADDRESS\s+0x([0-9a-fA-F]+)u',software_platform)[1],16)
+workspace_bytes=int(re.search(r'#define\s+PLATFORM_LAYOUT_SCRATCH_BYTES\s+0x([0-9a-fA-F]+)u',software_platform)[1],16)
+workspace_addresses=' '.join(hex(workspace_address+x) for x in (0,0x1ffc,0x2000,workspace_bytes-4))
 rpc('''
 if {[lindex [read_memory 0xf8102004 32 1] 0] != 0x00010001} {error "Platform version differs"}
-if {[lindex [read_memory 0xf8102048 32 1] 0] != 20480} {error "Scratch RAM capacity differs"}
-set scratch_addresses {0xf8108000 0xf8109ffc 0xf810a000 0xf810cffc}
+if {[lindex [read_memory 0xf8102048 32 1] 0] != @WORKSPACE_BYTES@} {error "Scratch RAM capacity differs"}
+set scratch_addresses {@WORKSPACE_ADDRESSES@}
 set scratch_patterns {0x13579bdf 0x2468ace0 0xa5a55a5a 0x55aa33cc}
 foreach address $scratch_addresses value $scratch_patterns {write_memory $address 32 [list $value]}
 foreach address $scratch_addresses value $scratch_patterns {
     if {[lindex [read_memory $address 32 1] 0] != $value} {error "Scratch RAM readback differs at $address"}
 }
-echo ONCHIP_WORKSPACE_READBACK_PASS
-''')
+echo WORKSPACE_READBACK_PASS
+'''.replace('@WORKSPACE_ADDRESSES@',workspace_addresses).replace('@WORKSPACE_BYTES@',str(workspace_bytes)))
 readbacks=[]
 for section in sections:
     if section[1]!=1 or not section[2]&2 or not section[5]:continue
@@ -209,11 +228,17 @@ for section in sections:
     readbacks.append(dict(name=name,address=section[3],size=section[5],sha256=hashlib.sha256(dump.read_bytes()).hexdigest()))
 (base/'readback.json').write_text(json.dumps(dict(status='PASS',elf_sha256=hashlib.sha256(data).hexdigest(),sections=readbacks),indent=2)+'\n')
 print('GAME_READBACK_PASS',flush=True)
-start=(bringup/'stress/start_stress_raw.tcl').read_text().replace('stress','game').replace('STRESS','GAME')
-# All subsequent control uses the verified raw debug path, without the generic
-# VexRiscv background poll interleaving another JTAG transaction.
-start=start.replace('poll on','poll off')
+start_words=struct.unpack('<6I',(package/'start.bin').read_bytes())
+assert start_words==(0x100f,0x13,0x13,0x13,0x10b7,0x8067), 'Firmware startup instructions differ'
+values=' '.join(hex(x) for x in start_words)
+rpc('write_memory 0xf9000fc0 32 {'+values+'}; '
+    'if {[read_memory 0xf9000fc0 32 6] ne {'+values+'}} {error "Start code readback differs"}; '
+    'echo ONCHIP_START_READBACK_PASS')
+if args.app=='soc_scene_profile':
+    rpc('write_memory 0xa00000 32 {0 0 0 0 0 0 0 0}; '
+        'if {[read_memory 0xa00000 32 8] ne {0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0}} {error "Old profile header not cleared"}')
+start=(package/'start_firmware.tcl').read_text()
 (base/'start_live.tcl').write_text(start)
 rpc(f'source {(bringup/"raw_debug_probe.tcl").as_posix()}')
-rpc(f'source {(base/"start_live.tcl").as_posix()}; engine_start_game')
+rpc(f'source {(base/"start_live.tcl").as_posix()}; engine_start_firmware')
 print('FIRMWARE_RUNNING',args.app,flush=True)

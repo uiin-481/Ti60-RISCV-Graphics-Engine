@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "same_firmware": true,
+  "cases": [
+    {
+      "name": "clustered_idle",
+      "actual_population": 800,
+      "state_hash": "dccd24b5",
+      "before_draw_us": 6586,
+      "after_draw_us": 5859,
+      "draw_reduction_pct": 11.039,
+      "before_fps": 60.0,
+      "after_fps": 60.0
+    },
+    {
+      "name": "moving_combat",
+      "actual_population": 694,
+      "state_hash": "eaa59c39",
+      "before_draw_us": 6426,
+      "after_draw_us": 5707,
+      "draw_reduction_pct": 11.189,
+      "before_fps": 60.0,
+      "after_fps": 60.0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "OPTIMIZED_AND_RUNNING",
+  "baseline_fps": 20.0,
+  "optimized_short_sample_fps": 60.0,
+  "per_logic_step_ms_before": {
+    "logic_ticks": 12.51177380952381,
+    "spawn_ticks": 2.8458642857142857,
+    "collision_ticks": 9.656756428571429
+  },
+  "per_logic_step_ms_after": {
+    "logic_ticks": 6.321478571428571,
+    "spawn_ticks": 1.6681835714285713,
+    "collision_ticks": 4.646734285714286
+  },
+  "per_scene_build_ms_before": 12.402768125,
+  "per_scene_build_ms_after": 9.362746875,
+  "per_scene_export_ms_before": 7.015763125,
+  "per_scene_export_ms_after": 3.966256875,
+  "per_scene_binning_ms_before": 5.3798075,
+  "per_scene_binning_ms_after": 5.3924525,
+  "cpu_clock_hz": 250000000,
+  "core_clock_hz": 200000000,
+  "particle_count": 4000,
+  "density": 2000,
+  "memory": {
+    "status": "PASS",
+    "game_size_before": 147528,
+    "game_size_after": 139336,
+    "saved_bytes": 8192,
+    "dense_record_bytes": 24,
+    "stack_address": 4177571840,
+    "stack_bytes": 4096,
+    "scene_workspace_bytes": 40960,
+    "workspace_required_bytes": 37360,
+    "elf_sha256": "cc5ff67ff18773b18f05d3be16a03090ae96171d031d6bd668d909e62e072fee"
+  },
+  "loaded_elf_sha256": "cc5ff67ff18773b18f05d3be16a03090ae96171d031d6bd668d909e62e072fee",
+  "stages": [
+    {
+      "name": "baseline",
+      "fps": 20.0
+    },
+    {
+      "name": "broadphase_alignment_bins",
+      "fps": 32.30769230769231
+    },
+    {
+      "name": "cpu_local_stack",
+      "fps": 35.0
+    },
+    {
+      "name": "dense_payload_pool",
+      "fps": 60.0
+    }
+  ],
+  "limits": "Eight completed frames per stage, same settings but different game states. Per-step costs normalized by actual logic-frame deltas; not sustained frame-rate/capacity or future-game performance proof."
+}

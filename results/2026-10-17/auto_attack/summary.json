@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "firmware_elf_sha256": "2cd0a846af400997f22ccfd4bc024c550e63d8a4ef9f3ead5b88e6fc0fa393b1",
+  "source_sha256": {
+    "software/survivor/survivor.c": "715c6433a0b4be1080f224a7cea41c962c77ab47b5cf34f03e531a75e95c945a",
+    "software/survivor/survivor_scene.c": "c22014563244d7ca8a94dfadf0ba25c17ef2684d60917a4f3305cdf899c344df",
+    "software/include/survivor.h": "dfe3af87c9330f424e7692967d922776fd22bbc54658e041bdc08a687c8cead7",
+    "software/apps/soc_survivor/main.c": "74ca0223f784892a601d7c473901d7474142026faae65e9796e9cfa6b8035943",
+    "software/tests/survivor_checks.c": "d0478f37c1a3a55060387efb2ae65b3d8f09c36896fd9d87ef5e3278d91d7145",
+    "scripts/check_survivor_auto_board.py": "a34a729f0bd594cc2ef381693d3d4d4283f61f407ef66d4d626df300f730bf27",
+    "scripts/check_survivor_board.py": "f4a7421496dc45f1c5ad1da899edac2a0a3e12cad5ba73c55166d068ba8ecc1d",
+    "web/gamepad/protocol.mjs": "7d1885b283241f5a9e53e4eff998414bc4bb9d15c51d2ec59a39611d99a4b85f",
+    "web/gamepad/index.html": "570e284fa3f55d69d89bb3990a29dca3562933635ff0f8929e2c9d72f5637de8",
+    "web/gamepad/tests/protocol.test.mjs": "fc20e339d77b4cee28d38866d9b7c77658036f94c3caccf5b7bdee74ee9ce9bb"
+  },
+  "weapons": {
+    "melee_seconds": 0.4,
+    "fire_seconds": 0.15,
+    "wave_seconds": 2.5
+  },
+  "host_checks": "host_checks.json",
+  "gamepad_checks": "gamepad_checks.json",
+  "board_checks": "final_check/summary.json",
+  "code_bytes_before": 34282,
+  "code_bytes_after": 35754,
+  "bss_bytes_before": 238800,
+  "bss_bytes_after": 238800,
+  "final_target_enemies": 4096,
+  "rtl_changed": false,
+  "long_run_tested": false
+}

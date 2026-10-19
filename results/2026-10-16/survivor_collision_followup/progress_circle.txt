@@ -1,0 +1,19 @@
+deep_pairs=1453 min_squared_q8=1414970 tick=600 far=596 stationary=17 outward=204
+deep_pairs=1558 min_squared_q8=467402 tick=1200 far=584 stationary=39 outward=239
+deep_pairs=1642 min_squared_q8=1218865 tick=1800 far=573 stationary=45 outward=230
+SLOW 10 xy=490,599 vel=-7,-11 neighbors=4
+SLOW 12 xy=588,708 vel=7,0 neighbors=3
+SLOW 17 xy=408,484 vel=-14,6 neighbors=5
+SLOW 18 xy=787,597 vel=8,5 neighbors=4
+SLOW 28 xy=654,708 vel=-11,0 neighbors=3
+SLOW 51 xy=823,563 vel=-2,-6 neighbors=5
+SLOW 58 xy=396,566 vel=10,5 neighbors=5
+SLOW 93 xy=796,660 vel=10,-4 neighbors=2
+SLOW 122 xy=389,476 vel=9,4 neighbors=4
+SLOW 136 xy=812,620 vel=1,-8 neighbors=2
+SLOW 143 xy=360,518 vel=0,1 neighbors=2
+SLOW 159 xy=844,564 vel=0,-15 neighbors=4
+SLOW 161 xy=453,592 vel=5,-13 neighbors=4
+SLOW 164 xy=449,614 vel=12,-1 neighbors=4
+SLOW 165 xy=829,605 vel=0,1 neighbors=4
+SLOW 177 xy=873,343 vel=-6,3 neighbors=3

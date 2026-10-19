@@ -83,21 +83,10 @@ module platform_tb;
         access(1,`PLATFORM_REG_DISPLAY_QUOTA,3); expect_reg(`PLATFORM_REG_DISPLAY_QUOTA,3);
         access(1,`PLATFORM_REG_SCHEDULE,4,1); expect_reg(`PLATFORM_REG_SCHEDULE,3);
         access(0,'h101,0,1); access(1,`PLATFORM_REG_HELD,0,1);
-        expect_reg(`PLATFORM_REG_SCRATCH_BYTES,20480);
-        // Every word, both data polarities, first/last address and no aliasing
-        // into platform registers. The RAM is read synchronously in APB setup.
-        for(integer word_index=0;word_index<5120;word_index++)
-            access(1,16'h8000+word_index*4,32'h13579bdf^(word_index*32'h10203));
-        for(integer word_index=0;word_index<5120;word_index++) begin
-            expect_reg(16'h8000+word_index*4,32'h13579bdf^(word_index*32'h10203));
-            access(1,16'h8000+word_index*4,~(32'h13579bdf^(word_index*32'h10203)));
-        end
-        for(integer word_index=0;word_index<5120;word_index++)
-            expect_reg(16'h8000+word_index*4,~(32'h13579bdf^(word_index*32'h10203)));
-        access(1,16'h8001,0,1); access(1,16'hd000,0,1); access(0,16'hfffc,0,1);
-        expect_reg(16'h8000,~32'h13579bdf);
+        expect_reg(`PLATFORM_REG_SCRATCH_BYTES,`PLATFORM_LAYOUT_SCRATCH_BYTES);
+        access(0,16'h8000,0,1); access(1,16'h8000,0,1);
         expect_reg(`PLATFORM_REG_SCHEDULE,3);
-        $display("PLATFORM_PASS checks=%0d debounce/edges/capture/counters/scheduler/apb_decode/scratch_5120_words",checks);
+        $display("PLATFORM_PASS checks=%0d debounce/edges/capture/counters/scheduler/apb_decode/removed_apb_scratch",checks);
         done=1; $finish;
     end
     initial begin #1000000; $fatal(1,"platform timeout"); end

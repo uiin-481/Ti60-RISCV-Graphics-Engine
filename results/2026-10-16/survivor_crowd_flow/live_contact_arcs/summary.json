@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "population": 1439,
+  "target": 1792,
+  "tick_window": 18,
+  "overlap_pairs": 0,
+  "isolated_stationary_enemies": [],
+  "minimum_center_distance_px": 22.000018033106954,
+  "fps": 12.7,
+  "cpu_ms": 74.209,
+  "bin_ms": 4.138,
+  "draw_ms": 1.255,
+  "hp": 100,
+  "god_mode": 1,
+  "display_errors": [
+    0,
+    0
+  ],
+  "fatal": 0,
+  "backlog": 543,
+  "scope": "two live state snapshots; pairwise 22px circles and isolated stationary enemies; not a long stability test"
+}

@@ -1,0 +1,9 @@
+{
+  "scripts/generate_cpu.py": "4c81bf6470d589b38ccd1c2d292d25f80f685942f17afe7ec5f149f489d5c5b3",
+  "board/ti60f225/board.json": "d764248c83957561bb8e1349439c43f34ebe5301fe7b98137c2e01576be711a5",
+  "rtl/render/scene_engine.v": "8e80761ba78d94a705b2d6dd7a3ab24a841bdd321ce2be3ead363ec289974fa1",
+  "software/apps/soc_scene_profile/main.c": "d104327af1cee14b4e3ee37f0a9e3c4537eb85369d962dd263d10948ee688918",
+  "vendor/cpu/cpu0.yaml": "047917680026bd877ccd9be3575fe7abf48f50954db7485b468d346e32f879f3",
+  "vendor/cpu/EfxSapphireSoc.v": "96f0d03b6b3734efc578e1e8a9948a057f87a2b3d1795e5cb2c9287b92d33355",
+  "vendor/cpu/soc.h": "01c9c10638684214291005c2911d9fc4de2ab595b0b75ff9f36ffa187d84a430"
+}

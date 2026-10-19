@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "self_check": false,
+  "hardware_tested": false,
+  "baseline": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\oracle",
+  "candidate": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine",
+  "samples": 312,
+  "input": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_optimization\\host_validation\\fixture.bin",
+  "input_sha256": "9fb6a9b155275108f013bb8fe6d91f2519448c50118acae5917e7b68087029d0",
+  "fixture_sha256": "c991b7f3c0f727dc616634f7baf56df3a9bef1c0c17aabe796873775ba4a3474",
+  "fixture_bytes": 164880,
+  "normalized_by": "baseline only; one complete duration=256 step from an asynchronously captured state",
+  "comparison": "Every complete game byte and emitted draw byte hashed with FNV-1a 64-bit, each step",
+  "cases": [
+    "120 steps duration=256",
+    "120 steps duration=1024",
+    "72 directed invalidation steps"
+  ],
+  "workspace": "Overwritten before every step, as when scene binning reuses it",
+  "timing_scope": "Host CPU diagnostics only, not FPGA timing or a measured board speedup; first call after init vs subsequent calls",
+  "host_timing": {
+    "baseline": [
+      {
+        "case": "FIXED_256",
+        "first_call_us": 6369.6,
+        "subsequent_mean_us": 7127.585,
+        "subsequent_max_us": 9966.8,
+        "subsequent_calls": 119,
+        "scope": "host CPU only; not FPGA performance"
+      },
+      {
+        "case": "FIXED_1024",
+        "first_call_us": 6811.2,
+        "subsequent_mean_us": 7579.469,
+        "subsequent_max_us": 10891.7,
+        "subsequent_calls": 119,
+        "scope": "host CPU only; not FPGA performance"
+      }
+    ],
+    "candidate": [
+      {
+        "case": "FIXED_256",
+        "first_call_us": 655.5,
+        "subsequent_mean_us": 55.205,
+        "subsequent_max_us": 184.7,
+        "subsequent_calls": 119,
+        "scope": "host CPU only; not FPGA performance"
+      },
+      {
+        "case": "FIXED_1024",
+        "first_call_us": 1117.4,
+        "subsequent_mean_us": 57.586,
+        "subsequent_max_us": 132.3,
+        "subsequent_calls": 119,
+        "scope": "host CPU only; not FPGA performance"
+      }
+    ]
+  },
+  "source_sha256": {
+    "baseline": {
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\oracle\\software\\survivor\\survivor.c": "1adf19f2a8922ce16e8fb68067457db2bb0229234c7d2ed988579853b505c24d",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\oracle\\software\\survivor\\survivor_scene.c": "62adc50881b3528cb6a35e0df7b31860b0668514beceaf6fbef614f3e470ad49",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\oracle\\software\\include\\survivor.h": "87f9a460f4c0bf39bc0f454e0cdc9c0170a2c1cbad5a0e4d79a0cdebb159773d",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\survivor_steering.c": "7ea59d10c82fa5e72aa531d6bea6ea6bfea2640d68a7b45b26a7c0a7e333f585"
+    },
+    "candidate": {
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\survivor\\survivor.c": "ee3948453ea77ca2d0ec57cc85fe115223f75c087a886ac882bc4e2018f61f5d",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\survivor\\survivor_scene.c": "62adc50881b3528cb6a35e0df7b31860b0668514beceaf6fbef614f3e470ad49",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\survivor.h": "87f9a460f4c0bf39bc0f454e0cdc9c0170a2c1cbad5a0e4d79a0cdebb159773d",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\survivor_steering.c": "7ea59d10c82fa5e72aa531d6bea6ea6bfea2640d68a7b45b26a7c0a7e333f585"
+    }
+  },
+  "commands": [
+    [
+      "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\oracle\\software\\include",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\oracle\\software\\survivor\\survivor.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\oracle\\software\\survivor\\survivor_scene.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\survivor_steering.c",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\dense_replay\\baseline.exe"
+    ],
+    [
+      "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\survivor\\survivor.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\survivor\\survivor_scene.c",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\survivor_steering.c",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\dense_replay\\candidate.exe"
+    ],
+    [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\dense_replay\\baseline.exe",
+      "normalize",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_optimization\\host_validation\\fixture.bin",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\dense_replay\\fixture.bin"
+    ],
+    [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\dense_replay\\baseline.exe",
+      "run",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\dense_replay\\fixture.bin"
+    ],
+    [
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\dense_replay\\candidate.exe",
+      "run",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\navigation_validation\\dense_replay\\fixture.bin"
+    ]
+  ]
+}

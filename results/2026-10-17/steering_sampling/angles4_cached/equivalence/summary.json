@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "samples": 848,
+  "reference": "results\\2026-10-17\\steering_sampling\\oracle_angles4",
+  "scope": "64/128/256/512/4096 target enemies, fixed and variable Q8 durations, movement, attacks, pause, population changes; gameplay and draw lists",
+  "sha256": "2f8e8da9e934f04cd2b251a74a9f1eb4a84698503f29bbb66adc9b919886df14"
+}

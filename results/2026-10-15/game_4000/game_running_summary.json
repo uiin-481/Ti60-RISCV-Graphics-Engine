@@ -1,0 +1,213 @@
+{
+  "status": "PASS",
+  "elf_sha256": "ce08fd675d4225beaf9ad577bcdf76ecb89a774cb1b42b322c70a3420e4d5748",
+  "bullet_assets": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_slots": [
+    "A",
+    "B"
+  ],
+  "mode": 3,
+  "alpha": 128,
+  "color_key": "0xf81f",
+  "density_percent": 2000,
+  "particles": 4000,
+  "native_game": true,
+  "god_mode": true,
+  "cpu_resumed": true,
+  "snapshots": [
+    {
+      "GAME_STATE": [
+        20260921,
+        2404604794,
+        6163,
+        6162,
+        0,
+        100010,
+        10001,
+        211470,
+        28828,
+        0,
+        0,
+        122880,
+        147456,
+        4984756,
+        0,
+        40,
+        771,
+        67536
+      ],
+      "FRAME_HEADER": [
+        1179798839,
+        256,
+        2048,
+        2099,
+        200000000,
+        1280,
+        720,
+        74250000
+      ],
+      "DISPLAY_COUNTS": [
+        4071,
+        0,
+        0
+      ],
+      "ENGINE_ERRORS": [
+        0,
+        0
+      ],
+      "ASSET_A2": [
+        8398848,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A3": [
+        8399360,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A4": [
+        8399872,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A5": [
+        8400384,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B2": [
+        8398848,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B3": [
+        8399360,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B4": [
+        8399872,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B5": [
+        8400384,
+        32,
+        1048592,
+        2147743775
+      ],
+      "completed_frame_particles": 4000,
+      "completed_frame_kind": 0
+    },
+    {
+      "GAME_STATE": [
+        20260921,
+        3751582054,
+        6298,
+        6297,
+        0,
+        102160,
+        10216,
+        215984,
+        29260,
+        0,
+        0,
+        122880,
+        147456,
+        6295456,
+        0,
+        40,
+        771,
+        67536
+      ],
+      "FRAME_HEADER": [
+        1179798839,
+        256,
+        2048,
+        2130,
+        200000000,
+        1280,
+        720,
+        74250000
+      ],
+      "DISPLAY_COUNTS": [
+        4175,
+        0,
+        0
+      ],
+      "ENGINE_ERRORS": [
+        0,
+        0
+      ],
+      "ASSET_A2": [
+        8398848,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A3": [
+        8399360,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A4": [
+        8399872,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A5": [
+        8400384,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B2": [
+        8398848,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B3": [
+        8399360,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B4": [
+        8399872,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B5": [
+        8400384,
+        32,
+        1048592,
+        2147743775
+      ],
+      "completed_frame_particles": 4000,
+      "completed_frame_kind": 0
+    }
+  ],
+  "display_version": 262144,
+  "framebuffers": [
+    2097152,
+    4194304,
+    6291456
+  ],
+  "scope": "Native game with exactly 4000 visible particles per prepared scene; retired frame readback confirms 4000 and native frame kind in two short snapshots, advancing frames and zero Engine/display errors. No FPS, limit, long-duration or visual acceptance test."
+}

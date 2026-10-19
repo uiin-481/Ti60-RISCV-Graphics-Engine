@@ -1,0 +1,204 @@
+{
+  "status": "PASS",
+  "cpu_mhz": 230.76923076923077,
+  "core_mhz": 214.28571428571428,
+  "baseline": {
+    "xlr": 51726,
+    "ram": 191,
+    "dsp": 49
+  },
+  "optimized": {
+    "xlr": 50004,
+    "ram": 188,
+    "dsp": 49
+  },
+  "savings": {
+    "xlr": 1722,
+    "ram": 3,
+    "dsp": 0
+  },
+  "flip_flops": 23343,
+  "setup": [
+    {
+      "launch": "jtag_tck",
+      "capture": "jtag_tck",
+      "constraint_ns": 166.667,
+      "slack_ns": 159.043
+    },
+    {
+      "launch": "jtag_tck",
+      "capture": "cpu_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 2.847
+    },
+    {
+      "launch": "jtag_tck",
+      "capture": "jtag_tck",
+      "constraint_ns": 83.334,
+      "slack_ns": 79.752
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 10.0,
+      "slack_ns": 4.575
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 4.16
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.613
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "sdram_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 1.406
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.521
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.39
+    },
+    {
+      "launch": "core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 4.25
+    },
+    {
+      "launch": "core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 4.667,
+      "slack_ns": 0.101
+    },
+    {
+      "launch": "core_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 3.849
+    },
+    {
+      "launch": "core_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 0.013,
+      "slack_ns": 3.516
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "jtag_tck",
+      "constraint_ns": 0.001,
+      "slack_ns": 4.142
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 3.838
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 4.333,
+      "slack_ns": 0.335
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.107
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.249
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.871
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.042
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.632
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "sdram_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.31
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.695
+    },
+    {
+      "launch": "rx_cal_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.132
+    },
+    {
+      "launch": "rx_cal_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.243
+    },
+    {
+      "launch": "tx_cal_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.116
+    },
+    {
+      "launch": "tx_cal_clk",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.318
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.013,
+      "slack_ns": 3.191
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 13.468,
+      "slack_ns": 4.466
+    }
+  ],
+  "minimum_hold_ns": 0.027,
+  "bitstream_sha256": "d45ecc9d07eeb03bc42f7efe52cf43cca773727e7e1c7aab551df748a7ec3b9c",
+  "hardware_tested": true,
+  "paired_output_records": 48,
+  "final_game_check": "final_game_check/summary.json",
+  "final_game_load": "final_game_load/readback.json",
+  "physical_scope": "Two brief state snapshots, registers preserved and CPU resumed; 2000-percent density, god mode, frames and logic advancing, zero cumulative display/engine errors; no FPS, duration, visual HDMI, physical-key or power-cycle claim"
+}

@@ -1,7 +1,14 @@
 # Ti60F225板级源工程
 
-2026-09-30：CPU/Engine 核心改为 PLL_TL0 输出 2，C=17，约 158.824 MHz；输出 0 继续提供 100 MHz DDR 内部时钟和反馈。
-DDR 使用厂商异步 AXI 模式，DDR PHY 400 MHz、像素 74.25 MHz 和串行器 371.25 MHz 保持原配置。当前证据见[频率优化记录](../../docs/frequency_optimization_20260930.md)。
+2026-10-18 当前配置：CPU 250 MHz、核心 200 MHz、DDR 控制器 100 MHz / PHY 400 MHz；HDMI 为 1080p60，148.5 MHz 像素、742.5 MHz 串行时钟。TL0 的 HDMI 参考改为 30 MHz（C=100）；BR0 反馈 C=99，像素 C=20、串行 C=4、phase_setting=2。画布为 960×540。完整接线、第二块板工程及实测记录见 [SoftwareBoard](../../../SoftwareBoard/README.md)。
+
+以下为按日期保留的旧配置，不能当作本次位流的参数。
+
+当前图面采用三缓冲，绘制与呈现分开推进，最多两帧在途。XLR 51,483、RAM 220、DSP 49；核心/CPU 建立余量 +0.108/+0.114 ns，最小保持余量 +0.023 ns。最新匹配硬件为 `results/2026-10-15/triple_buffer/hardware/`，见 [三缓冲实施记录](../../docs/triple_buffer_20261015.md)。
+
+2026-10-15：CPU 为 **250.000 MHz**，Engine、核心 AXI 与外设为 **200.000 MHz**。PLL_TL0 的 VCO 为 3000 MHz，输出 0/1/2/3 分别采用 C=30/80/15/12，提供 DDR 控制器 100 MHz、HDMI 参考 37.5 MHz、图形核心与 CPU 时钟。
+PLL_BR0 使用 37.5 MHz 参考、M=N=O=1、反馈 C=99，VCO 为 3712.5 MHz；像素输出 C=50 得到 74.25 MHz，串行器 C=10 得到 371.25 MHz，phase_setting=5 对应 90°。PLL_TR0 的 DDR PHY/校准时钟保持 400 MHz，PLL_BL0 未使用。
+三缓冲改造前的配置保留 4096 对象池、48 KiB CPU 本地 RAM、8 KiB 双路指令/数据缓存。在已完成的 CPU 等价改写基础上，本轮进一步重排 DDR 写数据接收条件和场景读地址计算，将核心提升至 230.769 MHz，流水级及传输周期保持不变。布线后核心建立余量 +0.089 ns、CPU +0.121 ns，全设计最小保持余量 +0.008 ns；XLR 50,756、RAM 220、DSP 49。时钟、缓存参数由本目录 `board.json` 管理，经 `scripts/configure_board.py` 和 `scripts/generate_cpu.py --efinity E:/Efinity/2026.1 --install` 生成；两个脚本均需传入 `--efinity E:/Efinity/2026.1`，CPU 等价改写自动保留。该轮匹配硬件与短实板证据见[Engine 与共享总线等价优化](../../docs/core_timing_20261015.md)。此前 CPU 优化见[272.727 MHz 记录](../../docs/cpu_timing_20261015.md)。
 
 2026-09-26：正式入口是Engine根目录的ti60_board_top.xml和同名peri.xml，本目录保留board.json、板级顶层及board_timing.sdc。
 九路输入已分配；2026-10-13按照片位置实测SW2后，确认旧N13暂停输入无按键响应，现按官方01_Ti60F225_key_demo改为KEY1=P14/GPIOR_22、KEY2=N14/GPIOR_21。新位流已通过时序检查并下载，空闲输入0，SW3重开、SW2暂停/恢复和SW1技能均经用户观察及按键事件记录确认，最新显示下溢、读取错误0。六路外接按键尚未接线验收。详见docs/board_bringup.md与results/2026-10-13/game_button_recovery/。更新命令为configure_board.py；综合后用prepare_board_constraints.py按实际映射端点生成SDC。

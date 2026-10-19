@@ -18,9 +18,6 @@ static uint32_t random_next(game_t *g) {
     x^=x<<13; x^=x>>17; x^=x<<5;
     return g->rng=x;
 }
-static uint32_t handle_of(const game_bullet_t *b, unsigned slot) {
-    return (b->generation<<GAME_SLOT_BITS)|slot;
-}
 void game_init(game_t *g, uint32_t seed) {
     /* Byte initialization also makes host dumps stable; game_hash hashes fields. */
     unsigned char *p=(unsigned char *)g;
@@ -42,34 +39,40 @@ uint32_t game_spawn(game_t *g, int32_t x, int32_t y, int32_t vx, int32_t vy,
         return GAME_INVALID_HANDLE;
     if (!g->free_count) { g->dropped++; return GAME_INVALID_HANDLE; }
     unsigned slot=g->free_slots[--g->free_count];
-    game_bullet_t *b=&g->bullets[slot];
+    unsigned position=g->count++;
+    game_bullet_t *b=&g->bullets[position];
     /* Reserve the all-ones generation so UINT32_MAX is never a live handle. */
-    b->generation=(b->generation+1u)%GAME_GENERATION_LIMIT;
+    uint32_t generation=((g->slot_state[slot]>>GAME_SLOT_BITS)+1u)%GAME_GENERATION_LIMIT;
     b->x=x; b->y=y; b->vx=vx; b->vy=vy; b->life=life; b->age=0;
-    b->kind=kind; b->pattern=pattern; b->behavior=behavior; b->grazed=0; b->alive=1;
-    b->position=g->count; g->active[g->count++]=slot; g->spawned++;
-    return handle_of(b,slot);
+    b->kind=kind; b->pattern=pattern; b->behavior=behavior; b->grazed=0;
+    uint32_t handle=(generation<<GAME_SLOT_BITS)|slot;
+    g->slot_state[slot]=(generation<<GAME_SLOT_BITS)|position;
+    g->active[position]=handle; g->spawned++;
+    return handle;
 }
 const game_bullet_t *game_resolve(const game_t *g, uint32_t h) {
-    const game_bullet_t *b=&g->bullets[h&GAME_SLOT_MASK];
-    return b->alive && handle_of(b,h&GAME_SLOT_MASK)==h ? b : 0;
+    unsigned position=g->slot_state[h&GAME_SLOT_MASK]&GAME_SLOT_MASK;
+    return position<g->count && g->active[position]==h
+        ? &g->bullets[position] : 0;
 }
 static void remove_at(game_t *g, unsigned position) {
-    unsigned slot=g->active[position];
-    unsigned moved=g->active[--g->count];
-    g->active[position]=moved; g->bullets[moved].position=position;
-    g->bullets[slot].alive=0; g->free_slots[g->free_count++]=slot;
+    unsigned slot=g->active[position]&GAME_SLOT_MASK;
+    unsigned last=--g->count;
+    if (position!=last) {
+        unsigned moved=g->active[last];
+        g->bullets[position]=g->bullets[last];
+        g->active[position]=moved;
+        g->slot_state[moved&GAME_SLOT_MASK]=(moved&~GAME_SLOT_MASK)|position;
+    }
+    /* The old slot no longer matches an active handle at its stored position. */
+    g->free_slots[g->free_count++]=slot;
 }
 int game_remove(game_t *g, uint32_t h) {
-    const game_bullet_t *b=game_resolve(g,h);
-    if (!b) return 0;
-    remove_at(g,b->position); return 1;
+    if (!game_resolve(g,h)) return 0;
+    remove_at(g,g->slot_state[h&GAME_SLOT_MASK]&GAME_SLOT_MASK); return 1;
 }
-unsigned game_sweep(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
+unsigned game_sweep_contact(int32_t x0, int32_t y0, int32_t x1, int32_t y1,
                     uint32_t hit, uint32_t graze) {
-    int32_t r=(int32_t)graze;
-    if ((x0>r && x1>r) || (x0<-r && x1<-r) ||
-        (y0>r && y1>r) || (y0<-r && y1<-r)) return 0;
     /* The supported sweep moves <=70 px/axis with radius <=32 px.
      * After bounding rejection, |endpoints| <=102*256, |velocity| <=70*256.
      * Distances, dot and cross therefore fit signed 32 bits. Only the squared
@@ -151,7 +154,7 @@ void game_step_events(game_t *g, uint32_t input, uint32_t edges, game_clock_fn c
     if ((edges&GAME_SKILL) && g->skills) {
         g->skills--; g->invincible=120;
         for (unsigned i=0;i<g->count;) {
-            if (g->bullets[g->active[i]].kind==GAME_ENEMY) { remove_at(g,i); g->score+=10; }
+            if (g->bullets[i].kind==GAME_ENEMY) { remove_at(g,i); g->score+=10; }
             else i++;
         }
     }
@@ -162,10 +165,11 @@ void game_step_events(game_t *g, uint32_t input, uint32_t edges, game_clock_fn c
     /* Swept relative segments include player motion. A hit consumes that bullet,
      * grants invulnerability, and cannot decrement multiple lives in one tick. */
     for (unsigned i=0;i<g->count;) {
-        game_bullet_t *b=&g->bullets[g->active[i]];
+        game_bullet_t *b=&g->bullets[i];
         int32_t bx=b->x, by=b->y;
-        if (b->behavior==GAME_RETURN && b->age==30) { b->vx=-b->vx; b->vy=-b->vy; }
-        b->x+=b->vx; b->y+=b->vy; b->age++;
+        uint16_t age=b->age, life=b->life;
+        if (b->behavior==GAME_RETURN && age==30) { b->vx=-b->vx; b->vy=-b->vy; }
+        b->x+=b->vx; b->y+=b->vy;
         int consumed=0;
         if (b->kind==GAME_ENEMY) {
             unsigned contact=game_sweep(bx-old_x,by-old_y,b->x-g->player_x,b->y-g->player_y,
@@ -187,7 +191,9 @@ void game_step_events(game_t *g, uint32_t input, uint32_t edges, game_clock_fn c
          * They may be invisible beyond the ordinary 32 px retirement margin. */
         int domain=b->x < -256*GAME_Q || b->x > (GAME_WIDTH+256)*GAME_Q ||
                    b->y < -256*GAME_Q || b->y > (GAME_HEIGHT+256)*GAME_Q;
-        if (consumed || !--b->life || domain || (outside && b->behavior==GAME_LINEAR)) remove_at(g,i);
+        int expired=!consumed && !--life;
+        b->lifetime=(uint32_t)life | ((uint32_t)(uint16_t)(age+1u)<<16);
+        if (consumed || expired || domain || (outside && b->behavior==GAME_LINEAR)) remove_at(g,i);
         else i++;
     }
     if (clock) collision=clock()-measured;
@@ -207,12 +213,15 @@ uint32_t game_hash(const game_t *g) {
     H(g->player_x); H(g->player_y); H(g->count); H(g->free_count); H(g->invincible);
     H(g->shot_cooldown); H(g->boss_hp); H(g->boss_wait); H(g->lives); H(g->skills); H(g->paused); H(g->status);
     H(g->bullet_density); H(g->god_mode);
-    for (unsigned i=0;i<GAME_CAPACITY;i++) { H(g->bullets[i].generation); H(g->bullets[i].alive); }
+    for (unsigned i=0;i<GAME_CAPACITY;i++) {
+        uint32_t state=g->slot_state[i];
+        H(state>>GAME_SLOT_BITS); H(game_resolve(g,(state&~GAME_SLOT_MASK)|i)!=0);
+    }
     for (unsigned i=0;i<g->free_count;i++) H(g->free_slots[i]);
     for (unsigned i=0;i<g->count;i++) {
-        unsigned slot=g->active[i]; const game_bullet_t *b=&g->bullets[slot];
+        unsigned slot=g->active[i]&GAME_SLOT_MASK; const game_bullet_t *b=&g->bullets[i];
         H(slot); H(b->x); H(b->y); H(b->vx); H(b->vy); H(b->life); H(b->age);
-        H(b->kind); H(b->pattern); H(b->behavior); H(b->grazed); H(b->position);
+        H(b->kind); H(b->pattern); H(b->behavior); H(b->grazed); H(i);
     }
 #undef H
     return h;

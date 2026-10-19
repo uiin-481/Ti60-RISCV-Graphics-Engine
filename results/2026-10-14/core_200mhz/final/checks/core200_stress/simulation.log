@@ -1,0 +1,36 @@
+# do run.do
+# vsim -onfinish exit -wlf stress.wlf work.render_stress_tb -gCORE_CLOCK_HZ=200000000 
+# Start time: 22:51:15 on Oct 14,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.render_stress_tb(fast)
+# STRESS_METRIC case=0 cycles=1342441 reads=4361 writes=115200 texture_bytes=2816 hits=96659
+# STRESS_METRIC case=1 cycles=1342810 reads=4196 writes=115200 texture_bytes=0 hits=96264
+# STRESS_METRIC case=2 cycles=1335952 reads=4185 writes=115200 texture_bytes=0 hits=95667
+# STRESS_METRIC case=3 cycles=1478707 reads=4361 writes=115200 texture_bytes=2816 hits=96659
+# STRESS_METRIC case=4 cycles=1474219 reads=4196 writes=115200 texture_bytes=0 hits=96264
+# STRESS_METRIC case=5 cycles=1472788 reads=4185 writes=115200 texture_bytes=0 hits=95667
+# STRESS_METRIC case=6 cycles=1426351 reads=4681 writes=115200 texture_bytes=2816 hits=106492
+# STRESS_METRIC case=7 cycles=1405321 reads=4425 writes=115200 texture_bytes=0 hits=103224
+# STRESS_METRIC case=8 cycles=1414141 reads=4508 writes=115200 texture_bytes=0 hits=104468
+# STRESS_METRIC case=9 cycles=1563586 reads=4681 writes=115200 texture_bytes=2816 hits=106492
+# STRESS_METRIC case=10 cycles=1539379 reads=4425 writes=115200 texture_bytes=0 hits=103224
+# STRESS_METRIC case=11 cycles=1555783 reads=4508 writes=115200 texture_bytes=0 hits=104468
+# STRESS_PASS frames=12 pixels=11059200
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/render_stress_tb.sv(119)
+#    Time: 86758435 ns  Iteration: 1  Instance: /render_stress_tb
+# End time: 22:52:45 on Oct 14,2026, Elapsed time: 0:01:30
+# Errors: 0, Warnings: 0

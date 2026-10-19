@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "elf_sha256": "7495b0d6e7545e17bc96dc71e33102b4a40ee33457482eeddb7726e9e6eab463",
+  "snapshots": [
+    {
+      "SCHEDULE": [
+        3,
+        4,
+        2,
+        256
+      ],
+      "GAME_STATE": [
+        20260921,
+        3755736917,
+        2726,
+        2726,
+        0,
+        13510,
+        1351,
+        25435,
+        1845,
+        0,
+        0,
+        122880,
+        147456,
+        8456063,
+        0,
+        40,
+        771,
+        67536
+      ],
+      "DISPLAY_COUNTS": [
+        6,
+        0,
+        0
+      ],
+      "ENGINE_ERRORS": [
+        0,
+        0
+      ],
+      "INPUT_STATE": [
+        0,
+        0,
+        0
+      ],
+      "FRAME_HEADER": [
+        1179798839,
+        256,
+        2048,
+        2725,
+        214285714,
+        1280,
+        720,
+        74250000
+      ]
+    },
+    {
+      "SCHEDULE": [
+        3,
+        4,
+        2,
+        256
+      ],
+      "GAME_STATE": [
+        20260921,
+        3741404730,
+        2866,
+        2866,
+        0,
+        14320,
+        1432,
+        26566,
+        1874,
+        0,
+        0,
+        122880,
+        147456,
+        21628598,
+        0,
+        40,
+        771,
+        67536
+      ],
+      "DISPLAY_COUNTS": [
+        29,
+        0,
+        0
+      ],
+      "ENGINE_ERRORS": [
+        0,
+        0
+      ],
+      "INPUT_STATE": [
+        0,
+        0,
+        0
+      ],
+      "FRAME_HEADER": [
+        1179798839,
+        256,
+        2048,
+        2841,
+        214285714,
+        1280,
+        720,
+        74250000
+      ]
+    }
+  ],
+  "scope": "Two brief state snapshots, registers preserved and CPU resumed; 2000-percent density, god mode, frames and logic advancing, zero cumulative display/engine errors; no FPS, duration, visual HDMI, physical-key or power-cycle claim"
+}

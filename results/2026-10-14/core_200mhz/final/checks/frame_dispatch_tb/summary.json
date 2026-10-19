@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "result": "# FRAME_DISPATCH_PASS autonomous=2 direct_commands=2 cpu_image=1 ownership=checked apb_waits=checked error_cases=3",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\frame_dispatch.v": "5a39dc918afa907fd0f5a99c66606c9472c0ddcdc31a0b13e625d18fb36c8f0a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\frame_dispatch_tb.sv": "0f1461cee19b1fe8d5638efefe3f76dd5492d71af0877a327cbd1e31d0556dff",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_frame_dispatch.py": "4b3708d1447c712ea344b4aba0eab49af3954b59109b15a9a838c5aa452d3280",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "b5723536cbf58aee8396eb2bb9b0bb4240b761e503457591ae1a07ac9cf2ef25",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\board_config.vh": "cf69031dfc18b41c93b47524e7be8fe9bc32993ba068f020215565cdd9923fee",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\display_regs.vh": "1fd22c3ca01edfe17429c8bca31ae43e5294e0fa9c209d21e82a2c564c95b654",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "04118ce5f0c026c2d3e12aa700831fb7ff20ff90632d440408ff818c6cee4a41",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\platform_regs.vh": "ab05ddf281edc5e362fb0f9934875b8e26d249f41262f238ce76d645f0879c18"
+  },
+  "core_clock_hz": null,
+  "pixel_clock_hz": null
+}

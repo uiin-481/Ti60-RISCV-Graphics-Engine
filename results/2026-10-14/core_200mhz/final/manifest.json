@@ -1,0 +1,519 @@
+{
+  "status": "PASS",
+  "core_clock_hz": 200000000,
+  "hardware_tested": false,
+  "scope": "Post-route setup and hold, simulation, matching bitstream and firmware; board acceptance pending",
+  "timing": {
+    "setup": [
+      {
+        "launch": "jtag_tck",
+        "capture": "jtag_tck",
+        "constraint_ns": 166.667,
+        "slack_ns": 160.485
+      },
+      {
+        "launch": "jtag_tck",
+        "capture": "core_clk",
+        "constraint_ns": 0.001,
+        "slack_ns": 3.461
+      },
+      {
+        "launch": "jtag_tck",
+        "capture": "jtag_tck",
+        "constraint_ns": 83.334,
+        "slack_ns": 80.167
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 10.0,
+        "slack_ns": 4.445
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 5.0,
+        "slack_ns": 4.376
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 2.5,
+        "slack_ns": 1.105
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "sdram_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.601
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.567
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.343
+      },
+      {
+        "launch": "core_clk",
+        "capture": "jtag_tck",
+        "constraint_ns": 0.001,
+        "slack_ns": 5.169
+      },
+      {
+        "launch": "core_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 5.0,
+        "slack_ns": 4.539
+      },
+      {
+        "launch": "core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 5.0,
+        "slack_ns": 0.099
+      },
+      {
+        "launch": "core_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 0.004,
+        "slack_ns": 3.687
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 2.059
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.237
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.892
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 2.027
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.985
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "sdram_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.253
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.933
+      },
+      {
+        "launch": "rx_cal_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 2.005
+      },
+      {
+        "launch": "rx_cal_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.342
+      },
+      {
+        "launch": "tx_cal_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 2.009
+      },
+      {
+        "launch": "tx_cal_clk",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.259
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.004,
+        "slack_ns": 3.166
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 13.468,
+        "slack_ns": 4.808
+      }
+    ],
+    "hold": [
+      {
+        "launch": "jtag_tck",
+        "capture": "jtag_tck",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.09
+      },
+      {
+        "launch": "jtag_tck",
+        "capture": "core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.724
+      },
+      {
+        "launch": "jtag_tck",
+        "capture": "jtag_tck",
+        "constraint_ns": -83.333,
+        "slack_ns": 81.774
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.026
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.111
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.123
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "sdram_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.078
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.116
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.163
+      },
+      {
+        "launch": "core_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.081
+      },
+      {
+        "launch": "core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.028
+      },
+      {
+        "launch": "core_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.066
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.076
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.038
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.714
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.124
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.279
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "sdram_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.033
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.365
+      },
+      {
+        "launch": "rx_cal_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.062
+      },
+      {
+        "launch": "rx_cal_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.03
+      },
+      {
+        "launch": "tx_cal_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.064
+      },
+      {
+        "launch": "tx_cal_clk",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.097
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.168
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.09
+      }
+    ],
+    "passed": true
+  },
+  "checks": [
+    {
+      "path": "results/summary_seed_20260920.json",
+      "status": "PASS",
+      "sha256": "5a11ed76d58d1f335913bd466dddb8e2261b22e1f21bcacb35fa385c6f981ef3"
+    },
+    {
+      "path": "copy_simulation/summary.json",
+      "status": "PASS",
+      "sha256": "b77bb56d984d0329f56536f588d904b3f99641df9a877e40539a8f206fecb6d4"
+    },
+    {
+      "path": "scene_simulation/summary.json",
+      "status": "PASS",
+      "sha256": "e3e0961d355f3c10fe8909b650ce4d7360a298ac149aec1ea9458a4a2f5f8afb"
+    },
+    {
+      "path": "cache_policy_tb/summary.json",
+      "status": "PASS",
+      "sha256": "792110f9b8612f0b672491db239ad2f3412aeaf2b756c55da5d677762157b93a"
+    },
+    {
+      "path": "frame_dispatch_tb/summary.json",
+      "status": "PASS",
+      "sha256": "5d6fe663912ecdf158cfae8d43a1e9c8ff2fa6b9777ddbbfccb818cbc15fe1d0"
+    },
+    {
+      "path": "frame_system_tb/summary.json",
+      "status": "PASS",
+      "sha256": "676c7effaedac626c6f74fe7d6f0e194d2edd09a5deb827f93bc73107065d337"
+    },
+    {
+      "path": "ddr_async/summary.json",
+      "status": "PASS",
+      "sha256": "8be1980f28b718ce5bad824b38717e1e5b6ade9789ad05ad43d1eaf47337762c"
+    },
+    {
+      "path": "soc_scene_simulation/summary.json",
+      "status": "PASS",
+      "sha256": "733771e550cfd2cf4ea361bda8d2edd2bbd41e20a2abbdf86b26973d2f714a2d"
+    },
+    {
+      "path": "core200_stress/summary.json",
+      "status": "PASS",
+      "sha256": "e2b870388b376580a7a1720cc9a96a8552dcecac71197b31c6b7c487dd214640"
+    }
+  ],
+  "comparison": [
+    {
+      "layout": "spread",
+      "axi_stalls": false,
+      "baseline_ms": 7.5811752048400844,
+      "candidate_ms": 6.696905,
+      "modeled_speedup": 1.1320416229347863,
+      "cycle_ratio": 1.1123789417383887
+    },
+    {
+      "layout": "spread",
+      "axi_stalls": true,
+      "baseline_ms": 8.434612984830478,
+      "candidate_ms": 7.3675175,
+      "modeled_speedup": 1.1448378622555668,
+      "cycle_ratio": 1.0999455067314117
+    },
+    {
+      "layout": "overlap",
+      "axi_stalls": false,
+      "baseline_ms": 7.937702983542193,
+      "candidate_ms": 7.048655,
+      "modeled_speedup": 1.1261301600861715,
+      "cycle_ratio": 1.1182182194886308
+    },
+    {
+      "layout": "overlap",
+      "axi_stalls": true,
+      "baseline_ms": 8.822647430280938,
+      "candidate_ms": 7.737905,
+      "modeled_speedup": 1.1401855450901683,
+      "cycle_ratio": 1.1044336318300025
+    }
+  ],
+  "sha256": {
+    "checks/baseline_stress.json": "e07d32d9fc992f567542c3f54094c89e0252c1e26bdc8c09751437cc2029d796",
+    "checks/cache_policy_tb/console.log": "3ad3eea078a0ad3905b956f08252b74148d1b1325ed738a4cde3d5a3be0b401a",
+    "checks/cache_policy_tb/simulation.log": "324cb08181cda0d6eab5dd9f5f488bc920cd93fb406db8f67d2be0813d6ed105",
+    "checks/cache_policy_tb/summary.json": "792110f9b8612f0b672491db239ad2f3412aeaf2b756c55da5d677762157b93a",
+    "checks/copy_simulation/console.log": "18b328c6101ff2bfbebf4c2d3e8c4e8ff081bfcd72e29d8e0d55b2bb1d1405e5",
+    "checks/copy_simulation/simulation.log": "40792ce168038979751969496b18cb6fd0a55aaa32ecdcfd15907902fc73d7ad",
+    "checks/copy_simulation/summary.json": "b77bb56d984d0329f56536f588d904b3f99641df9a877e40539a8f206fecb6d4",
+    "checks/core200_stress/console.log": "a8ea6f9db57d36a82fb1abadeb5f668c184ddd6469f97e009f8d74814aef6b0e",
+    "checks/core200_stress/frames.csv": "7e6a53ab61c23f12981d56234fbca1251b63d09c58f0313d6f544d3a312cc6e0",
+    "checks/core200_stress/simulation.log": "d1b5a6fb11d036b3a10f8657dd681a42b0f0cd0a3978e1e11f3d28d10251c0b1",
+    "checks/core200_stress/summary.json": "e2b870388b376580a7a1720cc9a96a8552dcecac71197b31c6b7c487dd214640",
+    "checks/ddr_async/console.log": "aa222dc145ac3e232937571488c9043b7490b10ad8b070d023bb05fcb55bfa90",
+    "checks/ddr_async/simulation.log": "350b60f89d6ef5565742a022e31b9353bf447d953d8b58404562213289a9d3c5",
+    "checks/ddr_async/summary.json": "8be1980f28b718ce5bad824b38717e1e5b6ade9789ad05ad43d1eaf47337762c",
+    "checks/frame_dispatch_tb/console.log": "740d7fd94d26aafa8e610ac591a639d39de484d66ca0a618e514d986d12e655c",
+    "checks/frame_dispatch_tb/simulation.log": "73d5dfdcd2c1053abe403f82cd17963655c57456e9145fc6e914f57b409f4d33",
+    "checks/frame_dispatch_tb/summary.json": "5d6fe663912ecdf158cfae8d43a1e9c8ff2fa6b9777ddbbfccb818cbc15fe1d0",
+    "checks/frame_system_tb/console.log": "1f8af4e6e6127a38d06eca22d399ffee06bc43605e319ade6399a2716f737bb3",
+    "checks/frame_system_tb/simulation.log": "0f418e1bb9abaa83c92eddfa2f5d6b0f9a6c4e42205bcccee34f427d56563a7c",
+    "checks/frame_system_tb/summary.json": "676c7effaedac626c6f74fe7d6f0e194d2edd09a5deb827f93bc73107065d337",
+    "checks/results/summary_seed_20260920.json": "5a11ed76d58d1f335913bd466dddb8e2261b22e1f21bcacb35fa385c6f981ef3",
+    "checks/scene_simulation/console.log": "75b635e82d20ec6da6e6a9c24cb497d63e0e5d6c62560eff6e95f24e75628fa0",
+    "checks/scene_simulation/simulation.log": "bec3518316b655519f6104f76ddf389e1fbb39f94799e0e089236babbe18d40e",
+    "checks/scene_simulation/summary.json": "e3e0961d355f3c10fe8909b650ce4d7360a298ac149aec1ea9458a4a2f5f8afb",
+    "checks/soc_scene_simulation/console.log": "cb80940bd99e2a53d8156a0139c3a7ec0433bc3f89cf7b65548225e10ea7d06f",
+    "checks/soc_scene_simulation/simulation.log": "e4f40339251cfb970cb2aac2d2245987f7769bd9673d55a576e513eea2c506fd",
+    "checks/soc_scene_simulation/soc_display.wlf": "2a713fe8df13ccdad7ea0e85dd130a4958950bbceb5fa36d406d8a54bfec47a4",
+    "checks/soc_scene_simulation/summary.json": "733771e550cfd2cf4ea361bda8d2edd2bbd41e20a2abbdf86b26973d2f714a2d",
+    "comparison.json": "684b094b3582a3e03fefa557e5667057b04fcbbfc12c36ab3f0b9cf04b5e118a",
+    "firmware/soc_game_live/cpu0.yaml": "047917680026bd877ccd9be3575fe7abf48f50954db7485b468d346e32f879f3",
+    "firmware/soc_game_live/load.gdb": "10df9d81e30b7a0cc5550d5453286059741f021cee33d89214a41ffcfdd907e2",
+    "firmware/soc_game_live/openocd.cfg": "7496ab645ad7336c702455aff4ac3499a657c50830c1c207dcc2847b727f20c3",
+    "firmware/soc_game_live/soc_game_live.asm": "d5e3eafdf5513f5b88b9932b061077eb87493af215850a365b1ea49f97bee564",
+    "firmware/soc_game_live/soc_game_live.bin": "94488eb9d8b358e9c0a2925b772d0aa24f88bf38d27e18ae9fac43ca29577bcc",
+    "firmware/soc_game_live/soc_game_live.elf": "384116ea462f699baf8b57fb013730bf673895aecd068e41cd228f6373becb3d",
+    "firmware/soc_game_live/soc_game_live.hex": "aa4ec447c9c7403fbe1e37f05b3b70eabc4112733b50b808addbc361588da74e",
+    "firmware/soc_game_live/soc_game_live.map": "9ab9779d0494101e92b0bb477fa6909d01acb86af72d5cc86c666971af442b1f",
+    "firmware/soc_game_live/start_debug.ps1": "fbe3f4b45b8fb9af779cbab0793601b8ae73e6a57953fdff581155b054859e02",
+    "firmware/soc_render_benchmark/cpu0.yaml": "047917680026bd877ccd9be3575fe7abf48f50954db7485b468d346e32f879f3",
+    "firmware/soc_render_benchmark/load.gdb": "ea2ed1e8fac31d86a5db9a1e835fad2880af1daec6bf0ff5b08d80b3b7d5888d",
+    "firmware/soc_render_benchmark/openocd.cfg": "7496ab645ad7336c702455aff4ac3499a657c50830c1c207dcc2847b727f20c3",
+    "firmware/soc_render_benchmark/soc_render_benchmark.asm": "bd1fba01b3c59f556d03945b36ad3de6deafd40bf2c8aab5a5de0e5044534b13",
+    "firmware/soc_render_benchmark/soc_render_benchmark.bin": "9c2f9d5690f34286f7f2f0fd3a72d7d45dfd9ce3af057865ca07406e829c5758",
+    "firmware/soc_render_benchmark/soc_render_benchmark.elf": "3758f8f057af6b5257b8a7d5e09a4fc034fd5b95174b97e3afc8a5154676de29",
+    "firmware/soc_render_benchmark/soc_render_benchmark.hex": "52935ebe076f4885fdba3ea242819e1b3ef1398fe96eb113b68e22317642247d",
+    "firmware/soc_render_benchmark/soc_render_benchmark.map": "29308384efb38c7a382cb2733c71b4d112e6aec06ecb9e4937e80a1a06ed7750",
+    "firmware/soc_render_benchmark/start_debug.ps1": "fbe3f4b45b8fb9af779cbab0793601b8ae73e6a57953fdff581155b054859e02",
+    "hardware/interface_summary.json": "3fe02b6362ada0f97b87e06501aa4303a702318fd311896c9175d4886bd58c63",
+    "hardware/map_summary.json": "144ea5356bab8743bad34b2bea6690d23cd4d372dda42648adef196c118efce5",
+    "hardware/pgm_summary.json": "566a266a25c808815282ae75c4d53402559946de04744e6af8d48cf89b78ec70",
+    "hardware/pnr_summary.json": "5fdb83e31918d2a766993b23488724fc36156afd98ea463547e79dcedccf946c",
+    "hardware/ti60_board_top.hex": "ab6e56dae9611cde099a16f6ca8c64904045406179236afe66824bdcaaf1ce3f",
+    "hardware/ti60_board_top.hier_util.rpt": "eca82eccb15287f375b7571fab3ee91aaec11907fc75e92f8c19c0aae208e65b",
+    "hardware/ti60_board_top.place.rpt": "ab52056b459a51b8fbc0a466f1f50166ff36cc3ff0421b473542aa1c60613e44",
+    "hardware/ti60_board_top.pt.rpt": "afedf1747df5d58a8bf2205bd71618005c67b17b5805462c00c3f51ef93c25d2",
+    "hardware/ti60_board_top.timing.rpt": "4fbc54325a78c641fcbe292dab4ca98642390b1123e015aad47961a93f466914",
+    "source/board/ti60f225/board.json": "4caa88899ff0d5c7a4694c3411d46b4599b5de16e25ed6fc3f1eec42cfc580f4",
+    "source/board/ti60f225/board_timing.sdc": "b15744f47511e4991b9393a2f669b2ecc11f7f2b986ee3a8ec9b6f8487d3e8f9",
+    "source/board/ti60f225/clocks.sdc": "114aab5c81c3dbc752256aaa0daf2b08fd60caaf20d03ffc6df858c04d4b0942",
+    "source/board/ti60f225/ti60_board_top.v": "835263c1883f37dffd4326860c8041ed8505ad7aa837df7be54373bcc52cc76d",
+    "source/EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol0.bin": "ccb798c235648abcb737f367124e43bee548462a77e5b56130966bbab1c309cf",
+    "source/EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol1.bin": "27b918b1b0a96e2364d95144b2a02b9308ec8e42d1e9f536c9cec426c64f5752",
+    "source/EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol2.bin": "9a97796e49bb8614cf04336194766a79f5a0fdc800f8338d0d0a95d00da87f9c",
+    "source/EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol3.bin": "fae1132a00c5ef4e50af277408272e2634b7d7d36ef132bc7817cee3160039a6",
+    "source/Engine.v": "276eb99f7c8b58f228cadada56d0b7b61ebe3f15ada688b21571e6ce9a55953c",
+    "source/rtl/bus/axi_ddr_shared.v": "3d20b97c9f7998b7c38d5bff9858f9baae3b1f76f434d5390fa48c60d0379982",
+    "source/rtl/bus/display_apb_cdc.v": "6aa9f2db163c6c0bde8006b4c82a896e1b66ae556a6043aa8b090541fc68c113",
+    "source/rtl/bus/display_read_cdc.v": "914c75dcb00ee91c1b4971d1306098cfd6b805d2626e6a9d503ec2a7ba82563a",
+    "source/rtl/bus/frame_dispatch.v": "5a39dc918afa907fd0f5a99c66606c9472c0ddcdc31a0b13e625d18fb36c8f0a",
+    "source/rtl/bus/graphics_apb_decode.v": "0ad4042d1a4976e75b2b32068adad9ca0d372997f98ce30f293b0c591d036a23",
+    "source/rtl/display/display_apb.v": "666054a56fae97962e83347062ca99b3e7752aa86d5a013bd8c1412a05d3eb6a",
+    "source/rtl/display/frame_scanout.v": "20987f1b92140184a25d3e7361df452285decee42221f2695a2c905826c31bbd",
+    "source/rtl/display/hdmi_tx.v": "45a44472ed7f66f25a859329d9317f69c2048d837d8e7b0d8f87fb5eb594a3d9",
+    "source/rtl/display/video_timing.v": "6b722f0c489cfc48a930c37440cc5e550d58af7f5de1529615cf1ccbc8c73b4e",
+    "source/rtl/include/board_config.vh": "cf69031dfc18b41c93b47524e7be8fe9bc32993ba068f020215565cdd9923fee",
+    "source/rtl/include/display_regs.vh": "1fd22c3ca01edfe17429c8bca31ae43e5294e0fa9c209d21e82a2c564c95b654",
+    "source/rtl/include/engine_regs.vh": "04118ce5f0c026c2d3e12aa700831fb7ff20ff90632d440408ff818c6cee4a41",
+    "source/rtl/include/platform_regs.vh": "ab05ddf281edc5e362fb0f9934875b8e26d249f41262f238ce76d645f0879c18",
+    "source/rtl/render/blend_rgb565.v": "a9e654ea2b4663cac067659e46077852ba0d3e48bedae0ff01e69b3299309d10",
+    "source/rtl/render/copy_axi128.v": "f98589ed3a786cd8b86b1df04c74e8b2a38e8d76713629c8577f993027f4b0ab",
+    "source/rtl/render/fill_axi128.v": "37c24835e5dcc6b8c884b28750115f852a08ae507ca8f7d263dc453f3cee2ccb",
+    "source/rtl/render/rect_engine.v": "1a1f24199db6e64a4a5af477166619a8b38a773bf8d8a28fcb7ba049fb334e71",
+    "source/rtl/render/scene_engine.v": "f21b8b83ea79f8f16f09975b1515da5df9bf3880796a423c87443f480e2994e1",
+    "source/rtl/render/texture_cache.v": "3d20aeebb83d558a5aa07af9b62695ca4d81a69f12193fffab67bfa6386fadf5",
+    "source/rtl/system/graphics_soc.v": "823a2944fcec671a4ff3aab04a84104abfe8d009d4a2b793a483531e3bb76c3e",
+    "source/rtl/system/platform_apb.v": "907d4e51a3cffd11055902ef1c55633f3a7a364b4afbb086829156ba7ae28515",
+    "source/rtl/system/startup_jtag_status.v": "e82eca56d7b758e1bc45dc0468ae829735ad4a8957d2f337e9205d89ff4115bb",
+    "source/rtl/system/system_reset.v": "266ae3874509bfefa118f1c50931f93d14c91a5c9c1dc0241817208013620efd",
+    "source/rtl/system/ti60_graphics_top.v": "0338c63e4a64287a20c53a1fff5c30b207554691906453780e3fa3fe1f800fcc",
+    "source/scripts/board_clock.py": "88c4e5163056b0c0f3c6116ea12f436fd37cb40e942370ed17e8f763f1d86cfd",
+    "source/scripts/build_board.py": "15f30b576d7597804600877682df939c0ea161f6003986b07e3ff9e2dea9cbba",
+    "source/scripts/build_board_reference.py": "08cdf15a6f87429670b1cc5c08fa05b963da5ecd682751280d55344d823803bb",
+    "source/scripts/build_platform_software.py": "1592ec82e913ccc05a612051e4b48a19540068570c7a7daa594337495cc82310",
+    "source/scripts/configure_board.py": "c322d134a5e88ddbdaa1580342636a51c29dcb85cdb590da5784e17d8a974dde",
+    "source/scripts/package_firmware.py": "48aee876adb3a9efb59deebc6660ba17ecc6c84fd10603f3705680373db14068",
+    "source/scripts/prepare_board.py": "e6cb8059db1b4b0bce326565fbc2c42b5668e2e5ad2ce06666da63b99b4b3901",
+    "source/scripts/prepare_board_constraints.py": "279c9f5af4767b9e118f1870ff450e999d227edf94a1258d076535f465d2c1af",
+    "source/ti60_board_top.peri.xml": "d1128b139af9cec041d853873e80aeab9d57618c3d994064fd5507ef6732db2b",
+    "source/ti60_board_top.xml": "02c13a4d00294e57065ccb4c513c5d8fb1b063459a513e93cad730d21543e7f2",
+    "source/vendor/hdmi/rtl/hdmi_src/dvi_tx/dvi_encoder.v": "fd82889ac3b607a68c960170893d1afd78dcc7bcc194695e6b0fb3f2ab7822d3",
+    "source/vendor/hdmi/rtl/hdmi_src/dvi_tx/encode.v": "1ce86cfe0d112c5de3c022366e4e8a060f27dfc3b303e6429cb93f386fbedc6a",
+    "source/vendor/soc_ddr/par/ddr_demo_ti60/ip/soc/source/hardware/netlist/EfxSapphireSoc.v": "e628afb8eb24ca08050454bee4e2c693299538737e6b4d09e059a44b87b09650",
+    "source/vendor/soc_ddr/rtl/common/simple_dual_port_ram.v": "ecb40539c1a25bcf4917c6d492767d90886316f286b4f26ecb63f008c721ca2a",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/axi4_bus_ctl/axi4_bus_ctl.v": "f4145b3920b2666396a5161122bef7ba1b1bdb56aba8504e0c08214ae8237c0e",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/common/efx_fifo_v2.3/efx_fifo_wrapper.v": "040558d9dafd6d7f4c6610b8cd8040cdedc3f95b58a6f31f32dbd7429182eb98",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/ddr3_parameter.vh": "abe0c6f3207c30d5468c82cdcf73726ea03fab515274be62dd4bc3c031f52f48",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/ddr3_top.v": "5fd49b04f9c289133b923fcc33296b032f2ad9253af688b013df1967e496dd4a",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/lb2_axi_clk.v": "093c020259988cbcc2b250a17b6a785c31f5bd98a4df6e356e64a79b1ec6f982",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/local_bus_ctl/local_bus_ctl.v": "a3a97a8c5c3da29318df090d84f5292a5bc8d5abb9e051f80478b568056e4cf3",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/memory_bus_ctl/memory_bus_ctl.v": "cb7b2498d9612b6978d09a059ed6fddc909700986bbc099c62f00980f7b5c55d",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_calibration_ini.v": "64b819a7e4f7d0966203cf47aaef55b29eecc6d76a9db36b372719e2adf9410a",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_mpr_rdlvl.v": "db1922363adece86e57dd87e3b828c63e832997bf4687517abdd78ebf1de6367",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_if.v": "91ba41274e4d2b25d336661be8444b5e2fc2ccd7b0bef383bd1dff1b9b152c31",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_rdlvl_dqs.v": "45fc0f1ac4b12d9f993a5bfd335f31a6e929f55a01c60e79641e733f09d2f8a6",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_wrcal.v": "4cd5f5c5f1c0aa4a6d4caae1df15ae97863240cb680f0a956782c9e762fd3abb",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/ddr_phy_wrlvl.v": "1c84a0d63071372202d1c33e28c79532da6cf087c2d0ec8e80b6185673a34e0c",
+    "source/vendor/soc_ddr/rtl/ddr3_controller/phy_ctl/phy_ctl.v": "d59329e8844f20eadcea6f78a7d360e4d509e9b05a1497f8c293ea1c0e90e4b5"
+  }
+}

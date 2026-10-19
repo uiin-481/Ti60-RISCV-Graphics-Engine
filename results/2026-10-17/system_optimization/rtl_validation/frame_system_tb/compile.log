@@ -1,0 +1,29 @@
+Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+Start time: 09:41:14 on Oct 17,2026
+vlog -sv "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim" "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\include" C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\frame_dispatch.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\frame_system_tb.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\Engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\copy_axi128.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\pixel_workspace.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\scene_engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\texture_cache.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\graphics_apb_decode.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\display_apb_cdc.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\display_read_cdc.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\display\display_apb.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\display\frame_scanout.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\display\video_timing.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\system\platform_apb.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\axi128_memory.sv 
+-- Compiling module frame_dispatch
+-- Compiling module frame_system_tb
+-- Compiling module Engine
+-- Compiling module blend_rgb565
+-- Compiling module blend_rgb565_pipeline
+-- Compiling module copy_axi128
+-- Compiling module fill_axi128
+-- Compiling module pixel_workspace
+-- Compiling module rect_engine
+-- Compiling module scene_engine
+-- Compiling module texture_cache
+-- Compiling module axi_ddr_shared
+-- Compiling module graphics_apb_decode
+-- Compiling module display_apb_cdc
+-- Compiling module display_read_cdc
+-- Compiling module display_apb
+-- Compiling module frame_scanout
+-- Compiling module video_timing
+-- Compiling module platform_apb
+-- Compiling module axi128_memory
+
+Top level modules:
+	frame_system_tb
+	blend_rgb565
+End time: 09:41:14 on Oct 17,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

@@ -3,7 +3,7 @@
 `include "engine_regs.vh"
 module display_tb;
     localparam READ_PORTS=3, LOAD_PROGRAM=0;
-    localparam BASE0=32'h1ff0, BASE1=32'h4ff0, WIDTH=256, HEIGHT=4, STRIDE=544;
+    localparam BASE0=32'h1ff0, BASE1=32'h4ff0, BASE2=32'hbff0, WIDTH=256, HEIGHT=4, STRIDE=544;
     localparam SPAN=(HEIGHT-1)*STRIDE+WIDTH*2;
     reg clk=0,rst_n=0,pixel_ce=0;
     always #5 clk=~clk;
@@ -50,7 +50,8 @@ module display_tb;
     );
     reg configure=0,publish_valid=0;
     reg [31:0] cfg1=BASE0,publish_token=0,publish_frame_id=0;
-    wire enabled,config_error,publish_ready,back_available,front_buffer,release_event,presented_event;
+    wire enabled,config_error,publish_ready,back_available,release_event,presented_event;
+    wire [1:0] front_buffer;
     wire [31:0] back_base,front_frame_id,presented_frame_id,repeat_frames,underflow_frames,read_errors;
     wire [63:0] accepted_time,presented_time;
     wire de,hsync,vsync;
@@ -63,7 +64,7 @@ module display_tb;
     frame_scanout #(.H_ACTIVE(WIDTH),.H_FRONT(16),.H_SYNC(8),.H_BACK(8),
         .V_ACTIVE(HEIGHT),.V_FRONT(2),.V_SYNC(2),.V_BACK(4)) display (
         .clk(clk),.rst_n(rst_n),.pixel_ce(pixel_ce),.configure(configure),
-        .buffer0(BASE0),.buffer1(cfg1),.stride(STRIDE),.initial_frame_id(32'd10),
+        .buffer0(BASE0),.buffer1(cfg1),.buffer2(BASE2),.stride(STRIDE),.initial_frame_id(32'd10),
         .enabled(enabled),.urgent(),.config_error(config_error),.publish_valid(publish_valid),
         .publish_token(publish_token),.publish_frame_id(publish_frame_id),
         .render_busy(render_busy),.render_completed(render_completed),.render_result(render_result),
@@ -111,7 +112,8 @@ module display_tb;
             $fatal(1,"first underflow position not captured");
         fault_observed=1;
     end
-    reg hold_ar=0,previous_front=0;
+    reg hold_ar=0;
+    reg [1:0] previous_front=0;
     reg [39:0] saved_ar;
     always @(negedge clk)
         inject_rresp=inject_display_error && m_araddr>=BASE0 && m_araddr<BASE0+SPAN ? 2'b10 : 2'b00;
@@ -143,12 +145,12 @@ module display_tb;
             if (hold_ar && (!arvalid[2] || {araddr[2],arlen[2]}!==saved_ar)) $fatal(1,"扫描AR背压不稳定");
             if (arvalid[2] && arready[2]) begin
                 integer offset;
-                offset=araddr[2]-(front_buffer ? BASE1 : BASE0);
+                offset=araddr[2]-(front_buffer==0 ? BASE0 : front_buffer==1 ? BASE1 : BASE2);
                 if (arsize[2]!=4 || arlen[2]>15 || offset<0 || offset/STRIDE>=HEIGHT ||
                     offset%STRIDE+(arlen[2]+1)*16>WIDTH*2) $fatal(1,"扫描读出行有效范围");
             end
             if (awvalid[1] && awready[1] &&
-                (awaddr[1]<back_base || awaddr[1]+(awlen[1]+1)*16>back_base+SPAN || !back_available))
+                (awaddr[1]<back_base || awaddr[1]+(awlen[1]+1)*16>back_base+SPAN || !display.back_free))
                 $fatal(1,"渲染写入非空闲后台");
         end
         hold_ar<=rst_n && arvalid[2] && !arready[2]; saved_ar<={araddr[2],arlen[2]};
@@ -223,7 +225,7 @@ module display_tb;
         repeat(20) begin @(negedge clk); if (publish_ready || !render_busy) $fatal(1,"未完成绘制可发布"); end
         pause_w=0; wait(render_completed==1 && !render_busy);
         publish(1,11);
-        if (back_available) $fatal(1,"已发布后台提前释放");
+        if (!back_available || back_base!=BASE2) $fatal(1,"第三图面未供下一帧绘制");
         wait(presented_event && presented_frame_id==11);
         wait(repeat_frames>=1); // 没有新帧时必须重复完整旧帧。
         if (!front_buffer) $fatal(1,"无发布却自动换帧");

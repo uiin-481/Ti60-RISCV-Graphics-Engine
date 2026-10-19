@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED_ENVIRONMENT",
+  "command": "python -X utf8 scripts/simulate_shared_axi.py",
+  "reason": "vmap process failed with Windows error 623; not retried after common ModelSim license failure established in frame_system test.",
+  "original_script_status_before_failure": "RUNNING"
+}

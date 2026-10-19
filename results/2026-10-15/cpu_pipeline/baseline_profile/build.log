@@ -1,0 +1,9 @@
+riscv-wch-elf-gcc.exe (xPack GNU RISC-V Embedded GCC i386) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Memory region         Used Size  Region Size  %age Used
+             ram:       87248 B       124 KB     68.71%
+   text	   data	    bss	    dec	    hex	filename
+   9058	      0	  78184	  87242	  154ca	C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-10-15\cpu_pipeline\baseline_profile\firmware\soc_scene_profile.elf

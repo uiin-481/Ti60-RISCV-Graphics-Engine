@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "result": "# CACHE_PASS requests_checked=106 lock/budget/pressure/inflight/error",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\texture_cache.v": "b55973680cf80bea4fb7939e32bdac5342f48cef9d499b19922a0cc8fd0dbcad",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\cache_policy_tb.sv": "d46815444cca98fac69dc85ce11dbe1fe99af120cbb66c4a602d8dd4c8f6a11a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_control.py": "63fbb14eb5a7f5232e3015f1781fb82977e91784dcd2058b7caa326211fb8d43",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\platform_regs.vh": "050fe9b696ae7aabc3dafc2b0e103f5a52d05c469da4993bcb12289c2d3cd591"
+  },
+  "waveform_sha256": "5a9d4c818eba80810d94465ae68c11318b0987e80931f4b471aca3fa40806c68"
+}

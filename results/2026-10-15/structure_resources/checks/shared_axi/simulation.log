@@ -1,0 +1,152 @@
+# do shared_axi.do
+# vsim -voptargs="+acc" -onfinish exit -wlf shared_axi.wlf work.axi_ddr_shared_tb 
+# Start time: 10:19:39 on Oct 15,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt2/_data".
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt2".
+# 拒绝访问。 (GetLastError() = 5)
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.axi_ddr_shared_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.axi128_memory(fast)
+# SHARED_AXI_PASS checks=124 grants=59 simultaneous_requests=1 read_write_overlap=298 read_contentions=1 peak_reads=2 peak_writes=4
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/axi_ddr_shared_tb.sv(311)
+#    Time: 40140 ns  Iteration: 1  Instance: /axi_ddr_shared_tb
+# End time: 10:19:41 on Oct 15,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 2
+
+# do outstanding.do
+# vsim -voptargs="+acc" -onfinish exit -wlf outstanding.wlf work.axi_outstanding_tb 
+# Start time: 10:19:43 on Oct 15,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt/_data".
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt".
+# 拒绝访问。 (GetLastError() = 5)
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.axi_outstanding_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# OUTSTANDING_PASS depth=4 read_ports=3 write_ports=2 B_buffered=4 credit/full/reuse/errors/reset
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/axi_outstanding_tb.sv(196)
+#    Time: 1690 ns  Iteration: 1  Instance: /axi_outstanding_tb
+# End time: 10:19:44 on Oct 15,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 2
+
+# do priority.do
+# vsim -voptargs="+acc" -onfinish exit -wlf priority.wlf work.axi_priority_tb 
+# Start time: 10:19:45 on Oct 15,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt1/_data".
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt1".
+# 拒绝访问。 (GetLastError() = 5)
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.axi_priority_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.axi128_memory(fast)
+# PRIORITY_PASS grants=20,20,80
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/axi_priority_tb.sv(41)
+#    Time: 5015 ns  Iteration: 2  Instance: /axi_priority_tb
+# End time: 10:19:47 on Oct 15,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 2
+
+# do request_valid.do
+# vsim -voptargs="+acc" -onfinish exit -wlf request_valid.wlf work.axi_request_valid_tb 
+# Start time: 10:19:48 on Oct 15,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt2/_data".
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt2".
+# 拒绝访问。 (GetLastError() = 5)
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.axi_request_valid_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# REQUEST_VALID_PASS checks=33570816
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/axi_request_valid_tb.sv(134)
+#    Time: 0 ps  Iteration: 0  Instance: /axi_request_valid_tb
+# End time: 10:19:56 on Oct 15,2026, Elapsed time: 0:00:08
+# Errors: 0, Warnings: 2
+
+# do urgent_direction.do
+# vsim -voptargs="+acc" -onfinish exit -wlf urgent_direction.wlf work.axi_urgent_direction_tb 
+# Start time: 10:19:58 on Oct 15,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt/_data".
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/shared_axi/work/@_opt".
+# 拒绝访问。 (GetLastError() = 5)
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.axi_urgent_direction_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.axi128_memory(fast)
+# URGENT_DIRECTION_PASS read_delay=0 writes=2 reads=1
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/axi_urgent_direction_tb.sv(74)
+#    Time: 400 ns  Iteration: 1  Instance: /axi_urgent_direction_tb
+# End time: 10:19:59 on Oct 15,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 2

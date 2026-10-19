@@ -1,0 +1,26 @@
+tick=600 far=3028 stationary=3 outward=1469
+tick=1200 far=2025 stationary=3 outward=1240
+tick=1800 far=1293 stationary=16 outward=736
+tick=2400 far=643 stationary=10 outward=427
+tick=3000 far=139 stationary=18 outward=78
+tick=3600 far=52 stationary=30 outward=18
+tick=4200 far=51 stationary=29 outward=27
+tick=4800 far=57 stationary=25 outward=28
+tick=5400 far=57 stationary=29 outward=40
+tick=6000 far=64 stationary=27 outward=42
+SLOW 296 xy=1021,112 vel=-9,0 neighbors=1
+SLOW 297 xy=12,360 vel=0,0 neighbors=1
+SLOW 653 xy=12,360 vel=0,0 neighbors=1
+SLOW 660 xy=1268,112 vel=0,0 neighbors=2
+SLOW 819 xy=1268,708 vel=0,0 neighbors=4
+SLOW 1114 xy=478,521 vel=11,-11 neighbors=1
+SLOW 1435 xy=1268,112 vel=0,0 neighbors=2
+SLOW 1510 xy=1268,708 vel=0,0 neighbors=4
+SLOW 1566 xy=625,112 vel=10,0 neighbors=4
+SLOW 2015 xy=641,708 vel=0,0 neighbors=1
+SLOW 2373 xy=12,384 vel=0,-10 neighbors=2
+SLOW 2521 xy=1268,362 vel=0,0 neighbors=2
+SLOW 2538 xy=12,384 vel=0,-10 neighbors=2
+SLOW 2561 xy=625,112 vel=10,0 neighbors=4
+SLOW 2584 xy=1268,112 vel=0,0 neighbors=2
+SLOW 2971 xy=1248,708 vel=11,0 neighbors=4

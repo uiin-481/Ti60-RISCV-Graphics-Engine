@@ -9,10 +9,12 @@ void game_visual_init(game_visual_history_t *h,game_visual_snapshot_t *a,game_vi
 void game_visual_capture(game_visual_history_t *h,const game_t *g) {
     game_visual_snapshot_t *next=h->previous; h->previous=h->current; h->current=next;
     next->input_tick=g->input_tick; next->logic_tick=g->logic_tick;
-    for(unsigned i=0;i<GAME_CAPACITY;i++) {
-        const game_bullet_t *b=&g->bullets[i]; game_visual_object_t *o=&next->objects[i];
+    for(unsigned slot=0;slot<GAME_CAPACITY;slot++) next->objects[slot].alive=0;
+    for(unsigned i=0;i<g->count;i++) {
+        unsigned slot=g->active[i]&GAME_SLOT_MASK;
+        const game_bullet_t *b=&g->bullets[i]; game_visual_object_t *o=&next->objects[slot];
         o->x=b->x; o->y=b->y; o->vx=b->vx; o->vy=b->vy;
-        o->handle=(b->generation<<GAME_SLOT_BITS)|i; o->alive=b->alive; o->kind=b->kind;
+        o->handle=game_handle_at(g,i); o->alive=1; o->kind=b->kind;
         o->predictable=b->behavior==GAME_LINEAR && b->kind==GAME_SHOT;
     }
     if(h->valid<2) h->valid++;

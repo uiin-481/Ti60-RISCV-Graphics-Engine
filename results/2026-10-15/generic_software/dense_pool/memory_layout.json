@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "game_size_before": 147528,
+  "game_size_after": 139336,
+  "saved_bytes": 8192,
+  "dense_record_bytes": 24,
+  "stack_address": 4177571840,
+  "stack_bytes": 4096,
+  "scene_workspace_bytes": 40960,
+  "workspace_required_bytes": 37360,
+  "elf_sha256": "cc5ff67ff18773b18f05d3be16a03090ae96171d031d6bd668d909e62e072fee"
+}

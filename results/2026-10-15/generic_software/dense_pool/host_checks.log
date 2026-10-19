@@ -1,0 +1,3 @@
+SWEEP_EQUIVALENCE_PASS random=1000000 tangent=24579 exact_integer=PASS
+GAME_CORE_PASS pool/reuse/full sweep/graze/invulnerability return/lifetime input/pause/restart shot/boss emitters clock
+RUNTIME_PASS frames=40 predictions=19 peak_pending=2 logic=21 controls=0 interpolated=0 extra_samples=0 authority=unchanged

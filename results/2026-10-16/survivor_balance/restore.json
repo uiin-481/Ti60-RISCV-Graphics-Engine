@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "sequence": 4,
+  "boundary": "main loop before logic step",
+  "target": 1792,
+  "population": 1439,
+  "tick": 62348,
+  "snapshot_sha256": "0cc5569329a8e1f0b12f51253330c6f74c7f6f0a7305883fcb8b3b5207d70352"
+}

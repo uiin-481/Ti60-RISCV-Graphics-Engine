@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "samples": 848,
+  "reference": "results\\2026-10-17\\steering_sampling\\oracle_tangent",
+  "scope": "64/128/256/512/4096 target enemies, fixed and variable Q8 durations, movement, attacks, pause, population changes; gameplay and draw lists",
+  "sha256": "6e2b34c35fee87355969020427a8a55406c87492408de87186fa0ae8ee8b6a53"
+}

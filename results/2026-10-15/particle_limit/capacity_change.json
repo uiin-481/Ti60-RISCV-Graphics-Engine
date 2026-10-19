@@ -1,0 +1,50 @@
+{
+  "software/include/game.h": {
+    "before": "298ae1917be49516c396da9da660c1eac648932369a93bb668681a36ec058329",
+    "after": "c3777c8f3019b27c0d39a879db1bf9bd499efb49e53293b0d87439924c992f47"
+  },
+  "software/apps/game_runtime.c": {
+    "before": "35229846edbd31e3e3763ec81ec27ee6ccccc2b228276c9b0bf1c6cc649231bd",
+    "after": "a18cbc196d583d161bc9367334c8de9d621910dea482ce2e1458c78e5366a2a4"
+  },
+  "scripts/generate_cpu.py": {
+    "before": "1c3c98e49b1431aba1ed8defbe351d69c92acb16a7f7fc3ff9e7a53c010e68f5",
+    "after": "4c81bf6470d589b38ccd1c2d292d25f80f685942f17afe7ec5f149f489d5c5b3"
+  },
+  "spec/platform.json": {
+    "before": "5390632286f058ccc973f99b97fc70e781d92a1a51b6eb28a08fe0e7da17e0d3",
+    "after": "ddacb88dd9950b05da32d2a0e0879122c8ffaeaa14be5678afb66bf6568d87ab"
+  },
+  "rtl/include/platform_regs.vh": {
+    "before": "023f30a807517bd7fd779338d8a4eab91e696f78a9afc4e73ddcddad026cd93a",
+    "after": "050fe9b696ae7aabc3dafc2b0e103f5a52d05c469da4993bcb12289c2d3cd591"
+  },
+  "software/include/platform_regs.h": {
+    "before": "b4bb1c19f807974ff5af86a495b979d15b8aec37bc72852297f432e4614ba844",
+    "after": "a1ae1e9b4c199f921b3c6e28f28fc36140236b10b07687c55d1cbc609cd735e0"
+  },
+  "scripts/load_game_board.py": {
+    "before": "b994e2ddb66d266df30d674d229465c4d374d8af73b356421b6018027916edfb",
+    "after": "1df3779e7d47b7f674e2f45c712351dfc7b3ce0882374b8a91f05d91c33db46a"
+  },
+  "scripts/measure_game_density.py": {
+    "before": "b03e9d2127af53e62dc9d41cd00762190562983a1fcd35e03e6d7bbfe58ba0ca",
+    "after": "b997e04be5a4e7ff6907d2774de56f4c7de0e85852c3ff96872a332b43f8875d"
+  },
+  "scripts/simulate_soc.py": {
+    "before": "c9c36f728d8102c4f237ba5e87334cc728367840ba1c115e4bdb676c47c59c5f",
+    "after": "3869c543f9ffa02b3b4ad12dc89d75cff65941ec012467ca8259da646da48d16"
+  },
+  "scripts/simulate_application.py": {
+    "before": "96d35cf9bb8dce05503f492e2c14f57f1f4b01742724ac13e0384748b56a0de5",
+    "after": "7c3980efbd636787573b5a83ad4ffd59c038f1d1f244745194f6bf4a2c36cc58"
+  },
+  "sim/platform_tb.sv": {
+    "before": "448fd65d502af1f287aeec709f70c249c3817092b152afdefdeafe0635e35371",
+    "after": "8776839980fbf4e92a933bf296a2d360a27a5c9ce72c900609d150bbb99ce9c3"
+  },
+  "software/drivers/scene_bins.c": {
+    "sha256": "1fb96c4583656613ca1717528da4a4b7ba0d82398695af23ac4974a7e3188f74",
+    "unchanged_from_previous_loaded_firmware": true
+  }
+}

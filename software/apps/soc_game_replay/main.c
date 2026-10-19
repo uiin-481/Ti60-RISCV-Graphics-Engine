@@ -58,7 +58,7 @@ int main(void) {
     if (engine_set_window(e,FRONT,FRONT+HEIGHT*STRIDE) || engine_begin_frame(e) ||
         engine_fill_submit(e,FRONT,WIDTH,HEIGHT,STRIDE,0,&token)) fail(4);
     wait_render(e,token);
-    if (display_configure(d,FRONT,BACK,STRIDE,0)) fail(5);
+    if (display_configure(d,FRONT,BACK,0x60000u,STRIDE,0)) fail(5);
     uint32_t start=now();
     for (;;) {
         int ready=display_config_poll(d);

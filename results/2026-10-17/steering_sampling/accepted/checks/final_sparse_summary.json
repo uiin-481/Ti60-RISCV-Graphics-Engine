@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "scope": "final_candidate explicit-source behavior checks including sparse slots 4095 and target resizing",
+  "output": "SURVIVOR_CHECK_PASS elapsed_remainder sparse_slots variable_duration swept_projectiles fire_schedule pause_resume timer_wrap offscreen_spawn gradual_entry enemy_separation attacks god_mode population refill HUD config_packet; state_bytes=164880\n",
+  "sha256": {
+    "results\\2026-10-17\\system_optimization\\final_candidate\\software\\survivor\\survivor.c": "88c0963df7a5bb80e3f30129c0a8f25cbdf916d173cc7975d2ff8dc763bb5b8d",
+    "results\\2026-10-17\\system_optimization\\final_candidate\\software\\survivor\\survivor_scene.c": "62adc50881b3528cb6a35e0df7b31860b0668514beceaf6fbef614f3e470ad49",
+    "software\\drivers\\gamepad_serial.c": "e8e1deb203da31c3b9f9ced7c36ed34bbe094a47e445625a7bd085b11866f502",
+    "software\\tests\\survivor_checks.c": "85e106419557d20f60faa91c15a4081d52d337378d4211550661c36475752f0d"
+  }
+}

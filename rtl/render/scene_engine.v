@@ -17,6 +17,9 @@ module scene_engine (
     input wire [31:0] cache_lock_base, cache_lock_limit,
     input wire [15:0] prefetch_budget,
     output reg done, output reg [31:0] result,
+    output wire pixel_read_enable, output wire [3:0] pixel_read_address,
+    output wire [7:0] pixel_write_enable, output wire [31:0] pixel_write_address,
+    output wire [127:0] pixel_write_data, input wire [127:0] pixel_read_data,
     output wire [31:0] cache_requests, cache_hits, cache_misses, cache_replacements,
     output wire [31:0] cache_prefetches, cache_useful, cache_bytes,
     output reg [31:0] pair_cycles,
@@ -39,10 +42,12 @@ module scene_engine (
         REF=6,REF_GOT=7,INSTANCE=8,INSTANCE_GOT=9,ASSET0=10,ASSET0_GOT=11,
         ASSET1=12,ASSET1_GOT=13,ASSET_CHECK=14,BOUNDS=15,
         LOAD_START=16,LOAD_GOT=17,LOAD_UNPACK=18,DRAW_SETUP=19,
-        ROW_FETCH=20,ROW_GOT=21,DRAW=22,DRAIN=23,NEXT_ROW=24,NEXT_REF=25,
+        ROW_FETCH=20,ROW_GOT=21,DRAW=22,DRAIN=23,NEXT_REF=25,
         WRITE_START=26,WRITE_READ=27,WRITE_AW=29,WRITE_W=30,
         WRITE_B=31,ADVANCE_TILE=32,NEXT_INSTANCE=33,FINISH=34,RD_AR=35,RD_R=36,WRITE_PLAN=37,
-        GEOMETRY=38,RANGE_PREP=39,ASSET_PROBE=40,WRITE_BASE=41;
+        GEOMETRY=38,RANGE_PREP=39,ASSET_PROBE=40,WRITE_BASE=41,
+        ASSET_VALIDATE=42,ROW_MULTIPLY=43,ROW_BASE=44,ROW_BEGIN=45,
+        TABLE_SPANS=46,TABLE_VALIDATE=47,CLIP_TILE=48;
     reg [5:0] state, read_return;
     reg tiled, preserve;
     reg [31:0] dst, stride, dw, dh, assets, asset_count, instances, instance_count;
@@ -64,7 +69,7 @@ module scene_engine (
     reg [SHIFT-2:0] draw_pair;
     reg [SHIFT:0] left_local, right_local, bottom_local;
     reg [31:0] row_first, row_limit, fetch_address;
-    wire [127:0] row_source;
+    wire [127:0] row_source=pixel_read_data;
     reg [1:0] source_pair;
     reg [27:0] read_address;
     reg [127:0] read_data;
@@ -81,20 +86,33 @@ module scene_engine (
     reg [27:0] ref_line_address;
     reg [127:0] ref_line_data;
     wire [31:0] ref_address=refs+ref_cursor*4;
-    reg [271:0] descriptor_ram [0:31];
-    reg [271:0] descriptor_q;
+    // Only validated descriptors enter this cache: reserved and alignment bits
+    // are zero. Store the 159 meaningful bits and reconstruct the wire format.
+    reg [158:0] descriptor_ram [0:31];
+    reg [158:0] descriptor_packed_q;
+    wire [271:0] descriptor_q={descriptor_packed_q[158:143],96'b0,
+        descriptor_packed_q[142:111],descriptor_packed_q[110:103],6'b0,
+        descriptor_packed_q[102:25],4'b0,descriptor_packed_q[24:0],7'b0};
     reg [31:0] descriptor_valid;
     reg descriptor_hit;
+    reg descriptor_ok_q;
     reg [127:0] descriptor_first, descriptor_second, descriptor_tail;
-    wire [15:0] tile_w = dw-tx>=TILE ? TILE : dw[15:0]-tx;
-    wire [15:0] tile_h = dh-ty>=TILE ? TILE : dh[15:0]-ty;
+    reg [SHIFT:0] tile_w, tile_h;
     reg [31:0] columns, rows;
+    reg [15:0] last_surface_row;
+    reg [31:0] last_instance;
+    reg instance_last;
     reg [47:0] dst_span, asset_span;
     reg [63:0] dst_end, asset_end, header_bytes;
+    reg [63:0] assets_end, instances_end, headers_end, refs_end, ref_bytes;
+    reg [3:0] tables_ok;
     wire descriptor_ok=!(bad_asset || aw==0 || ah==0 || |asset_address[6:0] ||
         |asset_stride[3:0] || asset_stride<{16'b0,aw}*2 || asset_address<sbase ||
         asset_end>slimit || (asset_end>dst && asset_address<dst_end));
-    wire [31:0] io_address=dst+(ty+{11'b0,io_y})*stride+{15'b0,tx,1'b0}+({{(32-(SHIFT-3)){1'b0}},io_block}<<4);
+    // Prepare the independent column terms while the row multiplier runs.
+    // Addition is modulo 2^32; only one addition follows the late product.
+    (* keep, syn_keep *) wire [31:0] io_column_address=dst+{15'b0,tx,1'b0}+({{(32-(SHIFT-3)){1'b0}},io_block}<<4);
+    wire [31:0] io_address=(ty+{11'b0,io_y})*stride+io_column_address;
     wire [31:0] write_address=write_row_address+(write_send*32'd16);
     wire [31:0] row_blocks=({16'b0,tile_w}+7)>>3;
     wire [31:0] write_page_left=256-{24'b0,write_address[11:4]};
@@ -104,19 +122,22 @@ module scene_engine (
     wire [31:0] reference_value=read_data[(ref_cursor[1:0]*32)+:32];
     reg signed [17:0] left_edge, right_edge, top_edge, bottom_edge;
     reg signed [17:0] whole_left, whole_right, whole_top, whole_bottom;
+    reg signed [17:0] next_whole_left, next_whole_right, next_whole_top, next_whole_bottom;
+    reg signed [17:0] clip_left, clip_right, clip_top, clip_bottom;
     // Subtract in the signed coordinate width before entering unsigned address
     // arithmetic. Negative instance coordinates must not be zero-extended.
-    wire [17:0] source_line=top_edge-iy, source_left=left_edge-ix, source_right=right_edge-ix;
-    wire [31:0] first_row_address=asset_address+source_line[15:0]*asset_stride;
-    wire [31:0] first_pixel_address=first_row_address+{15'b0,source_left[15:0],1'b0};
-    wire [31:0] end_pixel_address=first_row_address+{15'b0,source_right[15:0],1'b0};
+    wire [17:0] source_line=clip_top-iy, source_left=clip_left-ix, source_right=clip_right-ix;
+    reg [15:0] source_line_q, source_left_q, source_right_q;
+    reg [31:0] source_row_offset, source_row_address;
+    wire [31:0] first_pixel_address=source_row_address+{15'b0,source_left_q,1'b0};
+    wire [31:0] end_pixel_address=source_row_address+{15'b0,source_right_q,1'b0};
     always @* begin
-        whole_left=ix<0 ? 18'sd0 : ix;
-        whole_top=iy<0 ? 18'sd0 : iy;
-        whole_right=ix+$signed({2'b0,aw});
-        whole_bottom=iy+$signed({2'b0,ah});
-        if(whole_right>$signed({2'b0,dw[15:0]})) whole_right=$signed({2'b0,dw[15:0]});
-        if(whole_bottom>$signed({2'b0,dh[15:0]})) whole_bottom=$signed({2'b0,dh[15:0]});
+        next_whole_left=ix<0 ? 18'sd0 : ix;
+        next_whole_top=iy<0 ? 18'sd0 : iy;
+        next_whole_right=ix+$signed({2'b0,aw});
+        next_whole_bottom=iy+$signed({2'b0,ah});
+        if(next_whole_right>$signed({2'b0,dw[15:0]})) next_whole_right=$signed({2'b0,dw[15:0]});
+        if(next_whole_bottom>$signed({2'b0,dh[15:0]})) next_whole_bottom=$signed({2'b0,dh[15:0]});
         left_edge=whole_left; right_edge=whole_right; top_edge=whole_top; bottom_edge=whole_bottom;
         if(left_edge<$signed({2'b0,tx})) left_edge=$signed({2'b0,tx});
         if(top_edge<$signed({2'b0,ty})) top_edge=$signed({2'b0,ty});
@@ -125,10 +146,8 @@ module scene_engine (
     end
     function table_ok;
         input [31:0] address;
-        input [63:0] bytes;
-        reg [63:0] ending;
+        input [63:0] bytes, ending;
         begin
-            ending={32'b0,address}+((bytes+15)&64'hfffffffffffffff0);
             table_ok=bytes==0 || (address[3:0]==0 && address>=sbase && ending<=slimit &&
                                  (ending<=dst || address>=dst_end));
         end
@@ -153,6 +172,10 @@ module scene_engine (
     reg [2*SHIFT-2:0] pair_address;
     reg [1:0] pair_mask;
     reg pair_valid;
+    reg pair_stage_valid;
+    reg [31:0] pair_src_q, pair_dst_q, pair_stage_bypass;
+    reg [1:0] pair_stage_blend;
+    reg [2*SHIFT-2:0] pair_stage_address;
     reg pair_write_valid;
     reg [2*SHIFT-2:0] pair_write_address;
     reg [31:0] pair_bypass;
@@ -160,8 +183,10 @@ module scene_engine (
     wire [15:0] blended0, blended1;
     wire keep0=!pair_mask[0] || (mode[0] && pair_source[15:0]==key);
     wire keep1=!pair_mask[1] || (mode[0] && pair_source[31:16]==key);
-    blend_rgb565_pipeline blend0(.clk(clk),.enable(pair_valid && mode[1] && !keep0),.src(pair_source[15:0]),.dst(tile_q[15:0]),.alpha(alpha),.pixel(blended0));
-    blend_rgb565_pipeline blend1(.clk(clk),.enable(pair_valid && mode[1] && !keep1),.src(pair_source[31:16]),.dst(tile_q[31:16]),.alpha(alpha),.pixel(blended1));
+    // Register the selected RAM lanes before the multiply/add stage. Tags,
+    // transparent lanes and opaque bypass pixels travel with the same pair.
+    blend_rgb565_pipeline blend0(.clk(clk),.enable(pair_stage_valid && pair_stage_blend[0]),.src(pair_src_q[15:0]),.dst(pair_dst_q[15:0]),.alpha(alpha),.pixel(blended0));
+    blend_rgb565_pipeline blend1(.clk(clk),.enable(pair_stage_valid && pair_stage_blend[1]),.src(pair_src_q[31:16]),.dst(pair_dst_q[31:16]),.alpha(alpha),.pixel(blended1));
     wire [31:0] mixed_pair={pair_blend[1] ? blended1 : pair_bypass[31:16],
                             pair_blend[0] ? blended0 : pair_bypass[15:0]};
     localparam PACK_IDLE=0,PACK_FIRST=1,PACK_FEED=2,PACK_WAIT=3;
@@ -181,9 +206,32 @@ module scene_engine (
     wire [31:0] tile_write_data=pair_write ? mixed_pair : state==CLEAR ? {background,background} : read_data[io_pair*32+:32];
     always @(posedge clk) begin
         if(state==DRAW || pack_read) tile_read_lane<=tile_read_address[1:0];
-        if(state==ASSET0) descriptor_q<=descriptor_ram[asset_id[4:0]];
-        if(state==ASSET_CHECK && descriptor_ok && !descriptor_hit)
-            descriptor_ram[asset_id[4:0]]<={asset_id,descriptor_second,descriptor_first};
+        if(state==ASSET0) descriptor_packed_q<=descriptor_ram[asset_id[4:0]];
+        if(state==ASSET_VALIDATE) descriptor_ok_q<=descriptor_ok;
+        if(state==ASSET_VALIDATE) begin
+            whole_left<=next_whole_left; whole_right<=next_whole_right;
+            whole_top<=next_whole_top; whole_bottom<=next_whole_bottom;
+        end
+        if(state==CLIP_TILE) begin
+            clip_left<=left_edge; clip_right<=right_edge;
+            clip_top<=top_edge; clip_bottom<=bottom_edge;
+        end
+        if(state==TILE_BEGIN || state==BOUNDS) begin
+            tile_w<=dw-tx>=TILE ? TILE : dw[SHIFT:0]-tx[SHIFT:0];
+            tile_h<=dh-ty>=TILE ? TILE : dh[SHIFT:0]-ty[SHIFT:0];
+        end
+        if(state==ASSET_CHECK && descriptor_ok_q && !descriptor_hit)
+            descriptor_ram[asset_id[4:0]]<={asset_id,descriptor_second[31:0],
+                descriptor_first[127:120],descriptor_first[113:96],
+                descriptor_first[95:64],descriptor_first[63:36],descriptor_first[31:7]};
+        // Separate signed clipping, row multiplication, base addition and
+        // pixel offsets. The loader starts only after these registers settle.
+        if(state==DRAW_SETUP) begin
+            source_line_q<=source_line[15:0];
+            source_left_q<=source_left[15:0]; source_right_q<=source_right[15:0];
+        end
+        if(state==ROW_MULTIPLY) source_row_offset<=source_line_q*asset_stride;
+        if(state==ROW_BASE) source_row_address<=asset_address+source_row_offset;
     end
     genvar tile_lane;
     generate for(tile_lane=0;tile_lane<4;tile_lane=tile_lane+1) begin: tile_banks
@@ -240,16 +288,25 @@ module scene_engine (
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
             pair_valid<=0; source_pair<=0; pair_mask<=0; pair_address<=0; pair_cycles<=0;
+            pair_stage_valid<=0; pair_src_q<=0; pair_dst_q<=0;
+            pair_stage_address<=0; pair_stage_bypass<=0; pair_stage_blend<=0;
             pair_write_valid<=0; pair_write_address<=0; pair_bypass<=0; pair_blend<=0;
         end
         else begin
             pair_valid<=state==DRAW;
-            pair_write_valid<=pair_valid && !(keep0 && keep1) && state!=IDLE && state!=FINISH;
+            pair_stage_valid<=pair_valid && !(keep0 && keep1) && state!=IDLE && state!=FINISH;
+            pair_write_valid<=pair_stage_valid && state!=IDLE && state!=FINISH;
+            if(pair_stage_valid) begin
+                pair_write_address<=pair_stage_address;
+                pair_bypass<=pair_stage_bypass;
+                pair_blend<=pair_stage_blend;
+            end
             if(pair_valid) begin
-                pair_write_address<=pair_address;
-                pair_bypass<={keep1 ? tile_q[31:16] : pair_source[31:16],
+                pair_src_q<=pair_source; pair_dst_q<=tile_q;
+                pair_stage_address<=pair_address;
+                pair_stage_bypass<={keep1 ? tile_q[31:16] : pair_source[31:16],
                               keep0 ? tile_q[15:0] : pair_source[15:0]};
-                pair_blend<={mode[1] && !keep1,mode[1] && !keep0};
+                pair_stage_blend<={mode[1] && !keep1,mode[1] && !keep0};
             end
             if(invalidate_cache) pair_cycles<=0;
             else if(state==DRAW) pair_cycles<=pair_cycles+1'b1;
@@ -261,7 +318,7 @@ module scene_engine (
         end
     end
 
-    wire cache_ready, cache_response, cache_error, cache_idle, cache_fault;
+    wire cache_ready, cache_response, cache_last, cache_error, cache_idle, cache_fault;
     wire [127:0] cache_data;
     wire [27:0] cache_araddr;
     wire [7:0] cache_arlen;
@@ -293,18 +350,34 @@ module scene_engine (
     reg row_first_beat;
     wire [7:0] fetch_visible;
     reg [SHIFT-1:0] load_y;
-    wire start_rows=state==DRAW_SETUP && right_edge>left_edge && bottom_edge>top_edge && !(mode[1] && alpha==0);
+    wire start_rows=state==ROW_BEGIN;
     wire row_request=row_loading && !row_wait && !row_ready[load_bank] && state!=FINISH;
     wire row_response=row_wait && cache_response;
+    wire last_pair=({2'b0,draw_pair}+1)*2>=right_local;
+    wire more_rows={1'b0,row_y}+1<bottom_local;
+    wire row_consumed=(state==DRAW && last_pair) ||
+        (state==ROW_FETCH && row_ready[draw_bank] && !row_visible[draw_bank]);
+    task advance_draw_row;
+        begin
+            if(!more_rows) state<=DRAIN;
+            else begin
+                row_y<=row_y+1'b1; draw_pair<=left_local[SHIFT-1:1];
+                state<=row_ready[!draw_bank] && row_visible[!draw_bank] ? DRAW : ROW_FETCH;
+            end
+        end
+    endtask
+    wire [31:0] row_last_address=row_limit-32'd1;
+    wire [2:0] fetch_len=(fetch_address[31:7]==row_last_address[31:7] ?
+        row_last_address[6:4] : 3'd7)-fetch_address[6:4];
     texture_cache cache (
         .clk(clk),.rst_n(rst_n),.invalidate(invalidate_cache),.clear_fault(cmd_valid),
         .enable(cache_enable),.prefetch_enable(prefetch_enable),
         .prefetch_block(prefetch_block),.lock_base(cache_lock_base),.lock_limit(cache_lock_limit),
         .prefetch_budget(prefetch_budget),
-        .req_valid(row_request),.req_ready(cache_ready),
+        .req_valid(row_request),.req_ready(cache_ready),.req_len(fetch_len),
         .req_addr(fetch_address[27:0]),.req_limit(asset_limit),
         .req_asset(asset_id),.req_version(asset_version),.req_format(mode),
-        .response_valid(cache_response),.response_data(cache_data),.response_error(cache_error),
+        .response_valid(cache_response),.response_data(cache_data),.response_error(cache_error),.response_last(cache_last),
         .idle(cache_idle),.fault(cache_fault),.araddr(cache_araddr),.arlen(cache_arlen),
         .arvalid(cache_arvalid),.arready(cache_arready),
         .rdata(m_axi_rdata),.rresp(m_axi_rresp),.rid(m_axi_rid),
@@ -324,7 +397,9 @@ module scene_engine (
     assign m_axi_bready=state==WRITE_B;
 
     // The loader fills the other row while DRAW consumes the current one.
-    // A ready row is released only after its final blend has drained.
+    // Release after the final synchronous source read. Its data/address are
+    // already in the pixel pipeline; the next row touches distinct tile words.
+    // Only an object boundary drains writes before another object can blend.
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
             row_loading<=0; row_wait<=0; load_bank<=0; draw_bank<=0;
@@ -333,15 +408,17 @@ module scene_engine (
         end else if(start_rows) begin
             row_loading<=1; row_wait<=0; load_bank<=0; draw_bank<=0; row_ready<=0;
             row_visible<=0; row_first_beat<=1;
-            load_y<=top_edge-$signed({2'b0,ty});
+            load_y<=clip_top-$signed({2'b0,ty});
             row_first<=first_pixel_address; row_limit<=end_pixel_address;
             fetch_address<=first_pixel_address&32'hfffffff0;
         end else begin
-            if(state==DRAIN && !pair_valid) row_ready[draw_bank]<=0;
-            if(state==NEXT_ROW && {1'b0,row_y}+1<bottom_local) draw_bank<=~draw_bank;
+            if(row_consumed) begin
+                row_ready[draw_bank]<=0;
+                if(more_rows) draw_bank<=~draw_bank;
+            end
             if(row_request && cache_ready) row_wait<=1;
             if(row_response) begin
-                row_wait<=0;
+                if(cache_last) row_wait<=0;
                 row_visible[load_bank]<=(row_first_beat ? 1'b0 : row_visible[load_bank]) | (|fetch_visible);
                 row_first_beat<=fetch_address+16>=row_limit;
                 if(cache_error) row_loading<=0;
@@ -362,24 +439,19 @@ module scene_engine (
     // subsequent fetches stop at right_local. Keep that signed local range
     // [-7, TILE-1], rather than eight full-width dynamic partial writes.
     wire signed [SHIFT+1:0] fetch_local=((fetch_address-row_first)>>1)+left_local;
+    // Read alongside tile RAM so both operands reach the blend stage together.
+    assign pixel_read_enable=state==DRAW;
+    assign pixel_read_address={draw_bank,draw_pair[SHIFT-2:2]};
     genvar row_bank;
     generate for(row_bank=0;row_bank<8;row_bank=row_bank+1) begin: source_banks
-        reg [15:0] data [0:TILE/4-1];
-        reg [15:0] source_q;
         wire [2:0] source_lane=row_bank-fetch_local[2:0];
         wire signed [SHIFT+1:0] destination=fetch_local+$signed({1'b0,source_lane});
         assign fetch_visible[row_bank]=destination>=$signed({1'b0,left_local}) &&
             destination<$signed({1'b0,right_local}) && (!mode[0] || cache_data[source_lane*16+:16]!=key);
-        always @(posedge clk) begin
-            if(row_response && !cache_error &&
-                        destination>=$signed({1'b0,left_local}) &&
-                        destination<$signed({1'b0,right_local}))
-                data[{load_bank,destination[SHIFT-1:3]}]<=cache_data[source_lane*16+:16];
-            // Read alongside tile RAM so both operands reach the blend stage
-            // together. Only one eight-pixel word is read, never the whole row.
-            if(state==DRAW) source_q<=data[{draw_bank,draw_pair[SHIFT-2:2]}];
-        end
-        assign row_source[row_bank*16+:16]=source_q;
+        assign pixel_write_enable[row_bank]=row_response && !cache_error &&
+            destination>=$signed({1'b0,left_local}) && destination<$signed({1'b0,right_local});
+        assign pixel_write_address[row_bank*4+:4]={load_bank,destination[SHIFT-1:3]};
+        assign pixel_write_data[row_bank*16+:16]=cache_data[source_lane*16+:16];
     end endgenerate
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
@@ -396,7 +468,7 @@ module scene_engine (
             read_address<=0; read_data<=0; write_send<=0; write_left<=0; write_beats<=0; write_bank<=0;
             write_row_address<=0; write_burst_address<=0;
             raw_bad<=0; read_return<=0;
-            columns<=0; rows<=0; dst_span<=0; asset_span<=0;
+            columns<=0; rows<=0; dst_span<=0; asset_span<=0; last_surface_row<=0; last_instance<=0; instance_last<=0;
             dst_end<=0; asset_end<=0; header_bytes<=0;
             ref_line_valid<=0; ref_line_address<=0; ref_line_data<=0;
             descriptor_valid<=0; descriptor_hit<=0;
@@ -410,6 +482,7 @@ module scene_engine (
                     tiled<=cmd_op==`ENGINE_OP_TILED; dst<=cmd_dst; stride<=cmd_dst_stride;
                     preserve<=cmd_scene_flags[0];
                     dw<=cmd_dst_surface_width; dh<=cmd_dst_surface_height; background<=cmd_color;
+                    last_surface_row<=cmd_dst_surface_height[15:0]-16'd1;
                     assets<=cmd_assets; asset_count<=cmd_asset_count; instances<=cmd_instances;
                     instance_count<=cmd_instance_count; headers<=cmd_tile_headers; refs<=cmd_tile_refs; ref_count<=cmd_ref_count;
                     base<=window_base; limit<=window_limit; sbase<=src_window_base; slimit<=src_window_limit;
@@ -421,26 +494,43 @@ module scene_engine (
                 // Register each arithmetic stage instead of combining geometry,
                 // address bounds and descriptor validation in one core cycle.
                 GEOMETRY: begin
+                    // These derived values are only consumed after validation.
+                    // Their clock enables depend on the state, not all range
+                    // comparisons. Invalid commands still finish here unchanged.
+                    columns<=(dw+TILE-1)>>SHIFT; rows<=(dh+TILE-1)>>SHIFT;
+                    dst_span<=last_surface_row*stride;
+                    ref_bytes<=({32'b0,ref_count}*4+15)&64'hfffffffffffffff0;
                     if(dw==0 || dh==0 || dw>65535 || dh>65535 || |dst[3:0] || |stride[3:0] || stride<dw*2 ||
                        base>=limit || limit>32'h10000000 || dst<base ||
                        sbase>=slimit || slimit>32'h10000000 || asset_count>65536)
                         finish(`ENGINE_RESULT_BAD_RANGE);
                     else begin
-                        columns<=(dw+TILE-1)>>SHIFT; rows<=(dh+TILE-1)>>SHIFT;
-                        dst_span<=(dh[15:0]-16'd1)*stride;
                         state<=RANGE_PREP;
                     end
                 end
                 RANGE_PREP: begin
                     dst_end<={32'b0,dst}+{16'b0,dst_span}+(({32'b0,dw}*2+15)&64'hfffffffffffffff0);
                     header_bytes<={32'b0,columns}*rows*8;
+                    state<=TABLE_SPANS;
+                end
+                TABLE_SPANS: begin
+                    last_instance<=instance_count-1'b1;
+                    assets_end<={32'b0,assets}+{32'b0,asset_count}*32;
+                    instances_end<={32'b0,instances}+{32'b0,instance_count}*16;
+                    headers_end<={32'b0,headers}+((header_bytes+15)&64'hfffffffffffffff0);
+                    refs_end<={32'b0,refs}+ref_bytes;
+                    state<=TABLE_VALIDATE;
+                end
+                TABLE_VALIDATE: begin
+                    tables_ok[0]<=table_ok(assets,{32'b0,asset_count}*32,assets_end);
+                    tables_ok[1]<=table_ok(instances,{32'b0,instance_count}*16,instances_end);
+                    tables_ok[2]<=table_ok(headers,header_bytes,headers_end);
+                    tables_ok[3]<=table_ok(refs,{32'b0,ref_count}*4,refs_end);
                     state<=CHECK;
                 end
                 CHECK: begin
                     if(dst_end>limit) finish(`ENGINE_RESULT_BAD_RANGE);
-                    else if(!table_ok(assets,{32'b0,asset_count}*32) ||
-                            !table_ok(instances,{32'b0,instance_count}*16) ||
-                            (tiled && (!table_ok(headers,header_bytes) || !table_ok(refs,{32'b0,ref_count}*4))))
+                    else if(!tables_ok[0] || !tables_ok[1] || (tiled && (!tables_ok[2] || !tables_ok[3])))
                         finish(`ENGINE_RESULT_BAD_DESCRIPTOR);
                     else if(tiled) state<=TILE_BEGIN;
                     else if(instance_count==0) finish(0);
@@ -467,7 +557,10 @@ module scene_engine (
                         instance_index<=reference_value; previous_index<=reference_value; ref_valid<=1; state<=INSTANCE;
                     end
                 end
-                INSTANCE: read_beat(instances+instance_index*16,INSTANCE_GOT);
+                INSTANCE: begin
+                    instance_last<=instance_index>=last_instance;
+                    read_beat(instances+instance_index*16,INSTANCE_GOT);
+                end
                 INSTANCE_GOT: begin
                     if(read_data[47:32]>=asset_count || |read_data[63:57] ||
                        (order_valid && read_data[95:64]<previous_order)) finish(`ENGINE_RESULT_BAD_DESCRIPTOR);
@@ -498,10 +591,11 @@ module scene_engine (
                 ASSET1_GOT: begin
                     descriptor_second<=read_data;
                     asset_end<={32'b0,asset_address}+(({16'b0,asset_span}+127)&64'hffffffffffffff80);
-                    asset_version<=read_data[31:0]; bad_asset<=bad_asset || |read_data[127:32]; state<=ASSET_CHECK;
+                    asset_version<=read_data[31:0]; bad_asset<=bad_asset || |read_data[127:32]; state<=ASSET_VALIDATE;
                 end
+                ASSET_VALIDATE: state<=ASSET_CHECK;
                 ASSET_CHECK: begin
-                    if(!descriptor_ok)
+                    if(!descriptor_ok_q)
                         finish(`ENGINE_RESULT_BAD_DESCRIPTOR);
                     else begin
                         if(!descriptor_hit) descriptor_valid[asset_id[4:0]]<=1;
@@ -510,7 +604,7 @@ module scene_engine (
                         if(whole_right<=whole_left || whole_bottom<=whole_top ||
                            (mode[1] && (instance_flags[0] ? instance_alpha : alpha_default)==0))
                             state<=tiled ? NEXT_REF : NEXT_INSTANCE;
-                        else if(tiled) state<=DRAW_SETUP;
+                        else if(tiled) state<=CLIP_TILE;
                         else begin
                             tx<={whole_left[15:SHIFT],{SHIFT{1'b0}}}; first_tx<={whole_left[15:SHIFT],{SHIFT{1'b0}}}; ty<={whole_top[15:SHIFT],{SHIFT{1'b0}}};
                             last_tx<=(whole_right-1)&~(TILE-1); last_ty<=(whole_bottom-1)&~(TILE-1);
@@ -525,26 +619,28 @@ module scene_engine (
                     if(io_pair!=3) io_pair<=io_pair+1'b1;
                     else if(({14'b0,io_block}+1)*8<tile_w) begin io_block<=io_block+1'b1; state<=LOAD_START; end
                     else if({11'b0,io_y}+1<tile_h) begin io_block<=0; io_y<=io_y+1'b1; state<=LOAD_START; end
-                    else state<=tiled ? HEADER : DRAW_SETUP;
+                    else state<=tiled ? HEADER : CLIP_TILE;
                 end
+                CLIP_TILE: state<=DRAW_SETUP;
                 DRAW_SETUP: begin
-                    if(right_edge<=left_edge || bottom_edge<=top_edge || (mode[1] && alpha==0)) state<=tiled ? NEXT_REF : WRITE_START;
+                    if(clip_right<=clip_left || clip_bottom<=clip_top || (mode[1] && alpha==0)) state<=tiled ? NEXT_REF : WRITE_START;
                     else begin
-                        left_local<=left_edge-$signed({2'b0,tx}); right_local<=right_edge-$signed({2'b0,tx});
-                        bottom_local<=bottom_edge-$signed({2'b0,ty}); row_y<=top_edge-$signed({2'b0,ty});
-                        state<=ROW_FETCH;
+                        left_local<=clip_left-$signed({2'b0,tx}); right_local<=clip_right-$signed({2'b0,tx});
+                        bottom_local<=clip_bottom-$signed({2'b0,ty}); row_y<=clip_top-$signed({2'b0,ty});
+                        state<=ROW_MULTIPLY;
                     end
                 end
+                ROW_MULTIPLY: state<=ROW_BASE;
+                ROW_BASE: state<=ROW_BEGIN;
+                ROW_BEGIN: state<=ROW_FETCH;
                 ROW_FETCH: if(row_ready[draw_bank]) begin
-                    draw_pair<=left_local[SHIFT-1:1]; state<=row_visible[draw_bank] ? DRAW : DRAIN;
+                    draw_pair<=left_local[SHIFT-1:1];
+                    if(row_visible[draw_bank]) state<=DRAW;
+                    else advance_draw_row();
                 end
-                DRAW: if(({2'b0,draw_pair}+1)*2>=right_local) state<=DRAIN; else draw_pair<=draw_pair+1'b1;
+                DRAW: if(last_pair) advance_draw_row(); else draw_pair<=draw_pair+1'b1;
                 // The final normalized write lands on this transition.
-                DRAIN: if(!pair_valid) state<=NEXT_ROW;
-                NEXT_ROW: if({1'b0,row_y}+1>=bottom_local) state<=tiled ? NEXT_REF : WRITE_START;
-                else begin
-                    row_y<=row_y+1'b1; state<=ROW_FETCH;
-                end
+                DRAIN: if(!pair_valid && !pair_stage_valid && !pair_write_valid) state<=tiled ? NEXT_REF : WRITE_START;
                 NEXT_REF: begin
                     ref_cursor<=ref_cursor+1; refs_left<=refs_left-1;
                     state<=refs_left==1 ? WRITE_START : REF;
@@ -590,7 +686,7 @@ module scene_engine (
                         else state<=NEXT_INSTANCE;
                     end
                 end
-                NEXT_INSTANCE: if(instance_index+1>=instance_count) finish(0);
+                NEXT_INSTANCE: if(instance_last) finish(0);
                 else begin instance_index<=instance_index+1; state<=INSTANCE; end
                 FINISH: if(cache_idle && read_bus_state==0) begin
                     if(cache_fault) result<=`ENGINE_RESULT_AXI_ERROR;

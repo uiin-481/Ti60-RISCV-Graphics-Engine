@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "final_method": "contact-circle/step-circle boundary intersections, both sides; exact occupied-space check; positive goal-distance reduction; passing preference breaks ties",
+  "max_target": 4096,
+  "default_target": 4096,
+  "restored_target": 1792,
+  "host_replay_before": {
+    "initial_alive": 1387,
+    "final_alive": 1387,
+    "displaced_over_1px": 0,
+    "moving_steps": 0,
+    "two_step_returns": 0,
+    "path_px": 0.0,
+    "net_distance_px": 0.0,
+    "target_progress_px": 0.0
+  },
+  "host_replay_after": {
+    "initial_alive": 1387,
+    "final_alive": 1439,
+    "displaced_over_1px": 1369,
+    "moving_steps": 28012,
+    "two_step_returns": 0,
+    "path_px": 29771.137,
+    "net_distance_px": 26898.945,
+    "target_progress_px": 25924.426
+  },
+  "settled_state_replay": {
+    "initial_alive": 1436,
+    "final_alive": 1438,
+    "displaced_over_1px": 587,
+    "moving_steps": 1309,
+    "two_step_returns": 0,
+    "path_px": 1381.859,
+    "net_distance_px": 1238.516,
+    "target_progress_px": 1069.191
+  },
+  "geometry_audit": {
+    "status": "PASS",
+    "actual": 1439,
+    "overlap_pairs": 0
+  },
+  "behavior_checks": {
+    "status": "PASS",
+    "scope": "short prototype behavior check",
+    "hardware_tested": false,
+    "output": "SURVIVOR_CHECK_PASS enemy_separation attacks god_mode population refill HUD config_packet; state_bytes=164880\n"
+  },
+  "projectile_reference": {
+    "status": "PASS",
+    "samples": 728,
+    "reference": "full-enemy swept projectile scan with the same crowd-separation rules",
+    "scope": "64/128/256/512/4096 target enemies, movement, attacks, pause, population changes; gameplay and draw lists",
+    "sha256": "5f5a49b1017a9887a1216e773b2fc3f1f7bb7fdf6792799c97c3048509a3fa34"
+  },
+  "live_after": {
+    "status": "PASS",
+    "population": 1439,
+    "target": 1792,
+    "tick_window": 18,
+    "overlap_pairs": 0,
+    "isolated_stationary_enemies": [],
+    "minimum_center_distance_px": 22.000018033106954,
+    "fps": 12.7,
+    "cpu_ms": 74.209,
+    "bin_ms": 4.138,
+    "draw_ms": 1.255,
+    "hp": 100,
+    "god_mode": 1,
+    "display_errors": [
+      0,
+      0
+    ],
+    "fatal": 0,
+    "backlog": 543,
+    "scope": "two live state snapshots; pairwise 22px circles and isolated stationary enemies; not a long stability test"
+  },
+  "restore": {
+    "status": "PASS",
+    "sequence": 1,
+    "boundary": "main loop before logic step",
+    "target": 1792,
+    "population": 1387,
+    "tick": 56436,
+    "snapshot_sha256": "8e901baf61bb09194596a153c67887eb2cef9195df5337c8e1916cfe6efa5b7b"
+  },
+  "readback": "load_contact_arcs/readback.json",
+  "failed_attempts": [
+    {
+      "path": "live_after/first.bin",
+      "cause": "direct debugger restore during a logic step broke position/index consistency; replaced by mailbox restoration between steps"
+    },
+    {
+      "path": "live_after_boundary/",
+      "cause": "fixed-angle sampling passed endpoint collision but missed narrow feasible direction intervals; replaced by computed contact boundaries"
+    }
+  ],
+  "scope": "120-step host replay plus two live board snapshots; local avoidance; no full navigation or long stability claim; hardware frame rate is lower and target population is preserved",
+  "reference": "https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_using_navigationagents.html"
+}

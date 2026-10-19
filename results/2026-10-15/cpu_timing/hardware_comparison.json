@@ -1,0 +1,197 @@
+{
+  "status": "PASS",
+  "before": {
+    "xlr": 50104,
+    "ram": 220,
+    "dsp": 49
+  },
+  "after": {
+    "xlr": 50916,
+    "ram": 220,
+    "dsp": 49
+  },
+  "increase": {
+    "xlr": 812,
+    "ram": 0,
+    "dsp": 0
+  },
+  "setup": [
+    {
+      "launch": "jtag_tck",
+      "capture": "jtag_tck",
+      "constraint_ns": 166.667,
+      "slack_ns": 159.836
+    },
+    {
+      "launch": "jtag_tck",
+      "capture": "cpu_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 2.128
+    },
+    {
+      "launch": "jtag_tck",
+      "capture": "jtag_tck",
+      "constraint_ns": 83.334,
+      "slack_ns": 79.406
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 10.0,
+      "slack_ns": 4.594
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 4.215
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.574
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "sdram_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.87
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.316
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.533
+    },
+    {
+      "launch": "core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 4.128
+    },
+    {
+      "launch": "core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 4.667,
+      "slack_ns": 0.138
+    },
+    {
+      "launch": "core_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 3.15
+    },
+    {
+      "launch": "core_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 0.013,
+      "slack_ns": 3.0
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "jtag_tck",
+      "constraint_ns": 0.001,
+      "slack_ns": 3.524
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 2.91
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 3.667,
+      "slack_ns": 0.068
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.122
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.358
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.807
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 1.979
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.665
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "sdram_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.377
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.57
+    },
+    {
+      "launch": "rx_cal_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.135
+    },
+    {
+      "launch": "rx_cal_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.426
+    },
+    {
+      "launch": "tx_cal_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.036
+    },
+    {
+      "launch": "tx_cal_clk",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.145
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.013,
+      "slack_ns": 3.431
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 13.468,
+      "slack_ns": 4.757
+    }
+  ],
+  "minimum_hold_ns": 0.026,
+  "bitstream_sha256": "aee92626171d549d01b29fa993c48bafb2966015e66d46944b62eac45a8970fd",
+  "hardware_tested": false
+}

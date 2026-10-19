@@ -1,0 +1,286 @@
+{
+  "status": "PASS",
+  "scope": "RTL simulation with behavioral DDR and stalls, not board FPS",
+  "cases": [
+    {
+      "case": 0,
+      "before": {
+        "case": 0,
+        "bytes": 22576,
+        "hits": 0,
+        "reads": 7212,
+        "writes": 6954,
+        "cycles": 111690
+      },
+      "cache_only": {
+        "case": 0,
+        "bytes": 22576,
+        "hits": 0,
+        "reads": 7212,
+        "writes": 6954,
+        "cycles": 106545
+      },
+      "after": {
+        "case": 0,
+        "bytes": 22576,
+        "hits": 0,
+        "reads": 7212,
+        "writes": 6954,
+        "cycles": 106545
+      },
+      "cycles_reduction_pct": 4.607
+    },
+    {
+      "case": 1,
+      "before": {
+        "case": 1,
+        "bytes": 19456,
+        "hits": 1259,
+        "reads": 7017,
+        "writes": 6954,
+        "cycles": 107943
+      },
+      "cache_only": {
+        "case": 1,
+        "bytes": 19456,
+        "hits": 254,
+        "reads": 7017,
+        "writes": 6954,
+        "cycles": 102729
+      },
+      "after": {
+        "case": 1,
+        "bytes": 19456,
+        "hits": 1259,
+        "reads": 7017,
+        "writes": 6954,
+        "cycles": 102093
+      },
+      "cycles_reduction_pct": 5.42
+    },
+    {
+      "case": 2,
+      "before": {
+        "case": 2,
+        "bytes": 0,
+        "hits": 1411,
+        "reads": 5801,
+        "writes": 6954,
+        "cycles": 103362
+      },
+      "cache_only": {
+        "case": 2,
+        "bytes": 0,
+        "hits": 406,
+        "reads": 5801,
+        "writes": 6954,
+        "cycles": 99420
+      },
+      "after": {
+        "case": 2,
+        "bytes": 0,
+        "hits": 1411,
+        "reads": 5801,
+        "writes": 6954,
+        "cycles": 98580
+      },
+      "cycles_reduction_pct": 4.626
+    },
+    {
+      "case": 3,
+      "before": {
+        "case": 3,
+        "bytes": 19456,
+        "hits": 1323,
+        "reads": 1249,
+        "writes": 1173,
+        "cycles": 21651
+      },
+      "cache_only": {
+        "case": 3,
+        "bytes": 19456,
+        "hits": 318,
+        "reads": 1249,
+        "writes": 1173,
+        "cycles": 17718
+      },
+      "after": {
+        "case": 3,
+        "bytes": 19456,
+        "hits": 1323,
+        "reads": 1249,
+        "writes": 1173,
+        "cycles": 17028
+      },
+      "cycles_reduction_pct": 21.352
+    },
+    {
+      "case": 4,
+      "before": {
+        "case": 4,
+        "bytes": 0,
+        "hits": 1411,
+        "reads": 33,
+        "writes": 1173,
+        "cycles": 18717
+      },
+      "cache_only": {
+        "case": 4,
+        "bytes": 0,
+        "hits": 406,
+        "reads": 33,
+        "writes": 1173,
+        "cycles": 14550
+      },
+      "after": {
+        "case": 4,
+        "bytes": 0,
+        "hits": 1411,
+        "reads": 33,
+        "writes": 1173,
+        "cycles": 13575
+      },
+      "cycles_reduction_pct": 27.472
+    },
+    {
+      "case": 5,
+      "before": {
+        "case": 5,
+        "bytes": 18304,
+        "hits": 1332,
+        "reads": 1177,
+        "writes": 1173,
+        "cycles": 21396
+      },
+      "cache_only": {
+        "case": 5,
+        "bytes": 18304,
+        "hits": 327,
+        "reads": 1177,
+        "writes": 1173,
+        "cycles": 17418
+      },
+      "after": {
+        "case": 5,
+        "bytes": 18304,
+        "hits": 1332,
+        "reads": 1177,
+        "writes": 1173,
+        "cycles": 16911
+      },
+      "cycles_reduction_pct": 20.962
+    },
+    {
+      "case": 6,
+      "before": {
+        "case": 6,
+        "bytes": 18304,
+        "hits": 1332,
+        "reads": 1177,
+        "writes": 1173,
+        "cycles": 21207
+      },
+      "cache_only": {
+        "case": 6,
+        "bytes": 18304,
+        "hits": 327,
+        "reads": 1177,
+        "writes": 1173,
+        "cycles": 16842
+      },
+      "after": {
+        "case": 6,
+        "bytes": 18304,
+        "hits": 1332,
+        "reads": 1177,
+        "writes": 1173,
+        "cycles": 16470
+      },
+      "cycles_reduction_pct": 22.337
+    },
+    {
+      "case": 7,
+      "before": {
+        "case": 7,
+        "bytes": 0,
+        "hits": 0,
+        "reads": 6,
+        "writes": 1173,
+        "cycles": 7626
+      },
+      "cache_only": {
+        "case": 7,
+        "bytes": 0,
+        "hits": 0,
+        "reads": 6,
+        "writes": 1173,
+        "cycles": 7698
+      },
+      "after": {
+        "case": 7,
+        "bytes": 0,
+        "hits": 0,
+        "reads": 6,
+        "writes": 1173,
+        "cycles": 7728
+      },
+      "cycles_reduction_pct": -1.338
+    },
+    {
+      "case": 8,
+      "before": {
+        "case": 8,
+        "bytes": 0,
+        "hits": 1411,
+        "reads": 5801,
+        "writes": 6954,
+        "cycles": 103590
+      },
+      "cache_only": {
+        "case": 8,
+        "bytes": 0,
+        "hits": 406,
+        "reads": 5801,
+        "writes": 6954,
+        "cycles": 98610
+      },
+      "after": {
+        "case": 8,
+        "bytes": 0,
+        "hits": 1411,
+        "reads": 5801,
+        "writes": 6954,
+        "cycles": 97968
+      },
+      "cycles_reduction_pct": 5.427
+    },
+    {
+      "case": 9,
+      "before": {
+        "case": 9,
+        "bytes": 0,
+        "hits": 1411,
+        "reads": 1206,
+        "writes": 1173,
+        "cycles": 29727
+      },
+      "cache_only": {
+        "case": 9,
+        "bytes": 0,
+        "hits": 406,
+        "reads": 1206,
+        "writes": 1173,
+        "cycles": 24414
+      },
+      "after": {
+        "case": 9,
+        "bytes": 0,
+        "hits": 1411,
+        "reads": 1206,
+        "writes": 1173,
+        "cycles": 23949
+      },
+      "cycles_reduction_pct": 19.437
+    }
+  ]
+}

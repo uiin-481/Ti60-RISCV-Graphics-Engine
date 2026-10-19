@@ -68,7 +68,7 @@ int main(void) {
     s.tile_headers=TABLE+0x5000u;s.tile_refs=TABLE+0x8000u;s.tiled=1;
     s.target.address=FRONT;s.target.width=W;s.target.height=H;s.target.stride=W*2u;
     s.instance_count=0; if(software_render(&s)) fail(3); s.instance_count=N; flush();
-    if(display_configure(d,FRONT,BACK,W*2u,0)) fail(4);
+    if(display_configure(d,FRONT,BACK,0x600000u,W*2u,0)) fail(4);
     while(display_config_poll(d)!=1) {}
     if(engine_set_source_window(e,TEXTURES,TABLE+0x40000u) || engine_cache_configure(e,1,1,1)) fail(5);
     if(frame_init(frames)) fail(20);

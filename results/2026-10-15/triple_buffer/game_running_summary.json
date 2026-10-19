@@ -1,0 +1,207 @@
+{
+  "status": "PASS",
+  "elf_sha256": "0009929e9861362d6e92e90238c7956c7bd0ff20a11fdcce4dd06ca68acc0374",
+  "bullet_assets": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scene_slots": [
+    "A",
+    "B"
+  ],
+  "mode": 3,
+  "alpha": 128,
+  "color_key": "0xf81f",
+  "density_percent": 2000,
+  "god_mode": true,
+  "cpu_resumed": true,
+  "snapshots": [
+    {
+      "GAME_STATE": [
+        20260921,
+        2433239083,
+        4871,
+        4870,
+        0,
+        25180,
+        2518,
+        48580,
+        0,
+        0,
+        0,
+        122880,
+        147456,
+        126486646,
+        0,
+        40,
+        771,
+        67536
+      ],
+      "FRAME_HEADER": [
+        1179798839,
+        256,
+        2048,
+        4869,
+        200000000,
+        1280,
+        720,
+        74250000
+      ],
+      "DISPLAY_COUNTS": [
+        6,
+        0,
+        0
+      ],
+      "ENGINE_ERRORS": [
+        0,
+        0
+      ],
+      "ASSET_A2": [
+        8398848,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A3": [
+        8399360,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A4": [
+        8399872,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A5": [
+        8400384,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B2": [
+        8398848,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B3": [
+        8399360,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B4": [
+        8399872,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B5": [
+        8400384,
+        32,
+        1048592,
+        2147743775
+      ]
+    },
+    {
+      "GAME_STATE": [
+        20260921,
+        1777569749,
+        5006,
+        5005,
+        0,
+        25840,
+        2585,
+        49720,
+        0,
+        0,
+        0,
+        122880,
+        147456,
+        138086341,
+        0,
+        40,
+        771,
+        67536
+      ],
+      "FRAME_HEADER": [
+        1179798839,
+        256,
+        2048,
+        4986,
+        200000000,
+        1280,
+        720,
+        74250000
+      ],
+      "DISPLAY_COUNTS": [
+        24,
+        0,
+        0
+      ],
+      "ENGINE_ERRORS": [
+        0,
+        0
+      ],
+      "ASSET_A2": [
+        8398848,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A3": [
+        8399360,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A4": [
+        8399872,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_A5": [
+        8400384,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B2": [
+        8398848,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B3": [
+        8399360,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B4": [
+        8399872,
+        32,
+        1048592,
+        2147743775
+      ],
+      "ASSET_B5": [
+        8400384,
+        32,
+        1048592,
+        2147743775
+      ]
+    }
+  ],
+  "display_version": 262144,
+  "framebuffers": [
+    2097152,
+    4194304,
+    6291456
+  ],
+  "scope": "Display v4 and third framebuffer confirmed; both scene slots use hardware Alpha plus Color Keying for all four enemy-bullet assets; two brief snapshots show advancing native game logic and frames with zero display/engine errors. No FPS, capacity, HDMI visual or long-duration acceptance claim."
+}

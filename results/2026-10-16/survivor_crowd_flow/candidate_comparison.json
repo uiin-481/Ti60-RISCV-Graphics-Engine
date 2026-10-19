@@ -1,0 +1,37 @@
+{
+  "selected": "closest free forward direction; previous passing side breaks equal-angle ties",
+  "baseline": "one fixed tangent; wait on enemy obstruction",
+  "comparison": {
+    "fixed_side_full_semicircle": {
+      "initial_alive": 1387,
+      "final_alive": 1444,
+      "displaced_over_1px": 1357,
+      "moving_steps": 30450,
+      "two_step_returns": 677,
+      "path_px": 31975.609,
+      "net_distance_px": 26942.934,
+      "target_progress_px": 25605.055
+    },
+    "closest_angle": {
+      "initial_alive": 1387,
+      "final_alive": 1436,
+      "displaced_over_1px": 1357,
+      "moving_steps": 27710,
+      "two_step_returns": 360,
+      "path_px": 29264.426,
+      "net_distance_px": 25407.797,
+      "target_progress_px": 24217.191
+    },
+    "angle_switch_margin": {
+      "initial_alive": 1387,
+      "final_alive": 1435,
+      "displaced_over_1px": 1356,
+      "moving_steps": 28601,
+      "two_step_returns": 602,
+      "path_px": 30045.207,
+      "net_distance_px": 25798.844,
+      "target_progress_px": 24629.094
+    }
+  },
+  "scope": "same recorded board state, no attacks, 120 host logic steps; counts and path progress, not a hardware speed comparison"
+}

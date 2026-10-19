@@ -72,27 +72,30 @@ def peripheral(profile):
     c0=core.find(P('comp_output_clock'))
     if c0.get('name')!='core_clk' or c0.get('out_divider')!='27':
         raise ValueError('参考CPU反馈分频变化')
+    core.set('post_divider','1')
     for pll in plls:
         pll.set('reset_name','clock_pll_reset_n' if pll is core else 'ddr_pll_reset_n')
     c1=deepcopy(c0)
-    c1.attrib.update(name='hdmi_ref_clk',number='1',out_divider='80')
+    c1.attrib.update(name='hdmi_ref_clk',number='1',out_divider='100')
     core.insert(list(core).index(c0)+1,c1)
     core_frequency(profile)
     c2=deepcopy(c0)
     c2.attrib.update(name='core_clk',number='2',out_divider=str(profile['core_clock_divider']))
-    c0.attrib.update(name='ddr_core_clk',conn_type='gclk')
+    c0.attrib.update(name='ddr_core_clk',conn_type='gclk',out_divider='30')
     core.find(P('adv_prop')).attrib.update(feedback_clock_name='ddr_core_clk',feedback_mode='core')
     core.insert(list(core).index(c1)+1,c2)
+    c3=deepcopy(c0)
+    c3.attrib.update(name='cpu_clk',number='3',out_divider=str(profile['cpu_clock_divider']))
+    core.insert(list(core).index(c2)+1,c3)
     hdmi=ET.parse(HDMI_REFERENCE/'hdmi_tx.peri.xml').getroot()
     pixel=deepcopy(hdmi.find('./'+P('pll_info')+'/'+P('pll')))
-    pixel.attrib.update(ref_clock_name='hdmi_ref_clk',ref_clock_freq='33.7500',
+    pixel.attrib.update(ref_clock_name='hdmi_ref_clk',ref_clock_freq='30.0000',
                         multiplier='1',pre_divider='1',post_divider='1',
                         reset_name='pixel_pll_reset_n',locked_name='pixel_pll_locked')
     for c in pixel.findall(P('comp_output_clock')):
-        c.set('out_divider',{'0':'88','1':'40','2':'8'}[c.get('number')])
-        # Keep the reference's 90-degree serializer-clock phase: C=8 needs
-        # four half-VCO steps; its old C=4 used two half-VCO steps.
-        if c.get('number')=='2': c.set('phase_setting','4')
+        c.set('out_divider',{'0':'99','1':'20','2':'4'}[c.get('number')])
+        # Two half-VCO steps give the 90-degree serializer phase at C=4.
+        if c.get('number')=='2': c.set('phase_setting','2')
     rename_pins(pixel,{'FB':'hdmi_feedback','hdmi_tx_slow_clk':'pixel_clk','hdmi_tx_fast_clk':'hdmi_fast_clk'})
     plls.append(pixel)
     lvds=root.find(P('lvds_info'))
@@ -132,9 +135,9 @@ def peripheral(profile):
     # leaves its unused bank 3A at 1.5 V, which is wrong for this board.
     bank3a=root.find('.//'+P('iobank')+"[@name='3A']")
     bank3a.set('iostd','1.8 V LVCMOS')
-    pixel_hz=Fraction(25_000_000*4*27,80)*88/40
-    fast_hz=Fraction(25_000_000*4*27,80)*88/8
-    if pixel_hz!=74_250_000 or fast_hz!=371_250_000: raise ValueError('时钟算式不匹配')
+    pixel_hz=Fraction(25_000_000*4*30,100)*99/20
+    fast_hz=Fraction(25_000_000*4*30,100)*99/4
+    if pixel_hz!=148_500_000 or fast_hz!=742_500_000: raise ValueError('时钟算式不匹配')
     # Write Interface Designer's explicit defaults so regeneration preserves
     # the checked circuit, including new PLL outputs, in a single pass.
     for clock in root.iter(P('comp_output_clock')):
@@ -160,8 +163,8 @@ def main():
     for n in reference.findall('.//'+E('design_file')):
         p=(REFERENCE/PROJECT/n.get('name')).resolve()
         if p.is_relative_to(REFERENCE/'rtl/ddr3_controller') or p==REFERENCE/'rtl/common/simple_dual_port_ram.v': vendor.append(p)
-    cpu=REFERENCE/PROJECT/'ip/soc/source/hardware/netlist'
-    vendor+=[cpu/'EfxSapphireSoc.v',*HDMI_SOURCES]
+    cpu=ROOT/'vendor/cpu'
+    vendor+=[cpu/'EfxSapphireSoc.v',*sorted((cpu/'source_efinity').glob('*.v')),*HDMI_SOURCES]
     headers=sorted((ROOT/'rtl/include').glob('*.vh'))
     files=sources+vendor+headers+[BOARD/'clocks.sdc']
     copied={}; hashes={}
@@ -171,10 +174,10 @@ def main():
         else: relative=Path('source/vendor/soc_ddr')/path.relative_to(REFERENCE)
         target=output/relative; target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(path,target)
         copied[path]=relative.as_posix(); hashes[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
-    boot=sorted(cpu.glob('EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol*.bin'))
-    if len(boot)!=4: raise ValueError('缺少原厂启动ROM')
+    boot=sorted(ROOT.glob('EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol*.bin'))
+    if len(boot)!=4: raise ValueError('缺少启动RAM的四个初始化文件，请先生成CPU')
     for p in boot:
-        shutil.copyfile(p,output/p.name); hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
+        shutil.copyfile(ROOT/p.name,output/p.name); hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
     include=output/'source/engine/rtl/include/board_config.vh'
     include.write_text(f"// Generated from board.json; unassigned inputs are listed in manifest.json.\nlocalparam [8:0] BUTTON_ACTIVE_LOW=9'h{active_low:03x};\nlocalparam CORE_CLOCK_HZ={core_clock_hz(profile)};\n",encoding='utf-8')
     ET.register_namespace('efx',EN);ET.register_namespace('efxpt',PN)
@@ -197,7 +200,7 @@ def main():
         hashes[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest()
     manifest=dict(status='SOURCE_PREPARED_INPUTS_PENDING' if pending else 'SOURCE_PREPARED',
         project='ti60_board_top.xml',profile=profile,unassigned_button_bits=pending,
-        frequencies_hz=dict(reference=25000000,core=float(core_frequency(profile)),ddr_controller=100000000,hdmi_reference=33750000,pixel=74250000,serializer=371250000),
+        frequencies_hz=dict(reference=25000000,core=float(core_frequency(profile)),ddr_controller=100000000,hdmi_reference=30000000,pixel=148500000,serializer=742500000),
         source_sha256=hashes,interface_checked=False,compiled=False,simulated=False,synthesized=False,
         timing_constraints_complete=False,hardware_tested=False,
         pending=(['控制器接线/电平/引脚'] if pending else [])+

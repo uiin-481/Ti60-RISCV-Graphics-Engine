@@ -1,0 +1,22 @@
+Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+Start time: 10:27:16 on Oct 15,2026
+vlog -modelsimini C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\copy_simulation\modelsim.ini -sv "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim" "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\include" -work work C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\axi128_memory.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\copy_tb.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\blend_rgb565_tb.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\Engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\blend_rgb565.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\copy_axi128.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\fill_axi128.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\pixel_workspace.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\rect_engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\scene_engine.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\render\texture_cache.v 
+-- Compiling module axi_ddr_shared
+-- Compiling module axi128_memory
+-- Compiling module copy_tb
+-- Compiling module blend_rgb565_tb
+-- Compiling module Engine
+-- Compiling module blend_rgb565
+-- Compiling module blend_rgb565_pipeline
+-- Compiling module copy_axi128
+-- Compiling module fill_axi128
+-- Compiling module pixel_workspace
+-- Compiling module rect_engine
+-- Compiling module scene_engine
+-- Compiling module texture_cache
+
+Top level modules:
+	copy_tb
+	blend_rgb565_tb
+End time: 10:27:16 on Oct 15,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

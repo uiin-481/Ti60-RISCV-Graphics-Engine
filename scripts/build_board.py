@@ -111,7 +111,7 @@ def main():
         if not summary['timing']['passed']:summary['status']='TIMING_FAIL'
     names={'interface':['pt.rpt','pt.sdc','peri.pbn'], 'map':['map.v','map.rpt','vdb'],
            'pnr':['timing.rpt','place.rpt','route.rpt','place','troutingtraces','netlist'],
-           'pgm':['hex']}[args.flow]
+           'pgm':['hex','bit']}[args.flow]
     artifacts=[output/('ti60_board_top.'+name) for name in names]
     if args.flow=='pnr':artifacts.append(lbf)
     missing=[str(p) for p in artifacts if not p.exists()]

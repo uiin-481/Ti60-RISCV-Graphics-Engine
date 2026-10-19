@@ -1,0 +1,12 @@
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\apps\game_runtime.c:105:17:now	0	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\game\game.c:74:10:game_sweep_contact	0	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\bsp_include/print.h:32:17:_putchar_s	0	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\apps\game_runtime.c:143:17:work_size	0	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\game\game.c:32:10:game_spawn.constprop	16	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\game\game.c:96:13:emit.constprop	0	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\game\game.c:58:13:remove_at.constprop	0	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\platform_software\soc_game_live\bsp_include/print.h:363:17:bsp_printf	112	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\apps\game_runtime.c:106:13:stop	16	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\apps\game_runtime.c:173:13:service_frame	272	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\apps\game_runtime.c:113:13:maintain_particles.part.0.constprop	48	static
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\apps\soc_game_live\main.c:2:5:main	272	static

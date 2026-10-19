@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "samples": 848,
+  "reference": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_sampling\\swept_validation\\oracle",
+  "scope": "64/128/256/512/4096 target enemies, fixed and variable Q8 durations, movement, attacks, pause, population changes; gameplay and draw lists",
+  "sha256": "136901a9c36408c4b6c80261bd5d948623ceeaabef17c8ad0cebf9a1d3a871a3"
+}

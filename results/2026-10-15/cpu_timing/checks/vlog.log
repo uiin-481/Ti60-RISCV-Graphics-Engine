@@ -1,0 +1,15 @@
+Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+Start time: 17:46:53 on Oct 15,2026
+vlog -sv timing_equivalence_tb.sv 
+-- Compiling module decoder_gold
+-- Compiling module decoder_dut
+-- Compiling module multiply_gold
+-- Compiling module alu_gold
+-- Compiling module multiply_dut
+-- Compiling module alu_dut
+-- Compiling module timing_equivalence_tb
+
+Top level modules:
+	timing_equivalence_tb
+End time: 17:46:53 on Oct 15,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

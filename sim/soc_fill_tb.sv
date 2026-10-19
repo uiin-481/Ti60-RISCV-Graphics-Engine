@@ -2,8 +2,10 @@
 `default_nettype none
 
 // 真实Sapphire CPU和Engine经共享互连访问一个AXI行为内存从端。
-module soc_fill_tb #(parameter CORE_CLOCK_HZ=100000000);
+module soc_fill_tb #(parameter CORE_CLOCK_HZ=100000000, CPU_CLOCK_HZ=230769231);
     localparam READ_PORTS=2;
+    reg cpu_clk=0;
+    always #(500000000.0/CPU_CLOCK_HZ) cpu_clk=~cpu_clk;
     reg clk = 0;
     always #(500000000.0/CORE_CLOCK_HZ) clk = ~clk;
     reg reset = 1;
@@ -30,7 +32,7 @@ module soc_fill_tb #(parameter CORE_CLOCK_HZ=100000000);
     assign awprot[1] = 0;
 
     EfxSapphireSoc cpu (
-        .io_systemClk(clk), .io_memoryClk(clk), .io_asyncReset(reset),
+        .io_systemClk(cpu_clk), .io_memoryClk(clk), .io_peripheralClk(clk), .io_asyncReset(reset),
         .io_systemReset(cpu_reset), .io_memoryReset(memory_reset),
         .system_uart_0_io_txd(uart_tx), .system_uart_0_io_rxd(1'b1),
         .io_apbSlave_0_PADDR(paddr), .io_apbSlave_0_PSEL(psel),
@@ -61,41 +63,11 @@ module soc_fill_tb #(parameter CORE_CLOCK_HZ=100000000);
         .system_i2c_0_io_scl_read(1'b1), .system_i2c_0_io_sda_read(1'b1),
         .system_spi_0_io_data_0_read(1'b1), .system_spi_0_io_data_1_read(1'b1),
         .system_spi_0_io_data_2_read(1'b1), .system_spi_0_io_data_3_read(1'b1),
-        .axiAInterrupt(1'b0), .axiA_awready(1'b0), .axiA_wready(1'b0),
-        .axiA_bvalid(1'b0), .axiA_bid(8'b0), .axiA_bresp(2'b0),
-        .axiA_arready(1'b0), .axiA_rvalid(1'b0), .axiA_rlast(1'b0),
-        .axiA_rdata(32'b0), .axiA_rid(8'b0), .axiA_rresp(2'b0),
-        .io_ddrMasters_0_clk(clk), .io_ddrMasters_0_ar_valid(1'b0),
-        .io_ddrMasters_0_ar_payload_prot(3'b0), .io_ddrMasters_0_ar_payload_qos(4'b0),
-        .io_ddrMasters_0_ar_payload_cache(4'b0), .io_ddrMasters_0_ar_payload_lock(1'b0),
-        .io_ddrMasters_0_ar_payload_burst(2'b01), .io_ddrMasters_0_ar_payload_size(3'b010),
-        .io_ddrMasters_0_ar_payload_len(8'b0), .io_ddrMasters_0_ar_payload_region(4'b0),
-        .io_ddrMasters_0_ar_payload_id(4'b0), .io_ddrMasters_0_ar_payload_addr(32'b0),
-        .io_ddrMasters_0_r_ready(1'b1), .io_ddrMasters_0_aw_valid(1'b0),
-        .io_ddrMasters_0_aw_payload_prot(3'b0), .io_ddrMasters_0_aw_payload_qos(4'b0),
-        .io_ddrMasters_0_aw_payload_cache(4'b0), .io_ddrMasters_0_aw_payload_lock(1'b0),
-        .io_ddrMasters_0_aw_payload_burst(2'b01), .io_ddrMasters_0_aw_payload_size(3'b010),
-        .io_ddrMasters_0_aw_payload_len(8'b0), .io_ddrMasters_0_aw_payload_region(4'b0),
-        .io_ddrMasters_0_aw_payload_id(4'b0), .io_ddrMasters_0_aw_payload_addr(32'b0),
-        .io_ddrMasters_0_w_valid(1'b0), .io_ddrMasters_0_w_payload_last(1'b0),
-        .io_ddrMasters_0_w_payload_strb(4'b0), .io_ddrMasters_0_w_payload_data(32'b0),
-        .io_ddrMasters_0_b_ready(1'b1),
         // 这些输出在本用例中不消费，显式留空以便发现新增或漏接端口。
         .jtagCtrl_tdo(), .io_ddrA_aw_payload_region(), .io_ddrA_aw_payload_lock(awlock[0]),
         .io_ddrA_aw_payload_cache(awcache[0]), .io_ddrA_aw_payload_qos(awqos[0]), .io_ddrA_aw_payload_prot(awprot[0]),
         .io_ddrA_ar_payload_region(), .io_ddrA_ar_payload_lock(arlock[0]), .io_ddrA_ar_payload_cache(arcache[0]),
         .io_ddrA_ar_payload_qos(arqos[0]), .io_ddrA_ar_payload_prot(arprot[0]),
-        .io_ddrMasters_0_aw_ready(), .io_ddrMasters_0_w_ready(), .io_ddrMasters_0_b_valid(),
-        .io_ddrMasters_0_b_payload_id(), .io_ddrMasters_0_b_payload_resp(),
-        .io_ddrMasters_0_ar_ready(), .io_ddrMasters_0_r_valid(), .io_ddrMasters_0_r_payload_data(),
-        .io_ddrMasters_0_r_payload_id(), .io_ddrMasters_0_r_payload_resp(),
-        .io_ddrMasters_0_r_payload_last(), .io_ddrMasters_0_reset(),
-        .axiA_awvalid(), .axiA_awaddr(), .axiA_awid(), .axiA_awregion(), .axiA_awlen(),
-        .axiA_awsize(), .axiA_awburst(), .axiA_awlock(), .axiA_awcache(), .axiA_awqos(),
-        .axiA_awprot(), .axiA_wvalid(), .axiA_wdata(), .axiA_wstrb(), .axiA_wlast(),
-        .axiA_bready(), .axiA_arvalid(), .axiA_araddr(), .axiA_arid(), .axiA_arregion(),
-        .axiA_arlen(), .axiA_arsize(), .axiA_arburst(), .axiA_arlock(), .axiA_arcache(),
-        .axiA_arqos(), .axiA_arprot(), .axiA_rready(),
         .system_i2c_0_io_sda_write(), .system_i2c_0_io_scl_write(),
         .system_gpio_0_io_write(), .system_gpio_0_io_writeEnable(),
         .system_spi_0_io_sclk_write(), .system_spi_0_io_data_0_writeEnable(),

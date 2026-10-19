@@ -92,6 +92,23 @@ module copy_tb;
         @(negedge clk); psel=0; penable=0;
     endtask
 
+    // Synchronous RAM prefetch must hold the entire AXI write beat until READY.
+    reg write_stalled=0;
+    reg [144:0] held_write;
+    integer write_stall_checks=0;
+    always @(posedge clk) begin
+        if(!rst_n) write_stalled<=0;
+        else begin
+            if(write_stalled) begin
+                if(!wvalid[1] || {wlast[1],wstrb[1],wdata[1]}!==held_write)
+                    $fatal(1,"AXI write payload changed under backpressure");
+                write_stall_checks++;
+            end
+            write_stalled<=wvalid[1] && !wready[1];
+            if(wvalid[1] && !wready[1]) held_write<={wlast[1],wstrb[1],wdata[1]};
+        end
+    end
+
     // 验证加速器实际请求的源字节范围和目标写使能，不能只比较最终图像。
     always @(posedge clk) if (rst_n) begin
         if (arvalid[1] && arready[1]) begin
@@ -199,7 +216,8 @@ module copy_tb;
             if(case_index==count-5 && ram.write_bursts-old_bursts!=3) $fatal(1,"300 pixels should use 16+16+6 beats in 3 bursts");
         end
         if(max_copy_burst!=16 || !merged_copy_bursts || copy_bursts>=copy_writes) $fatal(1,"write merging was not exercised");
-        $display("COPY_PASS cases=%0d read_beats=%0d write_beats=%0d copy_write_beats=%0d copy_write_bursts=%0d max_copy_burst=%0d",count,total_reads,total_writes,copy_writes,copy_bursts,max_copy_burst);
+        if(!write_stall_checks) $fatal(1,"Write backpressure was not exercised");
+        $display("COPY_PASS cases=%0d read_beats=%0d write_beats=%0d copy_write_beats=%0d copy_write_bursts=%0d max_copy_burst=%0d stall_checks=%0d",count,total_reads,total_writes,copy_writes,copy_bursts,max_copy_burst,write_stall_checks);
         done=1; $finish;
     end
     initial begin #50000000; $fatal(1,"复制测试超时 case=%0d",case_index); end

@@ -3,7 +3,7 @@ import argparse, hashlib, json, re, shutil, struct, subprocess, sys, time
 from pathlib import Path
 from build_board_reference import REFERENCE
 from build_system import HDMI_SOURCES
-from board_clock import core_clock_hz
+from board_clock import core_clock_hz, cpu_clock_hz
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from reference_renderer import Surface, draw, write_ppm
@@ -31,10 +31,11 @@ def main():
         assert hashlib.sha256(program).hexdigest()==compiled['binary_sha256'] and len(program)<0xf000
         memory=bytearray(65536);memory[0x1000:0x1000+len(program)]=program
         (out/'memory.hex').write_text('\n'.join(f'{x:02x}' for x in memory)+'\n')
-        boot=struct.pack('<II',0x000012b7,0x00028067)+struct.pack('<I',0x0000006f)*1022
+        ram_words=len((ROOT/'EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol0.bin').read_text().splitlines())
+        boot=struct.pack('<II',0x000012b7,0x00028067)+struct.pack('<I',0x0000006f)*(ram_words-2)
         for lane in range(4):
             (out/f'EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol{lane}.bin').write_text('\n'.join(f'{x:08b}' for x in boot[lane::4])+'\n')
-        sources=[REFERENCE/'par/ddr_demo_ti60/ip/soc/source/hardware/netlist/source_modelsim/EfxSapphireSoc.v',
+        sources=[ROOT/'vendor/cpu/EfxSapphireSoc.v',*sorted((ROOT/'vendor/cpu/source_modelsim').glob('*.v')),
             ROOT/'Engine.v',*sorted((ROOT/'rtl/render').glob('*.v')),*sorted((ROOT/'rtl/bus').glob('*.v')),
             *sorted((ROOT/'rtl/display').glob('*.v')),ROOT/'rtl/system/graphics_soc.v',
             ROOT/'rtl/system/platform_apb.v',ROOT/'rtl/system/system_reset.v',*HDMI_SOURCES,
@@ -45,7 +46,7 @@ def main():
         run(['vlog','-sv','+incdir+'+str(ROOT/'rtl/include'),'+incdir+'+str(ROOT/'sim'),*sources],'compile.log')
         wave=f'application_{time.time_ns()}.wlf'
         (out/'run.do').write_text('onerror {quit -code 1 -force}\n'
-            f'vsim -voptargs=+acc=rnp+/soc_application_tb -onfinish exit -wlf {wave} work.soc_application_tb -gLIVE={int(live)} -gCORE_CLOCK_HZ={clock_hz}\n'
+            f'vsim -voptargs=+acc=rnp+/soc_application_tb -onfinish exit -wlf {wave} work.soc_application_tb -gLIVE={int(live)} -gCORE_CLOCK_HZ={clock_hz} -gCPU_CLOCK_HZ={cpu_clock_hz()}\n'
             'log /soc_application_tb/buttons /soc_application_tb/uart_tx /soc_application_tb/publishes\n'
             'run -all\n')
         run(['vsim','-c','-l','simulation.log','-do','do run.do'],'console.log',7200)

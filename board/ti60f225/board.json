@@ -1,7 +1,7 @@
 {
   "device": "Ti60F225",
   "timing_model": "I3",
-  "core_clock_divider": 17,
+  "core_clock_divider": 15,
   "jtag_hz": 6000000,
   "jtag_frequency_source": "09_Ti60F225_hardjtag_demo/par/ddr_demo_ti60/embedded_sw/soc/bsp/efinix/EfxSapphireSoc/openocd/jtag_daemon.cfg: JTAG_KHZ=6000; configured ceiling, not a hardware measurement",
   "onboard_keys": [
@@ -127,5 +127,10 @@
       "bias": "onboard 10k pullup"
     }
   ],
-  "wiring_source": "KEY1/KEY2: V4 design manual page 34 and vendor 01_Ti60F225_key_demo/LED_8bit_Test.peri.xml. Physical tests on 2026-10-13 confirmed P14 skill, N14 pause/resume and A3 restart with user observation and recorded press/release events; prior N13 pause assignment was incorrect. Evidence: results/2026-10-13/game_button_recovery/physical_result.json. Other pins: Ti60F225A_V4_SCH.pdf pages 6,8,11."
+  "wiring_source": "KEY1/KEY2: V4 design manual page 34 and vendor 01_Ti60F225_key_demo/LED_8bit_Test.peri.xml. Physical tests on 2026-10-13 confirmed P14 skill, N14 pause/resume and A3 restart with user observation and recorded press/release events; prior N13 pause assignment was incorrect. Evidence: results/2026-10-13/game_button_recovery/physical_result.json. Other pins: Ti60F225A_V4_SCH.pdf pages 6,8,11.",
+  "cpu_clock_divider": 12,
+  "cpu_instruction_cache_bytes": 8192,
+  "cpu_instruction_cache_ways": 2,
+  "cpu_data_cache_bytes": 8192,
+  "cpu_data_cache_ways": 2
 }

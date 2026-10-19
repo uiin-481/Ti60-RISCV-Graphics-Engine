@@ -61,7 +61,7 @@ int main(void) {
     s.target.address=FRONT;s.target.width=W;s.target.height=H;s.target.stride=W*2u;
     if(software_render(&s)) fail(3);
     flush();
-    if(display_configure(d,FRONT,BACK,W*2u,0)) fail(4);
+    if(display_configure(d,FRONT,BACK,0x600000u,W*2u,0)) fail(4);
     while(display_config_poll(d)!=1) {}
     if(engine_set_source_window(e,TEXTURES,TABLE+0x40000u) || engine_cache_configure(e,1,1,1) ||
        engine_cache_policy(e,TEXTURES,TEXTURES+0x4000u,64)) fail(5);

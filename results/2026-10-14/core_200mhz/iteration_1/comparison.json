@@ -1,0 +1,42 @@
+{
+  "status": "FUNCTIONAL_PASS_TIMING_FAIL",
+  "baseline_commit": "de823c59c5f674c56bd43a560e1359efa11b6318",
+  "baseline_hz": 158823529,
+  "candidate_hz": 200000000,
+  "hardware_tested": false,
+  "scope": "Engine-only 1280x720 2048 objects, behavioral memory; two warm frames per layout/stall case; not physical FPS",
+  "rows": [
+    {
+      "layout": "spread",
+      "axi_stalls": false,
+      "baseline_ms": 7.5811752048400844,
+      "candidate_ms": 6.189725,
+      "modeled_speedup": 1.224800004013116,
+      "cycle_ratio": 1.0281346002596197
+    },
+    {
+      "layout": "spread",
+      "axi_stalls": true,
+      "baseline_ms": 8.434612984830478,
+      "candidate_ms": 6.8643725,
+      "modeled_speedup": 1.22875222532438,
+      "cycle_ratio": 1.0248276557070501
+    },
+    {
+      "layout": "overlap",
+      "axi_stalls": false,
+      "baseline_ms": 7.937702983542193,
+      "candidate_ms": 6.5170175,
+      "modeled_speedup": 1.2179962664734587,
+      "cycle_ratio": 1.0338777689114091
+    },
+    {
+      "layout": "overlap",
+      "axi_stalls": true,
+      "baseline_ms": 8.822647430280938,
+      "candidate_ms": 7.19747,
+      "modeled_speedup": 1.22579843059866,
+      "cycle_ratio": 1.027297173083346
+    }
+  ]
+}

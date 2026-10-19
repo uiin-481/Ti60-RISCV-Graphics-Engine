@@ -32,8 +32,8 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     (output / "summary.json").write_text('{"status":"RUNNING"}', encoding="utf-8")
     # 使用同一Sapphire IP的综合网表和原厂引导ROM；CPU仿真选择其ModelSim网表。
-    cpu_dir = REFERENCE / PROJECT / "ip/soc/source/hardware/netlist"
-    vendor = [cpu_dir / "EfxSapphireSoc.v"]
+    cpu_dir = ROOT / "vendor/cpu"
+    vendor = [cpu_dir / "EfxSapphireSoc.v", *sorted((cpu_dir/"source_efinity").glob("*.v"))]
     reference_tree = ET.parse(REFERENCE / PROJECT / "ddr_demo_ti60.xml")
     for node in reference_tree.findall(f".//{{{NS}}}design_file"):
         path = (REFERENCE / PROJECT / node.get("name")).resolve()
@@ -42,7 +42,7 @@ def main():
     vendor += HDMI_SOURCES
     own = [ROOT / "Engine.v", *sorted((ROOT / "rtl").rglob("*.v"))]
     headers = sorted((ROOT / "rtl/include").glob("*.vh"))
-    boot = sorted(cpu_dir.glob("EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol*.bin"))
+    boot = sorted(ROOT.glob("EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol*.bin"))
     if len(boot) != 4:
         raise RuntimeError("缺少Sapphire原厂引导ROM")
     inputs = own + headers + vendor + boot + [Path(__file__).resolve(), ROOT / "scripts/build_board_reference.py",

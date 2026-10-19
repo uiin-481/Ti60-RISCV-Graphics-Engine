@@ -2,6 +2,12 @@
 #define GRAPHICS_PLATFORM_H
 #include <stdint.h>
 #include "platform_regs.h"
+
+/* Software partition of the existing CPU-local RAM after the boot page.
+ * Application linkers place the downward-growing stack above the workspace. */
+#define PLATFORM_CPU_STACK_BYTES 4096u
+#define PLATFORM_CPU_WORKSPACE_BYTES (PLATFORM_LAYOUT_SCRATCH_BYTES-PLATFORM_CPU_STACK_BYTES)
+#define PLATFORM_CPU_STACK_ADDRESS (PLATFORM_LAYOUT_SCRATCH_ADDRESS+PLATFORM_CPU_WORKSPACE_BYTES)
 typedef struct { uintptr_t base; } platform_t;
 typedef struct { uint32_t held, pressed, released; } platform_input_t;
 enum {

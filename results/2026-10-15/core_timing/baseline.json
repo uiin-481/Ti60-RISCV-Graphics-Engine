@@ -1,0 +1,254 @@
+{
+  "status": "PASS",
+  "cpu_clock_hz": 272727273,
+  "core_clock_hz": 214285714,
+  "timer_clock_hz": 214285714,
+  "only_cpu_pll_output_changed": true,
+  "resources": {
+    "xlr": 50916,
+    "ram": 220,
+    "dsp": 49
+  },
+  "resource_change": {
+    "xlr": 812,
+    "ram": 0,
+    "dsp": 0
+  },
+  "setup": [
+    {
+      "launch": "core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 4.667,
+      "slack_ns": 0.138
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 3.667,
+      "slack_ns": 0.068
+    }
+  ],
+  "minimum_hold_ns": 0.026,
+  "focused_equivalence": {
+    "status": "PASS",
+    "original_sha256": "24ffacac57cd09cecbd7a56c47d7fae80b99b7280e744f34271ae3577f7407f2",
+    "optimized_sha256": "89ad96f1d4ac8c97170af2edebf1110bc6ca06a59ee6d73feac7671007acab1b",
+    "unrelated_rtl_unchanged": true,
+    "whole_soc_equals_reviewed_transforms": true,
+    "decoder_actual_rtl_cases": 196608,
+    "multiply_actual_rtl_cases": 21770,
+    "alu_actual_rtl_cases": 42048,
+    "scope": "Focused changed-cone check plus algebraic/address-partition proof; not a whole-system formal verification or a game performance matrix.",
+    "fetch_next_state_cases": 32768,
+    "arithmetic_decoder_simulation_reused": true,
+    "reuse_reason": "Actual full decoder module and arithmetic cone assignments are unchanged; fetch increment next state is separately exhaustively proven."
+  },
+  "hardware_source_count": 54,
+  "firmware_source_count": 72,
+  "bitstream_sha256": "aee92626171d549d01b29fa993c48bafb2966015e66d46944b62eac45a8970fd",
+  "elf_sha256": "9b7034ea490a1b93db4a2d51acb4d9ef38ed78b2b22416c0d1760a1aa485bb6e",
+  "identical_game_binary": true,
+  "game_check": {
+    "status": "PASS",
+    "elf_sha256": "9b7034ea490a1b93db4a2d51acb4d9ef38ed78b2b22416c0d1760a1aa485bb6e",
+    "bullet_assets": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "scene_slots": [
+      "A",
+      "B"
+    ],
+    "mode": 3,
+    "alpha": 128,
+    "color_key": "0xf81f",
+    "density_percent": 2000,
+    "god_mode": true,
+    "cpu_resumed": true,
+    "snapshots": [
+      {
+        "GAME_STATE": [
+          20260921,
+          594845386,
+          2153,
+          2153,
+          0,
+          10830,
+          1083,
+          21340,
+          0,
+          0,
+          0,
+          122880,
+          147456,
+          150865666,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          2152,
+          214285714,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          6,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ],
+        "ASSET_A2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ]
+      },
+      {
+        "GAME_STATE": [
+          20260921,
+          1301000924,
+          2290,
+          2290,
+          0,
+          11520,
+          1152,
+          22960,
+          0,
+          0,
+          0,
+          122880,
+          147456,
+          134154241,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          2271,
+          214285714,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          24,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ],
+        "ASSET_A2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ]
+      }
+    ],
+    "scope": "Both scene slots use hardware Alpha plus Color Keying for all four enemy-bullet assets; two brief snapshots show advancing native game logic and frames with zero display/engine errors. No FPS, capacity, HDMI visual or long-duration acceptance claim."
+  },
+  "mapped_rtl_reuse": "PASS",
+  "scope": "Equivalent decoder qualification, multiply/ALU sums and fetch increment next state; unchanged pipeline cycles/ISA, passing final setup/hold, brief real game check. No repeated 48-scene matrix, FPS/capacity, long-run or power claim."
+}

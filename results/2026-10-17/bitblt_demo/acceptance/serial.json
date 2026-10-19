@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "hardware_tested": true,
+  "port": "COM14",
+  "scope": "browser encoder to UART to firmware decoder to status response; no physical gamepad press",
+  "rows": [
+    {
+      "count": 0,
+      "flags": 19,
+      "telemetry": [
+        0,
+        19,
+        600,
+        6675,
+        9549,
+        2358,
+        8603,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "count": 17,
+      "flags": 31,
+      "telemetry": [
+        17,
+        31,
+        600,
+        6667,
+        10060,
+        610,
+        14246,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "count": 17,
+      "flags": 95,
+      "telemetry": [
+        17,
+        95,
+        0,
+        6530,
+        6530,
+        6392,
+        14246,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "count": 1024,
+      "flags": 19,
+      "telemetry": [
+        1024,
+        19,
+        600,
+        7558,
+        10449,
+        1124,
+        236335,
+        2,
+        0,
+        4
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
  * CPU-owned history and next-scene allocations never alias submitted data. */
 #include <stdint.h>
 #include "bsp.h"
+#include "uart.h"
+#include "gamepad_serial.h"
 #include "clint.h"
 #include "vexriscv.h"
 #include "display.h"
@@ -19,21 +21,22 @@
 #define STRIDE (WIDTH*2u)
 #define FRONT 0x200000u
 #define BACK 0x400000u
+#define SPARE 0x600000u
 #define TEXTURES 0x800000u
 #define TABLE_A 0x810000u
 #define TABLE_B 0x850000u
 #define HISTORY_A 0x900000u
-#define HISTORY_B 0x910000u
+#define HISTORY_B 0x920000u
 #define LOG_BASE 0xa00000u
 #define CONTENTION 0xb00000u
 #define INPUT_LOG 0xc00000u
 #define INPUT_CAPACITY 65536u
-#define SCENE_WORKSPACE (IO_APB_SLAVE_0_INPUT+PLATFORM_LAYOUT_SCRATCH_APB_OFFSET)
+#define SCENE_WORKSPACE (PLATFORM_LAYOUT_SCRATCH_ADDRESS)
 #define TILES (((WIDTH+ENGINE_LAYOUT_TILE_SIZE-1)/ENGINE_LAYOUT_TILE_SIZE)*((HEIGHT+ENGINE_LAYOUT_TILE_SIZE-1)/ENGINE_LAYOUT_TILE_SIZE))
 #define REFS 32768u
 #define INSTANCE_OFFSET 0x400u
-#define HEADER_OFFSET 0x9000u
-#define REFERENCE_OFFSET 0xc000u
+#define HEADER_OFFSET 0x11000u
+#define REFERENCE_OFFSET 0x12000u
 #define TABLE_BYTES 0x40000u
 #define LOG_COUNT 2048u
 #ifndef STRESS_COUNT
@@ -44,6 +47,9 @@
 #endif
 #ifndef GAME_GOD_MODE
 #define GAME_GOD_MODE 0
+#endif
+#ifndef GAME_PARTICLE_COUNT
+#define GAME_PARTICLE_COUNT 0u
 #endif
 #ifndef RENDER_TILED
 #define RENDER_TILED 1
@@ -63,7 +69,8 @@
 #ifndef INJECT_TICKS
 #define INJECT_TICKS 0u
 #endif
-static game_t game;
+/* Start the dense payload stream on a CPU cache-line boundary. */
+static game_t game __attribute__((aligned(64)));
 static frame_slot_t slots[2];
 static engine_scene_t scenes[2];
 static frame_record_t records[2];
@@ -71,7 +78,7 @@ static frame_record_t records[2];
 /* CPU-only on-chip workspace. Scene tables consumed by the renderer remain
  * in DDR; temporary cursors and clipped bounds never cross that interface. */
 static uint32_t *const scratch=(uint32_t *)(uintptr_t)SCENE_WORKSPACE;
-_Static_assert(SCRATCH_WORDS*4u<=PLATFORM_LAYOUT_SCRATCH_BYTES,"scene workspace capacity");
+_Static_assert(SCRATCH_WORDS*4u<=PLATFORM_CPU_WORKSPACE_BYTES,"scene workspace below CPU stack");
 static game_visual_history_t history;
 static frame_budget_t budget;
 static game_hud_t hud;
@@ -82,6 +89,8 @@ _Static_assert(INSTANCE_OFFSET+RUNTIME_INSTANCE_CAPACITY*sizeof(engine_instance_
 _Static_assert(HEADER_OFFSET+TILES*sizeof(engine_tile_t)<=REFERENCE_OFFSET, "tile header region");
 _Static_assert(REFERENCE_OFFSET+REFS*sizeof(uint32_t)<=TABLE_BYTES, "tile reference region");
 _Static_assert(TABLE_A+TABLE_BYTES<=TABLE_B, "scene slots");
+_Static_assert(FRONT+HEIGHT*STRIDE<=BACK && BACK+HEIGHT*STRIDE<=SPARE &&
+    SPARE+HEIGHT*STRIDE<=TEXTURES, "three framebuffers do not overlap assets");
 _Static_assert(sizeof(game_visual_snapshot_t)<=HISTORY_B-HISTORY_A, "history slots");
 /* Aligned words preserve the wire format without libc calls or aliasing UB. */
 typedef uint32_t record_word_t __attribute__((__may_alias__));
@@ -99,6 +108,31 @@ static uint32_t now(void) { return clint_getTimeLow(SYSTEM_CLINT_CTRL); }
 static void stop(unsigned code) {
     bsp_printf("GAME_RUNTIME_ERROR %x\r\n",code);
     for(;;) __asm__ volatile("nop");
+}
+/* A requested fixed population uses the normal game pool, movement, collision
+ * and renderer. Retire invisible particles and replenish after each logic step
+ * so the native game scene contains the requested number of visible particles. */
+static void maintain_particles(unsigned target) {
+    if(!target || game.paused || game.status!=GAME_PLAYING) return;
+    for(unsigned i=0;i<game.count;) {
+        const game_bullet_t *b=&game.bullets[i];
+        if(b->x<0 || b->x>=GAME_WIDTH*GAME_Q || b->y<0 || b->y>=GAME_HEIGHT*GAME_Q)
+            game_remove(&game,game_handle_at(&game,i));
+        else i++;
+    }
+    while(game.count>target) {
+        unsigned position=game.count-1u;
+        while(position && game.bullets[position].kind==GAME_SHOT) position--;
+        game_remove(&game,game_handle_at(&game,position));
+    }
+    while(game.count<target) {
+        uint32_t n=game.spawned;
+        int32_t x=(16u+n*37u%(GAME_WIDTH-32u))*GAME_Q;
+        int32_t y=(16u+n*61u%(GAME_HEIGHT-32u))*GAME_Q;
+        int32_t vx=(n&1u) ? GAME_Q : -GAME_Q;
+        int32_t vy=(2u+n%3u)*GAME_Q;
+        if(game_spawn(&game,x,y,vx,vy,480,GAME_ENEMY,n%4u,GAME_LINEAR)==GAME_INVALID_HANDLE) stop(18);
+    }
 }
 static void publish_data(void) {
     __asm__ volatile("fence iorw, iorw" ::: "memory");
@@ -186,7 +220,8 @@ int game_run(unsigned stress,unsigned visual_kind) {
     engine_t e={IO_APB_SLAVE_0_INPUT}; display_t d={IO_APB_SLAVE_0_INPUT+DISPLAY_APB_OFFSET};
     platform_t p={IO_APB_SLAVE_0_INPUT+PLATFORM_APB_OFFSET};
     bsp_init();
-    if(STRESS_COUNT>GAME_CAPACITY || visual_kind>FRAME_PREDICTED || platform_init(p)) stop(2);
+    if(STRESS_COUNT>GAME_CAPACITY || GAME_PARTICLE_COUNT>GAME_CAPACITY ||
+       visual_kind>FRAME_PREDICTED || platform_init(p)) stop(2);
     uint32_t hz=*(volatile uint32_t *)(p.base+PLATFORM_REG_CLOCK_HZ);
     if(!hz) stop(3);
     bsp_printf("GAME_RUNTIME mode=%x visual=%x count=%x tiled=%x prefetch=%x lock=%x schedule=%x inject=%x delay=%x\r\n",
@@ -194,6 +229,7 @@ int game_run(unsigned stress,unsigned visual_kind) {
     game_init(&game,GAME_REPLAY_SEED);
     if(GAME_BULLET_DENSITY<100 || GAME_BULLET_DENSITY>GAME_MAX_DENSITY) stop(2);
     game.bullet_density=GAME_BULLET_DENSITY; game.god_mode=GAME_GOD_MODE;
+    maintain_particles(GAME_PARTICLE_COUNT);
     bsp_printf("GAME_SETTINGS density_percent=%x god_mode=%x\r\n",game.bullet_density,game.god_mode);
     game_visual_init(&history,(game_visual_snapshot_t *)HISTORY_A,(game_visual_snapshot_t *)HISTORY_B);
     if(!stress && visual_kind!=FRAME_NATIVE) game_visual_capture(&history,&game);
@@ -204,7 +240,8 @@ int game_run(unsigned stress,unsigned visual_kind) {
         if(texture_bytes<0) stop(4);
         if(game_hud_assets(a,(void *)(uintptr_t)(TEXTURES+(uint32_t)texture_bytes),
             TEXTURES+(uint32_t)texture_bytes,TABLE_A-TEXTURES-(uint32_t)texture_bytes,RENDER_SCALE)<0) stop(4);
-        if(stress || INJECT_KIND==3) for(unsigned b=GAME_ASSET_BULLET;b<GAME_ASSET_SHOT;b++) {
+        /* The normal game uses both required sprite effects, in both slots. */
+        for(unsigned b=GAME_ASSET_BULLET;b<GAME_ASSET_SHOT;b++) {
             a[b].mode=ENGINE_ASSET_MODE_KEY_ALPHA; a[b].alpha=128;
         }
         scenes[i].target=(engine_surface_t){0,WIDTH,HEIGHT,STRIDE};
@@ -217,7 +254,7 @@ int game_run(unsigned stress,unsigned visual_kind) {
     if(engine_set_window(e,FRONT,FRONT+HEIGHT*STRIDE) || engine_begin_frame(e) ||
        engine_fill_submit(e,FRONT,WIDTH,HEIGHT,STRIDE,GAME_BACKGROUND,&token)) stop(5);
     wait_initial(e,token);
-    if(display_configure(d,FRONT,BACK,STRIDE,0)) stop(6);
+    if(display_configure(d,FRONT,BACK,SPARE,STRIDE,0)) stop(6);
     for(;;) { int ready=display_config_poll(d); if(ready<0) stop(7); if(ready) break; }
     if(engine_set_source_window(e,TEXTURES,TABLE_B+0x40000u) || engine_cache_configure(e,1,1,1) ||
        engine_cache_policy(e,LOCK_CACHE ? TEXTURES : 0,LOCK_CACHE ? TEXTURES+0x4000u : 0,PREFETCH_LINES) ||
@@ -243,12 +280,27 @@ int game_run(unsigned stress,unsigned visual_kind) {
     input_log[0]=0x494e5035u; input_log[1]=GAME_REPLAY_SEED; input_log[2]=INPUT_CAPACITY;
     input_log[3]=0; input_log[4]=0; input_log[5]=GAME_HZ;
     uint32_t input_records=0;
+    gamepad_serial_t serial_input={0};
+    uint32_t serial_poll_time=now();
     hud.objects=STRESS_COUNT;
     for(unsigned k=0;k<16384;k++) ((volatile uint32_t *)CONTENTION)[k]=k;
     for(;;) {
         service_frame(&pipe);
         uint32_t time=now();
         platform_input_t input; platform_input(p,&input);
+        if(!stress) {
+            if((uint32_t)(time-serial_poll_time)>=hz/GAMEPAD_SERIAL_POLL_HZ) {
+                serial_poll_time=time;
+                /* Occupancy is sampled once. uart_read is called only for
+                 * bytes already present; new arrivals wait for the next poll. */
+                unsigned available=uart_readOccupancy(SYSTEM_UART_0_IO_CTRL);
+                if(available>SYSTEM_UART_0_IO_PARAMETER_RX_FIFO_DEPTH)
+                    available=SYSTEM_UART_0_IO_PARAMETER_RX_FIFO_DEPTH;
+                for(unsigned i=0;i<available;i++)
+                    gamepad_serial_feed(&serial_input,(uint8_t)uart_read(SYSTEM_UART_0_IO_CTRL));
+            }
+            gamepad_serial_input(&serial_input,&input);
+        }
         held=input.held; press_latched|=input.pressed; release_latched|=input.released;
         step_debt+=game_timer_due(&timer,time,0);
         if(visual_kind==FRAME_INTERPOLATED && game_timer_due(&visual_timer,time,0)) visual_sample_pending=1;
@@ -279,6 +331,11 @@ int game_run(unsigned stress,unsigned visual_kind) {
                 } else input_log[4]=1; /* Stop recording, never silently truncate a replay. */
                 unsigned was_paused=game.paused;
                 game_cost_t cost; game_step_events(&game,keys,presses,now,&cost);
+                if(GAME_PARTICLE_COUNT) {
+                    uint32_t population_begin=now(); maintain_particles(GAME_PARTICLE_COUNT);
+                    uint32_t population_ticks=now()-population_begin;
+                    cost.spawn+=population_ticks; cost.total+=population_ticks;
+                }
 #ifdef SIMULATION
                 /* Test observer only; real input, timers, debounce and loop are unchanged. */
                 volatile uint32_t *trace=(volatile uint32_t *)(0xd00000u+(input_records-1u)*32u);

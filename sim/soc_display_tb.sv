@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `default_nettype none
 // 同一可综合系统RTL在Sapphire CPU模型上运行；仅DDR存储体为行为模型。
-module soc_display_tb #(parameter SCENE=0, parameter GAME=0, parameter CORE_CLOCK_HZ=100000000);
+module soc_display_tb #(parameter SCENE=0, parameter GAME=0, parameter CORE_CLOCK_HZ=100000000, CPU_CLOCK_HZ=230769231);
     localparam W=GAME ? 320 : 256, H=GAME ? 180 : 4;
     localparam FRAMES=GAME ? 4 : 2;
     reg [15:0] game_pixels[0:4*320*180-1];
@@ -13,6 +13,8 @@ module soc_display_tb #(parameter SCENE=0, parameter GAME=0, parameter CORE_CLOC
         for(integer b=0;b<2;b++) for(integer y=0;y<H;y++) for(integer x=W*2;x<656;x++)
             ram.memory[(b ? 'h40000 : 'h20000)+y*656+x]=8'ha5;
     end
+    reg cpu_clk=0;
+    always #(500000000.0/CPU_CLOCK_HZ) cpu_clk=~cpu_clk;
     reg clk=0, reset=1, cal_done=0;
     always #(500000000.0/CORE_CLOCK_HZ) clk=~clk;
     wire cpu_reset, memory_reset, uart_tx, soc_async_reset, ddr_reset_n, fabric_reset_n;
@@ -47,7 +49,7 @@ logic pause_aw = 0, pause_w = 0, pause_ar = 0, pause_r = 0;
 
     graphics_soc #(.CORE_CLOCK_HZ(CORE_CLOCK_HZ),.H_ACTIVE(W),.H_FRONT(16),.H_SYNC(8),.H_BACK(8),
         .V_ACTIVE(H),.V_FRONT(2),.V_SYNC(2),.V_BACK(4)) dut (
-        .buttons(9'b0),.clk(clk),.async_reset(soc_async_reset),.fabric_reset_n(fabric_reset_n),
+        .buttons(9'b0),.cpu_clk(cpu_clk),.clk(clk),.async_reset(soc_async_reset),.fabric_reset_n(fabric_reset_n),
         .cpu_reset(cpu_reset),.memory_reset(memory_reset),.uart_rx(1'b1),.uart_tx(uart_tx),
         .gpio_in(4'b0),.gpio_out(),.gpio_oe(),.spi_d0_in(1'b1),.spi_d1_in(1'b1),
         .spi_clk(),.spi_cs(),.spi_d0_out(),.spi_d1_out(),.spi_d0_oe(),.spi_d1_oe(),
@@ -118,7 +120,8 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
         .tx_oe(tx_oe),.tx_reset(tx_reset),.checked_pixels(tmds_pixels),.checked_controls(tmds_controls));
     integer cycles=0,pixels=0,publishes=0,shown_frames[0:FRAMES],row_pixels=0;
     integer engine_reads=0,display_reads=0,cpu_reads=0;
-    reg previous_front=0,previous_valid=0;
+    reg previous_valid=0;
+    reg [1:0] previous_front=0;
     reg [31:0] previous_token=0;
     reg [63:0] previous_time=0;
     reg done=0;
@@ -137,7 +140,8 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
             if (dut.rvalid[1] && dut.rready[1]) engine_reads++;
             if (dut.rvalid[2] && dut.rready[2]) display_reads++;
             if (dut.psel && dut.penable && dut.pready && dut.pslverr) $fatal(1,"CPU的APB访问出错 %x",dut.paddr);
-            if (dut.display_select && dut.penable && dut.pwrite && dut.pready && dut.paddr[11:0]==12'h038) begin
+            if (dut.display_select && dut.control_penable && dut.control_pwrite &&
+                dut.control_pready && dut.control_paddr[11:0]==12'h038) begin
                 if (dut.render_busy || dut.render_result!=0 || dut.display.publish_token!=dut.render_completed) $fatal(1,"CPU提前发布未完成帧");
                 publishes++;
                 if (GAME) begin
@@ -161,10 +165,8 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
                     $fclose(file_handle);
                 end
             end
-            // 未发布帧的消隐清空不会交换前后台，正在绘图可继续写后台。
-            // 已发布或正在交换的后台必须禁止写入。
-            if ((!GAME || dut.display.enabled) && dut.awvalid[1] && dut.awready[1] && (dut.display.scanout.pending ||
-                (dut.display.scanout.flushing && dut.display.scanout.swap_requested) || dut.display.publish_pending ||
+            // Writer ownership is independent of another queued surface's flip.
+            if ((!GAME || dut.display.enabled) && dut.awvalid[1] && dut.awready[1] && (!dut.display.scanout.back_free ||
                 dut.awaddr[1]<dut.display.back_base || dut.awaddr[1]+(dut.awlen[1]+1)*16>dut.display.back_limit))
                 $fatal(1,"CPU驱动未将绘图限制在空闲后台");
         end
@@ -216,7 +218,7 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
             if (uart_line.len()>=13 && uart_line.substr(0,12)=="SOC_GAME_FAIL") $fatal(1,"CPU游戏程序报告失败");
             if (GAME && uart_line.len()>=13 && uart_line.substr(0,12)=="SOC_GAME_PASS") begin
                 if (publishes!=4 || dut.engine.accepted!=5 || dut.engine.completed!=5 ||
-                    dut.display.presented_token!=5 || !dut.engine.cache_requests || !dut.engine.pair_cycles)
+                    dut.display.last_token!=5 || !dut.engine.cache_requests || !dut.engine.pair_cycles)
                     $fatal(1,"incomplete game render evidence");
                 for(integer f=0;f<=4;f++) if(!shown_frames[f]) $fatal(1,"missing complete displayed game frame %0d",f);
                 for(integer b=0;b<2;b++) for(integer y=0;y<H;y++) for(integer x=W*2;x<656;x++)
@@ -226,16 +228,18 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
             end
             if (uart_line.len()>=16 && uart_line.substr(0,15)=="SOC_DISPLAY_FAIL") $fatal(1,"CPU显示程序报告失败");
             if (uart_line.len()>=16 && uart_line.substr(0,15)=="SOC_DISPLAY_PASS") begin
-                if (publishes!=2 || dut.engine.accepted!=(SCENE ? 3 : 2) || dut.engine.completed!=(SCENE ? 3 : 2) || dut.display.presented_token!=(SCENE ? 3 : 2) ||
+                if (publishes!=2 || dut.engine.accepted!=(SCENE ? 3 : 2) || dut.engine.completed!=(SCENE ? 3 : 2) || dut.display.last_token!=(SCENE ? 3 : 2) ||
                     // 256x4 RGB565复制使用128位中段，一拍覆盖8个像素。
                     shown_frames[0]==0 || shown_frames[1]==0 || shown_frames[2]==0 || (SCENE ? engine_reads==0 : engine_reads!=W*H/8) || tmds_pixels<1024 || tmds_controls==0)
-                    $fatal(1,"CPU渲染和呈现证据不完整");
-                for (integer buffer_index=0;buffer_index<2;buffer_index++)
+                    $fatal(1,"CPU render evidence incomplete publishes=%0d accepted=%0d completed=%0d presented=%0d frames=%0d/%0d/%0d reads=%0d tmds=%0d/%0d",
+                        publishes,dut.engine.accepted,dut.engine.completed,dut.display.presented_token,
+                        shown_frames[0],shown_frames[1],shown_frames[2],engine_reads,tmds_pixels,tmds_controls);
+                for (integer buffer_index=0;buffer_index<3;buffer_index++)
                     for (integer i=0;i<1088;i++) begin
                         integer x,y,address;
                         reg [15:0] wanted;
-                        x=i%272; y=i/272; address=(buffer_index ? 32'h9000 : 32'h8000)+i*2;
-                        wanted=x>=256 ? 16'ha55a : buffer_index ? 16'h07e0 : (16'hf800|((x+y)&31));
+                        x=i%272; y=i/272; address=(buffer_index==0 ? 32'h8000 : buffer_index==1 ? 32'h9000 : 32'hf000)+i*2;
+                        wanted=x>=256 ? 16'ha55a : buffer_index==0 ? 16'h001f : buffer_index==1 ? 16'h07e0 : (16'hf800|((x+y)&31));
                         if ({ram.peek(address+1),ram.peek(address)}!==wanted) $fatal(1,"最终帧/行填充保护错误 %x",address);
                     end
                 $display("SOC_DISPLAY_PASS cycles=%0d publishes=%0d pixels=%0d frames=%0d/%0d/%0d engine_reads=%0d display_reads=%0d cpu_reads=%0d tmds_pixels=%0d tmds_controls=%0d",cycles,publishes,pixels,shown_frames[0],shown_frames[1],shown_frames[2],engine_reads,display_reads,cpu_reads,tmds_pixels,tmds_controls);

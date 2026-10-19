@@ -1,0 +1,6 @@
+{
+  "status": "REJECTED_CONFIGURATION",
+  "reason": "Active SPI .hex was mistakenly copied over the JTAG .bit. Configuration CRC rejected it. Regenerated the native JTAG .bit, preserved the rejected archive, and successfully loaded hardware_jtag via game_load_v2.",
+  "rejected_bitstream_sha256": "24d97096c50a9948873892598cacaadfb04f01639d2964744ce90c7995d52b97",
+  "accepted_bitstream_sha256": "00d9426b67c5c2ff2ca57c05e577b678ad5866de37fcb41afe2794fa4ffde63f"
+}

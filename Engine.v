@@ -363,6 +363,18 @@ module Engine (
     wire [31:0] rect_result, scene_result;
     assign worker_done=active && (scene ? scene_done : rect_done);
     assign worker_result=scene ? scene_result : rect_result;
+    wire r_pixel_re, s_pixel_re;
+    wire [3:0] r_pixel_ra, s_pixel_ra;
+    wire [7:0] r_pixel_we, s_pixel_we;
+    wire [31:0] r_pixel_wa, s_pixel_wa;
+    wire [127:0] r_pixel_wd, s_pixel_wd, pixel_rd;
+    // Ownership is latched at launch and changes only between commands.
+    pixel_workspace pixels (
+        .clk(clk), .read_enable(scene ? s_pixel_re : r_pixel_re),
+        .read_address(scene ? s_pixel_ra : r_pixel_ra),
+        .write_enable(scene ? s_pixel_we : r_pixel_we),
+        .write_address(scene ? s_pixel_wa : r_pixel_wa),
+        .write_data(scene ? s_pixel_wd : r_pixel_wd), .read_data(pixel_rd));
     rect_engine u_rect (
         .clk(clk),
         .rst_n(rst_n),
@@ -370,6 +382,9 @@ module Engine (
         .cmd_ready(),
         .done(rect_done),
         .result(rect_result),
+        .pixel_read_enable(r_pixel_re), .pixel_read_address(r_pixel_ra),
+        .pixel_write_enable(r_pixel_we), .pixel_write_address(r_pixel_wa),
+        .pixel_write_data(r_pixel_wd), .pixel_read_data(pixel_rd),
         .cmd_op(q_op),
         .cmd_src(q_src),
         .cmd_dst(q_dst),
@@ -432,6 +447,9 @@ module Engine (
         .prefetch_budget(prefetch_budget),
         .done(scene_done),
         .result(scene_result),
+        .pixel_read_enable(s_pixel_re), .pixel_read_address(s_pixel_ra),
+        .pixel_write_enable(s_pixel_we), .pixel_write_address(s_pixel_wa),
+        .pixel_write_data(s_pixel_wd), .pixel_read_data(pixel_rd),
         .cmd_op(q_op),
         .cmd_dst(q_dst),
         .cmd_dst_stride(q_dst_stride),

@@ -1,0 +1,11 @@
+{
+  "ti60_board_top.peri.xml": "b6dad2463691d688d26bbeab99c69a6a46a04f3bb82fdff8042903d9cc3e019a",
+  "ti60_board_top.xml": "cddfbae88424c40e141c864e42765f36222f6eadd214c1bd9d25dcd6779d37ac",
+  "scripts/generate_cpu.py": "6f0e7896fda54253cd5ed63765a309146c157c8b618725c1d337062e590f2af6",
+  "board/ti60f225/board.json": "e3d1aadbe936b69277d45aa5995129c15adba9b19c559f06e441f1b0b1d4dac1",
+  "board/ti60f225/board_timing.sdc": "fc86d01d6e8b55874d33056f9d9387daa171bd925851781845bab9314393007b",
+  "board/ti60f225/clocks.sdc": "dc2104f8e9f1a736dde055acf1212302a886bc3587f81902ecb7c73a7a2a4477",
+  "vendor/cpu/cpu0.yaml": "84792116a46891e8d11f2d951790cec6408fa214501af0c5a5f4ae9d78c4223f",
+  "vendor/cpu/EfxSapphireSoc.v": "d1311dec2a526c41fe89911e09e4e6b19fec6c95ae2d7c856d97d6db7947fb28",
+  "vendor/cpu/soc.h": "cddf524e7781ee3a13f232704a85fe16ddad9aaf526bd36eae1fe6a8c7c454b4"
+}

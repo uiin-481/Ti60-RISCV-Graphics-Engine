@@ -1,0 +1,7 @@
+{
+  "status": "EXACT_MODULE_PRESERVED",
+  "module_sha256": "63674141376f44a0967cb80c6d4e621071b9c578b676dbec445698ac2529c289",
+  "generated_cpu": "vendor\\cpu\\EfxSapphireSoc.v",
+  "original_cpu": "vendor\\soc_ddr\\par\\ddr_demo_ti60\\ip\\soc\\source\\hardware\\netlist\\EfxSapphireSoc.v",
+  "scope": "Existing final-beat cache error recovery preserved exactly"
+}

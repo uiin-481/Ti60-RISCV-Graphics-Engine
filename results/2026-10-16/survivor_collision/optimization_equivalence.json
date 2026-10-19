@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "samples": 608,
+  "scope": "same soft-separation rules before/after local memory, occupied-neighbor lists and fused movement accumulation",
+  "sha256": "ebf4982bec1fa26fe44710cff7389a4fe8437e9b61194512df244ba8d7a68fd7"
+}

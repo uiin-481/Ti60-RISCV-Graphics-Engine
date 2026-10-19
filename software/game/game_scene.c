@@ -100,12 +100,12 @@ int game_export(const game_t *g, const engine_asset_t *assets,
 #define PUT(a,x,y,h) do { instance(out+n,(a),(x),(y),n,(h)); n++; } while(0)
     if (g->boss_hp) PUT(GAME_ASSET_BOSS,448>>shift,64>>shift,0xff000001u);
     for (unsigned i=0;i<g->count;i++) {
-        unsigned slot=g->active[i]; const game_bullet_t *b=&g->bullets[slot];
+        const game_bullet_t *b=&g->bullets[i];
         unsigned a=b->kind==GAME_SHOT ? GAME_ASSET_SHOT : GAME_ASSET_BULLET+b->pattern;
         int x=pixel(b->x,scale)-assets[a].width/2, y=pixel(b->y,scale)-assets[a].height/2;
         /* Rendering culls only; the authoritative pool retains return bullets. */
         if (x+assets[a].width<=0 || y+assets[a].height<=0 || x>=(GAME_WIDTH>>shift) || y>=(GAME_HEIGHT>>shift)) continue;
-        PUT(a,x,y,(b->generation<<GAME_SLOT_BITS)|slot);
+        PUT(a,x,y,game_handle_at(g,i));
     }
     if (g->status==GAME_PLAYING && (g->god_mode || !g->invincible || (g->logic_tick&4u)==0))
         PUT(GAME_ASSET_PLAYER,pixel(g->player_x,scale)-(16>>shift),pixel(g->player_y,scale)-(16>>shift),0xff000002u);

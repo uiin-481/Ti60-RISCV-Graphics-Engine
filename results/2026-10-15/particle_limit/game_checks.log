@@ -1,0 +1,2 @@
+SWEEP_EQUIVALENCE_PASS random=1000000 tangent=24579 exact_integer=PASS
+GAME_CORE_PASS pool/reuse/full sweep/graze/invulnerability return/lifetime input/pause/restart shot/boss emitters clock

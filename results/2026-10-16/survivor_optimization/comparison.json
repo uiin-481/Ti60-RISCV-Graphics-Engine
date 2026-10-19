@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "clustered_idle",
+      "before_fps": 46.9,
+      "after_fps": 60.0,
+      "before_cpu_ms": 11.488,
+      "after_cpu_ms": 6.984,
+      "before_bin_ms": 6.548,
+      "after_bin_ms": 6.458,
+      "before_shot_ms": 0.014,
+      "after_shot_ms": 0.012,
+      "state_hash": "8127e06f"
+    },
+    {
+      "case": "moving_combat",
+      "before_fps": 38.2,
+      "after_fps": 60.0,
+      "before_cpu_ms": 15.32,
+      "after_cpu_ms": 9.914,
+      "before_bin_ms": 5.431,
+      "after_bin_ms": 5.862,
+      "before_shot_ms": 3.542,
+      "after_shot_ms": 3.437,
+      "state_hash": "eea4a1f3"
+    }
+  ],
+  "scope": "paired 2048-enemy short board runs"
+}

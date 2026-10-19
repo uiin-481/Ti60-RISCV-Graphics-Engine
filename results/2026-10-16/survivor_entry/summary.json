@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "hardware_tested": true,
+  "feature": "all new enemies enter from outside the four screen edges",
+  "scope": "initial population, population increases, and killed-enemy replacements use offscreen perimeter vacancies; existing 22px collision and contact-circle steering retained",
+  "workspace_reserved_bytes": 40512,
+  "workspace_used_bytes": 40480,
+  "population_before_reload": 640,
+  "population_restored_at_restart": 640,
+  "observed_population": 768,
+  "observed_target": 768,
+  "live_board": {
+    "status": "PASS",
+    "population": 768,
+    "target": 768,
+    "tick_window": 58,
+    "overlap_pairs": 0,
+    "isolated_stationary_enemies": [],
+    "minimum_center_distance_px": 22.000000346790657,
+    "fps": 42.0,
+    "cpu_ms": 20.033,
+    "bin_ms": 2.324,
+    "draw_ms": 0.985,
+    "hp": 100,
+    "god_mode": 1,
+    "display_errors": [
+      0,
+      0
+    ],
+    "fatal": 0,
+    "backlog": 164,
+    "scope": "two live state snapshots; pairwise 22px circles and isolated stationary enemies; not a long stability test"
+  },
+  "behavior_check": "behavior_checks.json",
+  "projectile_equivalence": "projectile_equivalence.json",
+  "board_readback": "load/readback.json",
+  "elf_sha256": "d943b5a77b282db0d4e2e4b24de196327d9ce57e78456c4bb6a4e78b17f76f9d",
+  "source_sha256": {
+    "software\\apps\\soc_survivor\\main.c": "03ffeceaf4c8e72162acfa347b38a12b071235726f7886567018ee0dd640d4da",
+    "build\\platform_software\\soc_survivor\\application.ld": "b9fe72fd67ca2799e99ec9790687826e23e661b0aa7c3b0d652fffe9fb14d724",
+    "build\\platform_software\\soc_survivor\\bsp_include\\bsp.h": "4a8637319ae9918f771fcb394491109d80a59d0b4de3fe5ab7f44570e7cecb57",
+    "build\\platform_software\\soc_survivor\\bsp_include\\compatibility.h": "51227bcfc49b1511b9802cefef07b0c9589b8c7e6206d8d84e410e4bf2a70eec",
+    "build\\platform_software\\soc_survivor\\bsp_include\\freertosHalConfig.h": "1a193b788b55e906041b9298f2f0fee1e7b77739351d0e0675eccecbe01b6315",
+    "build\\platform_software\\soc_survivor\\bsp_include\\print.h": "ecfae60245c1f3b4e11d5c9e093a3daeeb8f89e1ae4eb69c17ae6d7f36223852",
+    "build\\platform_software\\soc_survivor\\bsp_include\\print_full.h": "64083154100c17f33b7a2f421388ec02c4072ec0f3509cf9e9097260534195ca",
+    "build\\platform_software\\soc_survivor\\bsp_include\\semihosting.h": "854082d59b5396ffc8b8154e5568a3920ef957faa327895401f998ed69927226",
+    "build\\platform_software\\soc_survivor\\bsp_include\\soc.h": "2f61bcff4672edc1f7ce0c1cc526da220865af07a8209937d08b11ff699b64a4",
+    "software\\survivor\\survivor.c": "f3de8e163d05b9b4f18ed34eaea13c4a748186556747bbc95d7da79bbfd45348",
+    "software\\survivor\\survivor_scene.c": "dd1c7e084ff62c50b82b42671276eee86873612af69ed6fffdfabe617e900b8e",
+    "software\\include\\survivor.h": "07efa84a12778c5ad9ee43312455f77b446241edbef6294479f4e2ba7b569323"
+  },
+  "notes": [
+    "Entrance cells cover centers from -12px to screen size plus 12px; whole 24px sprite starts outside.",
+    "Entrance occupancy delays replenishment without changing the requested population.",
+    "Player invulnerability, manual skills, and population controls retained.",
+    "User controller input remained active; target changed to 768 during the short live check.",
+    "Short live snapshots are not a long stability run; debug pauses contribute to backlog."
+  ]
+}

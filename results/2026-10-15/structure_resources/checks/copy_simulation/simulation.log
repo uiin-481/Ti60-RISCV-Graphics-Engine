@@ -1,0 +1,35 @@
+# do copy.do
+# vsim -voptargs="+acc" -onfinish exit -wlf copy.wlf work.copy_tb "+CASES=182" 
+# Start time: 10:27:17 on Oct 15,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Note: (vopt-143) Recognized 1 FSM in module "rect_engine(fast)".
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.copy_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.axi128_memory(fast)
+# Loading work.Engine(fast)
+# Loading work.pixel_workspace(fast)
+# Loading work.rect_engine(fast)
+# Loading work.fill_axi128(fast)
+# Loading work.copy_axi128(fast)
+# Loading work.blend_rgb565_pipeline(fast)
+# Loading work.scene_engine(fast)
+# Loading work.texture_cache(fast)
+# COPY_PASS cases=182 read_beats=8103 write_beats=2714 copy_write_beats=2689 copy_write_bursts=588 max_copy_burst=16 stall_checks=2816
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/copy_tb.sv(221)
+#    Time: 888660 ns  Iteration: 1  Instance: /copy_tb
+# End time: 10:27:22 on Oct 15,2026, Elapsed time: 0:00:05
+# Errors: 0, Warnings: 0

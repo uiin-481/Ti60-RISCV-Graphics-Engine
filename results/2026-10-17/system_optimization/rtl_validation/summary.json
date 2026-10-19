@@ -1,0 +1,45 @@
+{
+  "status": "BLOCKED_ENVIRONMENT",
+  "scope": "No RTL changed; compile completed, new dynamic simulation not completed.",
+  "commands": [
+    "python -X utf8 scripts/simulate_shared_axi.py",
+    "python -X utf8 scripts/simulate_frame_dispatch.py --system"
+  ],
+  "initial_failures": "Both commands failed starting vmap with Windows error 623 in restricted process.",
+  "frame_system_retry": {
+    "compile": "PASS; Errors: 0, Warnings: 0",
+    "simulation": "BLOCKED; vsim exit 4, Invalid license environment"
+  },
+  "shared_axi": "Not retried after the common simulator license failure was established.",
+  "hardware_pnr_source_entries": 54,
+  "hardware_pnr_source_mismatches": [],
+  "existing_pnr_status": "PASS",
+  "existing_timing_passed": true,
+  "minimum_hold_ns": 0.023,
+  "clocks_setup": [
+    {
+      "launch": "ddr_core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 10.0,
+      "slack_ns": 4.574
+    },
+    {
+      "launch": "core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 5.0,
+      "slack_ns": 0.108
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 4.0,
+      "slack_ns": 0.114
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 13.468,
+      "slack_ns": 4.009
+    }
+  ]
+}

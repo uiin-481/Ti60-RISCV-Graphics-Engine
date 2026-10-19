@@ -1,0 +1,24 @@
+{
+  "downloaded_utc": "2026-10-15T13:31:14.746403+00:00",
+  "scope": "Read-only reference. No downloaded code executed or integrated.",
+  "files": [
+    {
+      "name": "VexRiscv_README.md",
+      "url": "https://raw.githubusercontent.com/SpinalHDL/VexRiscv/master/README.md",
+      "sha256": "64ddf713ef029913545bb0bae7a60e04e9f61bbc4f20b25df3d2cbcd5a9c6ac7",
+      "bytes": 66511
+    },
+    {
+      "name": "EnTT_sparse_set.hpp",
+      "url": "https://raw.githubusercontent.com/skypjack/entt/master/src/entt/entity/sparse_set.hpp",
+      "sha256": "60ee74b80cf75e5e2d6e7cec7f7f5506e78521f4133bfb2961ffb086024b4402",
+      "bytes": 38309
+    },
+    {
+      "name": "EnTT_LICENSE",
+      "url": "https://raw.githubusercontent.com/skypjack/entt/master/LICENSE",
+      "sha256": "73547f6370ee16ea560665329bb62d4e2d8250f41eaa204b47a6c694ca3286ea",
+      "bytes": 1097
+    }
+  ]
+}

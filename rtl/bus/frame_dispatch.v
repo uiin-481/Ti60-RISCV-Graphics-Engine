@@ -1,5 +1,5 @@
 `default_nettype none
-// Two owned frame slots. Reuse the existing Engine/display APB contracts;
+// Two owned frame slots, independent rendering and FIFO presentation completion;
 // never recycle a descriptor/result until software acknowledges its token.
 module frame_dispatch (
     input wire clk, rst_n,
@@ -13,7 +13,14 @@ module frame_dispatch (
 );
     reg [31:0] memory [0:255];
     reg [31:0] cpu_q, seq_q;
-    reg [1:0] valid, finished;
+    reg [1:0] valid, finished, published;
+    reg present_slot;
+    reg [31:0] published_token0, published_token1, publish_cycle0, publish_cycle1;
+    reg [7:0] monitor_delay;
+    reg [2:0] present_index;
+    reg presentation_error;
+    wire [31:0] pending_token=present_slot ? published_token1 : published_token0;
+    wire [31:0] pending_cycle=present_slot ? publish_cycle1 : publish_cycle0;
     reg tail, head, retire;
     reg [1:0] occupied;
     reg [31:0] accepted, token0, token1, cycle;
@@ -56,7 +63,7 @@ module frame_dispatch (
 
     // Registered APB requests and responses split command decode, peripheral
     // decode and result handling into separate timing stages.
-    localparam BUS_IDLE=0,BUS_SETUP=1,BUS_ACCESS=2;
+    localparam BUS_IDLE=0,BUS_SETUP=1,BUS_ACCESS=2,BUS_REPLY=3;
     reg [1:0] bus_state;
     reg bus_cpu, prefer_cpu;
     reg [15:0] held_addr;
@@ -67,24 +74,27 @@ module frame_dispatch (
     reg [31:0] seq_data;
     reg seq_done, seq_error;
     reg [31:0] seq_response;
+    reg [31:0] cpu_response;
+    reg cpu_error;
     reg [15:0] response_addr;
     wire seq_wants_bus=seq_request && !seq_done;
     wire choose_cpu=cpu_request && (!seq_wants_bus || prefer_cpu);
-    assign m_psel=bus_state!=BUS_IDLE;
+    assign m_psel=bus_state==BUS_SETUP || bus_state==BUS_ACCESS;
     assign m_penable=bus_state==BUS_ACCESS && (!bus_cpu || s_penable);
     assign m_paddr=held_addr;
     assign m_pwdata=held_data;
     assign m_pwrite=held_write;
     wire bus_done=m_psel && m_penable && m_pready;
-    assign s_pready=local_select || protected_write || (bus_state==BUS_ACCESS && bus_cpu && m_pready);
+    assign s_pready=local_select || protected_write || bus_state==BUS_REPLY;
     assign s_pslverr=local_select ? local_error : protected_write ? 1'b1 :
-        bus_state==BUS_ACCESS && bus_cpu && m_pslverr;
-    assign s_prdata=local_select ? local_data : m_prdata;
+        bus_state==BUS_REPLY && cpu_error;
+    assign s_prdata=local_select ? local_data : cpu_response;
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
             bus_state<=BUS_IDLE;bus_cpu<=0;prefer_cpu<=1;
             held_addr<=0;held_data<=0;held_write<=0;
             seq_done<=0;seq_error<=0;seq_response<=0;response_addr<=0;
+            cpu_response<=0;cpu_error<=0;
         end else begin
             seq_done<=0;
             case(bus_state)
@@ -96,11 +106,14 @@ module frame_dispatch (
                 end
                 BUS_SETUP: bus_state<=BUS_ACCESS;
                 BUS_ACCESS: if(bus_done) begin
-                    bus_state<=BUS_IDLE;prefer_cpu<=!bus_cpu;
-                    if(!bus_cpu) begin
+                    bus_state<=bus_cpu ? BUS_REPLY : BUS_IDLE;prefer_cpu<=!bus_cpu;
+                    if(bus_cpu) begin
+                        cpu_response<=m_prdata;cpu_error<=m_pslverr;
+                    end else begin
                         seq_done<=1;seq_error<=m_pslverr;seq_response<=m_prdata;response_addr<=held_addr;
                     end
                 end
+                BUS_REPLY: if(s_psel && s_penable) bus_state<=BUS_IDLE;
                 default: bus_state<=BUS_IDLE;
             endcase
         end
@@ -111,8 +124,8 @@ module frame_dispatch (
         CHECK_HEIGHT=9, CHECK_STRIDE=10, CONFIGURE=11, SNAPSHOT=12,
         COUNTERS=13, SUBMIT=14, GET_TOKEN=15, WAIT_RENDER=16,
         CHECK_RESULT=17, PUBLISH_TOKEN=18, PUBLISH_ID=19, PUBLISH=20,
-        WAIT_PRESENT=21, READ_PRESENT=22, SAVE_RESULT=23, COMPLETE=24, CONFIG_ADDRESS=25;
-    reg [4:0] state;
+        WAIT_PRESENT=21, READ_PRESENT=22, SAVE_RESULT=23, COMPLETE=24, CONFIG_ADDRESS=25, ACK_PRESENT=26, PRESENT_ERROR=27;
+    reg [4:0] state, resume_state;
     reg [5:0] index;
     reg [7:0] poll_delay;
     reg [1:0] kind;
@@ -192,10 +205,11 @@ module frame_dispatch (
             PUBLISH_TOKEN: begin seq_request=1; seq_write=1; seq_addr=16'h1030; seq_data=publish_token; end
             PUBLISH_ID: begin seq_request=1; seq_write=1; seq_addr=16'h1034; seq_data=frame_id; end
             PUBLISH: begin seq_request=1; seq_write=1; seq_addr=16'h1038; seq_data=cpu_image ? 2 : 1; end
-            WAIT_PRESENT: begin seq_request=poll_delay==0; seq_addr=16'h1044; end
+            WAIT_PRESENT: begin seq_request=1; seq_addr=16'h1044; end
+            ACK_PRESENT: begin seq_request=1; seq_write=1; seq_addr=16'h1080; seq_data=pending_token; end
             READ_PRESENT: begin
                 seq_request=1;
-                case(index)
+                case(present_index)
                     0: seq_addr=16'h1048;
                     1: seq_addr=16'h104c;
                     2: seq_addr=16'h1050;
@@ -236,10 +250,26 @@ module frame_dispatch (
                 default: ram_write_data=0;
             endcase
         end
+        if(state==WAIT_PRESENT && seq_done && seq_response==pending_token && !seq_error) begin
+            ram_write=1; ram_write_addr={present_slot,7'b0}+8'd68;
+            ram_write_data=cycle-pending_cycle;
+        end
+        if(state==READ_PRESENT && seq_done && !seq_error) begin
+            ram_write=1;
+            ram_write_addr={present_slot,7'b0}+(present_index==7 ? 8'd71 : 8'd72+{5'b0,present_index});
+            ram_write_data=seq_response;
+        end
+        if(state==PRESENT_ERROR || (seq_done && seq_error &&
+            (state==WAIT_PRESENT || state==READ_PRESENT || state==ACK_PRESENT))) begin
+            ram_write=1; ram_write_addr={present_slot,7'b0}+8'd66;
+            ram_write_data=state==PRESENT_ERROR ? 32'h80000005 : 32'h80010000|{16'b0,response_addr};
+        end
     end
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
-            valid<=0; finished<=0; tail<=0; head<=0; retire<=0; occupied<=0;
+            valid<=0; finished<=0; published<=0;
+            present_slot<=0; published_token0<=0; published_token1<=0; publish_cycle0<=0; publish_cycle1<=0;
+            monitor_delay<=0; present_index<=0; resume_state<=IDLE; presentation_error<=0; tail<=0; head<=0; retire<=0; occupied<=0;
             accepted<=0; token0<=0; token1<=0; written0<=0; written1<=0; faulted<=0;
             state<=IDLE; index<=0; cycle<=0; poll_delay<=0;
             back_base<=0; back_limit<=0; engine_token<=0; frame_token<=0;
@@ -250,6 +280,7 @@ module frame_dispatch (
             kind<=0;frame_id<=0;cpu_address<=0;width<=0;height<=0;stride<=0;descriptor_bad<=0;
         end else begin
             cycle<=cycle+1'b1;
+            if(monitor_delay!=0) monitor_delay<=monitor_delay-1'b1;
             if(poll_delay!=0) poll_delay<=poll_delay-1'b1;
             if(local_access && descriptor && s_pwrite && !local_error) begin
                 if(tail) written1[s_paddr[5:2]]<=1;
@@ -268,7 +299,7 @@ module frame_dispatch (
                 default: begin end
             endcase
             case(state)
-                IDLE: if(valid[head] && !finished[head] && !faulted) begin
+                IDLE: if(valid[head] && !finished[head] && !published[head] && !faulted) begin
                     state<=LOAD_ADDRESS; index<=0; frame_token<=head ? token1 : token0;
                     error_code<=0; render_ticks<=0; render_done_cycle<=0; present_ticks<=0; back_base<=0;
                     accepted_lo<=0; accepted_hi<=0; presented_lo<=0; presented_hi<=0;
@@ -358,36 +389,52 @@ module frame_dispatch (
                 end
                 PUBLISH_TOKEN: if(seq_done) state<=PUBLISH_ID;
                 PUBLISH_ID: if(seq_done) state<=PUBLISH;
-                PUBLISH: if(seq_done) begin publish_start<=cycle; state<=WAIT_PRESENT; end
+                PUBLISH: if(seq_done) begin
+                    if(head) begin published_token1<=publish_token; publish_cycle1<=cycle; end
+                    else begin published_token0<=publish_token; publish_cycle0<=cycle; end
+                    state<=SAVE_RESULT; index<=0;
+                end
                 WAIT_PRESENT: if(seq_done) begin
-                    if(seq_response==publish_token) begin present_ticks<=cycle-publish_start; index<=0; state<=READ_PRESENT; end
-                    else poll_delay<=255;
+                    if(seq_response==pending_token) begin
+                        present_index<=0; presentation_error<=0; state<=READ_PRESENT;
+                    end else begin state<=resume_state; monitor_delay<=255; end
                 end
                 READ_PRESENT: if(seq_done) begin
-                    case(index)
-                        0: accepted_lo<=seq_response;
-                        1: accepted_hi<=seq_response;
-                        2: presented_lo<=seq_response;
-                        3: presented_hi<=seq_response;
-                        4: repeats<=seq_response;
-                        5: underflows<=seq_response;
-                        6: read_errors<=seq_response;
-                        7: pixel_hz<=seq_response;
-                        default: begin end
-                    endcase
-                    if((index==5 || index==6) && seq_response!=0) begin
-                        error_code<=32'h80000005; faulted<=1;
+                    if((present_index==5 || present_index==6) && seq_response!=0) begin
+                        presentation_error<=1; faulted<=1;
                     end
-                    if(index==7) begin state<=SAVE_RESULT; index<=0; end
-                    else index<=index+1'b1;
+                    if(present_index==7) state<=presentation_error ? PRESENT_ERROR : ACK_PRESENT;
+                    else present_index<=present_index+1'b1;
                 end
                 SAVE_RESULT: if(index==15) state<=COMPLETE; else index<=index+1'b1;
-                COMPLETE: begin finished[head]<=1; head<=!head; state<=IDLE; end
+                COMPLETE: begin
+                    if(error_code!=0) finished[head]<=1;
+                    else published[head]<=1;
+                    head<=!head; state<=IDLE;
+                end
+                PRESENT_ERROR: state<=ACK_PRESENT;
+                ACK_PRESENT: if(seq_done) begin
+                    finished[present_slot]<=1; published[present_slot]<=0;
+                    monitor_delay<=0; state<=resume_state;
+                end
                 default: state<=IDLE;
             endcase
+            // Service immutable display records while the Engine runs or waits
+            // for a free surface. The renderer's descriptor/index context is preserved.
+            if(monitor_delay==0 && |published && bus_state==BUS_IDLE && !seq_done &&
+                (state==IDLE || state==WAIT_ENGINE ||
+                 (state==WAIT_RENDER && (render_busy || render_completed!=engine_token)) ||
+                 (state==WAIT_BACK && poll_delay!=0))) begin
+                present_slot<=published[retire] ? retire : !retire;
+                resume_state<=state; state<=WAIT_PRESENT;
+            end
             if(seq_done && seq_error) begin
-                error_code<=32'h80010000|{16'b0,response_addr};
-                faulted<=1; state<=SAVE_RESULT; index<=0;
+                faulted<=1;
+                if(state==WAIT_PRESENT || state==READ_PRESENT || state==ACK_PRESENT) begin
+                    finished[present_slot]<=1; published[present_slot]<=0; state<=resume_state;
+                end else begin
+                    error_code<=32'h80010000|{16'b0,response_addr}; state<=SAVE_RESULT; index<=0;
+                end
             end
         end
     end

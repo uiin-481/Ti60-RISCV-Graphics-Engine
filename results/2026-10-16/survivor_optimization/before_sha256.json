@@ -1,0 +1,8 @@
+{
+  "software/survivor/survivor.c": "16d58452fc0aef49f28d466462bfa66a8a34023e940dbd59b2a924e3535a545c",
+  "software/survivor/survivor_scene.c": "99351be6a49ad33b182eebd5f25435979eea27ad2ec7a0f1c72a9da9bec4404c",
+  "software/include/survivor.h": "9f3d86ea496d3e28c50219a3b75c37101eafd67fb5a800b922a6bb75fa741b60",
+  "software/apps/soc_survivor/main.c": "ee1c9494c33b9738e611813be1baac9b79827d43df8cb721fc4d94541b5e9947",
+  "software/drivers/scene_bins.c": "49b97f07ba5e0655f1193efc218357e5ad43e120aef715ce740e72dd0ad87a07",
+  "scripts/build_platform_software.py": "9069ddc3ffb24f50249108e8c883f3f564198a56de3c16041262a9fdce7ba1de"
+}

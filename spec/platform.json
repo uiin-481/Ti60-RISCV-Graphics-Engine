@@ -24,7 +24,7 @@
     "COUNTERS": 256
   },
   "layout": {
-    "SCRATCH_APB_OFFSET": 32768,
-    "SCRATCH_BYTES": 20480
+    "SCRATCH_BYTES": 45056,
+    "SCRATCH_ADDRESS": 4177530880
   }
 }

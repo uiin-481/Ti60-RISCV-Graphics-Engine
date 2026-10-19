@@ -1,7 +1,10 @@
 # 工程与仿真入口
 
-当前正式入口见[根目录README](../README.md)，最新核验见[2026-09-30无板交付](no_board_delivery_20260930.md)。
-完整复现命令见[复现步骤](reproduce_no_board.md)：`run_no_board_checks.py`执行全部无板检查，`rebuild_no_board.py`执行独立重建，`verify_delivery.py`检查最终一致性。
+当前正式入口见[根目录README](../README.md)，当前验收边界见[版本说明](current_validation.md)。整板使用 `ti60_board_top.xml`，统一固件为 `soc_controller`，网页入口为 `scripts/serve_controller.py --open`。
+
+`run_checks.py` 检查参考模型与核心总线；`check_controller.py` 检查网页编码到统一固件的模式 / 参数解析；`check_gamepad.py` 检查游戏输入协议。这些检查不替代完整整机仿真或实板验收。
+
+2026-09-30 的历史无板核验见[交付记录](no_board_delivery_20260930.md)。该阶段完整命令见[复现步骤](reproduce_no_board.md)：`run_no_board_checks.py`、`rebuild_no_board.py`、`verify_delivery.py` 均面向对应历史产物，不能直接作为当前交付完整性的结论。
 下列历史生成入口及其验收限制记录2026-09-23状态，不代表当前整板工程。
 
 ## 历史生成入口（已由根目录正式工程替代）

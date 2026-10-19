@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "hardware_tested": true,
+  "scope": "same-epoch GPU avg/max and CPU submit rows are byte-identical in both source buffers",
+  "compared_bytes": 35840,
+  "sha256": "c002711f6493b06c41f2c4b552fd0fe55826074db9571f029ff2a43f66607358",
+  "elf_sha256": "bc045ff0ffc14bb4eab4dbc9b33a88a31e05e6baff33e315a76ab1926cf7ab9e"
+}

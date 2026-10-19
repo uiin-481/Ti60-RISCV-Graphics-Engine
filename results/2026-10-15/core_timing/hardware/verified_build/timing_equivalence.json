@@ -1,0 +1,266 @@
+{
+  "status": "PASS",
+  "decoder": {
+    "status": "PASS",
+    "address_cells": [
+      {
+        "begin": 0,
+        "end_exclusive": 4096,
+        "hits": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "begin": 4096,
+        "end_exclusive": 3758100480,
+        "hits": [
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "begin": 3758100480,
+        "end_exclusive": 4160749568,
+        "hits": [
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "begin": 4160749568,
+        "end_exclusive": 4177526784,
+        "hits": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "begin": 4177526784,
+        "end_exclusive": 4177592320,
+        "hits": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "begin": 4177592320,
+        "end_exclusive": 4294967296,
+        "hits": [
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "state_combinations": 12288,
+    "ddr_address_pages_exhausted": 1048576,
+    "scope": "All 2^32 addresses by constant-predicate interval partition; all 128 counter states, all eight response-hit vectors and both valid states. Output valid/ready qualification and equivalent page-aligned DDR hit changed; all eight downstream-ready vectors checked for ready.",
+    "before_sha256": "ff564e9e8de24835c3aec70cfe35b3c9a5e72fefb0ebbc44fe411822c8830ee1",
+    "after_sha256": "f4dc27dd164bc4cbad0ac5d25c3b3ba72d7f78deda23adc361d213c23d87ec60",
+    "unrelated_rtl_unchanged": true
+  },
+  "multiply": {
+    "status": "PASS",
+    "width": 34,
+    "prefix_distances": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "carry_composition_truth_table_cases": 32,
+    "all_carry_intervals": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        19
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        21
+      ],
+      [
+        0,
+        22
+      ],
+      [
+        0,
+        23
+      ],
+      [
+        0,
+        24
+      ],
+      [
+        0,
+        25
+      ],
+      [
+        0,
+        26
+      ],
+      [
+        0,
+        27
+      ],
+      [
+        0,
+        28
+      ],
+      [
+        0,
+        29
+      ],
+      [
+        0,
+        30
+      ],
+      [
+        0,
+        31
+      ],
+      [
+        0,
+        32
+      ],
+      [
+        0,
+        33
+      ]
+    ],
+    "scope": "Algebraic decomposition of the full 66-bit result: the shifted operand has 32 zero low bits, so no carry enters bit 32. Associative generate/propagate composition and complete prefix coverage prove the high 34-bit sum modulo 2^34. No pipeline changes.",
+    "before_sha256": "0f7895002e51c5dd917256e82dc44ea06913549053b1219bc73b3ae2c30c15e4",
+    "after_sha256": "4e199f9829255563ed2512e283c9118e4b5111b62263472bb97fc42f7cb799e3",
+    "unrelated_rtl_unchanged": true
+  },
+  "alu": {
+    "status": "PASS",
+    "width": 32,
+    "prefix_distances": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "scope": "Original (A + (subtract ? ~B : B)) + subtract modulo 2^32 equals the parallel-prefix sum with subtract as carry-in. All carry groups cover [0..i]; no change to SRC_ADD_ZERO override, signed/unsigned comparison, or instruction timing.",
+    "before_sha256": "4e199f9829255563ed2512e283c9118e4b5111b62263472bb97fc42f7cb799e3",
+    "after_sha256": "a8fb60d2206ce924f32b88944e4708402ca8cc22adc1a8264ed9f9cbb2508f77",
+    "unrelated_rtl_unchanged": true
+  },
+  "fetch_increment": {
+    "status": "PASS",
+    "inputs": [
+      "IBusCachedPlugin_cache_io_cpu_prefetch_haltIt",
+      "IBusCachedPlugin_fetchPc_booted",
+      "IBusCachedPlugin_fetchPc_correction",
+      "IBusCachedPlugin_fetchPc_inc",
+      "IBusCachedPlugin_fetcherHalt",
+      "IBusCachedPlugin_iBusRsp_stages_1_halt",
+      "IBusCachedPlugin_iBusRsp_stages_2_halt",
+      "decode_arbitration_haltByOther",
+      "decode_arbitration_haltItself",
+      "execute_arbitration_haltByOther",
+      "execute_arbitration_haltItself",
+      "memory_arbitration_haltByOther",
+      "memory_arbitration_haltItself",
+      "writeBack_arbitration_haltByOther",
+      "writeBack_arbitration_haltItself"
+    ],
+    "combinations": 32768,
+    "targets": [
+      "cpu_fetch_inc_next"
+    ],
+    "scope": "Exhaustive actual Boolean next-state cones for the existing fetch increment bit. Original assignment priority and reset remain identical; no new state, cycles, assumptions about reachable inputs, or ISA changes.",
+    "before_sha256": "a8fb60d2206ce924f32b88944e4708402ca8cc22adc1a8264ed9f9cbb2508f77",
+    "after_sha256": "895e3055eadf190945729a4b14cfae490319574e5a107d704ef385d417473c2e",
+    "unrelated_rtl_unchanged": true
+  }
+}

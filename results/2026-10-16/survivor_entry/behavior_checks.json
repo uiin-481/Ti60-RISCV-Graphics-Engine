@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "short prototype behavior check",
+  "hardware_tested": false,
+  "output": "SURVIVOR_CHECK_PASS offscreen_spawn gradual_entry enemy_separation attacks god_mode population refill HUD config_packet; state_bytes=164880\n"
+}

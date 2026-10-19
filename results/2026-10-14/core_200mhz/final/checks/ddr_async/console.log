@@ -1,0 +1,50 @@
+Reading pref.tcl
+
+# 2020.4
+
+# do run.do
+# vsim -onfinish exit work.ddr_async_tb -gCORE_CLOCK_HZ=200000000 
+# Start time: 21:56:24 on Oct 14,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/ddr_async/work/@_opt1/_data".
+# ** Warning: (vopt-133) Unable to remove directory "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/ddr_async/work/@_opt1".
+# ??????ии??иж????? (GetLastError() = 5)
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2685) [TFMPC] - Too few port connections for 'u_efx_fifo_top'.  Expected 24, found 19.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'prog_empty_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'datacount_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'prog_full_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'a_rd_rst_i'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'a_wr_rst_i'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2685) [TFMPC] - Too few port connections for 'u_efx_fifo_top'.  Expected 24, found 19.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'prog_empty_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'datacount_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'prog_full_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'a_rd_rst_i'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'a_wr_rst_i'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2685) [TFMPC] - Too few port connections for 'u_efx_fifo_top'.  Expected 24, found 19.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'prog_empty_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'datacount_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'prog_full_o'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'a_rd_rst_i'.
+# ** Warning: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\vendor\soc_ddr\rtl\ddr3_controller\common\efx_fifo_v2.3\efx_fifo_wrapper.v(124): (vopt-2718) [TFMPC] - Missing connection for port 'a_wr_rst_i'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=20.
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.ddr_async_tb(fast)
+# DDR_ASYNC_PASS commands=768 writes=768 reads=768 command_stalls=1389 write_stalls=1345 full/reset/wrap core_hz=200000000 ddr_hz=100000000
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/ddr_async_tb.sv(76)
+#    Time: 29015 ns  Iteration: 1  Instance: /ddr_async_tb
+# End time: 21:56:26 on Oct 14,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 20

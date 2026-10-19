@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "square_root_cases": 265536,
+  "directed_division_cases": 800000,
+  "scope": "final production integer-root invariants and reciprocal-corrected outward rounding compared with native 64-bit division",
+  "test": "final_math_checks.c",
+  "source_sha256": "0d56a0a3a02ebec66b603d006ffdd06195b16918455a848168146533fe5a2932"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "samples": 848,
+  "reference": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-17\\steering_optimization\\baseline",
+  "scope": "64/128/256/512/4096 target enemies, fixed and variable Q8 durations, movement, attacks, pause, population changes; gameplay and draw lists",
+  "sha256": "d2f3dbde4144d0e04d6b9b8372de46ec08110dda0fd712e6c82a6265427ea4b8"
+}

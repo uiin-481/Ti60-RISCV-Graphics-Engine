@@ -2,7 +2,7 @@
 // Physical-interface wrapper. The peripheral XML supplies the PLLs, DDR IO
 // registers and four 10:1 TMDS serializers; none are implemented in fabric.
 module ti60_board_top (
-    input wire clk_25m, core_clk, ddr_core_clk, hdmi_ref_clk, clk_100m,
+    input wire clk_25m, core_clk, cpu_clk, ddr_core_clk, hdmi_ref_clk, clk_100m,
     input wire sdram_clk, rx_cal_clk, tx_cal_clk, tx_cal_clk_90edge,
     input wire pixel_clk, reset_n, pll_locked, user_pll_locked, pixel_pll_locked,
     output wire clock_pll_reset_n, ddr_pll_reset_n, pixel_pll_reset_n,
@@ -52,7 +52,8 @@ module ti60_board_top (
     assign {tmds_data0_oe,tmds_data1_oe,tmds_data2_oe,tmds_clk_oe}={4{tmds_oe}};
     assign {tmds_data0_reset,tmds_data1_reset,tmds_data2_reset,tmds_clk_reset}={4{tmds_reset}};
     ti60_graphics_top #(.CORE_CLOCK_HZ(CORE_CLOCK_HZ)) graphics (
-        .core_clk(core_clk),.ddr_clk(ddr_core_clk),.sdram_clk(sdram_clk),.rx_cal_clk(rx_cal_clk),
+        .rx_de(1'b0),.rx_hsync(1'b0),.rx_vsync(1'b0),.rx_rgb(24'b0),
+        .core_clk(core_clk),.cpu_clk(cpu_clk),.ddr_clk(ddr_core_clk),.sdram_clk(sdram_clk),.rx_cal_clk(rx_cal_clk),
         .tx_cal_clk(tx_cal_clk),.tx_cal_clk_90edge(tx_cal_clk_90edge),
         .buttons(buttons),.reset_n(reset_n),.pll_locked(pll_locked),
         .user_pll_locked(user_pll_locked),.pixel_clk(pixel_clk),.pixel_pll_locked(pixel_pll_locked),

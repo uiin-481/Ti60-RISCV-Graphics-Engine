@@ -13,6 +13,10 @@ module system_reset #(parameter HOLD_CYCLES=300000) (
     reg [1:0] reset_release;
     reg [1:0] calibration;
     reg soc_released, running;
+    (* async_reg="true" *) reg [1:0] cpu_reset_sync;
+    always @(posedge clk or posedge async_reset)
+        if(async_reset) cpu_reset_sync<=2'b11;
+        else cpu_reset_sync<={cpu_reset_sync[0],cpu_reset};
     // 外部复位/PLL失锁立即生效；解除必须经过两个clk边沿。
     always @(posedge clk or posedge async_reset)
         if (async_reset) reset_release<=0;
@@ -32,13 +36,13 @@ module system_reset #(parameter HOLD_CYCLES=300000) (
                 end else count<=count+1'b1;
             end else if (!soc_released) begin
                 if (calibration[1]) soc_released<=1;
-            end else if (!calibration[1] || (running && (cpu_reset || memory_reset))) begin
+            end else if (!calibration[1] || (running && (cpu_reset_sync[1] || memory_reset))) begin
                 count<=0; ddr_reset_n<=0; soc_released<=0; running<=0;
-            end else if (!cpu_reset && !memory_reset) running<=1;
+            end else if (!cpu_reset_sync[1] && !memory_reset) running<=1;
         end
     end
     assign soc_async_reset=async_reset || !soc_released;
     assign fabric_reset_n=!soc_async_reset && running && calibration[1] &&
-                          !cpu_reset && !memory_reset;
+                          !cpu_reset_sync[1] && !memory_reset;
 endmodule
 `default_nettype wire

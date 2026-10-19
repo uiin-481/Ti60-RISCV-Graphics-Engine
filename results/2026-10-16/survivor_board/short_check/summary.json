@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "records": [
+    {
+      "label": "baseline",
+      "status": [
+        1398166065,
+        14,
+        707,
+        100,
+        0,
+        0,
+        0,
+        0,
+        24,
+        28061,
+        943740,
+        0,
+        0,
+        169789278,
+        6060,
+        0,
+        0,
+        163840,
+        92160,
+        0,
+        0,
+        2,
+        88,
+        0
+      ],
+      "display": [
+        6064,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "movement_and_attacks",
+      "status": [
+        1398166065,
+        66,
+        745,
+        100,
+        0,
+        4,
+        1,
+        1,
+        24,
+        39829,
+        954489,
+        0,
+        0,
+        234139278,
+        6074,
+        0,
+        0,
+        194560,
+        92160,
+        0,
+        0,
+        5,
+        90,
+        0
+      ],
+      "display": [
+        6078,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "fresh_paused",
+      "status": [
+        1398166065,
+        14,
+        765,
+        100,
+        0,
+        0,
+        0,
+        0,
+        24,
+        83,
+        976812,
+        0,
+        0,
+        274976778,
+        6087,
+        0,
+        1,
+        163840,
+        92160,
+        0,
+        0,
+        9,
+        90,
+        0
+      ],
+      "display": [
+        6102,
+        0,
+        0
+      ]
+    }
+  ],
+  "scope": "short real UART/JTAG check; physical controller and HDMI appearance not checked",
+  "final_state": "fresh paused game, all serial keys released"
+}

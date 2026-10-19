@@ -11,6 +11,8 @@ static jmp_buf finished;
 static uint32_t test_time, polls, submitted, reclaimed, presented, predictions;
 static unsigned peak_pending;
 static unsigned controls,control_stage,paused_polls,paused_tick,stress_test;
+static unsigned serial_controls, serial_bytes, serial_read;
+static uint8_t serial_fifo[128];
 static unsigned interpolation,interpolated,extra_samples,previous_logic=UINT32_MAX;
 static uint32_t previous_shot=UINT32_MAX,oracle_records;
 static int previous_y;
@@ -31,6 +33,14 @@ void bsp_printf(const char *format, ...) {
 }
 uint32_t clint_getTimeLow(unsigned base) { (void)base; return ++test_time; }
 void data_cache_invalidate_all(void) {}
+unsigned uart_readOccupancy(uint32_t base) { (void)base;return serial_bytes-serial_read; }
+char uart_read(uint32_t base) { (void)base;assert(serial_read<serial_bytes);return (char)serial_fifo[serial_read++]; }
+static void serial_send(uint16_t value) {
+    assert(serial_bytes==serial_read);
+    serial_fifo[0]=0xaa;serial_fifo[1]=0x55;
+    serial_fifo[2]=(uint8_t)value;serial_fifo[3]=(uint8_t)(value>>8);
+    serial_fifo[4]=gamepad_serial_crc(serial_fifo,4);serial_read=0;serial_bytes=5;
+}
 int platform_init(platform_t p) { (void)p; return 0; }
 void platform_input(platform_t p, platform_input_t *out) {
     if(presented==40) longjmp(finished,1);
@@ -45,6 +55,10 @@ void platform_input(platform_t p, platform_input_t *out) {
         case 3: if(!game.paused && game.logic_tick>paused_tick) { out->pressed=GAME_RESTART; control_stage=4; } break;
         case 4: if(game.logic_tick==0) { assert(game.lives==3 && game.skills==3); control_stage=5; } break;
         default: break;
+    }
+    if(serial_controls) {
+        if(!polls || out->pressed) serial_send((uint16_t)(out->held|out->pressed));
+        out->held=0;out->pressed=0;out->released=0;
     }
     if(++polls>20000) longjmp(finished,3);
 }
@@ -119,8 +133,8 @@ int frame_reclaim(frame_t f,frame_slot_t *slot,frame_result_t *result) {
     if((p->id>>30)==FRAME_INTERPOLATED) ++interpolated;
     slot->in_flight=0;++reclaimed;++presented;return 1;
 }
-int display_configure(display_t d,uint32_t a,uint32_t b,uint32_t s,uint32_t id) {
-    (void)d;(void)a;(void)b;(void)s;(void)id; return 0;
+int display_configure(display_t d,uint32_t a,uint32_t b,uint32_t c,uint32_t s,uint32_t id) {
+    (void)d;(void)a;(void)b;(void)c;(void)s;(void)id; return 0;
 }
 int display_config_poll(display_t d) { (void)d; return 1; }
 int main(int argc,char **argv) {
@@ -132,9 +146,11 @@ int main(int argc,char **argv) {
     record.presented_time=UINT64_C(0xfedcba9876543210);
     record.perf[31]=0xabcd0123; record.bullet_density=1000;
     store_record(&copy,&record); assert(memcmp(&record,&copy,sizeof(record))==0);
-    controls=argc>1 && strcmp(argv[1],"controls")==0;
+    serial_controls=argc>1 && strcmp(argv[1],"serial")==0;
+    controls=serial_controls || (argc>1 && strcmp(argv[1],"controls")==0);
     interpolation=argc>1 && strcmp(argv[1],"interpolate")==0;
     stress_test=argc>1 && strcmp(argv[1],"stress")==0;
+    assert(VirtualAlloc((void *)0xf9000000,0x10000,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE)==(void *)0xf9000000);
     void *memory=VirtualAlloc((void *)0x200000,0xc00000,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);
     if(memory!=(void *)0x200000) {
         fprintf(stderr,"RUNTIME_HOST_ADDRESS_UNAVAILABLE winerror=%lu\n",GetLastError());

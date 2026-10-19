@@ -1,0 +1,7 @@
+{
+  "reason": "Only CPU PLL divider and timing bounds changed; all mapped RTL and ROM bytes identical",
+  "changed": [
+    "board/ti60f225/board_timing.sdc",
+    "ti60_board_top.peri.xml"
+  ]
+}

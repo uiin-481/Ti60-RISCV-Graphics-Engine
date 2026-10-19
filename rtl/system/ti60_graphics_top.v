@@ -1,12 +1,15 @@
 `default_nettype none
-// CPU/Engine共用核心域；DDR控制器固定100MHz，像素域固定74.25MHz。
+// CPU独立时钟；图形/AXI共享核心域，DDR控制器固定100MHz，像素域固定74.25MHz。
 module ti60_graphics_top #(
+    parameter SOFTWARE_BOARD=0, FRAME_WIDTH=960, FRAME_HEIGHT=1080, VIEW_Y=0,
     parameter CORE_CLOCK_HZ=100000000, RESET_HOLD_CYCLES=CORE_CLOCK_HZ*3/1000,
-    parameter H_ACTIVE=1280, H_FRONT=110, H_SYNC=40, H_BACK=220,
-    parameter V_ACTIVE=720, V_FRONT=5, V_SYNC=5, V_BACK=20,
-    parameter H_POLARITY=1, V_POLARITY=1, PIXEL_CLOCK_HZ=74250000
+    parameter H_ACTIVE=1920, H_FRONT=88, H_SYNC=44, H_BACK=148,
+    parameter V_ACTIVE=1080, V_FRONT=4, V_SYNC=5, V_BACK=36,
+    parameter H_POLARITY=1, V_POLARITY=1, PIXEL_CLOCK_HZ=148500000
 ) (
-    input wire core_clk, ddr_clk, sdram_clk, rx_cal_clk, tx_cal_clk, tx_cal_clk_90edge,
+    input wire core_clk, cpu_clk, ddr_clk, sdram_clk, rx_cal_clk, tx_cal_clk, tx_cal_clk_90edge,
+    input wire rx_de, rx_hsync, rx_vsync,
+    input wire [23:0] rx_rgb,
     input wire [8:0] buttons,
     input wire reset_n, pll_locked, user_pll_locked,
     output wire ddr_cal_done, system_ready,
@@ -94,10 +97,12 @@ module ti60_graphics_top #(
         .cal_done(ddr_cal_done),.cpu_reset(cpu_reset),.memory_reset(memory_reset),
         .ddr_reset_n(ddr_controller_reset_n),.soc_async_reset(soc_async_reset),
         .fabric_reset_n(system_ready));
-    graphics_soc #(.CORE_CLOCK_HZ(CORE_CLOCK_HZ),.H_ACTIVE(H_ACTIVE),.H_FRONT(H_FRONT),.H_SYNC(H_SYNC),.H_BACK(H_BACK),
+    graphics_soc #(.SOFTWARE_BOARD(SOFTWARE_BOARD),.FRAME_WIDTH(FRAME_WIDTH),.FRAME_HEIGHT(FRAME_HEIGHT),.VIEW_Y(VIEW_Y),
+        .CORE_CLOCK_HZ(CORE_CLOCK_HZ),.H_ACTIVE(H_ACTIVE),.H_FRONT(H_FRONT),.H_SYNC(H_SYNC),.H_BACK(H_BACK),
         .V_ACTIVE(V_ACTIVE),.V_FRONT(V_FRONT),.V_SYNC(V_SYNC),.V_BACK(V_BACK),
         .H_POLARITY(H_POLARITY),.V_POLARITY(V_POLARITY),.PIXEL_CLOCK_HZ(PIXEL_CLOCK_HZ)) system_core (
-        .clk(core_clk),
+        .clk(core_clk),.cpu_clk(cpu_clk),
+        .rx_de(rx_de),.rx_hsync(rx_hsync),.rx_vsync(rx_vsync),.rx_rgb(rx_rgb),
         .buttons(buttons),
         .async_reset(soc_async_reset),
         .fabric_reset_n(system_ready),

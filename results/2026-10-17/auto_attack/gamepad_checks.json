@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "commands": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--test",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\gamepad\\tests\\protocol.test.mjs"
+      ],
+      "output": "✔ population configuration uses the same ordered UART queue (3.3234ms)\n✔ CRC reference and independently calculated right + shoot packet (3.9799ms)\n✔ stick drift, hysteresis, diagonals, opposite directions; attack buttons do not send game actions (0.7922ms)\n✔ pause/restart are one-shot, release/repress works, arming ignores already-held actions (0.5225ms)\n✔ slow serial writer preserves short tap, one-shot event and release in exact order (0.5503ms)\n✔ write failure stops later packets and reports once (0.617ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 188.5914\n",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\gamepad_serial.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\game\\game.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\gamepad_serial_checks.c",
+        "-o",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\gamepad_checks\\gamepad_serial_checks.exe"
+      ],
+      "output": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\gamepad_checks\\gamepad_serial_checks.exe",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\gamepad_checks\\browser_packets.bin"
+      ],
+      "output": "GAMEPAD_SERIAL_PASS payloads=512 corruptions=40 truncated=4 short_tap=pass game_events=pass state_bytes=24\r\n",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\gamepad_serial.c": "e8e1deb203da31c3b9f9ced7c36ed34bbe094a47e445625a7bd085b11866f502",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\gamepad_serial.h": "cffff995033547f1b32094f50f7cfa07e954dc0c7830bbbf2f8cf4c728bb0e1b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\gamepad_serial_checks.c": "e032627b106c63f8b12772e9b5aade45e2a25e867f4636d604b2fc87aafbcd67",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\gamepad\\protocol.mjs": "7d1885b283241f5a9e53e4eff998414bc4bb9d15c51d2ec59a39611d99a4b85f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\gamepad\\tests\\protocol.test.mjs": "fc20e339d77b4cee28d38866d9b7c77658036f94c3caccf5b7bdee74ee9ce9bb",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\gamepad\\tests\\export-fixtures.mjs": "ee172e482435d5f9209713c9f6f8fa455edd8f08ef50dae237ef451fe81bacb0",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\check_gamepad.py": "0155df7aec44361ccdabee928a7f20d3efb992c0f2b55b04930cfe58b6c28670"
+  }
+}

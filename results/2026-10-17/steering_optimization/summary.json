@@ -1,0 +1,150 @@
+{
+  "status": "PASS",
+  "dense": [
+    {
+      "case": "dense_tick",
+      "actual": 1952,
+      "target": 4096,
+      "cpu_us_before": 50630,
+      "cpu_us_after": 13654,
+      "cpu_reduction_percent": 73.03179932846139,
+      "crowd_us_before": 43070,
+      "crowd_us_after": 5353,
+      "fps_before": 17.8,
+      "fps_after": 52.5,
+      "state_hash": "46b2a07f"
+    },
+    {
+      "case": "dense_long_step",
+      "actual": 1952,
+      "target": 4096,
+      "cpu_us_before": 53913,
+      "cpu_us_after": 13651,
+      "cpu_reduction_percent": 74.67957635449707,
+      "crowd_us_before": 46352,
+      "crowd_us_after": 5349,
+      "fps_before": 16.8,
+      "fps_after": 52.5,
+      "state_hash": "81864c90"
+    },
+    {
+      "case": "dense_moving_combat",
+      "actual": 1941,
+      "target": 4096,
+      "cpu_us_before": 47926,
+      "cpu_us_after": 48501,
+      "cpu_reduction_percent": -1.1997663063890274,
+      "crowd_us_before": 39639,
+      "crowd_us_after": 39986,
+      "fps_before": 18.7,
+      "fps_after": 18.5,
+      "state_hash": "16ce649f"
+    }
+  ],
+  "entry": [
+    {
+      "case": "clustered_idle",
+      "actual": 925,
+      "target": 4096,
+      "cpu_us_before": 14678,
+      "cpu_us_after": 14403,
+      "cpu_reduction_percent": 1.8735522550756278,
+      "crowd_us_before": 10901,
+      "crowd_us_after": 10376,
+      "fps_before": 53.8,
+      "fps_after": 53.2,
+      "state_hash": "0072776d"
+    },
+    {
+      "case": "moving_combat",
+      "actual": 752,
+      "target": 4096,
+      "cpu_us_before": 11113,
+      "cpu_us_after": 11575,
+      "cpu_reduction_percent": -4.157293260145778,
+      "crowd_us_before": 7903,
+      "crowd_us_after": 7846,
+      "fps_before": 60.0,
+      "fps_after": 60.0,
+      "state_hash": "37c2512b"
+    }
+  ],
+  "resource_before": {
+    "text": 33178,
+    "data": 0,
+    "bss": 169304
+  },
+  "resource_after": {
+    "text": 34418,
+    "data": 0,
+    "bss": 250280
+  },
+  "hardware_sources_unchanged": 54,
+  "existing_pnr_setup_min_ns": 0.108,
+  "existing_pnr_hold_min_ns": 0.023,
+  "elf_sha256": "1d92bf5ffb8469c1a8797462f9c27ac1279b329ddf802ba29cecaaecc9cacdd3",
+  "scope": "paired real-board fixed-input runs; not a 4096-live-body or long stability claim",
+  "dense_repeat": [
+    {
+      "case": "dense_tick",
+      "actual": 1952,
+      "target": 4096,
+      "cpu_us_before": 50630,
+      "cpu_us_after": 13643,
+      "cpu_reduction_percent": 73.0535255777207,
+      "crowd_us_before": 43070,
+      "crowd_us_after": 5378,
+      "fps_before": 17.8,
+      "fps_after": 52.5,
+      "state_hash": "46b2a07f"
+    },
+    {
+      "case": "dense_long_step",
+      "actual": 1952,
+      "target": 4096,
+      "cpu_us_before": 53913,
+      "cpu_us_after": 13653,
+      "cpu_reduction_percent": 74.67586667408604,
+      "crowd_us_before": 46352,
+      "crowd_us_after": 5355,
+      "fps_before": 16.8,
+      "fps_after": 52.5,
+      "state_hash": "81864c90"
+    },
+    {
+      "case": "dense_moving_combat",
+      "actual": 1941,
+      "target": 4096,
+      "cpu_us_before": 47926,
+      "cpu_us_after": 48508,
+      "cpu_reduction_percent": -1.214372157075494,
+      "crowd_us_before": 39639,
+      "crowd_us_after": 39990,
+      "fps_before": 18.7,
+      "fps_after": 18.5,
+      "state_hash": "16ce649f"
+    }
+  ],
+  "live_short_check": {
+    "status": "PASS",
+    "population": 1952,
+    "target": 4096,
+    "tick_window": 1477,
+    "overlap_pairs": 0,
+    "isolated_stationary_enemies": [],
+    "minimum_center_distance_px": 22.000012484460235,
+    "fps": 52.0,
+    "cpu_ms": 13.635,
+    "bin_ms": 5.367,
+    "draw_ms": 1.226,
+    "hp": 100,
+    "god_mode": 1,
+    "display_errors": [
+      0,
+      0
+    ],
+    "fatal": 0,
+    "step_ms": 19.03,
+    "scope": "two live state snapshots; pairwise 22px circles and isolated stationary enemies; not a long stability test"
+  }
+}

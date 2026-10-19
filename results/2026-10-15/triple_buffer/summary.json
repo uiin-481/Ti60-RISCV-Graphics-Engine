@@ -1,0 +1,321 @@
+{
+  "status": "PASS",
+  "method": "three-surface FIFO with independent rendering and presentation completion",
+  "cpu_clock_hz": 250000000,
+  "core_clock_hz": 200000000,
+  "pixel_clock_hz": 74250000,
+  "display_version": 262144,
+  "framebuffers": [
+    2097152,
+    4194304,
+    6291456
+  ],
+  "additional_ddr_bytes": 1843200,
+  "maximum_frames_in_flight": 2,
+  "drops_submitted_frames": false,
+  "resource_comparison": {
+    "status": "PASS",
+    "before": {
+      "xlr": 50756,
+      "ram": 220,
+      "dsp": 49
+    },
+    "after": {
+      "xlr": 51483,
+      "ram": 220,
+      "dsp": 49
+    },
+    "increase": {
+      "xlr": 727,
+      "ram": 0,
+      "dsp": 0
+    },
+    "setup": [
+      {
+        "launch": "core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 5.0,
+        "slack_ns": 0.108
+      },
+      {
+        "launch": "cpu_clk",
+        "capture": "cpu_clk",
+        "constraint_ns": 4.0,
+        "slack_ns": 0.114
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 13.468,
+        "slack_ns": 4.009
+      }
+    ],
+    "minimum_hold_ns": 0.023,
+    "bitstream_sha256": "0b0392a17451481586c2c0e98483b9a4042f768bdda9a1af79d6c6cb0b84739e",
+    "hardware_tested": false
+  },
+  "checks": {
+    "copy": "# COPY_PASS cases=182 read_beats=8103 write_beats=2714 copy_write_beats=2689 copy_write_bursts=588 max_copy_burst=16 stall_checks=2816",
+    "display_apb": "# DISPLAY_APB_PASS checks=62 wait_cycles=0 first_pixel_underflow=1 fifo_order=preserved",
+    "frame_dispatch": "# FRAME_DISPATCH_PASS autonomous=2 direct_commands=2 cpu_image=1 ownership=checked apb_waits=checked error_cases=3",
+    "frame_system": "# FRAME_SYSTEM_PASS clocks=2 frames=6 pixels=896 memory_pixels=768 render_tokens=9 overlap_cycles=46841 normalized_present_fps=50.000 errors=0",
+    "scene": [
+      "# SCENE_CASE 0 bytes=22576 hits=0 reads=7212 writes=6954",
+      "# SCENE_CASE 1 bytes=19456 hits=1259 reads=7017 writes=6954",
+      "# SCENE_CASE 2 bytes=0 hits=1411 reads=5801 writes=6954",
+      "# SCENE_CASE 3 bytes=19456 hits=1323 reads=1249 writes=1173",
+      "# SCENE_CASE 4 bytes=0 hits=1411 reads=33 writes=1173",
+      "# SCENE_CASE 5 bytes=18304 hits=1332 reads=1177 writes=1173",
+      "# SCENE_CASE 6 bytes=18304 hits=1332 reads=1177 writes=1173",
+      "# SCENE_CASE 7 bytes=0 hits=0 reads=6 writes=1173",
+      "# SCENE_CASE 8 bytes=0 hits=1411 reads=5801 writes=6954",
+      "# SCENE_CASE 9 bytes=0 hits=1411 reads=1206 writes=1173",
+      "# METADATA_PASS descriptor_collision command_invalidation",
+      "# PIPELINE_PASS row_overlaps=3725 max_pack_run=8 descriptor_hits=102 reference_reuses=75",
+      "# WRITE_PIPELINE_PASS overlap_cycles=31820",
+      "# TRANSPARENT_ROW_PASS skipped=427",
+      "# SCENE_PASS scenes=10 checks=32 max_pair_run=32 overlapped_hits=688 useful=76"
+    ]
+  },
+  "build_checks": {
+    "soc_game_live": {
+      "status": "COMPILE_AND_LINK_PASS",
+      "elf_sha256": "0009929e9861362d6e92e90238c7956c7bd0ff20a11fdcce4dd06ca68acc0374"
+    },
+    "soc_render_benchmark": {
+      "status": "COMPILE_AND_LINK_PASS",
+      "elf_sha256": "8c05aa91fe72db21c4372c8a885ab75db81b8038751d05b4097e3e5497ab389e"
+    },
+    "soc_scene_throughput": {
+      "status": "COMPILE_AND_LINK_PASS",
+      "elf_sha256": "57e364a5212f7c888e9df32cbd6c96e18d0d9f6024e956008949414afde7868a"
+    },
+    "soc_scene_profile": {
+      "status": "COMPILE_AND_LINK_PASS",
+      "elf_sha256": "88ec9f250b2958ee01c7534865c88d188dfa54664ecca19642be950d67d7bab5"
+    },
+    "soc_display_smoke": {
+      "status": "COMPILE_AND_LINK_PASS",
+      "elf_sha256": "637724a1b6c8ebdeb6ef975a8f3502a23e5c1940193bae6f3b6c984ac0e1303d"
+    },
+    "soc_scene_smoke": {
+      "status": "COMPILE_AND_LINK_PASS",
+      "elf_sha256": "16b77599d961e9b5c2ddae2be9c45217bca72ccfc607336940fa29a4fc30f8cc"
+    }
+  },
+  "hardware_source_count": 54,
+  "firmware_source_count": 72,
+  "game_check": {
+    "status": "PASS",
+    "elf_sha256": "0009929e9861362d6e92e90238c7956c7bd0ff20a11fdcce4dd06ca68acc0374",
+    "bullet_assets": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "scene_slots": [
+      "A",
+      "B"
+    ],
+    "mode": 3,
+    "alpha": 128,
+    "color_key": "0xf81f",
+    "density_percent": 2000,
+    "god_mode": true,
+    "cpu_resumed": true,
+    "snapshots": [
+      {
+        "GAME_STATE": [
+          20260921,
+          2433239083,
+          4871,
+          4870,
+          0,
+          25180,
+          2518,
+          48580,
+          0,
+          0,
+          0,
+          122880,
+          147456,
+          126486646,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          4869,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          6,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ],
+        "ASSET_A2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ]
+      },
+      {
+        "GAME_STATE": [
+          20260921,
+          1777569749,
+          5006,
+          5005,
+          0,
+          25840,
+          2585,
+          49720,
+          0,
+          0,
+          0,
+          122880,
+          147456,
+          138086341,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          4986,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          24,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ],
+        "ASSET_A2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_A5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B2": [
+          8398848,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B3": [
+          8399360,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B4": [
+          8399872,
+          32,
+          1048592,
+          2147743775
+        ],
+        "ASSET_B5": [
+          8400384,
+          32,
+          1048592,
+          2147743775
+        ]
+      }
+    ],
+    "display_version": 262144,
+    "framebuffers": [
+      2097152,
+      4194304,
+      6291456
+    ],
+    "scope": "Display v4 and third framebuffer confirmed; both scene slots use hardware Alpha plus Color Keying for all four enemy-bullet assets; two brief snapshots show advancing native game logic and frames with zero display/engine errors. No FPS, capacity, HDMI visual or long-duration acceptance claim."
+  },
+  "bitstream_sha256": "0b0392a17451481586c2c0e98483b9a4042f768bdda9a1af79d6c6cb0b84739e",
+  "elf_sha256": "0009929e9861362d6e92e90238c7956c7bd0ff20a11fdcce4dd06ca68acc0374",
+  "scope": "Native triple-buffer FIFO implemented, post-route setup/hold passed and brief board game readback/progress checked. 50 FPS is a controlled short-raster scheduling simulation, not measured 720p game capacity or visual/long-run acceptance.",
+  "preexisting_limitations": [
+    "Legacy soc_game_replay uses a 124 KiB linker region, smaller than its existing 4096-object game state; its C compilation passed, but linking exceeds that historical region. It is not the deployed game entry."
+  ]
+}

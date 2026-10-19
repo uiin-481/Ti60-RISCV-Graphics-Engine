@@ -1,0 +1,29 @@
+{
+  "before": {
+    "overlap_pairs": 0,
+    "stationary_with_free_direction": 634,
+    "examples": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      17,
+      19,
+      24
+    ]
+  },
+  "after": {
+    "overlap_pairs": 0,
+    "stationary_with_free_direction": 0,
+    "examples": []
+  }
+}

@@ -1,8 +1,10 @@
 `timescale 1ns/1ps
 `default_nettype none
-module frame_system_tb;
+module frame_system_tb #(parameter integer CORE_CLOCK_HZ=200000000,
+                        parameter integer PIXEL_CLOCK_HZ=74250000);
     reg clk=0,pixel_clk=0,rst_n=0;
-    always #5 clk=~clk;always #7 pixel_clk=~pixel_clk;
+    always #(500000000.0/CORE_CLOCK_HZ) clk=~clk;
+    always #(500000000.0/PIXEL_CLOCK_HZ) pixel_clk=~pixel_clk;
     reg [15:0] s_paddr=0;
     reg s_psel=0,s_penable=0,s_pwrite=0;
     reg [31:0] s_pwdata=0;
@@ -88,7 +90,7 @@ module frame_system_tb;
     wire [2:0] pixel_arsize;
     wire [1:0] pixel_arburst,pixel_rresp;
     wire [127:0] pixel_rdata;
-    display_apb #(.H_ACTIVE(16),.H_FRONT(16),.H_SYNC(8),.H_BACK(80),
+    display_apb #(.H_ACTIVE(16),.H_FRONT(16),.H_SYNC(8),.H_BACK(1200),
         .V_ACTIVE(8),.V_FRONT(4),.V_SYNC(2),.V_BACK(4),
         .H_POLARITY(1),.V_POLARITY(1),.CLOCK_HZ(74250000)) display (
         .clk(pixel_clk),.rst_n(rst_n),.pixel_ce(1'b1),.paddr(pixel_paddr),
@@ -138,44 +140,79 @@ module frame_system_tb;
             wr(16'h3010,1);
         end
     endtask
-    integer pixels1=0,pixels2=0;
+    localparam FRAME_PIXELS=(16+16+8+1200)*(8+4+2+4);
+    localparam RENDER_HOLD=FRAME_PIXELS*1.2*CORE_CLOCK_HZ/PIXEL_CLOCK_HZ;
+    // Scale a >one-refresh render to the short raster: a serialized renderer
+    // would present only every second refresh; independent work should exceed it.
+    always @* pause_w=render_busy && dut.cycle-dut.render_start<RENDER_HOLD;
+    integer pixels1=0,pixels2=0,overlap=0;
+    integer shown [1:6];
+    integer published_frames=0;
+    reg [63:0] first_time,last_time;
+    real effective_fps;
+    always @(posedge clk) if(rst_n && render_busy && dut.head==1 && display.front_id==0) overlap++;
+    // Every Engine write must target a surface owned by the writer, even when
+    // another completed surface is queued. Scanout only releases the old front
+    // after all old DMA reads are drained and its line buffers invalidated.
+    always @(posedge clk) if(rst_n && awvalid[1] && awready[1]) begin
+        if(awaddr[1]<dut.back_base || awaddr[1]+(awlen[1]+1)*16>dut.back_limit)
+            $fatal(1,"Renderer wrote outside its acquired surface");
+        if(awaddr[1]==display.scanout.bases[display.scanout.front_buffer])
+            $fatal(1,"Renderer wrote active front surface");
+        if(display.scanout.ready_count!=0 && awaddr[1]==display.scanout.bases[display.scanout.ready_buffer0])
+            $fatal(1,"Renderer overwrote pending surface");
+    end
     reg [15:0] color;
     reg [23:0] expected;
     always @(negedge pixel_clk) if(rst_n && de && display.front_id!=0) begin
-        color=display.front_id==1 ? 16'habcd : 16'h1234;
+        color=display.front_id[0] ? 16'habcd : 16'h1234;
         expected={color[15:11],color[15:13],color[10:5],color[10:9],color[4:0],color[4:2]};
         if(rgb!==expected) $fatal(1,"Displayed pixel mismatch frame=%0d xy=%0d,%0d got=%h wanted=%h",display.front_id,px,py,rgb,expected);
         if(display.front_id==1) pixels1++;else pixels2++;
+        if(display.front_id>6) $fatal(1,"Unknown frame id");
+        shown[display.front_id]++;
+    end
+    always @(posedge clk) if(rst_n && dut.state==dut.PUBLISH && dut.seq_done && !dut.seq_error) begin
+        published_frames++;
+        for(integer i=0;i<128;i++) begin
+            if({ram.peek(dut.back_base+i*2+1),ram.peek(dut.back_base+i*2)}!==
+                (dut.frame_id[0] ? 16'habcd : 16'h1234)) $fatal(1,"Completed surface pixels mismatch");
+        end
     end
     initial begin
         awvalid[0]=0;awaddr[0]=0;awid[0]=0;awlen[0]=0;awsize[0]=4;awburst[0]=1;
         awlock[0]=0;awcache[0]=0;awqos[0]=0;awprot[0]=0;
         wvalid[0]=0;wlast[0]=0;wdata[0]=0;wstrb[0]=0;bready[0]=1;
-        for(integer i=0;i<256;i++) begin ram.memory[32'h200000+i]=0;ram.memory[32'h400000+i]=0;end
+        for(integer i=0;i<256;i++) begin ram.memory[32'h200000+i]=0;ram.memory[32'h400000+i]=0;ram.memory[32'h600000+i]=0;end
         repeat(5) @(negedge clk);rst_n=1;
         wr(16'h0048,32'h1000);wr(16'h004c,32'h2000);
         // Prior raw rectangle state must not offset a managed full-frame clear.
         wr(16'h0060,7);wr(16'h0064,3);
-        wr(16'h1014,32'h200000);wr(16'h1018,32'h400000);wr(16'h101c,32'd32);wr(16'h1024,1);
+        wr(16'h107c,32'h600000);wr(16'h1014,32'h200000);wr(16'h1018,32'h400000);wr(16'h101c,32'd32);wr(16'h1024,1);
         rd(16'h1008,value);if(!(value&1)) $fatal(1,"Display config");
-        wr(16'h8010,32'h5aabc123);rd(16'h8010,value);if(value!=32'h5aabc123) $fatal(1,"Scratch setup routing");
+        for(integer f=1;f<=6;f++) shown[f]=0;
         submit_frame(0,1,16'habcd);submit_frame(1,2,16'h1234);
-        // No CPU service until both real Engine + CDC + scanout frames finish.
-        wait(dut.finished==3);
-        rd(16'h3208,value);if(value!=0) $fatal(1,"First result error %h",value);
-        rd(16'h3244,value);if(value==0) $fatal(1,"Missing real Engine counter");
-        wr(16'h3018,1);rd(16'h3208,value);if(value!=0) $fatal(1,"Second result error %h",value);
-        wr(16'h3018,2);
-        wait(pixels2>=128);
-        if(pixels1<128 || render_completed!=3) $fatal(1,"Incomplete frame checks");
+        for(integer f=1;f<=6;f++) begin
+            do rd(16'h3008,value); while(!(value&2));
+            rd(16'h3200,value);if(value!=f) $fatal(1,"Frame token order");
+            rd(16'h3204,value);if(value!=f) $fatal(1,"Frame id order");
+            rd(16'h3208,value);if(value!=0) $fatal(1,"Frame result error %h",value);
+            rd(16'h3244,value);if(value==0) $fatal(1,"Missing real Engine counter");
+            rd(16'h3228,value);last_time[31:0]=value;
+            rd(16'h322c,value);last_time[63:32]=value;
+            if(f==1) first_time=last_time;
+            wr(16'h3018,f);
+            if(f<=4) submit_frame(f[0],f+2,f[0] ? 16'habcd : 16'h1234);
+        end
+        wait(shown[6]>=128);
+        for(integer f=1;f<=6;f++) if(shown[f]<128) $fatal(1,"Incomplete displayed frame %0d",f);
+        if(render_completed!=9 || overlap==0 || published_frames!=6) $fatal(1,"Incomplete overlap checks");
+        effective_fps=5.0*FRAME_PIXELS*60.0/(last_time-first_time);
+        if(effective_fps<=40.0 || effective_fps>60.01) $fatal(1,"Presentation still serialized: %f",effective_fps);
         rd(16'h105c,value);if(value!=0) $fatal(1,"Underflow");
         rd(16'h1060,value);if(value!=0) $fatal(1,"Display read error");
-        for(integer i=0;i<128;i++) begin
-            if({ram.peek(32'h400001+i*2),ram.peek(32'h400000+i*2)}!=16'habcd) $fatal(1,"Tiled framebuffer mismatch");
-            if({ram.peek(32'h200001+i*2),ram.peek(32'h200000+i*2)}!=16'h1234) $fatal(1,"Direct framebuffer mismatch");
-        end
-        $display("FRAME_SYSTEM_PASS clocks=2 frames=2 pixels=%0d memory_pixels=256 render_tokens=%0d errors=0",pixels1+pixels2,render_completed);$finish;
+        $display("FRAME_SYSTEM_PASS clocks=2 frames=6 pixels=%0d memory_pixels=768 render_tokens=%0d overlap_cycles=%0d normalized_present_fps=%0.3f errors=0",pixels1+pixels2,render_completed,overlap,effective_fps);$finish;
     end
-    initial begin #3000000;$fatal(1,"Timeout state=%0d error=%h completed=%0d",dut.state,dut.error_code,render_completed);end
+    initial begin #10000000;$fatal(1,"Timeout state=%0d error=%h completed=%0d",dut.state,dut.error_code,render_completed);end
 endmodule
 `default_nettype wire

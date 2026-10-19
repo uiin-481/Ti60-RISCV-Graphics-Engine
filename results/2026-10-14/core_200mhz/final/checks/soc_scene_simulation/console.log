@@ -1,0 +1,140 @@
+Reading pref.tcl
+
+# 2020.4
+
+# do run.do
+# vsim -voptargs="+acc" -onfinish stop -wlf soc_display.wlf work.soc_display_tb -gCORE_CLOCK_HZ=200000000 -gSCENE=1 
+# Start time: 22:55:01 on Oct 14,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.soc_display_tb(fast)
+# Loading work.system_reset(fast)
+# Loading work.graphics_soc(fast)
+# Loading work.EfxSapphireSoc(fast)
+# Loading work.BufferCC_22(fast)
+# Loading work.BufferCC_23(fast)
+# Loading work.BufferCC_5(fast)
+# Loading work.VexRiscv(fast)
+# Loading work.InstructionCache(fast)
+# Loading work.DataCache(fast)
+# Loading work.EfxCPUSp1(fast)
+# Loading work.EfxCPUSp2(fast)
+# Loading work.BufferCC_25(fast)
+# Loading work.JtagBridgeNoTap(fast)
+# Loading work.FlowCCUnsafeByToggle(fast)
+# Loading work.BufferCC(fast)
+# Loading work.SystemDebugger(fast)
+# Loading work.BufferCC_27(fast)
+# Loading work.BmbDecoder(fast)
+# Loading work.BmbDecoder_1(fast)
+# Loading work.BmbArbiter(fast)
+# Loading work.StreamArbiter(fast)
+# Loading work.BmbToAxi4SharedBridge(fast)
+# Loading work.StreamFifo(fast)
+# Loading work.BmbCcFifo(fast)
+# Loading work.StreamFifoCC(fast)
+# Loading work.BufferCC_1(fast)
+# Loading work.BufferCC_2(fast)
+# Loading work.BufferCC_3(fast)
+# Loading work.StreamFifoCC_1(fast)
+# Loading work.BufferCC_4(fast)
+# Loading work.BufferCC_6(fast)
+# Loading work.Axi4ReadOnlyArbiter(fast)
+# Loading work.StreamArbiter_1(fast)
+# Loading work.Axi4WriteOnlyArbiter(fast)
+# Loading work.StreamFifoLowLatency(fast)
+# Loading work.StreamFifo_2(fast)
+# Loading work.BufferCC_28(fast)
+# Loading work.Axi4CC(fast)
+# Loading work.StreamFifoCC_2(fast)
+# Loading work.BufferCC_7(fast)
+# Loading work.BufferCC_8(fast)
+# Loading work.BufferCC_9(fast)
+# Loading work.StreamFifoCC_3(fast)
+# Loading work.BufferCC_10(fast)
+# Loading work.BufferCC_11(fast)
+# Loading work.BufferCC_12(fast)
+# Loading work.StreamFifoCC_4(fast)
+# Loading work.BufferCC_14(fast)
+# Loading work.StreamFifoCC_5(fast)
+# Loading work.StreamFifoCC_6(fast)
+# Loading work.BufferCC_18(fast)
+# Loading work.Axi4Upsizer(fast)
+# Loading work.Axi4ReadOnlyUpsizer(fast)
+# Loading work.StreamFifo_3(fast)
+# Loading work.Axi4WriteOnlyUpsizer(fast)
+# Loading work.StreamFifoLowLatency_1(fast)
+# Loading work.StreamFifo_4(fast)
+# Loading work.BmbToAxi4SharedBridge_1(fast)
+# Loading work.StreamFifo_5(fast)
+# Loading work.BmbDecoder_2(fast)
+# Loading work.BmbUpSizerBridge(fast)
+# Loading work.BmbOnChipRam(fast)
+# Loading work.BmbUnburstify(fast)
+# Loading work.BmbDecoder_3(fast)
+# Loading work.BmbClint(fast)
+# Loading work.BmbUartCtrl(fast)
+# Loading work.UartCtrl(fast)
+# Loading work.UartCtrlTx(fast)
+# Loading work.UartCtrlRx(fast)
+# Loading work.BufferCC_19(fast)
+# Loading work.StreamFifo_7(fast)
+# Loading work.BmbSpiXdrMasterCtrl(fast)
+# Loading work.TopLevel(fast)
+# Loading work.StreamFifo_9(fast)
+# Loading work.StreamFifo_10(fast)
+# Loading work.BmbI2cCtrl(fast)
+# Loading work.I2cSlave(fast)
+# Loading work.BufferCC_20(fast)
+# Loading work.BmbGpio2(fast)
+# Loading work.BmbToApb3Bridge(fast)
+# Loading work.frame_dispatch(fast)
+# Loading work.graphics_apb_decode(fast)
+# Loading work.Engine(fast)
+# Loading work.rect_engine(fast)
+# Loading work.fill_axi128(fast)
+# Loading work.copy_axi128(fast)
+# Loading work.blend_rgb565_pipeline(fast)
+# Loading work.scene_engine(fast)
+# Loading work.texture_cache(fast)
+# Loading work.display_apb_cdc(fast)
+# Loading work.display_apb(fast)
+# Loading work.frame_scanout(fast)
+# Loading work.video_timing(fast)
+# Loading work.display_read_cdc(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.platform_apb(fast)
+# Loading work.axi128_memory(fast)
+# Loading work.hdmi_tx(fast)
+# Loading work.dvi_encoder(fast)
+# Loading work.encode(fast)
+# Loading work.tmds_checker(fast)
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: soc_display.wlf
+#           File in use by: jinch  Hostname: MAGICBOOKPRO16  ProcessID: 56296
+#           Attempting to use alternate WLF file "./wlftyitqfg".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: soc_display.wlf
+#           Using alternate file: ./wlftyitqfg
+# CPU_UART: SCENE_METRICS 00000567 000005c0 00000796 000002d3 00000004
+# 
+# CPU_UART: SOC_DISPLAY_PASS
+# 
+# SOC_DISPLAY_PASS cycles=1447803 publishes=2 pixels=153600 frames=2/2/146 engine_reads=398 display_reads=19264 cpu_reads=644 tmds_pixels=153600 tmds_controls=382288
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/soc_display_tb.sv(246)
+#    Time: 7239012782 ps  Iteration: 0  Instance: /soc_display_tb
+# Break in Module soc_display_tb at C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/soc_display_tb.sv line 246
+# Stopped at C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/soc_display_tb.sv line 246
+# End time: 22:58:33 on Oct 14,2026, Elapsed time: 0:03:32
+# Errors: 0, Warnings: 2

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "api_samples": 848,
+  "dense_samples": 312,
+  "collision_frames": 540,
+  "isolated_obstacle_reached": 6,
+  "known_local_minima": 2,
+  "hardware_tested": false
+}

@@ -1,0 +1,14 @@
+{
+  "raw": "0x2e7b0",
+  "bits": {
+    "in_user": false,
+    "cdone": false,
+    "nstatus": false,
+    "crc_error_core": true,
+    "remote_update_error": false,
+    "config_end": true,
+    "sync_found": true,
+    "seu_error": false,
+    "crc_error_periphery": true
+  }
+}

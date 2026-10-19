@@ -1,0 +1,11 @@
+Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+Start time: 10:18:40 on Oct 15,2026
+vlog -sv "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\include" C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\system\platform_apb.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\graphics_apb_decode.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\platform_tb.sv 
+-- Compiling module platform_apb
+-- Compiling module graphics_apb_decode
+-- Compiling module platform_tb
+
+Top level modules:
+	platform_tb
+End time: 10:18:40 on Oct 15,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

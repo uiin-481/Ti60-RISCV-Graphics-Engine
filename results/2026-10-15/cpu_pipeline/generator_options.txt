@@ -1,0 +1,622 @@
+Compiled from "EfxRiscvBmbDdrSoc.scala"
+public final class saxon.board.efinix.EfxSapphireSoc$ {
+  public static saxon.board.efinix.EfxSapphireSoc$ MODULE$;
+
+  public static {};
+    Code:
+       0: new           #2                  // class saxon/board/efinix/EfxSapphireSoc$
+       3: invokespecial #29                 // Method "<init>":()V
+       6: return
+
+  public static java.lang.reflect.Method reflMethod$Method13(java.lang.Class);
+    Code:
+       0: invokedynamic #45,  0             // InvokeDynamic #0:apply:()Lscala/runtime/StructuralCallSite;
+       5: astore_1
+       6: aload_1
+       7: aload_0
+       8: invokevirtual #48                 // Method scala/runtime/StructuralCallSite.find:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      11: astore_2
+      12: aload_2
+      13: ifnull        18
+      16: aload_2
+      17: areturn
+      18: getstatic     #53                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+      21: aload_0
+      22: ldc           #55                 // String peripherals
+      24: aload_1
+      25: invokevirtual #59                 // Method scala/runtime/StructuralCallSite.parameterTypes:()[Ljava/lang/Class;
+      28: invokevirtual #65                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      31: invokevirtual #69                 // Method scala/runtime/ScalaRunTime$.ensureAccessible:(Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      34: astore_2
+      35: aload_1
+      36: aload_0
+      37: aload_2
+      38: invokevirtual #73                 // Method scala/runtime/StructuralCallSite.add:(Ljava/lang/Class;Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      41: pop
+      42: aload_2
+      43: areturn
+
+  public static java.lang.reflect.Method reflMethod$Method14(java.lang.Class);
+    Code:
+       0: invokedynamic #45,  0             // InvokeDynamic #0:apply:()Lscala/runtime/StructuralCallSite;
+       5: astore_1
+       6: aload_1
+       7: aload_0
+       8: invokevirtual #48                 // Method scala/runtime/StructuralCallSite.find:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      11: astore_2
+      12: aload_2
+      13: ifnull        18
+      16: aload_2
+      17: areturn
+      18: getstatic     #53                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+      21: aload_0
+      22: ldc           #83                 // String io
+      24: aload_1
+      25: invokevirtual #59                 // Method scala/runtime/StructuralCallSite.parameterTypes:()[Ljava/lang/Class;
+      28: invokevirtual #65                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      31: invokevirtual #69                 // Method scala/runtime/ScalaRunTime$.ensureAccessible:(Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      34: astore_2
+      35: aload_1
+      36: aload_0
+      37: aload_2
+      38: invokevirtual #73                 // Method scala/runtime/StructuralCallSite.add:(Ljava/lang/Class;Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      41: pop
+      42: aload_2
+      43: areturn
+
+  public static java.lang.reflect.Method reflMethod$Method15(java.lang.Class);
+    Code:
+       0: invokedynamic #45,  0             // InvokeDynamic #0:apply:()Lscala/runtime/StructuralCallSite;
+       5: astore_1
+       6: aload_1
+       7: aload_0
+       8: invokevirtual #48                 // Method scala/runtime/StructuralCallSite.find:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      11: astore_2
+      12: aload_2
+      13: ifnull        18
+      16: aload_2
+      17: areturn
+      18: getstatic     #53                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+      21: aload_0
+      22: ldc           #55                 // String peripherals
+      24: aload_1
+      25: invokevirtual #59                 // Method scala/runtime/StructuralCallSite.parameterTypes:()[Ljava/lang/Class;
+      28: invokevirtual #65                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      31: invokevirtual #69                 // Method scala/runtime/ScalaRunTime$.ensureAccessible:(Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      34: astore_2
+      35: aload_1
+      36: aload_0
+      37: aload_2
+      38: invokevirtual #73                 // Method scala/runtime/StructuralCallSite.add:(Ljava/lang/Class;Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      41: pop
+      42: aload_2
+      43: areturn
+
+  public static java.lang.reflect.Method reflMethod$Method16(java.lang.Class);
+    Code:
+       0: invokedynamic #45,  0             // InvokeDynamic #0:apply:()Lscala/runtime/StructuralCallSite;
+       5: astore_1
+       6: aload_1
+       7: aload_0
+       8: invokevirtual #48                 // Method scala/runtime/StructuralCallSite.find:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      11: astore_2
+      12: aload_2
+      13: ifnull        18
+      16: aload_2
+      17: areturn
+      18: getstatic     #53                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+      21: aload_0
+      22: ldc           #91                 // String interrupt
+      24: aload_1
+      25: invokevirtual #59                 // Method scala/runtime/StructuralCallSite.parameterTypes:()[Ljava/lang/Class;
+      28: invokevirtual #65                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      31: invokevirtual #69                 // Method scala/runtime/ScalaRunTime$.ensureAccessible:(Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      34: astore_2
+      35: aload_1
+      36: aload_0
+      37: aload_2
+      38: invokevirtual #73                 // Method scala/runtime/StructuralCallSite.add:(Ljava/lang/Class;Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      41: pop
+      42: aload_2
+      43: areturn
+
+  public static java.lang.reflect.Method reflMethod$Method17(java.lang.Class);
+    Code:
+       0: invokedynamic #45,  0             // InvokeDynamic #0:apply:()Lscala/runtime/StructuralCallSite;
+       5: astore_1
+       6: aload_1
+       7: aload_0
+       8: invokevirtual #48                 // Method scala/runtime/StructuralCallSite.find:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      11: astore_2
+      12: aload_2
+      13: ifnull        18
+      16: aload_2
+      17: areturn
+      18: getstatic     #53                 // Field scala/runtime/ScalaRunTime$.MODULE$:Lscala/runtime/ScalaRunTime$;
+      21: aload_0
+      22: ldc           #55                 // String peripherals
+      24: aload_1
+      25: invokevirtual #59                 // Method scala/runtime/StructuralCallSite.parameterTypes:()[Ljava/lang/Class;
+      28: invokevirtual #65                 // Method java/lang/Class.getMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
+      31: invokevirtual #69                 // Method scala/runtime/ScalaRunTime$.ensureAccessible:(Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      34: astore_2
+      35: aload_1
+      36: aload_0
+      37: aload_2
+      38: invokevirtual #73                 // Method scala/runtime/StructuralCallSite.add:(Ljava/lang/Class;Ljava/lang/reflect/Method;)Ljava/lang/reflect/Method;
+      41: pop
+      42: aload_2
+      43: areturn
+
+  public void main(java.lang.String[]);
+    Code:
+       0: getstatic     #106                // Field spinal/core/fiber/Handle$.MODULE$:Lspinal/core/fiber/Handle$;
+       3: iconst_1
+       4: invokevirtual #110                // Method spinal/core/fiber/Handle$.loadHandleAsync_$eq:(Z)V
+       7: getstatic     #115                // Field spinal/core/LutInputs$.MODULE$:Lspinal/core/LutInputs$;
+      10: iconst_4
+      11: invokestatic  #121                // Method scala/runtime/BoxesRunTime.boxToInteger:(I)Ljava/lang/Integer;
+      14: invokevirtual #125                // Method spinal/core/LutInputs$.set:(Ljava/lang/Object;)Lspinal/core/ScopeProperty$SetReturn;
+      17: pop
+      18: getstatic     #130                // Field saxon/board/efinix/EfxRiscvBmbDdrSocParameter$.MODULE$:Lsaxon/board/efinix/EfxRiscvBmbDdrSocParameter$;
+      21: getstatic     #135                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+      24: aload_1
+      25: checkcast     #137                // class "[Ljava/lang/Object;"
+      28: invokevirtual #141                // Method scala/Predef$.wrapRefArray:([Ljava/lang/Object;)Lscala/collection/mutable/WrappedArray;
+      31: invokevirtual #145                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter$.defaultArgs:(Lscala/collection/Seq;)Lsaxon/board/efinix/EfxRiscvBmbDdrSocParameter;
+      34: astore_2
+      35: aload_2
+      36: invokevirtual #151                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.spinalConfig:()Lspinal/core/SpinalConfig;
+      39: astore_3
+      40: new           #14                 // class scala/collection/mutable/ArrayOps$ofRef
+      43: dup
+      44: getstatic     #135                // Field scala/Predef$.MODULE$:Lscala/Predef$;
+      47: aload_1
+      48: checkcast     #137                // class "[Ljava/lang/Object;"
+      51: invokevirtual #155                // Method scala/Predef$.refArrayOps:([Ljava/lang/Object;)[Ljava/lang/Object;
+      54: invokespecial #158                // Method scala/collection/mutable/ArrayOps$ofRef."<init>":([Ljava/lang/Object;)V
+      57: ldc           #160                // String --withNaxRiscv
+      59: invokevirtual #164                // Method scala/collection/mutable/ArrayOps$ofRef.contains:(Ljava/lang/Object;)Z
+      62: ifeq          116
+      65: aload_3
+      66: new           #166                // class naxriscv/compatibility/MultiPortWritesSymplifier
+      69: dup
+      70: iconst_1
+      71: invokespecial #168                // Method naxriscv/compatibility/MultiPortWritesSymplifier."<init>":(Z)V
+      74: invokevirtual #174                // Method spinal/core/SpinalConfig.addTransformationPhase:(Lspinal/core/internals/Phase;)Lspinal/core/SpinalConfig;
+      77: pop
+      78: aload_3
+      79: new           #176                // class naxriscv/compatibility/MemReadAsyncToPhasedReadSyncPhase
+      82: dup
+      83: invokespecial #177                // Method naxriscv/compatibility/MemReadAsyncToPhasedReadSyncPhase."<init>":()V
+      86: invokevirtual #174                // Method spinal/core/SpinalConfig.addTransformationPhase:(Lspinal/core/internals/Phase;)Lspinal/core/SpinalConfig;
+      89: pop
+      90: aload_3
+      91: new           #179                // class naxriscv/compatibility/MemReadAsyncForceWriteFirst
+      94: dup
+      95: invokespecial #180                // Method naxriscv/compatibility/MemReadAsyncForceWriteFirst."<init>":()V
+      98: invokevirtual #174                // Method spinal/core/SpinalConfig.addTransformationPhase:(Lspinal/core/internals/Phase;)Lspinal/core/SpinalConfig;
+     101: pop
+     102: aload_3
+     103: new           #182                // class naxriscv/compatibility/MemReportReadAsyncWithoutRegAddress
+     106: dup
+     107: invokespecial #183                // Method naxriscv/compatibility/MemReportReadAsyncWithoutRegAddress."<init>":()V
+     110: invokevirtual #174                // Method spinal/core/SpinalConfig.addTransformationPhase:(Lspinal/core/internals/Phase;)Lspinal/core/SpinalConfig;
+     113: goto          119
+     116: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     119: pop
+     120: aload_2
+     121: invokevirtual #193                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.titanium:()Z
+     124: iconst_1
+     125: if_icmpne     138
+     128: aload_3
+     129: getstatic     #198                // Field spinal/core/blackboxAllWhatsYouCan$.MODULE$:Lspinal/core/blackboxAllWhatsYouCan$;
+     132: invokevirtual #202                // Method spinal/core/SpinalConfig.addStandardMemBlackboxing:(Lspinal/core/MemBlackboxingPolicy;)Lspinal/core/SpinalConfig;
+     135: goto          141
+     138: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     141: pop
+     142: aload_3
+     143: aload_2
+     144: invokedynamic #223,  0            // InvokeDynamic #1:apply:(Lsaxon/board/efinix/EfxRiscvBmbDdrSocParameter;)Lscala/Function0;
+     149: invokevirtual #227                // Method spinal/core/SpinalConfig.generateVerilog:(Lscala/Function0;)Lspinal/core/SpinalReport;
+     152: astore        4
+     154: new           #229                // class java/io/PrintWriter
+     157: dup
+     158: new           #231                // class java/io/File
+     161: dup
+     162: new           #233                // class java/lang/StringBuilder
+     165: dup
+     166: ldc           #234                // int 27
+     168: invokespecial #237                // Method java/lang/StringBuilder."<init>":(I)V
+     171: ldc           #239                // String hardware/netlist/
+     173: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     176: aload         4
+     178: invokevirtual #249                // Method spinal/core/SpinalReport.toplevel:()Lspinal/core/Component;
+     181: checkcast     #251                // class saxon/board/efinix/EfxRiscvBmbDdrSoc
+     184: invokevirtual #255                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.p:()Lsaxon/board/efinix/EfxRiscvBmbDdrSocParameter;
+     187: invokevirtual #259                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.toplevelName:()Ljava/lang/String;
+     190: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     193: ldc_w         #261                // String _io_cd.rpt
+     196: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     199: invokevirtual #264                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     202: invokespecial #267                // Method java/io/File."<init>":(Ljava/lang/String;)V
+     205: invokespecial #270                // Method java/io/PrintWriter."<init>":(Ljava/io/File;)V
+     208: astore        5
+     210: getstatic     #275                // Field spinal/lib/AnalysisUtils$.MODULE$:Lspinal/lib/AnalysisUtils$;
+     213: aload         4
+     215: invokevirtual #249                // Method spinal/core/SpinalReport.toplevel:()Lspinal/core/Component;
+     218: aload         5
+     220: invokedynamic #287,  0            // InvokeDynamic #2:apply:(Ljava/io/PrintWriter;)Lscala/Function2;
+     225: invokevirtual #291                // Method spinal/lib/AnalysisUtils$.foreachToplevelIoCd:(Lspinal/core/Component;Lscala/Function2;)V
+     228: aload         5
+     230: invokevirtual #294                // Method java/io/PrintWriter.flush:()V
+     233: aload         5
+     235: invokevirtual #297                // Method java/io/PrintWriter.close:()V
+     238: getstatic     #302                // Field saxon/BspGenerator$.MODULE$:Lsaxon/BspGenerator$;
+     241: aload         4
+     243: invokevirtual #249                // Method spinal/core/SpinalReport.toplevel:()Lspinal/core/Component;
+     246: checkcast     #251                // class saxon/board/efinix/EfxRiscvBmbDdrSoc
+     249: invokevirtual #255                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.p:()Lsaxon/board/efinix/EfxRiscvBmbDdrSocParameter;
+     252: invokevirtual #305                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.bsp:()Ljava/lang/String;
+     255: aload         4
+     257: invokevirtual #249                // Method spinal/core/SpinalReport.toplevel:()Lspinal/core/Component;
+     260: aload         4
+     262: invokevirtual #249                // Method spinal/core/SpinalReport.toplevel:()Lspinal/core/Component;
+     265: checkcast     #251                // class saxon/board/efinix/EfxRiscvBmbDdrSoc
+     268: invokevirtual #309                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.system:()Lspinal/core/Area;
+     271: astore        6
+     273: aload         6
+     275: invokevirtual #313                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     278: invokestatic  #315                // Method reflMethod$Method13:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+     281: aload         6
+     283: iconst_0
+     284: anewarray     #4                  // class java/lang/Object
+     287: invokevirtual #319                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     290: goto          301
+     293: astore        7
+     295: aload         7
+     297: invokevirtual #323                // Method java/lang/reflect/InvocationTargetException.getCause:()Ljava/lang/Throwable;
+     300: athrow
+     301: checkcast     #325                // class saxon/board/efinix/EfxRiscvPeripheralArea
+     304: checkcast     #325                // class saxon/board/efinix/EfxRiscvPeripheralArea
+     307: invokevirtual #329                // Method saxon/board/efinix/EfxRiscvPeripheralArea.bridge:()Lspinal/lib/bus/bmb/BmbBridgeGenerator;
+     310: invokevirtual #335                // Method spinal/lib/bus/bmb/BmbBridgeGenerator.bmb:()Lspinal/core/fiber/Handle;
+     313: invokevirtual #338                // Method saxon/BspGenerator$.apply:(Ljava/lang/String;Lspinal/core/Component;Lspinal/core/fiber/Handle;)V
+     316: return
+    Exception table:
+       from    to  target type
+         273   290   293   Class java/lang/reflect/InvocationTargetException
+
+  public static final java.lang.Object $anonfun$main$2(saxon.board.efinix.EfxRiscvBmbDdrSoc, saxon.board.efinix.EfxRiscvBmbDdrSocParameter);
+    Code:
+       0: getstatic     #106                // Field spinal/core/fiber/Handle$.MODULE$:Lspinal/core/fiber/Handle$;
+       3: aload_0
+       4: invokevirtual #365                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.debugCd:()Lspinal/lib/generator/ClockDomainResetGenerator;
+       7: invokevirtual #370                // Method spinal/lib/generator/ClockDomainResetGenerator.inputClockDomain:()Lspinal/core/fiber/Handle;
+      10: invokevirtual #374                // Method spinal/core/fiber/Handle$.keyImplicit:(Lspinal/core/fiber/Handle;)Ljava/lang/Object;
+      13: checkcast     #376                // class spinal/core/ClockDomain
+      16: invokevirtual #380                // Method spinal/core/ClockDomain.clock:()Lspinal/core/Bool;
+      19: ldc_w         #382                // String io_systemClk
+      22: invokevirtual #388                // Method spinal/core/Bool.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+      25: pop
+      26: getstatic     #106                // Field spinal/core/fiber/Handle$.MODULE$:Lspinal/core/fiber/Handle$;
+      29: aload_0
+      30: invokevirtual #365                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.debugCd:()Lspinal/lib/generator/ClockDomainResetGenerator;
+      33: invokevirtual #370                // Method spinal/lib/generator/ClockDomainResetGenerator.inputClockDomain:()Lspinal/core/fiber/Handle;
+      36: invokevirtual #374                // Method spinal/core/fiber/Handle$.keyImplicit:(Lspinal/core/fiber/Handle;)Ljava/lang/Object;
+      39: checkcast     #376                // class spinal/core/ClockDomain
+      42: invokevirtual #391                // Method spinal/core/ClockDomain.reset:()Lspinal/core/Bool;
+      45: ldc_w         #393                // String io_asyncReset
+      48: invokevirtual #388                // Method spinal/core/Bool.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+      51: pop
+      52: aload_0
+      53: invokevirtual #255                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.p:()Lsaxon/board/efinix/EfxRiscvBmbDdrSocParameter;
+      56: invokevirtual #397                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.usbOhci:()Lscala/collection/Seq;
+      59: invokeinterface #402,  1          // InterfaceMethod scala/collection/Seq.nonEmpty:()Z
+      64: ifeq          95
+      67: getstatic     #106                // Field spinal/core/fiber/Handle$.MODULE$:Lspinal/core/fiber/Handle$;
+      70: aload_0
+      71: invokevirtual #405                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.usbCd:()Lspinal/lib/generator/ClockDomainResetGenerator;
+      74: invokevirtual #370                // Method spinal/lib/generator/ClockDomainResetGenerator.inputClockDomain:()Lspinal/core/fiber/Handle;
+      77: invokevirtual #374                // Method spinal/core/fiber/Handle$.keyImplicit:(Lspinal/core/fiber/Handle;)Ljava/lang/Object;
+      80: checkcast     #376                // class spinal/core/ClockDomain
+      83: invokevirtual #380                // Method spinal/core/ClockDomain.clock:()Lspinal/core/Bool;
+      86: ldc_w         #407                // String io_usbClk
+      89: invokevirtual #388                // Method spinal/core/Bool.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+      92: goto          98
+      95: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+      98: pop
+      99: aload_1
+     100: invokevirtual #410                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.withDdrA:()Z
+     103: ifeq          269
+     106: aload_1
+     107: invokevirtual #413                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.withDdrACd:()Z
+     110: ifeq          141
+     113: getstatic     #106                // Field spinal/core/fiber/Handle$.MODULE$:Lspinal/core/fiber/Handle$;
+     116: aload_0
+     117: invokevirtual #416                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.ddrCd:()Lspinal/lib/generator/ClockDomainResetGenerator;
+     120: invokevirtual #370                // Method spinal/lib/generator/ClockDomainResetGenerator.inputClockDomain:()Lspinal/core/fiber/Handle;
+     123: invokevirtual #374                // Method spinal/core/fiber/Handle$.keyImplicit:(Lspinal/core/fiber/Handle;)Ljava/lang/Object;
+     126: checkcast     #376                // class spinal/core/ClockDomain
+     129: invokevirtual #380                // Method spinal/core/ClockDomain.clock:()Lspinal/core/Bool;
+     132: ldc_w         #418                // String io_memoryClk
+     135: invokevirtual #388                // Method spinal/core/Bool.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+     138: goto          144
+     141: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     144: pop
+     145: getstatic     #106                // Field spinal/core/fiber/Handle$.MODULE$:Lspinal/core/fiber/Handle$;
+     148: aload_0
+     149: invokevirtual #309                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.system:()Lspinal/core/Area;
+     152: astore_3
+     153: aload_3
+     154: invokevirtual #313                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     157: invokestatic  #420                // Method reflMethod$Method15:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+     160: aload_3
+     161: iconst_0
+     162: anewarray     #4                  // class java/lang/Object
+     165: invokevirtual #319                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     168: goto          179
+     171: astore        4
+     173: aload         4
+     175: invokevirtual #323                // Method java/lang/reflect/InvocationTargetException.getCause:()Ljava/lang/Throwable;
+     178: athrow
+     179: checkcast     #325                // class saxon/board/efinix/EfxRiscvPeripheralArea
+     182: checkcast     #325                // class saxon/board/efinix/EfxRiscvPeripheralArea
+     185: invokevirtual #424                // Method saxon/board/efinix/EfxRiscvPeripheralArea.ddr:()Lsaxon/board/efinix/TrionDdrGenerator;
+     188: invokevirtual #429                // Method saxon/board/efinix/TrionDdrGenerator.ddrLogic:()Lspinal/core/fiber/Handle;
+     191: invokevirtual #374                // Method spinal/core/fiber/Handle$.keyImplicit:(Lspinal/core/fiber/Handle;)Ljava/lang/Object;
+     194: astore_2
+     195: aload_2
+     196: invokevirtual #313                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     199: invokestatic  #431                // Method reflMethod$Method14:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+     202: aload_2
+     203: iconst_0
+     204: anewarray     #4                  // class java/lang/Object
+     207: invokevirtual #319                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     210: goto          221
+     213: astore        5
+     215: aload         5
+     217: invokevirtual #323                // Method java/lang/reflect/InvocationTargetException.getCause:()Ljava/lang/Throwable;
+     220: athrow
+     221: checkcast     #433                // class spinal/core/Bundle
+     224: checkcast     #435                // class spinal/core/Nameable
+     227: ldc           #83                 // String io
+     229: invokeinterface #436,  2          // InterfaceMethod spinal/core/Nameable.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+     234: pop
+     235: aload_1
+     236: invokevirtual #413                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.withDdrACd:()Z
+     239: ifeq          263
+     242: aload_0
+     243: invokevirtual #439                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.io_memoryReset:()Lspinal/core/fiber/Handle;
+     246: invokevirtual #444                // Method spinal/core/fiber/Handle.get:()Ljava/lang/Object;
+     249: checkcast     #435                // class spinal/core/Nameable
+     252: ldc_w         #445                // String io_memoryReset
+     255: invokeinterface #436,  2          // InterfaceMethod spinal/core/Nameable.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+     260: goto          272
+     263: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     266: goto          272
+     269: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     272: pop
+     273: aload_1
+     274: invokevirtual #448                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.withPeripheralClock:()Z
+     277: ifeq          308
+     280: getstatic     #106                // Field spinal/core/fiber/Handle$.MODULE$:Lspinal/core/fiber/Handle$;
+     283: aload_0
+     284: invokevirtual #451                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.peripheralCd:()Lspinal/lib/generator/ClockDomainResetGenerator;
+     287: invokevirtual #370                // Method spinal/lib/generator/ClockDomainResetGenerator.inputClockDomain:()Lspinal/core/fiber/Handle;
+     290: invokevirtual #374                // Method spinal/core/fiber/Handle$.keyImplicit:(Lspinal/core/fiber/Handle;)Ljava/lang/Object;
+     293: checkcast     #376                // class spinal/core/ClockDomain
+     296: invokevirtual #380                // Method spinal/core/ClockDomain.clock:()Lspinal/core/Bool;
+     299: ldc_w         #453                // String io_peripheralClk
+     302: invokevirtual #388                // Method spinal/core/Bool.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+     305: goto          311
+     308: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     311: pop
+     312: aload_0
+     313: invokevirtual #456                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.io_systemReset:()Lspinal/core/fiber/Handle;
+     316: invokevirtual #444                // Method spinal/core/fiber/Handle.get:()Ljava/lang/Object;
+     319: checkcast     #435                // class spinal/core/Nameable
+     322: ldc_w         #457                // String io_systemReset
+     325: invokeinterface #436,  2          // InterfaceMethod spinal/core/Nameable.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+     330: pop
+     331: aload_1
+     332: invokevirtual #460                // Method saxon/board/efinix/EfxRiscvBmbDdrSocParameter.withAxiA:()Z
+     335: ifeq          432
+     338: aload_0
+     339: invokevirtual #309                // Method saxon/board/efinix/EfxRiscvBmbDdrSoc.system:()Lspinal/core/Area;
+     342: astore        7
+     344: aload         7
+     346: invokevirtual #313                // Method java/lang/Object.getClass:()Ljava/lang/Class;
+     349: invokestatic  #462                // Method reflMethod$Method17:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+     352: aload         7
+     354: iconst_0
+     355: anewarray     #4                  // class java/lang/Object
+     358: invokevirtual #319                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     361: goto          372
+     364: astore        8
+     366: aload         8
+     368: invokevirtual #323                // Method java/lang/reflect/InvocationTargetException.getCause:()Ljava/lang/Throwable;
+     371: athrow
+     372: checkcast     #325                // class saxon/board/efinix/EfxRiscvPeripheralArea
+     375: checkcast     #325                // class saxon/board/efinix/EfxRiscvPeripheralArea
+     378: invokevirtual #466                // Method saxon/board/efinix/EfxRiscvPeripheralArea.axiA:()Lspinal/lib/generator/Generator;
+     381: astore        6
+     383: aload         6
+     385: invokevirtual #469                // Method spinal/lib/generator/Generator.getClass:()Ljava/lang/Class;
+     388: invokestatic  #471                // Method reflMethod$Method16:(Ljava/lang/Class;)Ljava/lang/reflect/Method;
+     391: aload         6
+     393: iconst_0
+     394: anewarray     #4                  // class java/lang/Object
+     397: invokevirtual #319                // Method java/lang/reflect/Method.invoke:(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+     400: goto          411
+     403: astore        9
+     405: aload         9
+     407: invokevirtual #323                // Method java/lang/reflect/InvocationTargetException.getCause:()Ljava/lang/Throwable;
+     410: athrow
+     411: checkcast     #441                // class spinal/core/fiber/Handle
+     414: checkcast     #441                // class spinal/core/fiber/Handle
+     417: invokevirtual #444                // Method spinal/core/fiber/Handle.get:()Ljava/lang/Object;
+     420: checkcast     #435                // class spinal/core/Nameable
+     423: ldc_w         #473                // String axiAInterrupt
+     426: invokeinterface #436,  2          // InterfaceMethod spinal/core/Nameable.setName:(Ljava/lang/String;)Lspinal/core/Nameable;
+     431: areturn
+     432: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     435: areturn
+    Exception table:
+       from    to  target type
+         153   168   171   Class java/lang/reflect/InvocationTargetException
+         195   210   213   Class java/lang/reflect/InvocationTargetException
+         344   361   364   Class java/lang/reflect/InvocationTargetException
+         383   400   403   Class java/lang/reflect/InvocationTargetException
+
+  public static final saxon.board.efinix.EfxRiscvBmbDdrSoc $anonfun$main$1(saxon.board.efinix.EfxRiscvBmbDdrSocParameter);
+    Code:
+       0: new           #12                 // class saxon/board/efinix/EfxSapphireSoc$$anon$15
+       3: dup
+       4: aload_0
+       5: invokespecial #487                // Method saxon/board/efinix/EfxSapphireSoc$$anon$15."<init>":(Lsaxon/board/efinix/EfxRiscvBmbDdrSocParameter;)V
+       8: invokevirtual #490                // Method saxon/board/efinix/EfxSapphireSoc$$anon$15.postInitCallback:()Lspinal/core/Component;
+      11: checkcast     #251                // class saxon/board/efinix/EfxRiscvBmbDdrSoc
+      14: astore_1
+      15: getstatic     #106                // Field spinal/core/fiber/Handle$.MODULE$:Lspinal/core/fiber/Handle$;
+      18: aload_1
+      19: aload_0
+      20: invokedynamic #497,  0            // InvokeDynamic #3:apply:(Lsaxon/board/efinix/EfxRiscvBmbDdrSoc;Lsaxon/board/efinix/EfxRiscvBmbDdrSocParameter;)Lscala/Function0;
+      25: invokevirtual #500                // Method spinal/core/fiber/Handle$.apply:(Lscala/Function0;)Lspinal/core/fiber/Handle;
+      28: pop
+      29: aload_1
+      30: areturn
+
+  public static final spinal.core.Bool $anonfun$main$4(spinal.core.ClockDomain);
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method spinal/core/ClockDomain.clock:()Lspinal/core/Bool;
+       4: areturn
+
+  public static final java.lang.String $anonfun$main$5(spinal.core.Bool);
+    Code:
+       0: aload_0
+       1: invokevirtual #510                // Method spinal/core/Bool.getName:()Ljava/lang/String;
+       4: areturn
+
+  public static final spinal.core.Bool $anonfun$main$6(spinal.core.ClockDomain);
+    Code:
+       0: aload_0
+       1: invokevirtual #380                // Method spinal/core/ClockDomain.clock:()Lspinal/core/Bool;
+       4: areturn
+
+  public static final java.lang.String $anonfun$main$7(spinal.core.Bool);
+    Code:
+       0: aload_0
+       1: invokevirtual #510                // Method spinal/core/Bool.getName:()Ljava/lang/String;
+       4: areturn
+
+  public static final void $anonfun$main$3(java.io.PrintWriter, spinal.core.BaseType, scala.collection.Seq);
+    Code:
+       0: aload_1
+       1: astore        4
+       3: aload         4
+       5: invokevirtual #525                // Method spinal/core/BaseType.isInput:()Z
+       8: ifeq          108
+      11: getstatic     #530                // Field spinal/lib/package$.MODULE$:Lspinal/lib/package$;
+      14: aload_2
+      15: invokedynamic #539,  0            // InvokeDynamic #4:apply:()Lscala/Function1;
+      20: getstatic     #544                // Field scala/collection/Seq$.MODULE$:Lscala/collection/Seq$;
+      23: invokevirtual #548                // Method scala/collection/Seq$.canBuildFrom:()Lscala/collection/generic/CanBuildFrom;
+      26: invokeinterface #552,  3          // InterfaceMethod scala/collection/Seq.map:(Lscala/Function1;Lscala/collection/generic/CanBuildFrom;)Ljava/lang/Object;
+      31: checkcast     #554                // class scala/collection/TraversableOnce
+      34: invokevirtual #558                // Method spinal/lib/package$.traversableOnceAnyPimped:(Lscala/collection/TraversableOnce;)Lspinal/lib/TraversableOnceAnyPimped;
+      37: invokevirtual #564                // Method spinal/lib/TraversableOnceAnyPimped.distinctLinked:()Lscala/collection/mutable/LinkedHashSet;
+      40: astore        5
+      42: aload_0
+      43: new           #233                // class java/lang/StringBuilder
+      46: dup
+      47: ldc_w         #565                // int 12
+      50: invokespecial #237                // Method java/lang/StringBuilder."<init>":(I)V
+      53: aload         4
+      55: invokevirtual #566                // Method spinal/core/BaseType.getName:()Ljava/lang/String;
+      58: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      61: ldc_w         #568                // String  sampled by
+      64: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      67: aload         5
+      69: invokedynamic #573,  0            // InvokeDynamic #5:apply:()Lscala/Function1;
+      74: getstatic     #578                // Field scala/collection/mutable/LinkedHashSet$.MODULE$:Lscala/collection/mutable/LinkedHashSet$;
+      77: invokevirtual #579                // Method scala/collection/mutable/LinkedHashSet$.canBuildFrom:()Lscala/collection/generic/CanBuildFrom;
+      80: invokevirtual #582                // Method scala/collection/mutable/LinkedHashSet.map:(Lscala/Function1;Lscala/collection/generic/CanBuildFrom;)Ljava/lang/Object;
+      83: checkcast     #554                // class scala/collection/TraversableOnce
+      86: ldc_w         #584                // String ,
+      89: invokeinterface #588,  2          // InterfaceMethod scala/collection/TraversableOnce.mkString:(Ljava/lang/String;)Ljava/lang/String;
+      94: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      97: invokevirtual #264                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     100: invokevirtual #591                // Method java/io/PrintWriter.println:(Ljava/lang/String;)V
+     103: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     106: pop
+     107: return
+     108: goto          111
+     111: aload         4
+     113: invokevirtual #594                // Method spinal/core/BaseType.isOutput:()Z
+     116: ifeq          216
+     119: getstatic     #530                // Field spinal/lib/package$.MODULE$:Lspinal/lib/package$;
+     122: aload_2
+     123: invokedynamic #598,  0            // InvokeDynamic #6:apply:()Lscala/Function1;
+     128: getstatic     #544                // Field scala/collection/Seq$.MODULE$:Lscala/collection/Seq$;
+     131: invokevirtual #548                // Method scala/collection/Seq$.canBuildFrom:()Lscala/collection/generic/CanBuildFrom;
+     134: invokeinterface #552,  3          // InterfaceMethod scala/collection/Seq.map:(Lscala/Function1;Lscala/collection/generic/CanBuildFrom;)Ljava/lang/Object;
+     139: checkcast     #554                // class scala/collection/TraversableOnce
+     142: invokevirtual #558                // Method spinal/lib/package$.traversableOnceAnyPimped:(Lscala/collection/TraversableOnce;)Lspinal/lib/TraversableOnceAnyPimped;
+     145: invokevirtual #564                // Method spinal/lib/TraversableOnceAnyPimped.distinctLinked:()Lscala/collection/mutable/LinkedHashSet;
+     148: astore        6
+     150: aload_0
+     151: new           #233                // class java/lang/StringBuilder
+     154: dup
+     155: ldc_w         #565                // int 12
+     158: invokespecial #237                // Method java/lang/StringBuilder."<init>":(I)V
+     161: aload         4
+     163: invokevirtual #566                // Method spinal/core/BaseType.getName:()Ljava/lang/String;
+     166: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     169: ldc_w         #600                // String  clocked by
+     172: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     175: aload         6
+     177: invokedynamic #604,  0            // InvokeDynamic #7:apply:()Lscala/Function1;
+     182: getstatic     #578                // Field scala/collection/mutable/LinkedHashSet$.MODULE$:Lscala/collection/mutable/LinkedHashSet$;
+     185: invokevirtual #579                // Method scala/collection/mutable/LinkedHashSet$.canBuildFrom:()Lscala/collection/generic/CanBuildFrom;
+     188: invokevirtual #582                // Method scala/collection/mutable/LinkedHashSet.map:(Lscala/Function1;Lscala/collection/generic/CanBuildFrom;)Ljava/lang/Object;
+     191: checkcast     #554                // class scala/collection/TraversableOnce
+     194: ldc_w         #584                // String ,
+     197: invokeinterface #588,  2          // InterfaceMethod scala/collection/TraversableOnce.mkString:(Ljava/lang/String;)Ljava/lang/String;
+     202: invokevirtual #243                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     205: invokevirtual #264                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     208: invokevirtual #591                // Method java/io/PrintWriter.println:(Ljava/lang/String;)V
+     211: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+     214: pop
+     215: return
+     216: goto          219
+     219: new           #606                // class scala/MatchError
+     222: dup
+     223: aload         4
+     225: invokespecial #609                // Method scala/MatchError."<init>":(Ljava/lang/Object;)V
+     228: athrow
+
+  private saxon.board.efinix.EfxSapphireSoc$();
+    Code:
+       0: aload_0
+       1: invokespecial #614                // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: putstatic     #616                // Field MODULE$:Lsaxon/board/efinix/EfxSapphireSoc$;
+       8: return
+
+  public static final java.lang.Object $anonfun$main$3$adapted(java.io.PrintWriter, spinal.core.BaseType, scala.collection.Seq);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aload_2
+       3: invokestatic  #618                // Method $anonfun$main$3:(Ljava/io/PrintWriter;Lspinal/core/BaseType;Lscala/collection/Seq;)V
+       6: getstatic     #189                // Field scala/runtime/BoxedUnit.UNIT:Lscala/runtime/BoxedUnit;
+       9: areturn
+
+  private static java.lang.Object $deserializeLambda$(java.lang.invoke.SerializedLambda);
+    Code:
+       0: aload_0
+       1: invokedynamic #629,  0            // InvokeDynamic #8:lambdaDeserialize:(Ljava/lang/invoke/SerializedLambda;)Ljava/lang/Object;
+       6: areturn
+}

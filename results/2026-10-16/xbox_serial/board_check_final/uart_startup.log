@@ -1,0 +1,2 @@
+GAME_RUNTIME mode=00000000 visual=00000000 count=00000200 tiled=00000001 prefetch=00000040 lock=00000001 schedule=00000003 inject=00000000 delay=00000000
+GAME_SETTINGS density_percent=000007d0 god_mode=00000001

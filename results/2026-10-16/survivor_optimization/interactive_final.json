@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "automatic_benchmark_disabled": true,
+  "fps": 32.9,
+  "cpu_ms": 12.62,
+  "bin_ms": 10.319,
+  "draw_ms": 3.188,
+  "population": 4096,
+  "god": 1,
+  "paused": 0,
+  "backlog": 472,
+  "note": "External controller changed target to 4096 after the benchmark restoration request; retained current input."
+}

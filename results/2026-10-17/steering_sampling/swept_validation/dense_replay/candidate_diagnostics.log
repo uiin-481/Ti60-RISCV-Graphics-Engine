@@ -1,0 +1,2 @@
+HOST_TIMING {"case":"FIXED_256","first_call_us":393.200,"subsequent_mean_us":49.892,"subsequent_max_us":139.700,"subsequent_calls":119,"scope":"host CPU only; not FPGA performance"}
+HOST_TIMING {"case":"FIXED_1024","first_call_us":725.700,"subsequent_mean_us":43.564,"subsequent_max_us":117.100,"subsequent_calls":119,"scope":"host CPU only; not FPGA performance"}

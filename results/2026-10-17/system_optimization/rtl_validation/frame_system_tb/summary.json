@@ -1,0 +1,4 @@
+{
+  "status": "FAILED",
+  "reason": "Command '['C:\\\\modeltech64_2020.4\\\\win64\\\\vsim.EXE', '-c', '-l', 'simulation.log', '-do', 'do run.do']' returned non-zero exit status 4."
+}

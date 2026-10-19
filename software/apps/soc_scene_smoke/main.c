@@ -4,10 +4,12 @@
 #include "vexriscv.h"
 #include "display.h"
 #include "scene.h"
+#include "platform_regs.h"
 #include "clint.h"
 
 #define BASE0 0x8000u
 #define BASE1 0x9000u
+#define BASE2 0xf000u
 #define WIDTH 256u
 #define HEIGHT 4u
 #define STRIDE 544u
@@ -35,7 +37,8 @@ static void wait_render(engine_t e, uint32_t token) {
 
 static engine_scene_t scenes[2];
 static engine_scene_slot_t slots[2];
-static uint32_t cursors[2][TILES+2], build_cycles[2], submit_cycles[2];
+static uint32_t (*const cursors)[TILES+2]=(void *)(uintptr_t)PLATFORM_LAYOUT_SCRATCH_ADDRESS;
+static uint32_t build_cycles[2], submit_cycles[2];
 static void prepare_scene(unsigned index, uint32_t capacity) {
     uint32_t table = index ? 0xd000u : 0xb000u;
     engine_asset_t *a = (engine_asset_t *)(uintptr_t)table;
@@ -63,24 +66,28 @@ int main(void) {
     engine_t e={IO_APB_SLAVE_0_INPUT};
     display_t d={IO_APB_SLAVE_0_INPUT+DISPLAY_APB_OFFSET};
     bsp_init();
+    volatile uint32_t *workspace=(volatile uint32_t *)(uintptr_t)PLATFORM_LAYOUT_SCRATCH_ADDRESS;
+    for(unsigned i=0;i<5120;i++) workspace[i]=0x13579bdfu^(i*0x10203u);
+    for(unsigned i=0;i<5120;i++) if(workspace[i]!=(0x13579bdfu^(i*0x10203u))) fail(0x41);
+
     volatile uint16_t *front=(volatile uint16_t *)BASE0, *back=(volatile uint16_t *)BASE1;
     volatile uint16_t *source=(volatile uint16_t *)0xa000u;
-    for (unsigned i=0;i<HEIGHT*STRIDE/2;i++) front[i]=back[i]=0xa55a;
+    for (unsigned i=0;i<HEIGHT*STRIDE/2;i++) front[i]=back[i]=((volatile uint16_t *)BASE2)[i]=0xa55a;
     for (unsigned y=0;y<HEIGHT;y++) for (unsigned x=0;x<WIDTH;x++) {
         front[y*STRIDE/2+x]=0x001f;
         source[y*WIDTH+x]=(uint16_t)(0xf800u|((x+y)&31u));
         ((volatile uint16_t *)0xc000u)[y*WIDTH+x]=0x07e0;
     }
     synchronize();
-    if (display_configure(d,BASE0,BASE0,STRIDE,100)!=-2) fail(1);
-    if (display_configure(d,BASE0,BASE1,STRIDE,100)) fail(2);
+    if (display_configure(d,BASE0,BASE0,BASE2,STRIDE,100)!=-2) fail(1);
+    if (display_configure(d,BASE0,BASE1,BASE2,STRIDE,100)) fail(2);
     unsigned i;
     for (i=0;i<100000;i++) {
         int ready=display_config_poll(d);
         if (ready<0) fail(3);
         if (ready==1) break;
     }
-    if (i==100000 || display_configure(d,BASE0,BASE1,STRIDE,100)!=-2) fail(4);
+    if (i==100000 || display_configure(d,BASE0,BASE1,BASE2,STRIDE,100)!=-2) fail(4);
     if (engine_set_source_window(e,0xa000u,0xe000u)) fail(0x31);
     prepare_scene(0,0); /* Insufficient reference space selects a whole direct frame. */
     uint64_t last_presented=0;
@@ -91,7 +98,7 @@ int main(void) {
             if (acquired==0) break;
             if (acquired!=-1) fail(5);
         }
-        if (i==100000 || dst.address!=(frame==1 ? BASE1 : BASE0) ||
+        if (i==100000 || dst.address!=(frame==1 ? BASE1 : BASE2) ||
             dst.width!=WIDTH || dst.height!=HEIGHT || dst.stride!=STRIDE) fail(6);
         uint32_t token;
         engine_scene_t *scene=&scenes[frame-1];

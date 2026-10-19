@@ -52,7 +52,7 @@ Efinity 2026.1 的命令行接口流程按工程同名文件读取接口；不�
 脚本检查当前源码、时序结果和固件哈希，经JTAG配置FPGA、加载游戏、逐段读回比较，再用已验证的原始调试启动方式运行。FTDI地址绑定本次会话的2:6/2，USB重新枚举后须先核对。成功标志为`GAME_READBACK_PASS`和`GAME_WITH_HUD_RUNNING`。以下为早期手动加载流程；本机已有的OpenOCD在单步和寄存器缓存方面出现过问题，当前复现使用上面的自动入口。
 
 采用原厂Sapphire USER1调试连接，将完整ELF加载到DDR的0x1000，再启动程序。
-根目录四个启动ROM文件保留原厂版本。它们不含新游戏；配置FPGA位流不等于已经加载游戏。
+根目录四个启动 RAM 文件由 generate_cpu.py 生成，运行片内 JTAG 等待程序。它们不含新游戏；配置 FPGA 位流后，还需加载游戏 ELF。当前自动加载入口为 scripts/load_game_board.py，手动加载使用最新下载包内的 load.gdb（包含片内缓存同步启动）。
 
 1. 使用Efinity Programmer的JTAG模式配置经过时序验收的整机位流 `build/board/ti60_board_top.bit`，等待DDR校准与CPU复位释放。
 2. 在所选下载包目录执行 `./start_debug.ps1`，使用Efinity附带且支持vexriscv的OpenOCD；脚本默认E:/Efinity/2026.1，可用 `-EfinityRoot` 指定安装位置。配置沿用原厂FT4232HL通道B、Ti60 TAP ID、USER1映射与cpu0.yaml，GDB端口3333，采用原厂debug_ti的800kHz，低于SDC的6MHz上限。

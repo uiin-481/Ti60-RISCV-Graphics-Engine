@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-15\\core_timing\\source_before\\rtl\\render\\scene_engine.v": "576f719a348a22120e0b0f5683d5603c79fa779e3e49fa34a9e86626c8054348",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-15\\core_timing\\source_before\\rtl\\bus\\axi_ddr_shared.v": "71b160ff0642545f2b77750310be92420ea6e646d37aec09d79a0c075405b845",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\scene_engine.v": "c6255748d1d54051339ae922f12720b5c7d102808194c9637b4711fd4f1aebf1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "4b4ed9fbefc5d4f2f3b76f3a6218a4fd7930166383a9621fcad442eec2af52d0"
+  },
+  "write_control_cases": 4096,
+  "address_cases_per_tile_size": 10001,
+  "tile_sizes": [
+    32,
+    64
+  ],
+  "arithmetic_identity": "Modulo-2^32 addition is associative and commutative; all original operand widths and the row product are retained.",
+  "write_identity": "Exactly one of four head comparisons is true. Other slots are annihilated regardless of their values. For the selected slot, ready = reset & valid & issued & !done & (bad | buffer_ready); capture = ready & master_valid & !bad. Every selected-slot/control combination is compared using the actual old/new RTL.",
+  "scope": "Focused changed-cone equivalence, no full-system formal or performance test."
+}

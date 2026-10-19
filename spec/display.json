@@ -1,6 +1,6 @@
 {
   "device_id": 1146310705,
-  "version": 196608,
+  "version": 524288,
   "apb_offset": 4096,
   "registers": {
     "ID": 0,
@@ -33,7 +33,10 @@
     "FAULT_SCAN": 108,
     "FAULT_FETCH": 112,
     "FAULT_DMA": 116,
-    "FAULT_FRAME_ID": 120
+    "FAULT_FRAME_ID": 120,
+    "BUFFER2": 124,
+    "PRESENT_ACK": 128,
+    "FRONT_HEIGHT": 132
   },
   "status": {
     "ENABLED": 1,

@@ -2,12 +2,15 @@
 // Sapphire、Engine、显示和共享DDR互连的唯一系统连接。
 // CPU/Engine/DDR的AXI端使用clk；显示寄存器、扫描和视频使用独立pixel_clk。
 module graphics_soc #(
+    parameter SOFTWARE_BOARD=0, FRAME_WIDTH=960, FRAME_HEIGHT=1080, VIEW_Y=0,
     parameter CORE_CLOCK_HZ=100000000,
-    parameter H_ACTIVE=1280, H_FRONT=110, H_SYNC=40, H_BACK=220,
-    parameter V_ACTIVE=720, V_FRONT=5, V_SYNC=5, V_BACK=20,
-    parameter H_POLARITY=1, V_POLARITY=1, PIXEL_CLOCK_HZ=74250000
+    parameter H_ACTIVE=1920, H_FRONT=88, H_SYNC=44, H_BACK=148,
+    parameter V_ACTIVE=1080, V_FRONT=4, V_SYNC=5, V_BACK=36,
+    parameter H_POLARITY=1, V_POLARITY=1, PIXEL_CLOCK_HZ=148500000
 ) (
-    input wire clk, async_reset, fabric_reset_n,
+    input wire clk, cpu_clk, async_reset, fabric_reset_n,
+    input wire rx_de, rx_hsync, rx_vsync,
+    input wire [23:0] rx_rgb,
     input wire [8:0] buttons,
     output wire cpu_reset, memory_reset,
     input wire uart_rx, output wire uart_tx,
@@ -38,7 +41,8 @@ module graphics_soc #(
     input wire [1:0] m_rresp, input wire m_rlast
 );
     localparam READ_PORTS=3;
-    wire rst_n=fabric_reset_n && !cpu_reset && !memory_reset;
+    wire peripheral_reset;
+    wire rst_n=fabric_reset_n && !peripheral_reset && !memory_reset;
     (* async_reg = "true" *) reg [1:0] pixel_reset_release;
     always @(posedge pixel_clk or negedge rst_n)
         if (!rst_n) pixel_reset_release<=0;
@@ -104,7 +108,8 @@ module graphics_soc #(
     assign awprot[1] = 0;
 
     EfxSapphireSoc cpu (
-        .io_systemClk(clk), .io_memoryClk(clk), .io_asyncReset(async_reset),
+        .io_systemClk(cpu_clk), .io_memoryClk(clk), .io_peripheralClk(clk),
+        .io_peripheralReset(peripheral_reset), .io_asyncReset(async_reset),
         .io_systemReset(cpu_reset), .io_memoryReset(memory_reset),
         .system_uart_0_io_txd(uart_tx), .system_uart_0_io_rxd(uart_rx),
         .io_apbSlave_0_PADDR(paddr), .io_apbSlave_0_PSEL(psel),
@@ -135,41 +140,11 @@ module graphics_soc #(
         .system_i2c_0_io_scl_read(1'b1), .system_i2c_0_io_sda_read(1'b1),
         .system_spi_0_io_data_0_read(spi_d0_in), .system_spi_0_io_data_1_read(spi_d1_in),
         .system_spi_0_io_data_2_read(1'b1), .system_spi_0_io_data_3_read(1'b1),
-        .axiAInterrupt(1'b0), .axiA_awready(1'b0), .axiA_wready(1'b0),
-        .axiA_bvalid(1'b0), .axiA_bid(8'b0), .axiA_bresp(2'b0),
-        .axiA_arready(1'b0), .axiA_rvalid(1'b0), .axiA_rlast(1'b0),
-        .axiA_rdata(32'b0), .axiA_rid(8'b0), .axiA_rresp(2'b0),
-        .io_ddrMasters_0_clk(clk), .io_ddrMasters_0_ar_valid(1'b0),
-        .io_ddrMasters_0_ar_payload_prot(3'b0), .io_ddrMasters_0_ar_payload_qos(4'b0),
-        .io_ddrMasters_0_ar_payload_cache(4'b0), .io_ddrMasters_0_ar_payload_lock(1'b0),
-        .io_ddrMasters_0_ar_payload_burst(2'b01), .io_ddrMasters_0_ar_payload_size(3'b010),
-        .io_ddrMasters_0_ar_payload_len(8'b0), .io_ddrMasters_0_ar_payload_region(4'b0),
-        .io_ddrMasters_0_ar_payload_id(4'b0), .io_ddrMasters_0_ar_payload_addr(32'b0),
-        .io_ddrMasters_0_r_ready(1'b1), .io_ddrMasters_0_aw_valid(1'b0),
-        .io_ddrMasters_0_aw_payload_prot(3'b0), .io_ddrMasters_0_aw_payload_qos(4'b0),
-        .io_ddrMasters_0_aw_payload_cache(4'b0), .io_ddrMasters_0_aw_payload_lock(1'b0),
-        .io_ddrMasters_0_aw_payload_burst(2'b01), .io_ddrMasters_0_aw_payload_size(3'b010),
-        .io_ddrMasters_0_aw_payload_len(8'b0), .io_ddrMasters_0_aw_payload_region(4'b0),
-        .io_ddrMasters_0_aw_payload_id(4'b0), .io_ddrMasters_0_aw_payload_addr(32'b0),
-        .io_ddrMasters_0_w_valid(1'b0), .io_ddrMasters_0_w_payload_last(1'b0),
-        .io_ddrMasters_0_w_payload_strb(4'b0), .io_ddrMasters_0_w_payload_data(32'b0),
-        .io_ddrMasters_0_b_ready(1'b1),
         // 不使用的额外AXI主口和外设输出显式留空。
         .jtagCtrl_tdo(jtag_tdo), .io_ddrA_aw_payload_region(), .io_ddrA_aw_payload_lock(awlock[0]),
         .io_ddrA_aw_payload_cache(awcache[0]), .io_ddrA_aw_payload_qos(awqos[0]), .io_ddrA_aw_payload_prot(awprot[0]),
         .io_ddrA_ar_payload_region(), .io_ddrA_ar_payload_lock(arlock[0]), .io_ddrA_ar_payload_cache(arcache[0]),
         .io_ddrA_ar_payload_qos(arqos[0]), .io_ddrA_ar_payload_prot(arprot[0]),
-        .io_ddrMasters_0_aw_ready(), .io_ddrMasters_0_w_ready(), .io_ddrMasters_0_b_valid(),
-        .io_ddrMasters_0_b_payload_id(), .io_ddrMasters_0_b_payload_resp(),
-        .io_ddrMasters_0_ar_ready(), .io_ddrMasters_0_r_valid(), .io_ddrMasters_0_r_payload_data(),
-        .io_ddrMasters_0_r_payload_id(), .io_ddrMasters_0_r_payload_resp(),
-        .io_ddrMasters_0_r_payload_last(), .io_ddrMasters_0_reset(),
-        .axiA_awvalid(), .axiA_awaddr(), .axiA_awid(), .axiA_awregion(), .axiA_awlen(),
-        .axiA_awsize(), .axiA_awburst(), .axiA_awlock(), .axiA_awcache(), .axiA_awqos(),
-        .axiA_awprot(), .axiA_wvalid(), .axiA_wdata(), .axiA_wstrb(), .axiA_wlast(),
-        .axiA_bready(), .axiA_arvalid(), .axiA_araddr(), .axiA_arid(), .axiA_arregion(),
-        .axiA_arlen(), .axiA_arsize(), .axiA_arburst(), .axiA_arlock(), .axiA_arcache(),
-        .axiA_arqos(), .axiA_arprot(), .axiA_rready(),
         .system_i2c_0_io_sda_write(), .system_i2c_0_io_scl_write(),
         .system_gpio_0_io_write(gpio_out), .system_gpio_0_io_writeEnable(gpio_oe),
         .system_spi_0_io_sclk_write(spi_clk), .system_spi_0_io_data_0_writeEnable(spi_d0_oe),
@@ -181,6 +156,8 @@ module graphics_soc #(
 
     wire engine_select, display_select, engine_ready, display_ready, engine_error, display_error;
     wire platform_select, platform_ready, platform_error, pixel_urgent;
+    wire local_urgent,remote_urgent;
+    assign pixel_urgent=local_urgent | remote_urgent;
     wire [31:0] platform_data;
     wire [2:0] read_level, write_level;
     wire [1:0] schedule_control;
@@ -195,6 +172,7 @@ module graphics_soc #(
     wire [15:0] control_paddr;
     wire control_psel,control_penable,control_pwrite,control_pready,control_pslverr;
     wire [31:0] control_pwdata,control_prdata;
+    generate if (!SOFTWARE_BOARD) begin : hardware_dispatch
     frame_dispatch frames (
         .clk(clk),.rst_n(rst_n),
         .s_paddr(paddr),.s_psel(psel),.s_penable(penable),.s_pwrite(pwrite),.s_pwdata(pwdata),
@@ -203,12 +181,18 @@ module graphics_soc #(
         .m_pwrite(control_pwrite),.m_pwdata(control_pwdata),.m_prdata(control_prdata),
         .m_pready(control_pready),.m_pslverr(control_pslverr),
         .render_busy(render_busy),.render_completed(render_completed));
+    end else begin : cpu_dispatch
+        assign control_paddr=paddr;assign control_psel=psel;assign control_penable=penable;
+        assign control_pwrite=pwrite;assign control_pwdata=pwdata;
+        assign prdata=control_prdata;assign pready=control_pready;assign pslverr=control_pslverr;
+    end endgenerate
     graphics_apb_decode decode (.paddr(control_paddr),.psel(control_psel),.penable(control_penable),
         .engine_select(engine_select),.display_select(display_select),
         .engine_data(engine_data),.display_data(display_data),.engine_ready(engine_ready),
         .display_ready(display_ready),.engine_error(engine_error),.display_error(display_error),
         .platform_select(platform_select),.platform_data(platform_data),.platform_ready(platform_ready),.platform_error(platform_error),
         .prdata(control_prdata),.pready(control_pready),.pslverr(control_pslverr));
+    generate if (!SOFTWARE_BOARD) begin : accelerator
     Engine engine (
         .display_pressure(urgency_sync[1]),
         .clk(clk), .rst_n(rst_n), .paddr(control_paddr), .psel(engine_select),
@@ -228,6 +212,12 @@ module graphics_soc #(
         .m_axi_bvalid(bvalid[1]), .m_axi_bready(bready[1]),
         .render_busy(render_busy), .render_completed(render_completed), .render_result(render_result)
     );
+
+    end else begin : cpu_rendering
+        // No drawing engine or command dispatcher is instantiated on this board.
+        assign render_busy=0;assign render_completed=0;assign render_result=0;
+        assign engine_data=0;assign engine_ready=1;assign engine_error=engine_select && control_penable;
+    end endgenerate
 
     wire [27:0] display_addr;
     wire [3:0] display_id;
@@ -254,15 +244,29 @@ module graphics_soc #(
     wire [2:0] pixel_arsize;
     wire [1:0] pixel_arburst,pixel_rresp;
     wire [127:0] pixel_rdata;
+    wire local_de,local_hsync,local_vsync,local_enabled;
+    wire local_frame_commit,local_frame_mode;
+    wire [23:0] local_rgb;
+    wire [11:0] local_x,local_y;
+    wire link_select=pixel_paddr>=16'h0100;
+    wire [31:0] scan_prdata,link_prdata;
+    wire scan_pready,scan_pslverr,link_pready,link_pslverr;
+    assign pixel_prdata=link_select ? link_prdata : scan_prdata;
+    assign pixel_pready=link_select ? link_pready : scan_pready;
+    assign pixel_pslverr=link_select ? link_pslverr : scan_pslverr;
     display_apb #(.H_ACTIVE(H_ACTIVE),.H_FRONT(H_FRONT),.H_SYNC(H_SYNC),.H_BACK(H_BACK),
         .V_ACTIVE(V_ACTIVE),.V_FRONT(V_FRONT),.V_SYNC(V_SYNC),.V_BACK(V_BACK),
-        .H_POLARITY(H_POLARITY),.V_POLARITY(V_POLARITY),.CLOCK_HZ(PIXEL_CLOCK_HZ)) display (
+         .H_POLARITY(H_POLARITY),.V_POLARITY(V_POLARITY),.CLOCK_HZ(PIXEL_CLOCK_HZ),
+        .FRAME_WIDTH(FRAME_WIDTH),.FRAME_HEIGHT(FRAME_HEIGHT),
+        .VIEW_X(SOFTWARE_BOARD ? FRAME_WIDTH : 0),.VIEW_Y(SOFTWARE_BOARD ? 0 : VIEW_Y),
+        .ALLOW_HALF_HEIGHT(!SOFTWARE_BOARD),.ZOOM2X(0)) display (
         .clk(pixel_clk),.rst_n(pixel_rst_n),.pixel_ce(1'b1),.paddr(pixel_paddr),
-        .psel(pixel_psel),.penable(pixel_penable),.pwrite(pixel_pwrite),.pwdata(pixel_pwdata),
-        .prdata(pixel_prdata),.pready(pixel_pready),.pslverr(pixel_pslverr),
+        .psel(pixel_psel && !link_select),.penable(pixel_penable),.pwrite(pixel_pwrite),.pwdata(pixel_pwdata),
+        .prdata(scan_prdata),.pready(scan_pready),.pslverr(scan_pslverr),.scan_enabled(local_enabled),
+        .frame_commit(local_frame_commit),.frame_mode(local_frame_mode),
         .render_busy(pixel_render_busy),.render_completed(pixel_completed),.render_result(pixel_result),
-        .de(de),.hsync(hsync),.vsync(vsync),.rgb(rgb),.pixel_x(px),.pixel_y(py),
-        .urgent(pixel_urgent),
+        .de(local_de),.hsync(local_hsync),.vsync(local_vsync),.rgb(local_rgb),.pixel_x(local_x),.pixel_y(local_y),
+        .urgent(local_urgent),
         .m_arvalid(pixel_arvalid),.m_arready(pixel_arready),.m_araddr(pixel_araddr),.m_arid(pixel_arid),
         .m_arlen(pixel_arlen),.m_arsize(pixel_arsize),.m_arburst(pixel_arburst),
         .m_rvalid(pixel_rvalid),.m_rlast(pixel_rlast),.m_rready(pixel_rready),
@@ -277,9 +281,34 @@ module graphics_soc #(
         .m_arlen(arlen[2]),.m_arsize(arsize[2]),.m_arburst(arburst[2]),
         .m_rvalid(rvalid[2]),.m_rlast(rlast[2]),.m_rready(rready[2]),
         .m_rdata(rdata[2]),.m_rid(rid[2][3:0]),.m_rresp(rresp[2]));
+    generate if (!SOFTWARE_BOARD) begin : transmitter
+        assign remote_urgent=0;
+        assign de=local_de;assign hsync=local_hsync;assign vsync=local_vsync;assign px=local_x;assign py=local_y;
+        video_link_tx link (.clk(pixel_clk),.rst_n(pixel_rst_n),.de(local_de),.x(local_x),.y(local_y),
+            .scan_enabled(local_enabled),.frame_commit(local_frame_commit),.frame_mode(local_frame_mode),
+            .rgb_in(local_rgb),.rgb_out(rgb),.psel(pixel_psel && link_select),.penable(pixel_penable),
+            .pwrite(pixel_pwrite),.paddr(pixel_paddr),.pwdata(pixel_pwdata),
+            .prdata(link_prdata),.pready(link_pready),.pslverr(link_pslverr));
+    end else begin : receiver
+        software_video video (
+            .pixel_clk(pixel_clk),.pixel_rst_n(pixel_rst_n),.core_clk(clk),.core_rst_n(rst_n),.local_enabled(local_enabled),
+            .rx_de(rx_de),.rx_vsync(rx_vsync),.rx_rgb(rx_rgb),
+            .local_de(local_de),.local_hsync(local_hsync),.local_vsync(local_vsync),
+            .local_x(local_x),.local_y(local_y),.local_rgb(local_rgb),
+            .de(de),.hsync(hsync),.vsync(vsync),.x(px),.y(py),.rgb(rgb),.urgent(remote_urgent),
+            .paddr(pixel_paddr),.psel(pixel_psel && link_select),.penable(pixel_penable),.pwrite(pixel_pwrite),
+            .prdata(link_prdata),.pready(link_pready),.pslverr(link_pslverr),
+            .m_awvalid(awvalid[1]),.m_awready(awready[1]),.m_awaddr(engine_addr),.m_awid(engine_id),
+            .m_awlen(awlen[1]),.m_awsize(awsize[1]),.m_awburst(awburst[1]),
+            .m_wvalid(wvalid[1]),.m_wready(wready[1]),.m_wdata(wdata[1]),.m_wstrb(wstrb[1]),.m_wlast(wlast[1]),
+            .m_bvalid(bvalid[1]),.m_bready(bready[1]),.m_bid(bid[1][3:0]),.m_bresp(bresp[1]),
+            .m_arvalid(arvalid[1]),.m_arready(arready[1]),.m_araddr(engine_read_addr),.m_arid(engine_read_id),
+            .m_arlen(arlen[1]),.m_arsize(arsize[1]),.m_arburst(arburst[1]),
+            .m_rvalid(rvalid[1]),.m_rlast(rlast[1]),.m_rready(rready[1]),.m_rdata(rdata[1]),.m_rid(rid[1][3:0]),.m_rresp(rresp[1]));
+    end endgenerate
     axi_ddr_shared #(.READ_PORTS(READ_PORTS)) shared_ddr (
         .clk(clk), .rst_n(rst_n),
-        .display_urgent(urgency_sync[1]),.priority_enable(schedule_control[0]),.batch_enable(schedule_control[1]),
+        .display_urgent(urgency_sync[1]),.priority_enable(SOFTWARE_BOARD ? 1'b0 : schedule_control[0]),.batch_enable(SOFTWARE_BOARD ? 1'b0 : schedule_control[1]),
         .batch_quota(batch_quota),.display_quota(display_quota),.max_wait(max_wait),
         .read_level(read_level),.write_level(write_level),
         .s_awvalid(awvalid), .s_awready(awready), .s_awaddr({awaddr[1], awaddr[0]}),

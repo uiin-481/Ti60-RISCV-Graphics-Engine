@@ -1,0 +1,47 @@
+[
+  {
+    "variant": "angles4",
+    "angles": [
+      45,
+      78.75,
+      88.59375,
+      89.6484375
+    ],
+    "check_return": 0,
+    "output": "SURVIVOR_CHECK_PASS elapsed_remainder sparse_slots variable_duration swept_projectiles fire_schedule pause_resume timer_wrap offscreen_spawn gradual_entry enemy_separation attacks god_mode population refill HUD config_packet; state_bytes=164880\n"
+  },
+  {
+    "variant": "angles8",
+    "angles": [
+      22.5,
+      45,
+      67.5,
+      78.75,
+      84.375,
+      87.1875,
+      88.59375,
+      89.6484375
+    ],
+    "check_return": 0,
+    "output": "SURVIVOR_CHECK_PASS elapsed_remainder sparse_slots variable_duration swept_projectiles fire_schedule pause_resume timer_wrap offscreen_spawn gradual_entry enemy_separation attacks god_mode population refill HUD config_packet; state_bytes=164880\n"
+  },
+  {
+    "variant": "angles12",
+    "angles": [
+      11.25,
+      22.5,
+      33.75,
+      45,
+      56.25,
+      67.5,
+      78.75,
+      84.375,
+      87.1875,
+      88.59375,
+      89.296875,
+      89.6484375
+    ],
+    "check_return": 0,
+    "output": "SURVIVOR_CHECK_PASS elapsed_remainder sparse_slots variable_duration swept_projectiles fire_schedule pause_resume timer_wrap offscreen_spawn gradual_entry enemy_separation attacks god_mode population refill HUD config_packet; state_bytes=164880\n"
+  }
+]

@@ -22,6 +22,7 @@ def main():
         ROOT / "tools/reference_renderer.py", ROOT / "software/include/scene.h", ROOT / "software/include/engine.h",
         ROOT / "software/include/engine_regs.h", Path(__file__).resolve()]
     inputs += [ROOT / "software/tests/runtime_checks.c", ROOT / "software/apps/game_runtime.c",
+               ROOT / "software/drivers/gamepad_serial.c",
                ROOT / "software/apps/game_runtime.h", ROOT / "software/drivers/scene_bins.c",
                *sorted((ROOT / "software/tests/runtime_stubs").glob("*.h"))]
     hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
@@ -39,6 +40,7 @@ def main():
 
     try:
         flags = [cc, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-I", ROOT / "software/include"]
+        flags += [ROOT / "software/drivers/gamepad_serial.c"]
         checks = out / "game_checks.exe"
         run([*flags, *sources, ROOT / "software/tests/game_checks.c", "-o", checks])
         result = run([checks])
@@ -50,6 +52,8 @@ def main():
         print(runtime_result, flush=True)
         controls_result = run([runtime,"controls"])
         print(controls_result, flush=True)
+        serial_result = run([runtime,"serial"])
+        print(serial_result, flush=True)
         interpolation_result = run([runtime,"interpolate"])
         print(interpolation_result, flush=True)
         stress_runtime = out / "runtime_stress_checks.exe"

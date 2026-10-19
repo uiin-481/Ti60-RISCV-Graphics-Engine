@@ -34,9 +34,9 @@ module system_reset_tb;
         #10 async_reset=0;
         repeat(5) begin tick(); check(!ddr_reset_n,"DDR复位保持时间不足"); end
         startup();
-        // 模拟运行中CPU/JTAG复位：总线立即关闭，随后DDR清除原在途事务。
+        // CPU/JTAG reset status crosses two core-clock FFs before bus shutdown.
         @(negedge clk); cpu_reset=1; #1;
-        check(!fabric_reset_n,"CPU复位后仍开放总线");
+        repeat(2) tick(); check(!fabric_reset_n,"CPU复位同步后仍开放总线");
         tick(); check(!ddr_reset_n && soc_async_reset,"CPU复位未传播到DDR");
         cal_done=0; memory_reset=1;
         startup();

@@ -9,7 +9,7 @@ import subprocess
 
 from build_board_reference import REFERENCE
 from build_system import HDMI_SOURCES
-from board_clock import core_clock_hz
+from board_clock import core_clock_hz, cpu_clock_hz
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,7 +60,8 @@ def main():
                 raise RuntimeError(f"游戏参考产物已改变：{name}")
             shutil.copyfile(game_out / name, output / name)
     # 仿真专用引导：复位后从片内RAM跳到已加载的DDR程序，不模拟SPI下载。
-    boot = struct.pack("<II", 0x000012b7, 0x00028067) + struct.pack("<I", 0x0000006f) * 1022
+    ram_words=len((ROOT/'EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol0.bin').read_text().splitlines())
+    boot = struct.pack("<II", 0x000012b7, 0x00028067) + struct.pack("<I", 0x0000006f) * (ram_words-2)
     for lane in range(4):
         (output / f"EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol{lane}.bin").write_text(
             "\n".join(f"{value:08b}" for value in boot[lane::4]) + "\n", encoding="ascii")
@@ -88,8 +89,8 @@ def main():
         run([binaries["vlib"], "work"], "library.log")
     run([binaries["vmap"], "-modelsimini", str(ini), "work", "work"], "map.log")
     # 使用同一IP随附的ModelSim导出模型；soc.v是供综合工具使用的加密封装。
-    soc = REFERENCE / "par/ddr_demo_ti60/ip/soc/source/hardware/netlist/source_modelsim/EfxSapphireSoc.v"
-    sources = [soc, *sorted((ROOT / "rtl/render").glob("*.v")), ROOT / "Engine.v",
+    soc = ROOT / "vendor/cpu/EfxSapphireSoc.v"
+    sources = [soc, *sorted((ROOT/'vendor/cpu/source_modelsim').glob('*.v')), *sorted((ROOT / "rtl/render").glob("*.v")), ROOT / "Engine.v",
                ROOT / "rtl/bus/axi_ddr_shared.v", ROOT / "sim/axi128_memory.sv", ROOT / "sim" / (top + ".sv")]
     if display:
         sources += [ROOT / "rtl/bus/frame_dispatch.v", ROOT / "rtl/bus/graphics_apb_decode.v", *sorted((ROOT / "rtl/display").glob("*.v")),
@@ -121,9 +122,10 @@ def main():
         reset_result = next(line.strip() for line in reset_log.splitlines() if "SYSTEM_RESET_PASS " in line)
         print(reset_result, flush=True)
     hierarchy = f"/{top}/dut" if display else f"/{top}"
+    (output/wave_name).unlink(missing_ok=True)
     (output / "run.do").write_text(
         "onerror {quit -code 1 -force}\n"
-        f"vsim -voptargs=+acc -onfinish stop -wlf {wave_name} work.{top} -gCORE_CLOCK_HZ={clock_hz} {'-gGAME=1' if game else '-gSCENE=1' if scene else ''}\n"
+        f"vsim -voptargs=+acc -onfinish stop -wlf {wave_name} work.{top} -gCORE_CLOCK_HZ={clock_hz} -gCPU_CLOCK_HZ={cpu_clock_hz()} {'-gGAME=1' if game else '-gSCENE=1' if scene else ''}\n"
         f"log /{top}/clk /{top}/cpu_reset /{top}/uart_tx\n"
         f"log {hierarchy}/psel {hierarchy}/penable {hierarchy}/paddr {hierarchy}/pwdata {hierarchy}/prdata\n"
         + (f"log {hierarchy}/engine/accepted {hierarchy}/engine/completed {hierarchy}/display/presented_token /{top}/pixel_clk\n" if game else

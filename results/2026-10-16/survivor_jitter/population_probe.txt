@@ -1,0 +1,15 @@
+near_player x/y offset in Q8; 256 = 1 px
+0 0 0
+1 0 0
+2 0 0
+3 0 0
+4 0 0
+5 0 0
+6 0 0
+7 0 0
+dense alive=128 moving_steps=14953 reversals=324 exact_two_step_returns=0
+dense alive=256 moving_steps=28523 reversals=1289 exact_two_step_returns=0
+dense alive=512 moving_steps=47535 reversals=3450 exact_two_step_returns=0
+dense alive=1024 moving_steps=62014 reversals=5291 exact_two_step_returns=0
+dense alive=1539 moving_steps=0 reversals=0 exact_two_step_returns=0
+dense alive=1539 moving_steps=0 reversals=0 exact_two_step_returns=0

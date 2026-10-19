@@ -1,0 +1,19 @@
+Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
+Start time: 10:19:38 on Oct 15,2026
+vlog -modelsimini C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\shared_axi\modelsim.ini -sv "+incdir+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim" -work work C:\Users\jinch\OneDrive\Competition\FPGA\Engine\rtl\bus\axi_ddr_shared.v C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\axi128_memory.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\axi_ddr_shared_tb.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\axi_outstanding_tb.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\axi_priority_tb.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\axi_urgent_direction_tb.sv C:\Users\jinch\OneDrive\Competition\FPGA\Engine\sim\axi_request_valid_tb.sv 
+-- Compiling module axi_ddr_shared
+-- Compiling module axi128_memory
+-- Compiling module axi_ddr_shared_tb
+-- Compiling module axi_outstanding_tb
+-- Compiling module axi_priority_tb
+-- Compiling module axi_urgent_direction_tb
+-- Compiling module axi_request_valid_tb
+
+Top level modules:
+	axi_ddr_shared_tb
+	axi_outstanding_tb
+	axi_priority_tb
+	axi_urgent_direction_tb
+	axi_request_valid_tb
+End time: 10:19:38 on Oct 15,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

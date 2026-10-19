@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "samples": 728,
+  "scope": "final source gameplay and draw lists compared with original contact-circle source",
+  "reference": "before_equivalence.txt",
+  "candidate": "final_equivalence.txt",
+  "normalized_trace_sha256": "f5a5e3301cdee612c1175c790548a30c4e85ab0743448c30f2972b740938a85f",
+  "source_sha256": "0d56a0a3a02ebec66b603d006ffdd06195b16918455a848168146533fe5a2932"
+}

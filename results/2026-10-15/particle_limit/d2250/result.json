@@ -1,0 +1,103 @@
+{
+  "density_percent": 2250,
+  "schedule": [
+    3,
+    4,
+    2,
+    256
+  ],
+  "tcl_port": 16666,
+  "resolution": [
+    1280,
+    720
+  ],
+  "core_hz": 214285714,
+  "pixel_hz": 74250000,
+  "measurement_source_sha256": "b997e04be5a4e7ff6907d2774de56f4c7de0e85852c3ff96872a332b43f8875d",
+  "requested_run_seconds": 22,
+  "uninterrupted_host_seconds": 22.01599999999962,
+  "completed_frames_delta": 905,
+  "display_counts_begin": [
+    7456,
+    0,
+    0
+  ],
+  "display_counts_end": [
+    7882,
+    0,
+    0
+  ],
+  "display_underflows_delta": 0,
+  "display_read_errors_delta": 0,
+  "engine_error_snapshot_begin": [
+    0,
+    0
+  ],
+  "engine_error_snapshot_end": [
+    0,
+    0
+  ],
+  "frame_control_begin": [
+    1179795789,
+    1,
+    1
+  ],
+  "frame_control_end": [
+    1179795789,
+    1,
+    259
+  ],
+  "elf_sha256": "5a294c445e59936fadd3d944edce5e763c43629d0b186802517c5ec591afc32b",
+  "measured_frames": 446,
+  "first_serial": 8448,
+  "last_serial": 8893,
+  "duration_seconds": 7.55,
+  "present_fps": 58.94039735099338,
+  "render_fps": 113.43401855999207,
+  "objects_min": 1940,
+  "objects_max": 2503,
+  "objects_mean": 2224.688340807175,
+  "instances_min": 1854,
+  "instances_max": 2409,
+  "missed_refreshes": 8,
+  "worst_present_ms": 33.333333333333336,
+  "p99_present_ms": 33.333333333333336,
+  "render_ms_mean": 8.81569755435516,
+  "render_ms_max": 9.606734679475647,
+  "engine_busy_ms_mean": 8.81569755435516,
+  "engine_busy_ms_max": 9.606734679475647,
+  "engine_busy_ms_p99": 9.52041534602722,
+  "engine_render_fps": 113.43401855999207,
+  "cpu_ms_mean": 16.172867437109414,
+  "cpu_logic_ms_mean": 6.32708659737483,
+  "cpu_build_ms_mean": 9.83679885616506,
+  "cpu_export_ms_mean": 6.213762257911324,
+  "cpu_visual_work_ms_mean": 0.0016630179394370882,
+  "cpu_binning_ms_mean": 3.6183102693984046,
+  "cpu_flush_ms_mean": 0.000371795217237132,
+  "repeat_frames_delta": 8,
+  "display_underflows": 0,
+  "display_read_errors": 0,
+  "lives": 3,
+  "paused": 0,
+  "game_status": 0,
+  "god_mode": 1,
+  "dropped": 0,
+  "hits": 0,
+  "pool_capacity": 4096,
+  "pool_drops_delta": 0,
+  "initial_logic_tick": 10997,
+  "final_logic_tick": 13164,
+  "input_log_capacity": 65536,
+  "input_log_count_begin": 10998,
+  "input_log_count_end": 13164,
+  "input_log_full_begin": false,
+  "input_log_full_end": false,
+  "logic_step_gap_min": 1,
+  "logic_step_gap_max": 2,
+  "stable_60": false,
+  "refresh_ticks": 1237500,
+  "warmup_first_serial": 7989,
+  "warmup_end_pixel_ticks": 20630709934,
+  "scope": "Native game, no physical input; no JTAG polling during uninterrupted_host_seconds. Error/counter deltas cover the interval; FPS and latency cover only retained tail frame records after >=10 hardware-timed seconds and >=600 logic ticks of warm-up, not the full run"
+}

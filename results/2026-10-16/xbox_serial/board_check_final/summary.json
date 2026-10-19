@@ -1,0 +1,544 @@
+{
+  "status": "PASS",
+  "serial_port": "COM14",
+  "elf_sha256": "20a4ca74a1f7ee183cd1a98e473c815bee98ce28c13ca0a19668f0125632c924",
+  "hardware_rebuilt": false,
+  "flash_written": false,
+  "xbox_physically_tested": false,
+  "browser_to_board_tested": false,
+  "hdmi_visually_tested": false,
+  "fps_measured": false,
+  "packets": [
+    {
+      "value": 0,
+      "packet": [
+        170,
+        85,
+        0,
+        0,
+        135
+      ]
+    },
+    {
+      "value": 2,
+      "packet": [
+        170,
+        85,
+        2,
+        0,
+        173
+      ]
+    },
+    {
+      "value": 0,
+      "packet": [
+        170,
+        85,
+        0,
+        0,
+        135
+      ]
+    },
+    {
+      "value": 48,
+      "packet": [
+        170,
+        85,
+        48,
+        0,
+        126
+      ]
+    },
+    {
+      "value": 0,
+      "packet": [
+        170,
+        85,
+        0,
+        0,
+        135
+      ]
+    },
+    {
+      "value": 128,
+      "packet": [
+        170,
+        85,
+        128,
+        0,
+        49
+      ]
+    },
+    {
+      "value": 128,
+      "packet": [
+        170,
+        85,
+        128,
+        0,
+        49
+      ]
+    },
+    {
+      "value": 64,
+      "packet": [
+        170,
+        85,
+        64,
+        0,
+        220
+      ]
+    },
+    {
+      "value": 0,
+      "packet": [
+        170,
+        85,
+        0,
+        0,
+        135
+      ]
+    },
+    {
+      "value": 256,
+      "packet": [
+        170,
+        85,
+        0,
+        1,
+        128
+      ]
+    },
+    {
+      "value": 0,
+      "packet": [
+        170,
+        85,
+        0,
+        0,
+        135
+      ]
+    },
+    {
+      "value": 0,
+      "packet": [
+        170,
+        85,
+        0,
+        0,
+        135
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "baseline",
+      "x": 122880,
+      "y": 147456,
+      "input_tick": 15,
+      "logic_tick": 14,
+      "paused": 0,
+      "skills": 3,
+      "held": 0,
+      "fields": {
+        "GAME_STATE": [
+          20260921,
+          549447578,
+          15,
+          14,
+          0,
+          250,
+          25,
+          4257,
+          404,
+          0,
+          0,
+          122880,
+          147456,
+          6295456,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          13,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          4,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "right_and_release",
+      "x": 148992,
+      "y": 147456,
+      "input_tick": 39,
+      "logic_tick": 39,
+      "paused": 0,
+      "skills": 3,
+      "held": 0,
+      "fields": {
+        "GAME_STATE": [
+          20260921,
+          2842672479,
+          39,
+          39,
+          0,
+          710,
+          71,
+          4829,
+          404,
+          0,
+          0,
+          148992,
+          147456,
+          6295456,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          23,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          19,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "slow_and_shoot",
+      "x": 148992,
+      "y": 147456,
+      "input_tick": 58,
+      "logic_tick": 58,
+      "paused": 0,
+      "skills": 3,
+      "held": 48,
+      "fields": {
+        "GAME_STATE": [
+          20260921,
+          2842672479,
+          58,
+          58,
+          48,
+          960,
+          96,
+          5280,
+          404,
+          0,
+          0,
+          148992,
+          147456,
+          6295456,
+          393216,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          27,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          34,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "pause_once",
+      "x": 148992,
+      "y": 147456,
+      "input_tick": 69,
+      "logic_tick": 58,
+      "paused": 1,
+      "skills": 3,
+      "held": 0,
+      "fields": {
+        "GAME_STATE": [
+          20260921,
+          2842672479,
+          69,
+          58,
+          0,
+          960,
+          96,
+          5280,
+          404,
+          0,
+          0,
+          148992,
+          147456,
+          6295456,
+          393216,
+          40,
+          66307,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          30,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          54,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "pause_stays",
+      "x": 148992,
+      "y": 147456,
+      "input_tick": 89,
+      "logic_tick": 58,
+      "paused": 1,
+      "skills": 3,
+      "held": 0,
+      "fields": {
+        "GAME_STATE": [
+          20260921,
+          2842672479,
+          89,
+          58,
+          0,
+          960,
+          96,
+          5280,
+          404,
+          0,
+          0,
+          148992,
+          147456,
+          6295456,
+          393216,
+          40,
+          66307,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          30,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          74,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "resume",
+      "x": 148992,
+      "y": 147456,
+      "input_tick": 110,
+      "logic_tick": 68,
+      "paused": 0,
+      "skills": 3,
+      "held": 0,
+      "fields": {
+        "GAME_STATE": [
+          20260921,
+          934855691,
+          110,
+          68,
+          0,
+          1070,
+          107,
+          5574,
+          488,
+          0,
+          0,
+          148992,
+          147456,
+          6688666,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          37,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          86,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "short_skill",
+      "x": 148992,
+      "y": 147456,
+      "input_tick": 131,
+      "logic_tick": 89,
+      "paused": 0,
+      "skills": 2,
+      "held": 0,
+      "fields": {
+        "GAME_STATE": [
+          20260921,
+          934855691,
+          131,
+          89,
+          0,
+          41340,
+          138,
+          9897,
+          488,
+          0,
+          0,
+          148992,
+          147456,
+          6295456,
+          100,
+          40,
+          515,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          42,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          104,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "restart",
+      "x": 122880,
+      "y": 147456,
+      "input_tick": 11,
+      "logic_tick": 11,
+      "paused": 0,
+      "skills": 3,
+      "held": 0,
+      "fields": {
+        "GAME_STATE": [
+          20260921,
+          549447578,
+          11,
+          11,
+          0,
+          230,
+          23,
+          4202,
+          404,
+          0,
+          0,
+          122880,
+          147456,
+          6295456,
+          0,
+          40,
+          771,
+          67536
+        ],
+        "FRAME_HEADER": [
+          1179798839,
+          256,
+          2048,
+          54,
+          200000000,
+          1280,
+          720,
+          74250000
+        ],
+        "DISPLAY_COUNTS": [
+          116,
+          0,
+          0
+        ],
+        "ENGINE_ERRORS": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "scope": "Real browser encoder -> physical UART -> running game state, verified through state-preserving JTAG snapshots. Not physical Xbox/browser-to-board/HDMI/FPS acceptance."
+}

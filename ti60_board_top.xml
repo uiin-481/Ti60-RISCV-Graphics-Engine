@@ -6,7 +6,7 @@
     </efx:device_info>
     <efx:design_info def_veri_version="verilog_2k" def_vhdl_version="vhdl_2008" unified_flow="false" partition_interface_allowed_off_perimeter="true">
         <efx:top_module name="ti60_board_top" />
-        <efx:design_file name="Engine.v" version="default" library="default" />
+        <efx:design_file name="rtl/display/video_link_tx.v" version="default" library="default" /><efx:design_file name="Engine.v" version="default" library="default" />
         <efx:design_file name="rtl/bus/axi_ddr_shared.v" version="default" library="default" />
         <efx:design_file name="rtl/bus/display_apb_cdc.v" version="default" library="default" />
         <efx:design_file name="rtl/bus/display_read_cdc.v" version="default" library="default" />
@@ -18,6 +18,7 @@
         <efx:design_file name="rtl/display/video_timing.v" version="default" library="default" />
         <efx:design_file name="rtl/render/blend_rgb565.v" version="default" library="default" />
         <efx:design_file name="rtl/render/copy_axi128.v" version="default" library="default" />
+        <efx:design_file name="rtl/render/pixel_workspace.v" version="default" library="default" />
         <efx:design_file name="rtl/render/fill_axi128.v" version="default" library="default" />
         <efx:design_file name="rtl/render/rect_engine.v" version="default" library="default" />
         <efx:design_file name="rtl/render/scene_engine.v" version="default" library="default" />
@@ -43,7 +44,10 @@
         <efx:design_file name="vendor/soc_ddr/rtl/common/simple_dual_port_ram.v" version="default" library="default" />
         <efx:design_file name="vendor/soc_ddr/rtl/ddr3_controller/common/efx_fifo_v2.3/efx_fifo_wrapper.v" version="default" library="default" />
         <efx:design_file name="vendor/soc_ddr/rtl/ddr3_controller/lb2_axi_clk.v" version="default" library="default" />
-        <efx:design_file name="vendor/soc_ddr/par/ddr_demo_ti60/ip/soc/source/hardware/netlist/EfxSapphireSoc.v" version="default" library="default" />
+        <efx:design_file name="vendor/cpu/EfxSapphireSoc.v" version="default" library="default" />
+        <efx:design_file name="vendor/cpu/source_efinity/EfxCPUSp1.v" version="default" library="default" />
+        <efx:design_file name="vendor/cpu/source_efinity/EfxCPUSp2.v" version="default" library="default" />
+
         <efx:design_file name="vendor/hdmi/rtl/hdmi_src/dvi_tx/encode.v" version="default" library="default" />
         <efx:design_file name="vendor/hdmi/rtl/hdmi_src/dvi_tx/dvi_encoder.v" version="default" library="default" />
         <efx:top_vhdl_arch name="" />
@@ -107,10 +111,10 @@
     <efx:place_and_route tool_name="efx_pnr">
         <efx:param name="work_dir" value="build/work_pnr" value_type="e_string" />
         <efx:param name="verbose" value="off" value_type="e_string" />
-        <efx:param name="seed" value="1" value_type="e_integer" />
+        <efx:param name="seed" value="2" value_type="e_integer" />
         <efx:param name="placer_effort_level" value="2" value_type="e_option" />
-        <efx:param name="max_threads" value="-1" value_type="e_integer" />
-        <efx:param name="print_critical_path" value="10" value_type="e_integer" />
+        <efx:param name="max_threads" value="1" value_type="e_integer" />
+        <efx:param name="print_critical_path" value="100" value_type="e_integer" />
         <efx:param name="beneficial_skew" value="on" value_type="e_option" />
     </efx:place_and_route>
     <efx:bitstream_generation tool_name="efx_pgm">

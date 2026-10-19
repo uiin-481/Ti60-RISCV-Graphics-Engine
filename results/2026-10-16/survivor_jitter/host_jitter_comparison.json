@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "logic_steps": 120,
+  "target_populations": [
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "before": [
+    {
+      "actual_population": 128,
+      "moving_steps": 15340,
+      "reversals": 569,
+      "two_step_returns": 10
+    },
+    {
+      "actual_population": 256,
+      "moving_steps": 29994,
+      "reversals": 1379,
+      "two_step_returns": 21
+    },
+    {
+      "actual_population": 512,
+      "moving_steps": 56340,
+      "reversals": 4175,
+      "two_step_returns": 64
+    },
+    {
+      "actual_population": 1024,
+      "moving_steps": 91263,
+      "reversals": 11918,
+      "two_step_returns": 305
+    },
+    {
+      "actual_population": 1540,
+      "moving_steps": 5879,
+      "reversals": 2225,
+      "two_step_returns": 24
+    },
+    {
+      "actual_population": 1540,
+      "moving_steps": 5879,
+      "reversals": 2172,
+      "two_step_returns": 24
+    }
+  ],
+  "after": [
+    {
+      "actual_population": 128,
+      "moving_steps": 14953,
+      "reversals": 324,
+      "two_step_returns": 0
+    },
+    {
+      "actual_population": 256,
+      "moving_steps": 28523,
+      "reversals": 1289,
+      "two_step_returns": 0
+    },
+    {
+      "actual_population": 512,
+      "moving_steps": 47535,
+      "reversals": 3450,
+      "two_step_returns": 0
+    },
+    {
+      "actual_population": 1024,
+      "moving_steps": 62014,
+      "reversals": 5291,
+      "two_step_returns": 0
+    },
+    {
+      "actual_population": 1539,
+      "moving_steps": 0,
+      "reversals": 0,
+      "two_step_returns": 0
+    },
+    {
+      "actual_population": 1539,
+      "moving_steps": 0,
+      "reversals": 0,
+      "two_step_returns": 0
+    }
+  ],
+  "scope": "stationary player and the normal spawn layout; exact two-step returns are a jitter indicator, not a full visual acceptance"
+}

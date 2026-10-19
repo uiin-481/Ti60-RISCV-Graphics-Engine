@@ -1,0 +1,151 @@
+{
+  "status": "PASS",
+  "hardware_tested": true,
+  "phase": 25,
+  "pixels": [
+    {
+      "x": 70,
+      "y": 126,
+      "actual": 63488,
+      "expected": 63488
+    },
+    {
+      "x": 230,
+      "y": 126,
+      "actual": 64800,
+      "expected": 64800
+    },
+    {
+      "x": 390,
+      "y": 126,
+      "actual": 65504,
+      "expected": 65504
+    },
+    {
+      "x": 550,
+      "y": 126,
+      "actual": 2016,
+      "expected": 2016
+    },
+    {
+      "x": 710,
+      "y": 126,
+      "actual": 2047,
+      "expected": 2047
+    },
+    {
+      "x": 870,
+      "y": 126,
+      "actual": 31,
+      "expected": 31
+    },
+    {
+      "x": 1030,
+      "y": 126,
+      "actual": 30751,
+      "expected": 30751
+    },
+    {
+      "x": 1190,
+      "y": 126,
+      "actual": 17893,
+      "expected": 17893
+    },
+    {
+      "x": 300,
+      "y": 200,
+      "actual": 18177,
+      "expected": 18177
+    },
+    {
+      "x": 700,
+      "y": 300,
+      "actual": 35672,
+      "expected": 35672
+    },
+    {
+      "x": 1000,
+      "y": 470,
+      "actual": 63368,
+      "expected": 63368
+    },
+    {
+      "x": 80,
+      "y": 520,
+      "actual": 2115,
+      "expected": 2115
+    },
+    {
+      "x": 112,
+      "y": 552,
+      "actual": 65535,
+      "expected": 65535
+    },
+    {
+      "x": 168,
+      "y": 520,
+      "actual": 2115,
+      "expected": 2115
+    },
+    {
+      "x": 200,
+      "y": 552,
+      "actual": 33841,
+      "expected": 33841
+    },
+    {
+      "x": 330,
+      "y": 540,
+      "actual": 31,
+      "expected": 31
+    },
+    {
+      "x": 400,
+      "y": 540,
+      "actual": 2139,
+      "expected": 2139
+    },
+    {
+      "x": 540,
+      "y": 580,
+      "actual": 8403,
+      "expected": 8403
+    },
+    {
+      "x": 0,
+      "y": 719,
+      "actual": 2115,
+      "expected": 2115
+    },
+    {
+      "x": 1279,
+      "y": 719,
+      "actual": 2115,
+      "expected": 2115
+    },
+    {
+      "x": 1279,
+      "y": 200,
+      "actual": 2115,
+      "expected": 2115
+    },
+    {
+      "x": 1100,
+      "y": 600,
+      "actual": 2115,
+      "expected": 2115
+    },
+    {
+      "x": 256,
+      "y": 164,
+      "actual": 65535,
+      "expected": 65535
+    },
+    {
+      "x": 1023,
+      "y": 483,
+      "actual": 65512,
+      "expected": 65512
+    }
+  ]
+}

@@ -2,6 +2,30 @@
 static unsigned mix(unsigned s,unsigned d,unsigned a) {
     return (s*a+d*(255u-a)+127u)/255u;
 }
+int software_rectangle(unsigned op,const engine_surface_t *t,int x,int y,
+                       const engine_surface_t *s,unsigned width,unsigned height,
+                       uint16_t color,uint16_t key,uint8_t alpha,unsigned key_enable) {
+    if(!t || !t->width || t->stride<t->width*2u || op<ENGINE_OP_FILL || op>ENGINE_OP_ALPHA) return -2;
+    if(op!=ENGINE_OP_FILL && (!s || width>s->width || height>s->height || s->stride<s->width*2u)) return -2;
+    int left=x<0?0:x,top=y<0?0:y,right=x+(int)width,bottom=y+(int)height;
+    if(right>(int)t->width) right=(int)t->width;
+    if(bottom>(int)t->height) bottom=(int)t->height;
+    for(int yy=top;yy<bottom;yy++) {
+        uint16_t *dst=(uint16_t *)(uintptr_t)(t->address+(unsigned)yy*t->stride);
+        const uint16_t *src=op==ENGINE_OP_FILL?0:(const uint16_t *)(uintptr_t)(s->address+(unsigned)(yy-y)*s->stride);
+        for(int xx=left;xx<right;xx++) {
+            uint16_t c=src?src[xx-x]:color;
+            if((op==ENGINE_OP_KEY || (op==ENGINE_OP_ALPHA && key_enable)) && c==key) continue;
+            if(op==ENGINE_OP_ALPHA) {
+                uint16_t d=dst[xx];
+                c=(uint16_t)((mix(c>>11,d>>11,alpha)<<11) |
+                    (mix((c>>5)&63u,(d>>5)&63u,alpha)<<5) | mix(c&31u,d&31u,alpha));
+            }
+            dst[xx]=c;
+        }
+    }
+    return 0;
+}
 int software_render(const engine_scene_t *s) {
     if(!s || !s->target.width || !s->target.height || s->target.stride<s->target.width*2u) return -2;
     const engine_asset_t *assets=(const engine_asset_t *)(uintptr_t)s->assets;

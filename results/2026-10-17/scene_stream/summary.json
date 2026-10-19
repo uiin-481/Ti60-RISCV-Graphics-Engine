@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "hardware_tested": true,
+  "scope": "shared scene rendering: cache line streams and row overlap; unchanged clock, 2 pixels/cycle, formats and blend order",
+  "demo_firmware_sha256": "bc045ff0ffc14bb4eab4dbc9b33a88a31e05e6baff33e315a76ab1926cf7ab9e",
+  "game_firmware_sha256": "dd0999738517c01cfc9314d65d904af15d5339615f42bf7116f22a04bf528d13",
+  "bitstream_sha256": "e209e984e447f1bed7c0cf663ba3e18bc5588b61f48bf0f70cc2b95ebe8f04bf",
+  "demo": [
+    {
+      "case": "default",
+      "count": 1024,
+      "size": 16,
+      "concentrated": false,
+      "samples": 60,
+      "before_fps": 60.0,
+      "after_fps": 60.0,
+      "before_draw_us": 7350,
+      "after_draw_us": 6205,
+      "before_max_us": 7430,
+      "after_max_us": 6297,
+      "draw_reduction_pct": 15.578,
+      "fps_gain_pct": 0.0,
+      "before_repeats": 0,
+      "after_repeats": 0
+    },
+    {
+      "case": "large_max",
+      "count": 4096,
+      "size": 32,
+      "concentrated": false,
+      "samples": 30,
+      "before_fps": 32.2,
+      "after_fps": 45.7,
+      "before_draw_us": 31250,
+      "after_draw_us": 21545,
+      "before_max_us": 32078,
+      "after_max_us": 22780,
+      "draw_reduction_pct": 31.056,
+      "fps_gain_pct": 41.925,
+      "before_repeats": 26,
+      "after_repeats": 9
+    },
+    {
+      "case": "dense_max",
+      "count": 4096,
+      "size": 64,
+      "concentrated": true,
+      "samples": 12,
+      "before_fps": 10.3,
+      "after_fps": 16.9,
+      "before_draw_us": 98003,
+      "after_draw_us": 59014,
+      "before_max_us": 98463,
+      "after_max_us": 59672,
+      "draw_reduction_pct": 39.783,
+      "fps_gain_pct": 64.078,
+      "before_repeats": 58,
+      "after_repeats": 30
+    }
+  ],
+  "game": [
+    {
+      "name": "clustered_idle",
+      "actual_population": 800,
+      "state_hash": "dccd24b5",
+      "before_draw_us": 6586,
+      "after_draw_us": 5859,
+      "draw_reduction_pct": 11.039,
+      "before_fps": 60.0,
+      "after_fps": 60.0
+    },
+    {
+      "name": "moving_combat",
+      "actual_population": 694,
+      "state_hash": "eaa59c39",
+      "before_draw_us": 6426,
+      "after_draw_us": 5707,
+      "draw_reduction_pct": 11.189,
+      "before_fps": 60.0,
+      "after_fps": 60.0
+    }
+  ],
+  "resources": {
+    "before": {
+      "XLRs": 51483,
+      "Memory Blocks": 220,
+      "DSP Blocks": 49
+    },
+    "after": {
+      "XLRs": 51487,
+      "Memory Blocks": 220,
+      "DSP Blocks": 49
+    }
+  },
+  "timing": {
+    "before": {
+      "setup": 0.108,
+      "hold": 0.023
+    },
+    "after": {
+      "setup": 0.069,
+      "hold": 0.026
+    }
+  },
+  "restored_default": true,
+  "restored_fps": 60.0,
+  "physical_hdmi_visual_inspection": false
+}

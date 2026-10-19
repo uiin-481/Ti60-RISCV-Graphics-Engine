@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "inputs": [
+    "IBusCachedPlugin_cache_io_cpu_prefetch_haltIt",
+    "IBusCachedPlugin_fetchPc_booted",
+    "IBusCachedPlugin_fetchPc_correction",
+    "IBusCachedPlugin_iBusRsp_stages_1_halt",
+    "IBusCachedPlugin_iBusRsp_stages_2_halt",
+    "decode_arbitration_haltByOther",
+    "decode_arbitration_haltItself",
+    "execute_arbitration_haltByOther",
+    "execute_arbitration_haltItself",
+    "memory_arbitration_haltByOther",
+    "memory_arbitration_haltItself",
+    "writeBack_arbitration_haltByOther",
+    "writeBack_arbitration_haltItself"
+  ],
+  "combinations": 8192,
+  "targets": [
+    "execute_arbitration_isStuck",
+    "decode_arbitration_isStuck",
+    "when_Fetcher_l160"
+  ],
+  "scope": "Exhaustive two-state equivalence of the actual scalar RTL cones; no added registers, pipeline cycles, ISA or cache protocol changes.",
+  "before_sha256": "cf22885041c9dc7c3500dad22cf076cec41e8937a96b00af0d945a88143a7e80",
+  "after_sha256": "0f7895002e51c5dd917256e82dc44ea06913549053b1219bc73b3ae2c30c15e4",
+  "unrelated_rtl_unchanged": true,
+  "whole_soc_equals_baseline_plus_control_rewrite": true,
+  "baseline_sha256": "b38c50a4f33c565fa0ee76f27535b9e9259638ed6dee7a74cb36ea0aaab18d29",
+  "candidate_sha256": "5345b40515c30e5b7eb18da1c76e22b8fc0844c1dff684c0941a019cb1a94462"
+}

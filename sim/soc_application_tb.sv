@@ -1,8 +1,10 @@
 `timescale 1ns/1ps
 `default_nettype none
-module soc_application_tb #(parameter LIVE=0, CORE_CLOCK_HZ=100000000);
+module soc_application_tb #(parameter LIVE=0, CORE_CLOCK_HZ=100000000, CPU_CLOCK_HZ=230769231);
     localparam W=320,H=180;
     reg [8:0] buttons=0;
+    reg cpu_clk=0;
+    always #(500000000.0/CPU_CLOCK_HZ) cpu_clk=~cpu_clk;
     reg clk=0, reset=1, cal_done=0;
     always #(500000000.0/CORE_CLOCK_HZ) clk=~clk;
     wire cpu_reset, memory_reset, uart_tx, soc_async_reset, ddr_reset_n, fabric_reset_n;
@@ -37,7 +39,7 @@ logic pause_aw = 0, pause_w = 0, pause_ar = 0, pause_r = 0;
 
     graphics_soc #(.CORE_CLOCK_HZ(CORE_CLOCK_HZ),.H_ACTIVE(W),.H_FRONT(1070),.H_SYNC(40),.H_BACK(220),
         .V_ACTIVE(H),.V_FRONT(565),.V_SYNC(5),.V_BACK(0)) dut (
-        .buttons(buttons),.clk(clk),.async_reset(soc_async_reset),.fabric_reset_n(fabric_reset_n),
+        .buttons(buttons),.cpu_clk(cpu_clk),.clk(clk),.async_reset(soc_async_reset),.fabric_reset_n(fabric_reset_n),
         .cpu_reset(cpu_reset),.memory_reset(memory_reset),.uart_rx(1'b1),.uart_tx(uart_tx),
         .gpio_in(4'b0),.gpio_out(),.gpio_oe(),.spi_d0_in(1'b1),.spi_d1_in(1'b1),
         .spi_clk(),.spi_cs(),.spi_d0_out(),.spi_d1_out(),.spi_d0_oe(),.spi_d1_oe(),
@@ -145,7 +147,8 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
         if(cycles%1000000==0) $display("APP_PROGRESS cycles=%0d reset=%b publishes=%0d inputs=%0d ar=%x",cycles,rst_n,publishes,word('hd10000),m_araddr);
         if(rst_n) begin
             if(dut.psel && dut.penable && dut.pready && dut.pslverr) $fatal(1,"APB error %x",dut.paddr);
-            if(dut.display_select && dut.penable && dut.pwrite && dut.pready && dut.paddr[11:0]==12'h038) begin
+            if(dut.display_select && dut.control_penable && dut.control_pwrite &&
+               dut.control_pready && dut.control_paddr[11:0]==12'h038) begin
                 publishes++;
                 if(!LIVE) begin
                     if(dut.display.publish_id!=publishes || publishes>8) $fatal(1,"benchmark order");
@@ -156,12 +159,12 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
                 end
             end
             if(dut.display.enabled && dut.awvalid[1] && dut.awready[1] &&
-               (!dut.display.back_available || dut.display.publish_pending ||
+               (!dut.display.scanout.back_free ||
                 dut.awaddr[1]<dut.display.back_base || dut.awaddr[1]+(dut.awlen[1]+1)*16>dut.display.back_limit))
                 $fatal(1,"engine writes displayed or frozen buffer");
         end
     end
-    reg old_front=0;
+    reg [1:0] old_front=0;
     always @(posedge pixel_clk) begin
         #1;
         if(pixel_rst_n) begin
@@ -173,7 +176,7 @@ axi128_memory #(.LOAD_PROGRAM(LOAD_PROGRAM)) ram (
                 integer address;
                 reg [15:0] color;
                 reg [23:0] expected;
-                address=(dut.display.front_buffer ? 'h400000 : 'h200000)+(py*W+px)*2;
+                address=dut.display.scanout.bases[dut.display.front_buffer]+(py*W+px)*2;
                 color={ram.peek(address+1),ram.peek(address)};
                 expected={color[15:11],color[15:13],color[10:5],color[10:9],color[4:0],color[4:2]};
                 if(!dut.display.scanout.video_good || rgb!==expected) $fatal(1,"scanout mismatch %d %d",px,py);

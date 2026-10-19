@@ -1,0 +1,559 @@
+{
+  "status": "PASS",
+  "app": "soc_bitblt_demo",
+  "hardware_tested": true,
+  "source_verified": true,
+  "defaults": {
+    "count": 1024,
+    "size": 16,
+    "distribution": "scattered",
+    "speed": 1,
+    "alpha": 128
+  },
+  "elf_sha256": "bc045ff0ffc14bb4eab4dbc9b33a88a31e05e6baff33e315a76ab1926cf7ab9e",
+  "bitstream_sha256": "0b0392a17451481586c2c0e98483b9a4042f768bdda9a1af79d6c6cb0b84739e",
+  "benchmark_cases": [
+    {
+      "BENCH": [
+        1,
+        1024,
+        19,
+        60,
+        1,
+        1,
+        600,
+        7350,
+        7430,
+        431,
+        0,
+        0,
+        237120,
+        2097152,
+        60,
+        110,
+        200000000,
+        74250000,
+        1468735,
+        200000000
+      ],
+      "STATUS": [
+        1112298545,
+        6816,
+        6816,
+        1024,
+        19,
+        600,
+        7350,
+        7430,
+        431,
+        237120,
+        0,
+        0,
+        0,
+        2097152,
+        110,
+        0,
+        0,
+        18874368,
+        0,
+        0
+      ],
+      "count": 1024,
+      "size": 16,
+      "concentrated": false,
+      "samples": 60,
+      "fps": 60.0,
+      "draw_us": 7350,
+      "draw_max_us": 7430,
+      "cpu_submit_us": 431,
+      "prep_us": 237120,
+      "repeats": 0,
+      "hardware_tested": true,
+      "status": "PASS",
+      "case": "default"
+    },
+    {
+      "BENCH": [
+        2,
+        4096,
+        17,
+        60,
+        2,
+        2,
+        600,
+        9711,
+        9793,
+        430,
+        0,
+        0,
+        881985,
+        4194304,
+        60,
+        112,
+        200000000,
+        74250000,
+        1923336,
+        200000000
+      ],
+      "STATUS": [
+        1112298545,
+        6889,
+        6889,
+        4096,
+        17,
+        600,
+        9711,
+        9793,
+        430,
+        881985,
+        0,
+        0,
+        0,
+        4194304,
+        112,
+        0,
+        0,
+        18874368,
+        0,
+        0
+      ],
+      "count": 4096,
+      "size": 8,
+      "concentrated": false,
+      "samples": 60,
+      "fps": 60.0,
+      "draw_us": 9711,
+      "draw_max_us": 9793,
+      "cpu_submit_us": 430,
+      "prep_us": 881985,
+      "repeats": 0,
+      "hardware_tested": true,
+      "status": "PASS",
+      "case": "small_max"
+    },
+    {
+      "BENCH": [
+        3,
+        4096,
+        21,
+        30,
+        3,
+        3,
+        322,
+        31250,
+        32078,
+        931,
+        26,
+        0,
+        987612,
+        6291456,
+        30,
+        50,
+        200000000,
+        74250000,
+        6260026,
+        200000000
+      ],
+      "STATUS": [
+        1112298545,
+        6932,
+        6932,
+        4096,
+        21,
+        322,
+        31250,
+        32078,
+        931,
+        987612,
+        26,
+        0,
+        0,
+        6291456,
+        50,
+        0,
+        0,
+        18874368,
+        0,
+        0
+      ],
+      "count": 4096,
+      "size": 32,
+      "concentrated": false,
+      "samples": 30,
+      "fps": 32.2,
+      "draw_us": 31250,
+      "draw_max_us": 32078,
+      "cpu_submit_us": 931,
+      "prep_us": 987612,
+      "repeats": 26,
+      "hardware_tested": true,
+      "status": "PASS",
+      "case": "large_max"
+    },
+    {
+      "BENCH": [
+        4,
+        4096,
+        31,
+        12,
+        4,
+        4,
+        103,
+        98003,
+        98463,
+        2728,
+        58,
+        0,
+        1105930,
+        2097152,
+        12,
+        115,
+        200000000,
+        74250000,
+        19601101,
+        200000000
+      ],
+      "STATUS": [
+        1112298545,
+        6957,
+        6957,
+        4096,
+        31,
+        103,
+        98003,
+        98463,
+        2728,
+        1105930,
+        58,
+        0,
+        0,
+        2097152,
+        115,
+        0,
+        0,
+        18874368,
+        0,
+        0
+      ],
+      "count": 4096,
+      "size": 64,
+      "concentrated": true,
+      "samples": 12,
+      "fps": 10.3,
+      "draw_us": 98003,
+      "draw_max_us": 98463,
+      "cpu_submit_us": 2728,
+      "prep_us": 1105930,
+      "repeats": 58,
+      "hardware_tested": true,
+      "status": "PASS",
+      "case": "dense_max"
+    },
+    {
+      "BENCH": [
+        5,
+        1024,
+        18,
+        60,
+        5,
+        5,
+        600,
+        8726,
+        9866,
+        5024,
+        0,
+        0,
+        1105930,
+        2097152,
+        60,
+        25,
+        200000000,
+        74250000,
+        1754890,
+        200000000
+      ],
+      "STATUS": [
+        1112298545,
+        7029,
+        7029,
+        1024,
+        18,
+        600,
+        8726,
+        9866,
+        5024,
+        1105930,
+        0,
+        0,
+        0,
+        2097152,
+        25,
+        0,
+        0,
+        18874368,
+        0,
+        0
+      ],
+      "count": 1024,
+      "size": 16,
+      "concentrated": false,
+      "samples": 60,
+      "fps": 60.0,
+      "draw_us": 8726,
+      "draw_max_us": 9866,
+      "cpu_submit_us": 5024,
+      "prep_us": 1105930,
+      "repeats": 0,
+      "hardware_tested": true,
+      "status": "PASS",
+      "case": "basic"
+    }
+  ],
+  "checks": {
+    "hud": {
+      "status": "PASS",
+      "hardware_tested": true,
+      "scope": "same-epoch GPU avg/max and CPU submit rows are byte-identical in both source buffers",
+      "compared_bytes": 35840,
+      "sha256": "c002711f6493b06c41f2c4b552fd0fe55826074db9571f029ff2a43f66607358",
+      "elf_sha256": "bc045ff0ffc14bb4eab4dbc9b33a88a31e05e6baff33e315a76ab1926cf7ab9e"
+    },
+    "pixels": {
+      "status": "PASS",
+      "hardware_tested": true,
+      "phase": 25,
+      "pixels": [
+        {
+          "x": 70,
+          "y": 126,
+          "actual": 63488,
+          "expected": 63488
+        },
+        {
+          "x": 230,
+          "y": 126,
+          "actual": 64800,
+          "expected": 64800
+        },
+        {
+          "x": 390,
+          "y": 126,
+          "actual": 65504,
+          "expected": 65504
+        },
+        {
+          "x": 550,
+          "y": 126,
+          "actual": 2016,
+          "expected": 2016
+        },
+        {
+          "x": 710,
+          "y": 126,
+          "actual": 2047,
+          "expected": 2047
+        },
+        {
+          "x": 870,
+          "y": 126,
+          "actual": 31,
+          "expected": 31
+        },
+        {
+          "x": 1030,
+          "y": 126,
+          "actual": 30751,
+          "expected": 30751
+        },
+        {
+          "x": 1190,
+          "y": 126,
+          "actual": 17893,
+          "expected": 17893
+        },
+        {
+          "x": 300,
+          "y": 200,
+          "actual": 18177,
+          "expected": 18177
+        },
+        {
+          "x": 700,
+          "y": 300,
+          "actual": 35672,
+          "expected": 35672
+        },
+        {
+          "x": 1000,
+          "y": 470,
+          "actual": 63368,
+          "expected": 63368
+        },
+        {
+          "x": 80,
+          "y": 520,
+          "actual": 2115,
+          "expected": 2115
+        },
+        {
+          "x": 112,
+          "y": 552,
+          "actual": 65535,
+          "expected": 65535
+        },
+        {
+          "x": 168,
+          "y": 520,
+          "actual": 2115,
+          "expected": 2115
+        },
+        {
+          "x": 200,
+          "y": 552,
+          "actual": 33841,
+          "expected": 33841
+        },
+        {
+          "x": 330,
+          "y": 540,
+          "actual": 31,
+          "expected": 31
+        },
+        {
+          "x": 400,
+          "y": 540,
+          "actual": 2139,
+          "expected": 2139
+        },
+        {
+          "x": 540,
+          "y": 580,
+          "actual": 8403,
+          "expected": 8403
+        },
+        {
+          "x": 0,
+          "y": 719,
+          "actual": 2115,
+          "expected": 2115
+        },
+        {
+          "x": 1279,
+          "y": 719,
+          "actual": 2115,
+          "expected": 2115
+        },
+        {
+          "x": 1279,
+          "y": 200,
+          "actual": 2115,
+          "expected": 2115
+        },
+        {
+          "x": 1100,
+          "y": 600,
+          "actual": 2115,
+          "expected": 2115
+        },
+        {
+          "x": 256,
+          "y": 164,
+          "actual": 65535,
+          "expected": 65535
+        },
+        {
+          "x": 1023,
+          "y": 483,
+          "actual": 65512,
+          "expected": 65512
+        }
+      ]
+    },
+    "serial": {
+      "status": "PASS",
+      "hardware_tested": true,
+      "port": "COM14",
+      "scope": "browser encoder to UART to firmware decoder to status response; no physical gamepad press",
+      "rows": [
+        {
+          "count": 0,
+          "flags": 19,
+          "telemetry": [
+            0,
+            19,
+            600,
+            6675,
+            9549,
+            2358,
+            8603,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "count": 17,
+          "flags": 31,
+          "telemetry": [
+            17,
+            31,
+            600,
+            6667,
+            10060,
+            610,
+            14246,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "count": 17,
+          "flags": 95,
+          "telemetry": [
+            17,
+            95,
+            0,
+            6530,
+            6530,
+            6392,
+            14246,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "count": 1024,
+          "flags": 19,
+          "telemetry": [
+            1024,
+            19,
+            600,
+            7558,
+            10449,
+            1124,
+            236335,
+            2,
+            0,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "physical_gamepad_pressed": false,
+  "physical_hdmi_visual_acceptance": false,
+  "no_software_render_comparison": true,
+  "rtl_changed": false,
+  "precomputed_table_ddr_bytes": 18874368,
+  "superseded": [
+    "initial_board",
+    "measure",
+    "final_board",
+    "final_measure",
+    "verified_board",
+    "verified_measure",
+    "release_board"
+  ]
+}

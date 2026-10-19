@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "command": [
+    "C:/msys64/ucrt64/bin/gcc.exe",
+    "-std=c11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I",
+    "software/include",
+    "-I",
+    "software/tests/runtime_stubs",
+    "software\\game\\frame_budget.c",
+    "software\\game\\game.c",
+    "software\\game\\game_hud.c",
+    "software\\game\\game_replay.c",
+    "software\\game\\game_scene.c",
+    "software\\game\\game_visual.c",
+    "software\\drivers\\scene_bins.c",
+    "software\\tests\\runtime_checks.c",
+    "-o",
+    "results\\2026-10-15\\cpu_pipeline\\checks\\final_controls\\runtime_controls.exe"
+  ],
+  "result": "RUNTIME_PASS frames=40 predictions=0 peak_pending=1 logic=33 controls=5 interpolated=0 extra_samples=0 authority=unchanged\n",
+  "source_sha256": {
+    "software\\game\\frame_budget.c": "a138f3c5303d9c3c37deee0c6dc64a6579e8515648304fb3a7b6d37ab10b6629",
+    "software\\game\\game.c": "01f86a057ce3c87872e97c8c2d9e0ffe6815aeef27baae6d5959c10aad611d5e",
+    "software\\game\\game_hud.c": "fc1c2286c28541cd720179552ca00373333190e8a04e5c3c2c3e2bcfed7be232",
+    "software\\game\\game_replay.c": "e3138458427eef513848211ec4ad12d1420251b64734303bf88d7ac107dbc444",
+    "software\\game\\game_scene.c": "4f1e5d70002284a3b23c64e93151ede543fdcbb18a88514af3b48f6533b0741e",
+    "software\\game\\game_visual.c": "65e94d0cdc85937b6d018cd58fc99a7f8bdba096b561d9df7142a3f99b234870",
+    "software\\drivers\\scene_bins.c": "cc276a47be5ece505971624b072c92c35a3b68ca698866e37262cf73875b5240",
+    "software\\tests\\runtime_checks.c": "488900e7119030c7ab45333f6a605dfea2b915bea88fb0c0c21937eeab80c9d9"
+  }
+}

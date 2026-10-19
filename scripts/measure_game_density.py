@@ -64,7 +64,9 @@ def main():
     elf = ROOT / 'build/download/soc_game_live/soc_game_live.elf'
     table = symbols(elf)
     game, size = table['game']
-    assert size == 0x12048, 'Game state layout changed; update measurement layout'
+    assert size>72 and (size-72)%36==0, 'Game state layout changed; update measurement layout'
+    capacity=(size-72)//36
+    assert capacity>=2048 and capacity&(capacity-1)==0, 'Unexpected object-pool layout'
     game_header, settings = game + size - 72, game + size - 4
     hud, hud_size = table['hud']
     assert hud_size == 48
@@ -249,13 +251,13 @@ proc density_snapshot {density samples {schedule {}}} {
         display_underflows=display[1], display_read_errors=display[2],
         lives=state[16]&255, paused=(state[16]>>16)&255, game_status=state[16]>>24,
         god_mode=(state[17]>>16)&255, dropped=state[8], hits=state[9],
-        pool_capacity=2048, pool_drops_delta=(state[8]-start_state[8])&0xffffffff,
+        pool_capacity=capacity, pool_drops_delta=(state[8]-start_state[8])&0xffffffff,
         initial_logic_tick=start_state[3], final_logic_tick=state[3],
         input_log_capacity=final_input[2], input_log_count_begin=start_input[3],
         input_log_count_end=final_input[3], input_log_full_begin=bool(start_input[4]),
         input_log_full_end=bool(final_input[4]),
         logic_step_gap_min=min(logic_gaps), logic_step_gap_max=max(logic_gaps),
-        stable_60=not missed and all(gap==1 for gap in logic_gaps) and display[1:]==[0,0] and state[16]==0x303 and not state[8],
+        stable_60=not missed and all(gap==1 for gap in logic_gaps) and display[1:]==[0,0] and words(end,'ENGINE_ERRORS')==[0,0] and state[16]==0x303 and state[8]==start_state[8],
         refresh_ticks=refresh_ticks, warmup_first_serial=fresh[0]['serial'], warmup_end_pixel_ticks=warmup_end,
         scope='Native game, no physical input; no JTAG polling during uninterrupted_host_seconds. Error/counter deltas cover the interval; FPS and latency cover only retained tail frame records after >=10 hardware-timed seconds and >=600 logic ticks of warm-up, not the full run')
     assert result['god_mode']==1 and result['lives']==3 and not result['hits'] and not result['game_status'], 'Invulnerability failed'

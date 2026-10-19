@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "samples": 608,
+  "reference": "full-enemy swept projectile scan with the same crowd-separation rules",
+  "scope": "128/1024/2048/4096 enemies, movement, attacks, pause, population changes; gameplay and draw lists",
+  "sha256": "ebf4982bec1fa26fe44710cff7389a4fe8437e9b61194512df244ba8d7a68fd7"
+}

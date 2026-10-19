@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "samples": 848,
+  "command": "python -X utf8 scripts/check_survivor_equivalence.py --baseline results/2026-10-17/system_optimization/integrated_baseline",
+  "sha256": "d2f3dbde4144d0e04d6b9b8372de46ec08110dda0fd712e6c82a6265427ea4b8",
+  "evidence": "Command executed successfully after final optimization; console output captured in this task.",
+  "source_sha256": {
+    "software/survivor/survivor.c": "88c0963df7a5bb80e3f30129c0a8f25cbdf916d173cc7975d2ff8dc763bb5b8d",
+    "software/survivor/survivor_scene.c": "62adc50881b3528cb6a35e0df7b31860b0668514beceaf6fbef614f3e470ad49",
+    "software/include/survivor.h": "87f9a460f4c0bf39bc0f454e0cdc9c0170a2c1cbad5a0e4d79a0cdebb159773d",
+    "software/tests/survivor_equivalence.c": "75f4e12fdfaf18667499176f02ba2ea31734b6b5bdf81f567b12e5875e49bed1",
+    "scripts/check_survivor_equivalence.py": "8a37b27167e1f96a4d0d9665d765e46d4d247ff3bea46df331612f173a9f4452"
+  }
+}

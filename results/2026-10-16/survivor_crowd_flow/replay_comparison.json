@@ -1,0 +1,22 @@
+{
+  "before": {
+    "initial_alive": 1387,
+    "final_alive": 1387,
+    "displaced_over_1px": 0,
+    "moving_steps": 0,
+    "two_step_returns": 0,
+    "path_px": 0.0,
+    "net_distance_px": 0.0,
+    "target_progress_px": 0.0
+  },
+  "after": {
+    "initial_alive": 1387,
+    "final_alive": 1444,
+    "displaced_over_1px": 1357,
+    "moving_steps": 30450,
+    "two_step_returns": 677,
+    "path_px": 31975.609,
+    "net_distance_px": 26942.934,
+    "target_progress_px": 25605.055
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "hardware_tested": true,
+  "scope": "software optimization, exact arithmetic and local neighbor reuse; short real-board checks",
+  "comparisons": [
+    {
+      "name": "clustered_idle",
+      "actual": 1539,
+      "target": 1792,
+      "fps_before": 10.4,
+      "fps_after": 21.0,
+      "fps_ratio": 2.019,
+      "cpu_ms_before": 91.078,
+      "cpu_ms_after": 43.281,
+      "cpu_reduction_percent": 52.5,
+      "collision_ms_before": 78.501,
+      "collision_ms_after": 34.317,
+      "state_hash": "5f971993",
+      "state_hash_equal": true
+    },
+    {
+      "name": "moving_combat",
+      "actual": 1507,
+      "target": 1792,
+      "fps_before": 10.6,
+      "fps_after": 21.5,
+      "fps_ratio": 2.028,
+      "cpu_ms_before": 89.732,
+      "cpu_ms_after": 42.09,
+      "cpu_reduction_percent": 53.1,
+      "collision_ms_before": 76.604,
+      "collision_ms_after": 32.787,
+      "state_hash": "a33cf427",
+      "state_hash_equal": true
+    }
+  ],
+  "live_before": {
+    "population": 1439,
+    "target": 1792,
+    "fps": 12.7,
+    "cpu_ms": 74.157
+  },
+  "live_after": {
+    "status": "PASS",
+    "population": 1439,
+    "target": 1792,
+    "tick_window": 42,
+    "overlap_pairs": 0,
+    "isolated_stationary_enemies": [],
+    "minimum_center_distance_px": 22.000018033106954,
+    "fps": 23.2,
+    "cpu_ms": 39.153,
+    "bin_ms": 4.154,
+    "draw_ms": 1.268,
+    "hp": 100,
+    "god_mode": 1,
+    "display_errors": [
+      0,
+      0
+    ],
+    "fatal": 0,
+    "backlog": 443,
+    "scope": "two live state snapshots; pairwise 22px circles and isolated stationary enemies; not a long stability test"
+  },
+  "restored_original_positions_equal": true,
+  "equivalence": "equivalence.json",
+  "arithmetic": "arithmetic/summary.json",
+  "behavior": "behavior_checks.json",
+  "restore": "restore.json",
+  "board_readback": "final_load/readback.json",
+  "source_sha256": "0d56a0a3a02ebec66b603d006ffdd06195b16918455a848168146533fe5a2932",
+  "elf_sha256": "dd6c0b22490aac31847324247cbff458876d72622cb03451543bde0a4e81aa28",
+  "workspace_reserved_bytes": 38912,
+  "workspace_used_bytes": 38852,
+  "notes": [
+    "Population settings, 22px bodies, skills, coordinate precision and logic timing unchanged.",
+    "Actual population is reported separately from the requested target.",
+    "FPS uses hardware present timestamps; benchmark HUD values after the case are not the timed result.",
+    "Backlog in live snapshots includes JTAG debug halts and is not a clean overload measurement.",
+    "This is a short check, not a 30/60 FPS guarantee or a long stability run."
+  ]
+}

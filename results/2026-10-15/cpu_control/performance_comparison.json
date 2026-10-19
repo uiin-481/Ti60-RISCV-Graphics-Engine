@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "equal_output_records": 48,
+  "identical_machine_program": true,
+  "binary_sha256": "d57e22111cc5989c1b830e2796defe7ec570dfb171491d7f8127c00aa025e88e",
+  "groups": [
+    {
+      "objects": 64,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "before_ms": 0.25041800033389067,
+      "after_ms": 0.2220384447404957,
+      "time_reduction_percent": 11.332873657466946
+    },
+    {
+      "objects": 64,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "before_ms": 0.4988402228873425,
+      "after_ms": 0.4708153339610871,
+      "time_reduction_percent": 5.61800906190848
+    },
+    {
+      "objects": 64,
+      "mode": 2,
+      "concurrent": false,
+      "scratch": "DDR",
+      "before_ms": 0.34322088934651673,
+      "after_ms": 0.3293188893279807,
+      "time_reduction_percent": 4.050452769644952
+    },
+    {
+      "objects": 64,
+      "mode": 3,
+      "concurrent": true,
+      "scratch": "DDR",
+      "before_ms": 0.742056000989408,
+      "after_ms": 0.7244237787436761,
+      "time_reduction_percent": 2.376130941899568
+    },
+    {
+      "objects": 1000,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "before_ms": 2.091516002788688,
+      "after_ms": 2.014852002686469,
+      "time_reduction_percent": 3.6654751864198087
+    },
+    {
+      "objects": 1000,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "before_ms": 3.863142894039746,
+      "after_ms": 3.3099966710799955,
+      "time_reduction_percent": 14.31855455859975
+    },
+    {
+      "objects": 1000,
+      "mode": 2,
+      "concurrent": false,
+      "scratch": "DDR",
+      "before_ms": 2.717106003622808,
+      "after_ms": 2.6162531145994485,
+      "time_reduction_percent": 3.7117760178987824
+    },
+    {
+      "objects": 1000,
+      "mode": 3,
+      "concurrent": true,
+      "scratch": "DDR",
+      "before_ms": 5.470398896182754,
+      "after_ms": 5.2093688958347135,
+      "time_reduction_percent": 4.771681285073881
+    },
+    {
+      "objects": 1800,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "before_ms": 3.653492893760213,
+      "after_ms": 3.4819617824203934,
+      "time_reduction_percent": 4.694989598386156
+    },
+    {
+      "objects": 1800,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "before_ms": 5.454998896162221,
+      "after_ms": 5.041764006722352,
+      "time_reduction_percent": 7.575343227486142
+    },
+    {
+      "objects": 1800,
+      "mode": 2,
+      "concurrent": false,
+      "scratch": "DDR",
+      "before_ms": 4.8130382286396065,
+      "after_ms": 4.542581561612331,
+      "time_reduction_percent": 5.619250340002379
+    },
+    {
+      "objects": 1800,
+      "mode": 3,
+      "concurrent": true,
+      "scratch": "DDR",
+      "before_ms": 7.472188898851807,
+      "after_ms": 7.214518898508247,
+      "time_reduction_percent": 3.4483871303515046
+    },
+    {
+      "objects": 2048,
+      "mode": 0,
+      "concurrent": false,
+      "scratch": "LOCAL",
+      "before_ms": 4.254939116784363,
+      "after_ms": 4.00410267200547,
+      "time_reduction_percent": 5.895182936682309
+    },
+    {
+      "objects": 2048,
+      "mode": 1,
+      "concurrent": true,
+      "scratch": "LOCAL",
+      "before_ms": 5.922208452340723,
+      "after_ms": 5.423876896120724,
+      "time_reduction_percent": 8.414623703815005
+    },
+    {
+      "objects": 2048,
+      "mode": 2,
+      "concurrent": false,
+      "scratch": "DDR",
+      "before_ms": 5.423890896120743,
+      "after_ms": 4.995349339993799,
+      "time_reduction_percent": 7.900998827860706
+    },
+    {
+      "objects": 2048,
+      "mode": 3,
+      "concurrent": true,
+      "scratch": "DDR",
+      "before_ms": 8.316944233311482,
+      "after_ms": 7.777644010370192,
+      "time_reduction_percent": 6.48435540521306
+    }
+  ],
+  "scope": "Same machine program, cache sizes, game states, graphics RTL and core/DDR/video clocks; CPU 230.769 MHz native stall logic versus 250 MHz equivalent local look-ahead. Export plus binning only, not complete game FPS or Alpha+Key capacity acceptance."
+}
