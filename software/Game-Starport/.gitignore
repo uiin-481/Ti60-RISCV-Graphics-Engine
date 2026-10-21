@@ -1,0 +1,22 @@
+# Build outputs / local environment
+/build*/
+/build-*/
+/out/
+/output/
+/dist/
+/.vs/
+/.vscode/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.pdb
+*.ilk
+*.dll
+*.log
+.DS_Store
+Thumbs.db
