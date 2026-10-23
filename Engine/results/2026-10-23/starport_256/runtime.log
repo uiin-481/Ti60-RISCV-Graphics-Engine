@@ -1,0 +1,8 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+    Start 27: starport_production_port
+1/1 Test #27: starport_production_port .........   Passed    0.49 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.52 sec

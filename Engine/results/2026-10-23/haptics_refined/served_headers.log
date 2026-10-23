@@ -1,0 +1,9 @@
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.12.10
+Date: Fri, 23 Oct 2026 00:58:21 GMT
+Content-type: text/javascript
+Content-Length: 3432
+Last-Modified: Fri, 23 Oct 2026 00:56:20 GMT
+Cache-Control: no-store
+Permissions-Policy: serial=(self), gamepad=(self)
+

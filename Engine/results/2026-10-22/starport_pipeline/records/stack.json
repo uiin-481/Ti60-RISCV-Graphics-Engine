@@ -1,0 +1,55 @@
+{
+  "main": {
+    "bytes": 2416,
+    "chain": [
+      "main",
+      "demo_run",
+      "basic_frame.lto_priv.0",
+      "read_input.lto_priv.0",
+      "controller_poll",
+      "bsp_printf.lto_priv.0.lto_priv.0"
+    ]
+  },
+  "game_run": {
+    "bytes": 1520,
+    "chain": [
+      "game_run",
+      "sp_demo_console_execute.constprop.0",
+      "sp_debug_spawn_enemies.part.0.lto_priv.0",
+      "sp_spawn_enemy_at",
+      "sp_allocate_entity.lto_priv.0",
+      "memset"
+    ]
+  },
+  "demo_run": {
+    "bytes": 2272,
+    "chain": [
+      "demo_run",
+      "basic_frame.lto_priv.0",
+      "read_input.lto_priv.0",
+      "controller_poll",
+      "bsp_printf.lto_priv.0.lto_priv.0"
+    ]
+  },
+  "method": "Conservative sum of direct and tail calls from final ELF disassembly; render sink indirect calls mapped to sp_list_sink; no recursion; startup uses local 4096-byte stack.",
+  "indirect_functions": {
+    "sp_emit_copy_region": 1,
+    "sp_emit_ray_sprite": 1,
+    "sp_emit_repeat_region": 1,
+    "sp_emit_fill.lto_priv.0": 1,
+    "sp_emit_key_region.lto_priv.0": 1,
+    "sp_emit_text.lto_priv.0": 1,
+    "sp_emit_entity.lto_priv.0": 21,
+    "sp_emit_nine_patch.lto_priv.0": 2,
+    "sp_emit_title_sprite.lto_priv.0": 1,
+    "sp_emit_debug_text.lto_priv.0": 1,
+    "sp_emit_damage_splatter.constprop.0": 1,
+    "sp_emit_progress_bar.constprop.0": 7,
+    "sp_emit_hud.constprop.0": 5,
+    "sp_emit_upgrade.constprop.0.isra.0": 8,
+    "sp_emit_debug.isra.0": 2,
+    "sp_emit_fx_frame.part.0.constprop.0": 1,
+    "game_run": 17
+  },
+  "capacity": 4096
+}

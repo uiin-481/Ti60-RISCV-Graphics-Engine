@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>输入交互检查 · 不连接开发板</title>
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../input.css">
+<body><main id="game-panel" tabindex="0" style="padding:24px;min-height:90vh"><h1>输入交互检查 · 不连接开发板</h1><p>点击此区域后使用键盘，横屏可操作摇杆和按钮。</p></main>
+<output id="input-log" style="position:fixed;bottom:0;left:0;z-index:100;white-space:pre;font:11px monospace;background:#fffe;pointer-events:none"></output>
+<script type="module">
+import {mountInput} from '../input.mjs';
+import {encodePacket} from '../protocols/game.mjs';
+const rows=[],log=document.getElementById('input-log');
+const input=mountInput({send:(held,events,claim,source)=>{rows.push(`${source}: held=${held} events=${events} claim=${claim} bytes=${[...encodePacket(held,events)].join(',')}`);log.textContent=rows.slice(-10).join('\n');}});
+input.setReady(true);document.getElementById('game-panel').focus();
+</script></body></html>

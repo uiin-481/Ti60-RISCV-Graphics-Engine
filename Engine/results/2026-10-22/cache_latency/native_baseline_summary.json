@@ -1,0 +1,199 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "core_clock_hz": 200000000,
+  "frames": 12,
+  "checked_pixels": 6220800,
+  "configurations": [
+    {
+      "id": 0,
+      "profile": "spread",
+      "count": 2048,
+      "stalled": false,
+      "path": "tiled",
+      "samples": 2,
+      "mean_ms": 3.80738,
+      "render_fps": 262.64780505229317,
+      "min_ms": 3.805865,
+      "median_ms": 3.80738,
+      "cold_mean_ms": 3.882395,
+      "cold_max_ms": 3.882395,
+      "p95_ms": 3.808895,
+      "p99_ms": 3.808895,
+      "max_ms": 3.808895,
+      "mean_read_beats": 3902.5,
+      "mean_write_beats": 64800,
+      "all_render_intervals_below_16_6667ms": true
+    },
+    {
+      "id": 1,
+      "profile": "spread",
+      "count": 2048,
+      "stalled": true,
+      "path": "tiled",
+      "samples": 2,
+      "mean_ms": 4.1708300000000005,
+      "render_fps": 239.7604313769681,
+      "min_ms": 4.168355,
+      "median_ms": 4.1708300000000005,
+      "cold_mean_ms": 4.26218,
+      "cold_max_ms": 4.26218,
+      "p95_ms": 4.173305,
+      "p99_ms": 4.173305,
+      "max_ms": 4.173305,
+      "mean_read_beats": 3902.5,
+      "mean_write_beats": 64800,
+      "all_render_intervals_below_16_6667ms": true
+    },
+    {
+      "id": 2,
+      "profile": "overlap",
+      "count": 2048,
+      "stalled": false,
+      "path": "tiled",
+      "samples": 2,
+      "mean_ms": 3.4020349999999997,
+      "render_fps": 293.941714297472,
+      "min_ms": 3.380765,
+      "median_ms": 3.4020349999999997,
+      "cold_mean_ms": 3.471935,
+      "cold_max_ms": 3.471935,
+      "p95_ms": 3.423305,
+      "p99_ms": 3.423305,
+      "max_ms": 3.423305,
+      "mean_read_beats": 3415,
+      "mean_write_beats": 64800,
+      "all_render_intervals_below_16_6667ms": true
+    },
+    {
+      "id": 3,
+      "profile": "overlap",
+      "count": 2048,
+      "stalled": true,
+      "path": "tiled",
+      "samples": 2,
+      "mean_ms": 3.7451225,
+      "render_fps": 267.0139628276512,
+      "min_ms": 3.72167,
+      "median_ms": 3.7451225,
+      "cold_mean_ms": 3.82937,
+      "cold_max_ms": 3.82937,
+      "p95_ms": 3.768575,
+      "p99_ms": 3.768575,
+      "max_ms": 3.768575,
+      "mean_read_beats": 3415,
+      "mean_write_beats": 64800,
+      "all_render_intervals_below_16_6667ms": true
+    }
+  ],
+  "test_definition": {
+    "width": 960,
+    "height": 540,
+    "frames_per_repeat": 3,
+    "repeats": 1,
+    "profile": "custom",
+    "warmup": "Each repeat starts with invalidated cache; frame 0 cold, frames 1..2 measured",
+    "sprite_sizes": [
+      [
+        8,
+        8
+      ],
+      [
+        16,
+        12
+      ],
+      [
+        24,
+        16
+      ],
+      [
+        32,
+        24
+      ]
+    ],
+    "memory": "AXI behavioral memory LFSR stalls; stressed profile additionally pauses AW/W/AR/R for 32 of each 128 cycles",
+    "scope": "Engine render only, no CPU timing or display; not board FPS or stable 60FPS capacity",
+    "configurations": [
+      {
+        "id": 0,
+        "profile": "spread",
+        "count": 2048,
+        "stalled": false,
+        "path": "tiled"
+      },
+      {
+        "id": 1,
+        "profile": "spread",
+        "count": 2048,
+        "stalled": true,
+        "path": "tiled"
+      },
+      {
+        "id": 2,
+        "profile": "overlap",
+        "count": 2048,
+        "stalled": false,
+        "path": "tiled"
+      },
+      {
+        "id": 3,
+        "profile": "overlap",
+        "count": 2048,
+        "stalled": true,
+        "path": "tiled"
+      }
+    ]
+  },
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\Engine.v": "ca2d2b628f160d3b9c8912ee0dfdc66d8e3af51d2236dd72cfce701b8599c97c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\render\\blend_rgb565.v": "68066d9a03717a5995d4aafc32ed8094c9e8693bd53d5371ddaa1f8c3bd17ca0",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\render\\copy_axi128.v": "a7eb8c9f1a7134737c7212df6ebec8972cb30b2d28678990d68e501837a9cc57",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\render\\fill_axi128.v": "6e38a71550dcbfd16589cb213cf63055fd695b28fc603cf5043b1a37da452355",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\render\\pixel_workspace.v": "da8a76cffce10a12b7d13180dd9be9ffbe21c59ca7028a441c93d8be4b74cbe3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\render\\rect_engine.v": "25b1c0cce6be8d057b6006505dce4deaf5f050c15edfdb4541450287d44ef36c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\render\\scene_engine.v": "4a08b9d0ad7a7f882b14516ce3cb7c8cbd9a54db0cec1849d8cb189417bd3b9a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\render\\texture_cache.v": "b55973680cf80bea4fb7939e32bdac5342f48cef9d499b19922a0cc8fd0dbcad",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\bus\\axi_ddr_shared.v": "90cd418746606b715fb1bd7fa04ee1d9a23176023de9a03817a6c721d55af793",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\sim\\axi128_memory.sv": "67279083e20c600c6837d6c71bdd0a2891028c5c69a7a042557ca91b20fc7a64",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\sim\\render_stress_tb.sv": "e72e1f31508212d041d38ea3d2241391ab469eaf654164aeb506d74ea27d4bcd",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\include\\board_config.vh": "cf69031dfc18b41c93b47524e7be8fe9bc32993ba068f020215565cdd9923fee",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\include\\display_regs.vh": "fd27805c6c13f2fe94a8759174fb7e2c584b6aa7d70c8f6bef3c391d3f0c5041",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\include\\engine_regs.vh": "04118ce5f0c026c2d3e12aa700831fb7ff20ff90632d440408ff818c6cee4a41",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\rtl\\include\\platform_regs.vh": "050fe9b696ae7aabc3dafc2b0e103f5a52d05c469da4993bcb12289c2d3cd591",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\sim\\axi_shared_bus.svh": "5f6fd915e3aa01398d569f2d3b3fc1c61da088223c65230d06952482ee3dc38e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\software\\drivers\\scene_bins.c": "49b97f07ba5e0655f1193efc218357e5ad43e120aef715ce740e72dd0ad87a07",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\software\\include\\scene.h": "6e7129e834929c8d3bef386e47fd497a3404b7cfaaf687aa2c9b43b4c839526e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\software\\include\\engine.h": "4dd2ac876cd81ac18e953e938064bc283f02a5ade78086439a8a5c0533500928",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\software\\include\\engine_regs.h": "9b38b32f6e5030be9f573d4014a3039bd39a446898acb81f48d71efe8498dfcc",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\tools\\generate_render_stress.py": "63ae3142ad6484f22cb35519a01659ffe8a1ac3334414734dadc4e89a355c491",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\tools\\scene_format.py": "78be3d454b15267a56dcfb1809d14bdeff6fa5663b1a0d84e2c49df98568da62",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\tools\\reference_renderer.py": "ade4acb0575d4c57a37f770c051b9218920e831773a9b63a8f0af27350dcbe9a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\scripts\\simulate_render_stress.py": "7aeae61938d7fcbeed01a6383511e2982cfb8e69c52de4172272ba93c25ced33",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\scripts\\board_clock.py": "ab47e1b9a4a3f9ab4c53add8fac52e5f7916f9bee7830d25ca1bedbdfe2ac430",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\baseline_source\\board\\ti60f225\\board.json": "bf3cacd1768d8229c3f2807039cfb0795242d924c54d5e5e2add8a66adc07ef6"
+  },
+  "input_artifact_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\cases.txt": "f4e86050f3749eea2ec983b4723109e43e57f5c838f2590c97806eea395205d3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\expected_0.mem": "a5522b5c593735a87b4f9097771595fa0b2e6673ce1f9d768090a13ab1c10ca9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\expected_1.mem": "3d2330a4ebf8f442d25d1181d21b6c45081f179884b1e07fc97b9b8ee064570b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\expected_2.mem": "b4c111b3fd76b2c0823e0a8eafb6988135147b9566201048e887c5b10c367954",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\expected_3.mem": "68acedadd2798234134ec68fbb93a440d84c24723877e5d0d2a0f6228eb56e13",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\expected_4.mem": "b04c4e0c5b999a4e2e04a1b041bfd320906be340ae9d1943bb67e8413bff2dad",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\expected_5.mem": "97d20dbb61b91a127ce79269a0d8beebd371e3eea589f156cba9b2949faefd65",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\initial_0.mem": "6ecb1c43896b986c3d6e9125e71e0ad3678a587e9d11a16975556f2b129ac551",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\initial_1.mem": "f92011c64f0f98040ee12656b815a88180f062287819e18b7d8488dd2f9f0dc7",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\initial_2.mem": "edbd312fbf8c47077f7d018749a89f746b30258a7fee35ae45c548beba034597",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\initial_3.mem": "a36daf8fb1fa1d8f57ff74da53fba402e184b496e20ed3b28a6a658710dbccc2",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\initial_4.mem": "8c9624e4951e9366c079c61759c75bd4618c783ae80b19fc2b34f471bb122e93",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\initial_5.mem": "606c9e6cd14a7f107b073300b3c4e0eb5de3eac246e5cf37bc6dc8a54ceb1fae",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\manifest.json": "7b7e7f2c81a8634c85f5b390504e17050bfff37c7b58c9f00e63a6bf455f468b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\fixtures\\stress_config.vh": "33542cccca15f04d28c471519e12265773d579687689cc67909dd35a2776266d"
+  },
+  "output_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\frames.csv": "87f88536d5d88e2e6809c60bc71a2066bdc720f33e4f4f44de534653f3123f67",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\cache_latency_20261022\\native_baseline\\simulation.log": "fbed8f21210767159a11b095c08d86ba7a8c1fde4cae01ebf8b52e3fa525c178"
+  },
+  "percentile_method": "nearest rank; 2 warm frames per config; empirical percentiles are not a long-run tail guarantee",
+  "scope": "Engine render only, no CPU timing or display; not board FPS or stable 60FPS capacity",
+  "elapsed_seconds": 64.66
+}

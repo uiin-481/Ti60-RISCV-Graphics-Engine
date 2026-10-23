@@ -1,0 +1,856 @@
+Start testing: Oct 22 16:48 中国标准时间
+----------------------------------------------------------
+40/51 Testing: v7s_player_png_header_contract
+40/51 Test: v7s_player_png_header_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7s_player_atlas.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7s_player_png_header_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+RGB565 player: 192x768 / 6 modes / 4 directions; 294912 bytes
+V7S silver-haired player: 6 action modes, 4 directions, 32px, exact RGB565 array: OK
+<end of output>
+Test time =   1.17 sec
+----------------------------------------------------------
+Test Passed.
+"v7s_player_png_header_contract" end time: Oct 22 16:48 中国标准时间
+"v7s_player_png_header_contract" time elapsed: 00:00:01
+----------------------------------------------------------
+
+30/51 Testing: rgb565_asset_manifest_contract
+30/51 Test: rgb565_asset_manifest_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_asset_manifest.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"rgb565_asset_manifest_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+OK: SHA256 asset/header entries verified; PNG changes detected independent of timestamp; 1024x768 RGB565 background verified
+<end of output>
+Test time =   1.48 sec
+----------------------------------------------------------
+Test Passed.
+"rgb565_asset_manifest_contract" end time: Oct 22 16:48 中国标准时间
+"rgb565_asset_manifest_contract" time elapsed: 00:00:01
+----------------------------------------------------------
+
+42/51 Testing: v7t_boss_rgb565_source
+42/51 Test: v7t_boss_rgb565_source
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss_art.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7t_boss_rgb565_source" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+AEGIS-OMEGA 12 front/rear action bands and 96px native RGB565/header contract: PASS
+<end of output>
+Test time =   1.49 sec
+----------------------------------------------------------
+Test Passed.
+"v7t_boss_rgb565_source" end time: Oct 22 16:48 中国标准时间
+"v7t_boss_rgb565_source" time elapsed: 00:00:01
+----------------------------------------------------------
+
+48/51 Testing: v7z_cinematics_exact_rgb565
+48/51 Test: v7z_cinematics_exact_rgb565
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_cinematic_art.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7z_cinematics_exact_rgb565" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7Z 24 native alpha-safe cinematic frames and exact RGB565 embed: PASS
+<end of output>
+Test time =   0.67 sec
+----------------------------------------------------------
+Test Passed.
+"v7z_cinematics_exact_rgb565" end time: Oct 22 16:48 中国标准时间
+"v7z_cinematics_exact_rgb565" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/51 Testing: v7p_fx_geometry_contract
+37/51 Test: v7p_fx_geometry_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7p_fx_geometry.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7p_fx_geometry_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+OK: blast 6x96, plasma 6x64, spider 6x48, unchanged UI/stealth art
+<end of output>
+Test time =   1.02 sec
+----------------------------------------------------------
+Test Passed.
+"v7p_fx_geometry_contract" end time: Oct 22 16:48 中国标准时间
+"v7p_fx_geometry_contract" time elapsed: 00:00:01
+----------------------------------------------------------
+
+51/51 Testing: v8e_sprite_orientation_and_rgb565_contract
+51/51 Test: v8e_sprite_orientation_and_rgb565_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v8e_fx_atlas.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v8e_sprite_orientation_and_rgb565_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V8E dash 4 directions, nine-row axis-correct laser, every cell, source PNG to RGB565 exact PASS
+<end of output>
+Test time =   0.73 sec
+----------------------------------------------------------
+Test Passed.
+"v8e_sprite_orientation_and_rgb565_contract" end time: Oct 22 16:48 中国标准时间
+"v8e_sprite_orientation_and_rgb565_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/51 Testing: weapon_modes_contract
+7/51 Test: weapon_modes_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_weapon_modes_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"weapon_modes_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V3 scenarios: normal score=20 hp=1303 | pierce/hunt/boost score=650 hp=840 | blast score=1440 hp=114
+V3 unboosted: normal score=20 hp=1951 | pierce score=150 hp=1819 | blast score=2430 hp=72
+weapon modes, AOE, unboosted damage and replay determinism OK
+<end of output>
+Test time =   0.35 sec
+----------------------------------------------------------
+Test Passed.
+"weapon_modes_contract" end time: Oct 22 16:48 中国标准时间
+"weapon_modes_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/51 Testing: windows_publish_assets_contract
+26/51 Test: windows_publish_assets_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_publish_asset_contract.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"windows_publish_assets_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+test_windows_packager_agrees_with_png_converter_and_manifest (__main__.PublishAssetContract.test_windows_packager_agrees_with_png_converter_and_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+OK
+<end of output>
+Test time =   0.38 sec
+----------------------------------------------------------
+Test Passed.
+"windows_publish_assets_contract" end time: Oct 22 16:48 中国标准时间
+"windows_publish_assets_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/51 Testing: game_contract
+5/51 Test: game_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_game_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"game_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+game tests: OK
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"game_contract" end time: Oct 22 16:48 中国标准时间
+"game_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/51 Testing: armored_ray_art_contract
+29/51 Test: armored_ray_art_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_armored_ray_art.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"armored_ray_art_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+test_atlases_are_thin_binary_and_replayable (__main__.ArmoredArtContract.test_atlases_are_thin_binary_and_replayable) ... ok
+test_segment_directions_follow_gameplay_ray (__main__.ArmoredArtContract.test_segment_directions_follow_gameplay_ray) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.097s
+
+OK
+<end of output>
+Test time =   0.53 sec
+----------------------------------------------------------
+Test Passed.
+"armored_ray_art_contract" end time: Oct 22 16:48 中国标准时间
+"armored_ray_art_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+1/51 Testing: v4_damage_view_contract
+1/51 Test: v4_damage_view_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v4_damage_view_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v4_damage_view_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V4 damage view: stepped warning, brief blood, full XP bar: OK
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"v4_damage_view_contract" end time: Oct 22 16:48 中国标准时间
+"v4_damage_view_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/51 Testing: player_animation_contract
+13/51 Test: player_animation_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_player_animation_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"player_animation_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+player animation tests: OK
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"player_animation_contract" end time: Oct 22 16:48 中国标准时间
+"player_animation_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/51 Testing: enemy_sprites_contract
+19/51 Test: enemy_sprites_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_enemy_sprites_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"enemy_sprites_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+enemy sprite sheet tests: OK
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"enemy_sprites_contract" end time: Oct 22 16:48 中国标准时间
+"enemy_sprites_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/51 Testing: v7l_weapon_art_contract
+36/51 Test: v7l_weapon_art_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7l_weapon_art.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7l_weapon_art_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7L weapon art RGB565-ready atlas, distinct frames, palette checks: OK
+<end of output>
+Test time =   0.54 sec
+----------------------------------------------------------
+Test Passed.
+"v7l_weapon_art_contract" end time: Oct 22 16:48 中国标准时间
+"v7l_weapon_art_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/51 Testing: enemy_feedback_view_contract
+20/51 Test: enemy_feedback_view_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_enemy_feedback_view_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"enemy_feedback_view_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+enemy feedback view tests: OK
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"enemy_feedback_view_contract" end time: Oct 22 16:48 中国标准时间
+"enemy_feedback_view_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/51 Testing: v7d_boundary_upgrade_contract
+17/51 Test: v7d_boundary_upgrade_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7d_boundary_upgrade_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7d_boundary_upgrade_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7D eight-way boundary clipping, collision alignment and icon cards OK
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"v7d_boundary_upgrade_contract" end time: Oct 22 16:48 中国标准时间
+"v7d_boundary_upgrade_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/51 Testing: v7v_boss_free_camera_and_animation
+44/51 Test: v7v_boss_free_camera_and_animation
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7v_boss_free_camera_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7v_boss_free_camera_and_animation" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7V free 1024x768 movement, normal follow camera, smooth mobile Boss, eight-frame death: OK
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"v7v_boss_free_camera_and_animation" end time: Oct 22 16:48 中国标准时间
+"v7v_boss_free_camera_and_animation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/51 Testing: armored_laser_contract
+16/51 Test: armored_laser_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_armored_laser_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"armored_laser_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+armored directional lock, dodge, live beam test OK
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"armored_laser_contract" end time: Oct 22 16:48 中国标准时间
+"armored_laser_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/51 Testing: v7j_native_ui_contract
+32/51 Test: v7j_native_ui_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7j_ui_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7j_native_ui_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7J pixel UI: 3 icons 48x48, aligned cards, 3098 commands, render OK
+<end of output>
+Test time =   0.28 sec
+----------------------------------------------------------
+Test Passed.
+"v7j_native_ui_contract" end time: Oct 22 16:48 中国标准时间
+"v7j_native_ui_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/51 Testing: title_art_contract
+28/51 Test: title_art_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_title_art.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"title_art_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+title art: source + four genuine 8-frame animation rows + RGB565 key OK
+<end of output>
+Test time =   0.39 sec
+----------------------------------------------------------
+Test Passed.
+"title_art_contract" end time: Oct 22 16:48 中国标准时间
+"title_art_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/51 Testing: v7t_boss_view_rgb565_and_beam
+43/51 Test: v7t_boss_view_rgb565_and_beam
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7t_boss_view_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7t_boss_view_rgb565_and_beam" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7T boss frame bounds, 24px boss bullet, warning beam, actual RGB565 draw: PASS
+<end of output>
+Test time =   0.43 sec
+----------------------------------------------------------
+Test Passed.
+"v7t_boss_view_rgb565_and_beam" end time: Oct 22 16:48 中国标准时间
+"v7t_boss_view_rgb565_and_beam" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/51 Testing: world_camera_contract
+3/51 Test: world_camera_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_world_camera_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"world_camera_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+world camera tests: OK
+<end of output>
+Test time =   0.31 sec
+----------------------------------------------------------
+Test Passed.
+"world_camera_contract" end time: Oct 22 16:48 中国标准时间
+"world_camera_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/51 Testing: player_low_hp_key_contract
+14/51 Test: player_low_hp_key_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_player_low_hp_key_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"player_low_hp_key_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+player low-HP color-key regression: OK
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"player_low_hp_key_contract" end time: Oct 22 16:48 中国标准时间
+"player_low_hp_key_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/51 Testing: v7z_normal_finale_and_boss_cinematics
+47/51 Test: v7z_normal_finale_and_boss_cinematics
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7z_finale_cinematics_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7z_normal_finale_and_boss_cinematics" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7Z timed finale, no adds, eight-frame intro/turn, RGB565 view, determinism, victory: PASS
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"v7z_normal_finale_and_boss_cinematics" end time: Oct 22 16:48 中国标准时间
+"v7z_normal_finale_and_boss_cinematics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/51 Testing: demo_mode_contract
+8/51 Test: demo_mode_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_demo_mode_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"demo_mode_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+demo autofill and state restoration: OK
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"demo_mode_contract" end time: Oct 22 16:48 中国标准时间
+"demo_mode_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/51 Testing: title_animation_contract
+12/51 Test: title_animation_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_title_animation_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"title_animation_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+title animation: static art + looped sprites + enter transition OK
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"title_animation_contract" end time: Oct 22 16:48 中国标准时间
+"title_animation_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/51 Testing: demo_console_contract
+6/51 Test: demo_console_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_demo_console_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"demo_console_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+in-game developer console regression: OK
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"demo_console_contract" end time: Oct 22 16:48 中国标准时间
+"demo_console_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/51 Testing: v7t_boss_phases_and_debug
+41/51 Test: v7t_boss_phases_and_debug
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7t_boss_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7t_boss_phases_and_debug" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7T AEGIS boss patterns, commands, stages, victory, determinism: OK
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"v7t_boss_phases_and_debug" end time: Oct 22 16:48 中国标准时间
+"v7t_boss_phases_and_debug" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/51 Testing: console_upgrades_contract
+9/51 Test: console_upgrades_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_console_upgrades_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"console_upgrades_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+console upgrade regression: OK
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"console_upgrades_contract" end time: Oct 22 16:48 中国标准时间
+"console_upgrades_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/51 Testing: render_contract
+4/51 Test: render_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_render_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"render_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+render tests: OK
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"render_contract" end time: Oct 22 16:48 中国标准时间
+"render_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/51 Testing: v4_progression_contract
+2/51 Test: v4_progression_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v4_progression_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v4_progression_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V4 progression: demo XP frozen, capped choices, maxed XP full: OK
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"v4_progression_contract" end time: Oct 22 16:48 中国标准时间
+"v4_progression_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/51 Testing: v7w_boss_spacing_phase_presentation
+45/51 Test: v7w_boss_spacing_phase_presentation
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7w_boss_spacing_phase_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7w_boss_spacing_phase_presentation" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7W farther Boss, denser danmaku phase safety/flash, free follow camera: PASS
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"v7w_boss_spacing_phase_presentation" end time: Oct 22 16:48 中国标准时间
+"v7w_boss_spacing_phase_presentation" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/51 Testing: v7k_ui_atlas_contract
+34/51 Test: v7k_ui_atlas_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7k_ui_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7k_ui_atlas_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7K evolution UI: 3 icons 48x48, aligned cards, 3090 commands, render OK
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"v7k_ui_atlas_contract" end time: Oct 22 16:48 中国标准时间
+"v7k_ui_atlas_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/51 Testing: armored_ray_budget_contract
+18/51 Test: armored_ray_budget_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_armored_ray_budget_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"armored_ray_budget_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+40 armored beams: bounded command count, RGB565 cropped texel-area, and 8-way state check OK
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"armored_ray_budget_contract" end time: Oct 22 16:48 中国标准时间
+"armored_ray_budget_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/51 Testing: attack_fx_sprite_contract
+21/51 Test: attack_fx_sprite_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_attack_fx_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"attack_fx_sprite_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+attack fx spritesheet contract: OK
+<end of output>
+Test time =   0.23 sec
+----------------------------------------------------------
+Test Passed.
+"attack_fx_sprite_contract" end time: Oct 22 16:48 中国标准时间
+"attack_fx_sprite_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/51 Testing: starport_production_port
+25/51 Test: starport_production_port
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_port_tests.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/starport.spak"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"starport_production_port" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+FRAME title phase=0 tick=0 commands=1171 enemies=0 projectiles=0 hash=69f3fd53
+FRAME battle phase=1 tick=164 commands=1232 enemies=72 projectiles=1 hash=722aad5d
+FRAME burst_dash phase=1 tick=165 commands=1203 enemies=72 projectiles=2 hash=33b0aeef
+FRAME pause phase=3 tick=165 commands=1264 enemies=72 projectiles=2 hash=6438fa25
+FRAME upgrade phase=2 tick=166 commands=3155 enemies=72 projectiles=2 hash=6e0e27f6
+FRAME boss_entry phase=1 tick=167 commands=1449 enemies=0 projectiles=2 hash=b7b69f09
+FRAME boss_phase1 phase=1 tick=403 commands=1452 enemies=0 projectiles=2 hash=ec6ee9c7
+FRAME boss_phase2 phase=1 tick=639 commands=1540 enemies=0 projectiles=3 hash=27b2a481
+FRAME boss_phase3 phase=1 tick=867 commands=1489 enemies=0 projectiles=3 hash=f7b3c488
+FRAME victory phase=4 tick=915 commands=1388 enemies=0 projectiles=3 hash=decddaff
+FRAME restart phase=0 tick=0 commands=1171 enemies=0 projectiles=0 hash=69f3fd53
+STARPORT_PORT_PASS pack corruption, all phases, shared runtime and real RGB565 frames
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"starport_production_port" end time: Oct 22 16:48 中国标准时间
+"starport_production_port" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/51 Testing: v7s_player_6actions_4directions_rgb565
+39/51 Test: v7s_player_6actions_4directions_rgb565
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7s_player_view_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7s_player_6actions_4directions_rgb565" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7S player RGB565 6 actions x 4 directions, source bounds/render: OK
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"v7s_player_6actions_4directions_rgb565" end time: Oct 22 16:48 中国标准时间
+"v7s_player_6actions_4directions_rgb565" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/51 Testing: v8e_real_rgb565_laser_axes_dash_source_crop
+49/51 Test: v8e_real_rgb565_laser_axes_dash_source_crop
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v8e_fx_render_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v8e_real_rgb565_laser_axes_dash_source_crop" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V8E REAL RGB565 renderer: laser X/Y and +/- endpoints, dash U/D/L/R, source crop, HUD clipping PASS
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"v8e_real_rgb565_laser_axes_dash_source_crop" end time: Oct 22 16:48 中国标准时间
+"v8e_real_rgb565_laser_axes_dash_source_crop" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/51 Testing: enemy_behavior_contract
+15/51 Test: enemy_behavior_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_enemy_behavior_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"enemy_behavior_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+enemy behavior tests: OK
+<end of output>
+Test time =   0.18 sec
+----------------------------------------------------------
+Test Passed.
+"enemy_behavior_contract" end time: Oct 22 16:48 中国标准时间
+"enemy_behavior_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/51 Testing: burst_skill_contract
+23/51 Test: burst_skill_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_burst_skill_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"burst_skill_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+manual escape burst and cooldown: OK
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"burst_skill_contract" end time: Oct 22 16:48 中国标准时间
+"burst_skill_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/51 Testing: hitstop_controller
+22/51 Test: hitstop_controller
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_hitstop_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"hitstop_controller" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+hitstop pacing tests: OK
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"hitstop_controller" end time: Oct 22 16:48 中国标准时间
+"hitstop_controller" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/51 Testing: v7k_weapon_evolution_contract
+33/51 Test: v7k_weapon_evolution_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7k_evolution_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7k_weapon_evolution_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7K routes/branches/ultimates/drone/plasma caps: OK
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"v7k_weapon_evolution_contract" end time: Oct 22 16:48 中国标准时间
+"v7k_weapon_evolution_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/51 Testing: v8e_dash_four_directions_real_game_core
+50/51 Test: v8e_dash_four_directions_real_game_core
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v8e_dash_logic_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v8e_dash_four_directions_real_game_core" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V8E dash: input pressed edge, world direction, 56px teleport, 12tick FX and cooldown PASS
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"v8e_dash_four_directions_real_game_core" end time: Oct 22 16:48 中国标准时间
+"v8e_dash_four_directions_real_game_core" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/51 Testing: v7q_console_evolution_contract
+38/51 Test: v7q_console_evolution_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7q_console_evolution_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7q_console_evolution_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7Q console evolution/help/validation/determinism: OK
+<end of output>
+Test time =   0.28 sec
+----------------------------------------------------------
+Test Passed.
+"v7q_console_evolution_contract" end time: Oct 22 16:48 中国标准时间
+"v7q_console_evolution_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/51 Testing: game_view_contract
+11/51 Test: game_view_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_game_view_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"game_view_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+game view tests: OK
+<end of output>
+Test time =   0.27 sec
+----------------------------------------------------------
+Test Passed.
+"game_view_contract" end time: Oct 22 16:48 中国标准时间
+"game_view_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/51 Testing: v7l_weapon_visual_contract
+35/51 Test: v7l_weapon_visual_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7l_weapon_visual_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7l_weapon_visual_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7L RGB565 projectile visual: 25 commands, colored pixels 780/19581/9223
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"v7l_weapon_visual_contract" end time: Oct 22 16:48 中国标准时间
+"v7l_weapon_visual_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/51 Testing: v7y_boss_north_wall_rear_facing
+46/51 Test: v7y_boss_north_wall_rear_facing
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_v7y_boss_wall_turn_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7y_boss_north_wall_rear_facing" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+V7Y north-wall reroute, 96px rear sprite, northward danmaku/laser, front return: PASS
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"v7y_boss_north_wall_rear_facing" end time: Oct 22 16:48 中国标准时间
+"v7y_boss_north_wall_rear_facing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/51 Testing: console_hotkeys_contract
+10/51 Test: console_hotkeys_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_console_hotkeys_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"console_hotkeys_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"console_hotkeys_contract" end time: Oct 22 16:48 中国标准时间
+"console_hotkeys_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/51 Testing: public_headers
+24/51 Test: public_headers
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_header_check.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"public_headers" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.12 sec
+----------------------------------------------------------
+Test Passed.
+"public_headers" end time: Oct 22 16:48 中国标准时间
+"public_headers" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/51 Testing: stealth_enemy_contract
+31/51 Test: stealth_enemy_contract
+Command: "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc/sp_stealth_enemy_tests.exe"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"stealth_enemy_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+stealth: warning -> cloak FX -> blink -> persistent cloak -> low HP reveal OK
+<end of output>
+Test time =   0.11 sec
+----------------------------------------------------------
+Test Passed.
+"stealth_enemy_contract" end time: Oct 22 16:48 中国标准时间
+"stealth_enemy_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/51 Testing: sprite_png_converters_contract
+27/51 Test: sprite_png_converters_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_sprite_converters.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"sprite_png_converters_contract" start time: Oct 22 16:48 中国标准时间
+Output:
+----------------------------------------------------------
+test_armored_mech_regeneration_exact_bytes (__main__.ConverterTests.test_armored_mech_regeneration_exact_bytes) ... ok
+test_attack_fx_regeneration_exact_bytes (__main__.ConverterTests.test_attack_fx_regeneration_exact_bytes) ... ok
+test_changed_png_changes_only_generated_pixels (__main__.ConverterTests.test_changed_png_changes_only_generated_pixels) ... ok
+test_enemy_regeneration_exact_bytes (__main__.ConverterTests.test_enemy_regeneration_exact_bytes) ... ok
+test_reject_invalid_enemy_size_without_overwriting_header (__main__.ConverterTests.test_reject_invalid_enemy_size_without_overwriting_header) ... ok
+test_reject_opaque_magenta_color_collision (__main__.ConverterTests.test_reject_opaque_magenta_color_collision) ... ok
+test_reject_semitransparent_attack_without_overwriting_header (__main__.ConverterTests.test_reject_semitransparent_attack_without_overwriting_header) ... ok
+test_sources_untouched_by_conversion (__main__.ConverterTests.test_sources_untouched_by_conversion) ... ok
+test_stealth_regeneration_exact_bytes (__main__.ConverterTests.test_stealth_regeneration_exact_bytes) ... ok
+test_title_art_regeneration_exact_bytes (__main__.ConverterTests.test_title_art_regeneration_exact_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.388s
+
+OK
+<end of output>
+Test time =   6.93 sec
+----------------------------------------------------------
+Test Passed.
+"sprite_png_converters_contract" end time: Oct 22 16:48 中国标准时间
+"sprite_png_converters_contract" time elapsed: 00:00:06
+----------------------------------------------------------
+
+End testing: Oct 22 16:48 中国标准时间

@@ -1,0 +1,93 @@
+{
+  "status": "FLASH_PROGRAM_AND_READBACK_PASS",
+  "commands": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 6.0,
+      "command": [
+        "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+        "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+        "E:\\Efinity\\2026.1\\pgm\\fli\\titanium\\u10660A79.bit",
+        "-m",
+        "jtag",
+        "-u",
+        "ftdi://0x0403:0x6011:3:5/1",
+        "-b",
+        "Generic Board Profile Using FT4232H",
+        "--jtag_clock_freq",
+        "3000000"
+      ]
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 57.65600000001723,
+      "command": [
+        "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\work\\haptics_20261022\\vendor_flash.py",
+        "-m",
+        "jtag_bridge",
+        "--jtag_bridge_mode",
+        "read",
+        "--address",
+        "0",
+        "--num_bytes",
+        "8388608",
+        "-o",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\shared_compositor_opt_20261023\\baseline_board\\flash_before.hex",
+        "-u",
+        "ftdi://0x0403:0x6011:3:5/1",
+        "-b",
+        "Generic Board Profile Using FT4232H",
+        "--jtag_clock_freq",
+        "3000000"
+      ]
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 7.046999999991385,
+      "command": [
+        "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+        "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\shared_compositor_opt_20261023\\baseline_package\\ti60_board_top.bit",
+        "-m",
+        "jtag",
+        "-u",
+        "ftdi://0x0403:0x6011:3:5/1",
+        "-b",
+        "Generic Board Profile Using FT4232H",
+        "--jtag_clock_freq",
+        "3000000"
+      ]
+    }
+  ],
+  "readbacks": [
+    {
+      "file": "ti60_board_top.hex",
+      "offset": 0,
+      "bytes": 970739,
+      "written": false,
+      "sha256": "ef590583e6de1f1ab237bb90c3428988b35cd3bec2ca7feb19ba37682256d1fc"
+    },
+    {
+      "file": "application.hex",
+      "offset": 3670016,
+      "bytes": 129554,
+      "written": false,
+      "sha256": "04194e062a9a7b14b515896321d6fee4aafcd4794b9840a1690c5467c9eab2cd"
+    },
+    {
+      "file": "starport_assets.hex",
+      "offset": 4194304,
+      "bytes": 3955916,
+      "written": false,
+      "sha256": "6ca36d542016f593fab8ebf576e1146c55ce154d5e335715cb5e3898fe77c16c"
+    }
+  ],
+  "bit_sha256": "746d4ef707e639472d7a6526c58555a8c9be59099e0f4db2e82b8c21008ecf76",
+  "elf_sha256": "4bc46b23ff537dc498b238fed58b9fc1a84b356b60c0948f29ee6dc00ed4da80",
+  "backup_sha256": "eeeb12f46bc5cb1701bb0735dec822e4e80a14a5d7e8f8aefa2c2dd350e6aa5e",
+  "cold_boot_tested": false
+}

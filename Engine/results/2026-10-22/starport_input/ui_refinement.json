@@ -1,0 +1,19 @@
+{
+  "status": "TOUCH_UI_UPDATED_AND_ESP32_PROGRAMMED",
+  "esp32_port": "COM22",
+  "upload": "PlatformIO SUCCESS; esptool Hash of data verified",
+  "checks": [
+    "script syntax",
+    "844x390 visual review",
+    "568x320 control bounds",
+    "settings and return control view"
+  ],
+  "screenshot": "touch_refined.png",
+  "firmware_sha256": "b50ed700629ee03d6ad29b3acea830576bc6c859918bdaa3eb22f4ab24ba307a",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\input.mjs": "51c517821ad8e210374e37dfe1fd90c4f7eba5e48052f877e38b7b3bdfb3bd9e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\input.css": "117bc940453a6c1f9d6a790042f38e02ecbd749e5b13c7af10ccac57c818e11d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\app.mjs": "d3a2eb8c692f57d79ed22ec576ac7870c8ae159180832ff469ae3390fbc2810b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\web\\app.mjs": "48ba7cb29dd97a0bf6ac8e609cf83da81f8308b4a4e037d184f4ac1312ce7ab0"
+  }
+}

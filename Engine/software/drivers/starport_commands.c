@@ -1,0 +1,93 @@
+#include "starport_commands.h"
+
+int starport_prepare_sprite_bounds(const sp_texture *textures,starport_sprite_bounds *bounds)
+{
+    /* Authored square animation cells; background/UI/font regions are not cells. */
+    static const uint16_t side[SP_ASSET_COUNT]={
+        0,32,32,32,32,48,48,16,24,48,8,32,24,64,80,96,112,24,24,320,
+        24,24,40,40,48,48,48,32,0,24,0,0,96,64,96,24,32,96,64,0
+    };
+    unsigned used=0;
+    if(!textures || !bounds) return -1;
+    for(unsigned asset=0;asset<SP_ASSET_COUNT;++asset) {
+        const sp_texture *t=&textures[asset];
+        unsigned n=side[asset];
+        bounds->side[asset]=(uint16_t)n;
+        bounds->first[asset]=(uint16_t)used;
+        bounds->columns[asset]=0;
+        if(!n) continue;
+        if(!t->pixels || !t->width || !t->height || t->width%n || t->height%n ||
+           t->pitch_bytes<(uint64_t)t->width*2u ||
+           (uint64_t)(t->height-1u)*t->pitch_bytes+(uint64_t)t->width*2u>t->byte_size) return -2;
+        unsigned columns=t->width/n,rows=t->height/n;
+        if(columns>UINT16_MAX || rows>STARPORT_SPRITE_FRAME_CAPACITY/columns ||
+           columns*rows>STARPORT_SPRITE_FRAME_CAPACITY-used) return -3;
+        bounds->columns[asset]=(uint16_t)columns;
+        for(unsigned row=0;row<rows;++row) for(unsigned col=0;col<columns;++col) {
+            unsigned top=n,bottom=0;
+            for(unsigned y=0;y<n;++y) {
+                const uint8_t *p=t->pixels+(size_t)(row*n+y)*t->pitch_bytes+col*n*2u;
+                for(unsigned x=0;x<n;++x) {
+                    uint16_t color=(uint16_t)((uint16_t)p[2u*x]|(uint16_t)p[2u*x+1u]<<8);
+                    if(color!=SP_COLOR_KEY) {
+                        if(top==n) top=y;
+                        bottom=y+1u;
+                        break;
+                    }
+                }
+            }
+            bounds->frames[used++]=(starport_sprite_rows){
+                (uint16_t)(top==n ? 0u : top),(uint16_t)(top==n ? 0u : bottom-top)};
+        }
+    }
+    return 0;
+}
+
+int starport_encode_rects(const sp_render_list *list,const sp_texture *textures,
+                          const starport_sprite_bounds *bounds,
+                          engine_rect_command_t *output,size_t capacity)
+{
+    uint32_t checked[(SP_ASSET_COUNT+31u)/32u]={0};
+    if(!list || !textures || !bounds || !output || list->status!=SP_RENDER_OK || !list->count ||
+       list->count>capacity || list->count>ENGINE_LAYOUT_RECT_LIST_MAX) return -1;
+    for(size_t i=0;i<list->count;i++) {
+        const sp_render_command *c=&list->commands[i];
+        if(c->op<SP_RENDER_FILL || c->op>SP_RENDER_ALPHA || c->flags>1u ||
+           (c->flags && c->op!=SP_RENDER_ALPHA) || c->width>65535 || c->height>65535) return -2;
+        engine_rect_command_t r={0};
+        r.op=(uint32_t)c->op;r.flags=c->flags;
+        r.source_x=c->src_x;r.source_y=c->src_y;
+        r.destination_x=c->dst_x;r.destination_y=c->dst_y;
+        r.width=c->width;r.height=c->height;r.color=c->fill_color;r.key=c->color_key;r.alpha=c->alpha;
+        if(c->op!=SP_RENDER_FILL) {
+            if(c->src_asset_id>=SP_ASSET_COUNT) return -3;
+            const sp_texture *t=&textures[c->src_asset_id];
+            uintptr_t address=(uintptr_t)t->pixels;
+            uint32_t bit=UINT32_C(1)<<(c->src_asset_id%32u);
+            /* Texture metadata is immutable throughout this conversion. */
+            if(!(checked[c->src_asset_id/32u]&bit)) {
+                uint64_t span=(uint64_t)(t->height ? t->height-1u : 0u)*t->pitch_bytes+(uint64_t)t->width*2u;
+                if(!t->width || !t->height || t->width>65535 || t->height>65535 ||
+                   t->pitch_bytes<t->width*2u || ((address|t->pitch_bytes)&1u) ||
+                   address>=0x10000000u || span>t->byte_size || (uint64_t)address+span>0x10000000u) return -4;
+                checked[c->src_asset_id/32u]|=bit;
+            }
+            r.source=(uint32_t)address;r.source_stride=t->pitch_bytes;
+            r.source_width=t->width;r.source_height=t->height;
+            unsigned side=bounds->side[c->src_asset_id];
+            if(side && c->width==side && c->height==side && c->color_key==SP_COLOR_KEY &&
+               (c->op==SP_RENDER_KEY || (c->op==SP_RENDER_ALPHA && c->flags==SP_RENDER_FLAG_KEY_ENABLE)) &&
+               c->src_x>=0 && c->src_y>=0 && (uint32_t)c->src_x<t->width && (uint32_t)c->src_y<t->height &&
+               (uint32_t)c->src_x%side==0 && (uint32_t)c->src_y%side==0) {
+                unsigned frame=bounds->first[c->src_asset_id]+
+                    (uint32_t)c->src_y/side*bounds->columns[c->src_asset_id]+(uint32_t)c->src_x/side;
+                const starport_sprite_rows *crop=&bounds->frames[frame];
+                if((int64_t)c->dst_y+crop->top<=INT32_MAX) {
+                    r.source_y+=crop->top;r.destination_y+=crop->top;r.height=crop->height;
+                }
+            }
+        }
+        output[i]=r;
+    }
+    return 0;
+}

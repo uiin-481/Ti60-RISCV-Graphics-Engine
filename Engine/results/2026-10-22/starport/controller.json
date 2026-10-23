@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "commands": [
+    {
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\controller.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\gamepad_serial.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\demo.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\controller_checks.c",
+        "-o",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\mode_switch_20261018\\host\\controller_checks.exe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\mode_switch_20261018\\host\\controller_checks.exe",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\mode_switch_20261018\\host\\browser_modes.bin"
+      ],
+      "exit_code": 0,
+      "output": "CONTROLLER_PASS cases=17 mode_crc_and_noise=pass held_release=pass demo_and_game=pass\n"
+    },
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--check",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\app.mjs"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\controller.c": "c8771b26c6909e8531b0b361d6740b3857c341d60ea3bd789783a2f74f706701",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\gamepad_serial.c": "f865a475033e94a0271e149a1861af21a2a2d28445ce1c4fcd223f7eb551d74b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\demo.c": "76796953d3ae7b0db194e5a776ecc5fd40660112d24daed92deeef874caaf7ad",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\controller_checks.c": "e567f6a557a64cd03329853b1e4add7e0c0656a0db574fb3fded88425512df4c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\check_controller.py": "c85aa44fffdb39bb47d798860c2995f3f01c6c76cc5f9112ede9783b300e42e9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\controller.h": "9b39517eefc6a30305bcc64ca1a587d6b375bba8929e742accca63b6522b1654",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\protocols\\mode.mjs": "1b6ba78a44f028eca6ba059d8015f1273f700389716106d1bb48eff1c157638a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\protocols\\game.mjs": "0ae66277e4d5586db2aa916aebdea17b49bae93fdb235985b8f4721228cd0c00",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\protocols\\demo.mjs": "8cadac6d2797af0a0ccb2d31ba87d960626749d31c298e7c0dec4069ac594e49"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "status": "PERFORMANCE_OPTIMIZED_FLASHED_SHORT_COMPARISON_PASS",
+  "changes": [
+    "Aligned 32-bit memset/memcpy with bounded byte heads/tails",
+    "Validate each referenced texture once per command-list conversion",
+    "Collect entity counters and Boss snapshot fields in one pass",
+    "Exact expanded-axis rejection before full swept-disk arithmetic",
+    "Compute the dominant movement component directly instead of a redundant 64-bit division"
+  ],
+  "before": {
+    "fps_samples": [
+      18.7,
+      38.0,
+      28.0
+    ],
+    "fps_mean": 28.233333333333334,
+    "logic_ms_per_step_mean": 11.635031666666666,
+    "view_ms_mean": 8.627191666666667,
+    "draw_ms_mean": 17.079736666666665,
+    "enemy_count": 256,
+    "underflows": 0,
+    "read_errors": 0,
+    "firmware_errors": 0
+  },
+  "after": {
+    "fps_samples": [
+      52.0,
+      58.0,
+      58.0
+    ],
+    "fps_mean": 56.0,
+    "logic_ms_per_step_mean": 10.820005,
+    "view_ms_mean": 5.713056666666667,
+    "draw_ms_mean": 17.410015,
+    "enemy_count": 256,
+    "underflows": 0,
+    "read_errors": 0,
+    "firmware_errors": 0
+  },
+  "host_validation": {
+    "focused_tests_passed": [
+      "riscv_memory_contract",
+      "game_contract",
+      "enemy_collision_behavior",
+      "enemy_collision_exact_geometry",
+      "rectangle_list_transport",
+      "starport_production_port"
+    ],
+    "reference_frames": 11,
+    "pixels_identical": true,
+    "command_counts_identical": true,
+    "state_hashes_identical": true,
+    "logs": [
+      "checks.log",
+      "before_host.log",
+      "after_host.log",
+      "pixel_comparison.json"
+    ]
+  },
+  "source_sha256": {
+    "software/Game-Starport/platform/riscv/memory.c": "53cf1d5b2524c16ca855490675c5d6c51aa4f811e354db68638ed96175d170c7",
+    "software/Game-Starport/src/core/game.c": "57c2a47a5679ef31f7b306aa637dc5796a09d9557ede89cbd6e17355c0e3b100",
+    "software/drivers/starport_commands.c": "15f72a92668302e91d0027e923dd96580b9b0651fbfe044441ac5f88a4c13039",
+    "software/Game-Starport/tests/test_riscv_memory.c": "1a7c788c49ba09e9f2a6275b5605d272cbf344474217e519d84aa00299665475",
+    "software/Game-Starport/tests/test_rect_transport.c": "f881427f36ec10e0268dea09ffb9745622ba4302ae4a14976cf696a466344b97",
+    "software/Game-Starport/CMakeLists.txt": "915478fb55bd112b9018316af68148963e5b5f6b917310c84455d4ef261e28d0"
+  },
+  "firmware": {
+    "status": "COMPILE_AND_LINK_PASS",
+    "elf_sha256": "7d86ea374ce3f4aaced2a82a15ff3bfb586c1324eeebca3b97d42b3adccbd730",
+    "binary_sha256": "c0f5674b550809efde02fc0fe48829b40fbbd6caee8fc28d4f89cb4b5a7f1da8",
+    "current_sources_match_build": true,
+    "package": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\starport_opt2_20261023"
+  },
+  "flash": {
+    "status": "FLASH_PROGRAM_AND_READBACK_PASS",
+    "independent_readback_pass": true,
+    "physical_cold_boot_tested": false,
+    "record": "flash/summary.json"
+  },
+  "records": {
+    "before": "before_board/summary.json",
+    "after": "board/summary.json"
+  },
+  "final_state": "clean_title",
+  "task_debugger_closed": true,
+  "scope": "Three actual-presented-FPS samples per version in the same 256-enemy demo scenario. Dynamic scenes and short FPS windows; not a long-run stability guarantee. CPU logic normalized by executed step count. No FPGA RTL or asset changes; gameplay/replay/pixels preserved."
+}

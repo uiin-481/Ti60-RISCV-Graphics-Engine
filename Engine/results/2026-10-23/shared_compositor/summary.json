@@ -1,0 +1,748 @@
+{
+  "status": "SIMULATION_PNR_FLASH_BOARD_PASS",
+  "hardware_tested": true,
+  "production_inputs_changed": [
+    "board/ti60f225/board_timing.sdc",
+    "rtl/render/copy_axi128.v"
+  ],
+  "firmware_identical": true,
+  "elf_sha256": "4bc46b23ff537dc498b238fed58b9fc1a84b356b60c0948f29ee6dc00ed4da80",
+  "bit_sha256": "112ba717d6b4d35c82b46af6e2456113121dc12e77cfdc1f0d67570d1de7b88f",
+  "board_comparison": [
+    {
+      "name": "copy_windows",
+      "config": {
+        "count": 2,
+        "size": 0,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 0,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "before_draw_us": 11000.5,
+      "after_draw_us": 10996,
+      "draw_reduction_percent": 0.04090723148947775,
+      "before_fps": 60.0,
+      "after_fps": 60.0,
+      "before_submit_us": 5567.5,
+      "after_submit_us": 5611,
+      "before_window_max_us": 11840,
+      "after_window_max_us": 11803
+    },
+    {
+      "name": "windows_default",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 112,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "before_draw_us": 9244.0,
+      "after_draw_us": 9154.5,
+      "draw_reduction_percent": 0.9681955863262657,
+      "before_fps": 60.0,
+      "after_fps": 60.0,
+      "before_submit_us": 7779.5,
+      "after_submit_us": 7691.0,
+      "before_window_max_us": 9572,
+      "after_window_max_us": 9473
+    },
+    {
+      "name": "alpha_windows_2",
+      "config": {
+        "count": 2,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 128,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "before_draw_us": 19633,
+      "after_draw_us": 19133,
+      "draw_reduction_percent": 2.5467325421484235,
+      "before_fps": 50.6,
+      "after_fps": 52.1,
+      "before_submit_us": 10246,
+      "after_submit_us": 10017,
+      "before_window_max_us": 20847,
+      "after_window_max_us": 20363
+    },
+    {
+      "name": "alpha_windows_4",
+      "config": {
+        "count": 4,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 128,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "before_draw_us": 35531,
+      "after_draw_us": 34671,
+      "draw_reduction_percent": 2.4204216036700346,
+      "before_fps": 28.1,
+      "after_fps": 28.8,
+      "before_submit_us": 26615,
+      "after_submit_us": 25904,
+      "before_window_max_us": 37567,
+      "after_window_max_us": 36603
+    },
+    {
+      "name": "landscape",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 255,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "before_draw_us": 14931.5,
+      "after_draw_us": 14393,
+      "draw_reduction_percent": 3.6064695442520844,
+      "before_fps": 60.0,
+      "after_fps": 60.0,
+      "before_submit_us": 11732.5,
+      "after_submit_us": 11420,
+      "before_window_max_us": 15114,
+      "after_window_max_us": 14532
+    },
+    {
+      "name": "landscape_no_forest",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 255,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 0
+      },
+      "before_draw_us": 12336.0,
+      "after_draw_us": 11998,
+      "draw_reduction_percent": 2.7399481193255513,
+      "before_fps": 60.0,
+      "after_fps": 60.0,
+      "before_submit_us": 11577.0,
+      "after_submit_us": 11235,
+      "before_window_max_us": 12386,
+      "after_window_max_us": 12068
+    },
+    {
+      "name": "wave",
+      "config": {
+        "count": 224,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 40,
+        "height": 40,
+        "color": 56434,
+        "alpha": 31,
+        "test": 2,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "before_draw_us": 7651.5,
+      "after_draw_us": 7618.5,
+      "draw_reduction_percent": 0.4312879827484807,
+      "before_fps": 60.0,
+      "after_fps": 60.0,
+      "before_submit_us": 5738.0,
+      "after_submit_us": 5737.0,
+      "before_window_max_us": 7688,
+      "after_window_max_us": 7657
+    },
+    {
+      "name": "galaxy",
+      "config": {
+        "count": 768,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 255,
+        "test": 3,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "before_draw_us": 6574.5,
+      "after_draw_us": 6562.0,
+      "draw_reduction_percent": 0.1901285268841737,
+      "before_fps": 60.0,
+      "after_fps": 60.0,
+      "before_submit_us": 3867.0,
+      "after_submit_us": 3862.0,
+      "before_window_max_us": 6663,
+      "after_window_max_us": 6651
+    }
+  ],
+  "simulation": {
+    "status": "PASS",
+    "same_fixtures": true,
+    "read_write_beats_identical_for_every_case": true,
+    "per_version_cases": 612,
+    "comparisons": {
+      "random": [
+        {
+          "name": "profile_copy_aligned",
+          "before_cycles": 3197,
+          "after_cycles": 3197,
+          "reduction_percent": 0.0,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 512
+        },
+        {
+          "name": "profile_key_dense",
+          "before_cycles": 3737,
+          "after_cycles": 3324,
+          "reduction_percent": 11.051645705111051,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 511
+        },
+        {
+          "name": "profile_alpha_aligned",
+          "before_cycles": 5497,
+          "after_cycles": 5011,
+          "reduction_percent": 8.841186101509914,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 1024,
+          "write_beats": 512
+        },
+        {
+          "name": "profile_key_holes",
+          "before_cycles": 4349,
+          "after_cycles": 4141,
+          "reduction_percent": 4.7827086686594615,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 384
+        },
+        {
+          "name": "profile_alpha_key_holes",
+          "before_cycles": 7046,
+          "after_cycles": 6040,
+          "reduction_percent": 14.277604314504684,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 896,
+          "write_beats": 384
+        },
+        {
+          "name": "profile_alpha_misaligned",
+          "before_cycles": 6514,
+          "after_cycles": 5876,
+          "reduction_percent": 9.794289223211544,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 1090,
+          "write_beats": 530
+        },
+        {
+          "name": "profile_small_alpha",
+          "before_cycles": 741,
+          "after_cycles": 721,
+          "reduction_percent": 2.699055330634278,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 64,
+          "write_beats": 32
+        },
+        {
+          "name": "profile_alpha_wide",
+          "before_cycles": 8335,
+          "after_cycles": 7517,
+          "reduction_percent": 9.814037192561488,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 1536,
+          "write_beats": 768
+        }
+      ],
+      "stream": [
+        {
+          "name": "profile_copy_aligned",
+          "before_cycles": 2215,
+          "after_cycles": 2215,
+          "reduction_percent": 0.0,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 512
+        },
+        {
+          "name": "profile_key_dense",
+          "before_cycles": 2794,
+          "after_cycles": 2354,
+          "reduction_percent": 15.748031496062993,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 511
+        },
+        {
+          "name": "profile_alpha_aligned",
+          "before_cycles": 4092,
+          "after_cycles": 3092,
+          "reduction_percent": 24.437927663734115,
+          "before_receive_stalls": 480,
+          "after_receive_stalls": 0,
+          "read_beats": 1024,
+          "write_beats": 512
+        },
+        {
+          "name": "profile_key_holes",
+          "before_cycles": 3394,
+          "after_cycles": 3159,
+          "reduction_percent": 6.9239835002946375,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 384
+        },
+        {
+          "name": "profile_alpha_key_holes",
+          "before_cycles": 5875,
+          "after_cycles": 4588,
+          "reduction_percent": 21.906382978723403,
+          "before_receive_stalls": 256,
+          "after_receive_stalls": 0,
+          "read_beats": 896,
+          "write_beats": 384
+        },
+        {
+          "name": "profile_alpha_misaligned",
+          "before_cycles": 5042,
+          "after_cycles": 3913,
+          "reduction_percent": 22.391907973026576,
+          "before_receive_stalls": 460,
+          "after_receive_stalls": 0,
+          "read_beats": 1090,
+          "write_beats": 530
+        },
+        {
+          "name": "profile_small_alpha",
+          "before_cycles": 691,
+          "after_cycles": 664,
+          "reduction_percent": 3.907380607814761,
+          "before_receive_stalls": 16,
+          "after_receive_stalls": 0,
+          "read_beats": 64,
+          "write_beats": 32
+        },
+        {
+          "name": "profile_alpha_wide",
+          "before_cycles": 6133,
+          "after_cycles": 4614,
+          "reduction_percent": 24.767650415783468,
+          "before_receive_stalls": 720,
+          "after_receive_stalls": 0,
+          "read_beats": 1536,
+          "write_beats": 768
+        }
+      ],
+      "late_b": [
+        {
+          "name": "profile_copy_aligned",
+          "before_cycles": 4091,
+          "after_cycles": 4091,
+          "reduction_percent": 0.0,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 512
+        },
+        {
+          "name": "profile_key_dense",
+          "before_cycles": 4640,
+          "after_cycles": 4212,
+          "reduction_percent": 9.224137931034482,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 511
+        },
+        {
+          "name": "profile_alpha_aligned",
+          "before_cycles": 6396,
+          "after_cycles": 5896,
+          "reduction_percent": 7.817385866166354,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 1024,
+          "write_beats": 512
+        },
+        {
+          "name": "profile_key_holes",
+          "before_cycles": 8076,
+          "after_cycles": 7854,
+          "reduction_percent": 2.74888558692422,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 512,
+          "write_beats": 384
+        },
+        {
+          "name": "profile_alpha_key_holes",
+          "before_cycles": 10748,
+          "after_cycles": 9725,
+          "reduction_percent": 9.518049869743209,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 896,
+          "write_beats": 384
+        },
+        {
+          "name": "profile_alpha_misaligned",
+          "before_cycles": 7905,
+          "after_cycles": 7335,
+          "reduction_percent": 7.2106261859582546,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 1090,
+          "write_beats": 530
+        },
+        {
+          "name": "profile_small_alpha",
+          "before_cycles": 1223,
+          "after_cycles": 1192,
+          "reduction_percent": 2.534750613246116,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 64,
+          "write_beats": 32
+        },
+        {
+          "name": "profile_alpha_wide",
+          "before_cycles": 9633,
+          "after_cycles": 8872,
+          "reduction_percent": 7.899927333125714,
+          "before_receive_stalls": 0,
+          "after_receive_stalls": 0,
+          "read_beats": 1536,
+          "write_beats": 768
+        }
+      ]
+    }
+  },
+  "tests": {
+    "copy_simulation": "# COPY_PASS rect_list=0 cases=196 read_beats=7380 write_beats=4290 copy_write_beats=4265 copy_write_bursts=726 max_copy_burst=16 stall_checks=4499",
+    "copy_simulation_stream_late_error": "# COPY_PASS rect_list=0 cases=196 read_beats=7380 write_beats=4290 copy_write_beats=4265 copy_write_bursts=726 max_copy_burst=16 stall_checks=4433",
+    "rect_list_simulation_stream_late_error": "# COPY_PASS rect_list=1 cases=196 read_beats=8164 write_beats=4290 copy_write_beats=4265 copy_write_bursts=726 max_copy_burst=16 stall_checks=4491",
+    "scene_simulation": "PASS",
+    "shared_axi": "# SHARED_AXI_PASS checks=124 grants=59 simultaneous_requests=1 read_write_overlap=298 read_contentions=1 peak_reads=2 peak_writes=4"
+  },
+  "full_content_images": [
+    {
+      "case": "compositor",
+      "pixels": 852480,
+      "sha256": "407fed3d1221e9efb7e5495ad988937aa4da8f6cb23c80e4ef98923e65807dd9"
+    },
+    {
+      "case": "compositor_alpha",
+      "pixels": 852480,
+      "sha256": "4fad768e1b9f2bb7d5855ad3980de7d728c27f916dcf41ce9c725c3019a92335"
+    },
+    {
+      "case": "landscape_night",
+      "pixels": 852480,
+      "sha256": "b74e80fd5d663921c4dfe9031d69acf74523fe3760bbbbd5a7078c03b54c2269"
+    },
+    {
+      "case": "landscape",
+      "pixels": 852480,
+      "sha256": "8e48affea3f1bba7882ca499029540b99485f39cf2db788549304b58d2350caa"
+    }
+  ],
+  "full_content_pixels_per_version": 3409920,
+  "probe_configurations_per_version": 12,
+  "probes_per_configuration": 184,
+  "resources_before": {
+    "xlr": 56207,
+    "ram": 220,
+    "dsp": 72
+  },
+  "resources_after": {
+    "xlr": 56652,
+    "ram": 220,
+    "dsp": 72
+  },
+  "timing": {
+    "setup": 0.118,
+    "hold": 0.026
+  },
+  "flash_readbacks": [
+    {
+      "file": "ti60_board_top.hex",
+      "offset": 0,
+      "bytes": 1002314,
+      "written": true,
+      "sha256": "1a874f1db1dd5904f4d95dbde24b12043c06bed9374d51343d4d659d4e0aa2e3"
+    },
+    {
+      "file": "application.hex",
+      "offset": 3670016,
+      "bytes": 129554,
+      "written": false,
+      "sha256": "04194e062a9a7b14b515896321d6fee4aafcd4794b9840a1690c5467c9eab2cd"
+    },
+    {
+      "file": "starport_assets.hex",
+      "offset": 4194304,
+      "bytes": 3955916,
+      "written": false,
+      "sha256": "6ca36d542016f593fab8ebf576e1146c55ce154d5e335715cb5e3898fe77c16c"
+    }
+  ],
+  "physical_hdmi_observed": false,
+  "cold_boot_tested": false,
+  "scope": "Single accelerator, identical production firmware/assets/browser packets, full animation cycles for landscape/wave/galaxy, UART-only short-window performance; paused completed DDR content checked against current C reference; no long-run or two-board acceptance.",
+  "task_directory": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\shared_compositor_opt_20261023",
+  "restored_scene": {
+    "status": "PASS",
+    "scene": "landscape",
+    "paused": false,
+    "fps": 60.0,
+    "errors": 0,
+    "telemetry": [
+      [
+        32,
+        18,
+        600,
+        14300,
+        14470,
+        12072,
+        1600,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14307,
+        14470,
+        11654,
+        6,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14307,
+        14470,
+        11524,
+        7,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14312,
+        14470,
+        11521,
+        6,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14267,
+        14472,
+        11416,
+        5,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14387,
+        14476,
+        11487,
+        1586,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14335,
+        14483,
+        11514,
+        1571,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14345,
+        14483,
+        11523,
+        1559,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14323,
+        14476,
+        11729,
+        8,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14389,
+        14505,
+        11539,
+        7,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14419,
+        14521,
+        11489,
+        1546,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ],
+      [
+        32,
+        18,
+        600,
+        14408,
+        14521,
+        11486,
+        1547,
+        1,
+        0,
+        21,
+        10093312,
+        16713727
+      ]
+    ],
+    "config": {
+      "count": 32,
+      "size": 1,
+      "concentrated": 0,
+      "mode": 0,
+      "speed": 1,
+      "paused": 0,
+      "width": 768,
+      "height": 640,
+      "color": 2047,
+      "alpha": 255,
+      "test": 1,
+      "picture": 0,
+      "key_enable": 1
+    }
+  }
+}

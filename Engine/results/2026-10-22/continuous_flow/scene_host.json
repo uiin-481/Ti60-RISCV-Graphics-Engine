@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "commands": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--check",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\app.mjs"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\art.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\basic.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\demo.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\galaxy.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\motion.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\scenic.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\stress.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\bitblt_demo_checks.c",
+        "-o",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\bitblt_checks\\checks.exe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\bitblt_checks\\checks.exe",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\bitblt_checks\\packets.bin"
+      ],
+      "exit_code": 0,
+      "output": "BITBLT_HOST_PASS: five scenes; stress 32768 particles, continuous small steps, full-screen travel, stable identity and immutable in-flight slot\n"
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\art.c": "d223cfaef2575e3c57a6ed54e24156f2ec027999e3c41b7f8c75d9c5c652f7c8",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\basic.c": "1891f968e1179343f2ef4910c6dfa70f3e88b9226b551918273696ec84bf8721",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\demo.c": "13942c746e17a379a04c2dd48817196c18820a6ffbce41cb5e028716589a5a0d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\galaxy.c": "bb4b0192ea78ae93dcd24af673789c3e4f8e881e96702e61e8351b8f4c3641ba",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\motion.c": "42522d20ba48be69bea10da995ddf7fc98d3efc736ab062b7179a8e8f32d6437",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\scenic.c": "56922f37e5b4443f35d42481167589f2d743081f91b147c55cd4212fd545d87e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\stress.c": "7870e1390b75aaf0dce00db3471e29aed40d6912e5ecb370981c44c2d7771d11",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\scene_bins.c": "49b97f07ba5e0655f1193efc218357e5ad43e120aef715ce740e72dd0ad87a07",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\bitblt_demo_checks.c": "c5f85a45f4c8cc4909ac2dad2ae79f3a29a7045a671f48e17599558101e95e25"
+  }
+}

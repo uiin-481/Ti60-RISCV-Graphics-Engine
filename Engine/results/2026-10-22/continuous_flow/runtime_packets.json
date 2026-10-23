@@ -1,0 +1,143 @@
+{
+  "mode": [
+    170,
+    87,
+    0,
+    0,
+    81
+  ],
+  "cases": [
+    {
+      "name": "stress_16384",
+      "config": {
+        "count": 16384,
+        "size": 2,
+        "concentrated": 0,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 96,
+        "test": 4,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 10,
+      "packet": [
+        170,
+        114,
+        0,
+        64,
+        21,
+        128,
+        64,
+        129,
+        255,
+        7,
+        96,
+        100
+      ]
+    },
+    {
+      "name": "stress_32768",
+      "config": {
+        "count": 32768,
+        "size": 2,
+        "concentrated": 0,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 96,
+        "test": 4,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 10,
+      "packet": [
+        170,
+        114,
+        0,
+        128,
+        21,
+        128,
+        64,
+        129,
+        255,
+        7,
+        96,
+        7
+      ]
+    },
+    {
+      "name": "stress_32768_large_cluster",
+      "config": {
+        "count": 32768,
+        "size": 3,
+        "concentrated": 1,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 96,
+        "test": 4,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 10,
+      "packet": [
+        170,
+        114,
+        0,
+        128,
+        31,
+        128,
+        64,
+        129,
+        255,
+        7,
+        96,
+        84
+      ]
+    },
+    {
+      "name": "stress_return",
+      "config": {
+        "count": 16384,
+        "size": 2,
+        "concentrated": 0,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 96,
+        "test": 4,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 5,
+      "packet": [
+        170,
+        114,
+        0,
+        64,
+        21,
+        128,
+        64,
+        129,
+        255,
+        7,
+        96,
+        100
+      ]
+    }
+  ]
+}

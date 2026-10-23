@@ -1,0 +1,9 @@
+{
+  "engine_r_wait": 11.491808333333333,
+  "engine_w_wait": 0.67466,
+  "engine_b_wait": 0.4902033333333333,
+  "engine_ar_wait": 0.000775,
+  "engine_aw_wait": 0.003075,
+  "draw_ms": 15.510623333333333,
+  "read_wait_percent": 74.08991944660724
+}

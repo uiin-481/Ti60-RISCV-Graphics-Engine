@@ -1,0 +1,52 @@
+{
+  "status": "LIMIT_256_PROGRAMMED_AND_SHORT_TESTED",
+  "enemy_limit": 256,
+  "spawn_cadence_changed": false,
+  "previous_haptics_preserved": true,
+  "fpga": {
+    "flash_written": true,
+    "independent_readback": true,
+    "elf_sha256": "82322af9f3d6518f93079def4aacf8ce51ea643eea3e6d447b03bd3bde7a4553",
+    "cold_boot_tested": false
+  },
+  "short_measurement": {
+    "samples": 3,
+    "actual_enemies": 256,
+    "fps_min": 24.0,
+    "fps_max": 34.0,
+    "fps_mean": 27.333333333333332,
+    "underflows": 0,
+    "read_errors": 0,
+    "firmware_errors": 0,
+    "stable_60fps": false
+  },
+  "final_state": "clean_title",
+  "validation": [
+    "8 browser protocol checks including 256 high byte and 257 rejection",
+    "existing production game runtime check",
+    "ESP32 browser-to-FPGA parser check with 256",
+    "PC, RISC-V and PlatformIO builds"
+  ],
+  "esp32": {
+    "build_pass": true,
+    "usb_connected": false,
+    "uploaded": false,
+    "firmware_sha256": "ecc2d535e8b89c95b79c5c7cb53aa5dd76c3cf33b9477c621314ae87570df589"
+  },
+  "source_sha256": {
+    "software/Game-Starport/include/sp/runtime.h": "9c11a092c6cc33de8648479ea0be5ae9fcd16aa2d967a323963ea18403aad377",
+    "software/include/gamepad_serial.h": "8199dea04aa05188fedbb9245dd5b0ddb563053864922991000486879fdca1ea",
+    "software/Game-Starport/tests/test_port.c": "062478d3059e718a043f9764690b803d046f9d12bb4dcc84b89987a2fc453bba",
+    "web/controller/protocols/game.mjs": "a46ddf7c9c92a13cbbec15e37dde8516224f37c9238b570c017beb6e33dde358",
+    "web/controller/app.mjs": "bc87c572dd7e7307049ac3a94b8d34a064f7ca08163871f8d0e4aba343c5d178",
+    "web/controller/index.html": "dc5cbd429cbf83cac77872472c6f189bc17141fd9502014060fa3060cd9c51b7",
+    "web/controller/game-console.mjs": "61ebf3bae382b91dc71e20949eec4df407cf2894b5bdbb2ae29769816ab0f538",
+    "web/controller/tests/protocol.test.mjs": "c4aa634ad498b1e1f47a8b896cbe3e03d6218822ad9a30af60707608076f9826",
+    "../ESP32S3/include/control.h": "513ed6541053c5042e29738280da0ca61797d70401b6a8d61141cd8d53e9cee5",
+    "../ESP32S3/tests/control_check.cpp": "96b1f4a17a2e1a10369b9e30b3890b0608d88cae469300e7d61b3fc623caa899",
+    "../ESP32S3/web/index.html": "095a0c408e85efa4d0e6b6a98ea8f662265283e54af3c0f4ed90453992c76bdf",
+    "../ESP32S3/web/protocols/game.mjs": "a46ddf7c9c92a13cbbec15e37dde8516224f37c9238b570c017beb6e33dde358",
+    "../ESP32S3/web/game-console.mjs": "61ebf3bae382b91dc71e20949eec4df407cf2894b5bdbb2ae29769816ab0f538"
+  },
+  "scope": "Three short board samples only. No long-run stability or 60 FPS guarantee at 256 enemies."
+}

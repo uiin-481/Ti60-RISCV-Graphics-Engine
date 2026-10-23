@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "ticks": 7200,
+  "sha256": "adff290d616e74998e75ae0e083da0dc9fc16ce974e7a37a5531091cf47ce093",
+  "baseline_core_sha256": "66527c0046123c93939d2ebd6f2f9a76f9d0a1b17023ee24c14105faf5d059a9",
+  "current_core_sha256": "74df1bca50d46fad9537eaed00e94af3be2f20e6ce274806c02c8f1a6b757467"
+}

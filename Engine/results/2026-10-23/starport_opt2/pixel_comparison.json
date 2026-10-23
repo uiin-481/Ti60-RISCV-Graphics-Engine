@@ -1,0 +1,71 @@
+{
+  "status": "IDENTICAL_PIXELS_COMMAND_COUNTS_AND_STATE_HASHES",
+  "frames": [
+    {
+      "frame": "battle",
+      "pixels": 518400,
+      "sha256": "0e8f5bd237b0e1c2977d6e0723d8a9faf6124d9a8066c5fa29fce2d1145673c2",
+      "identical": true
+    },
+    {
+      "frame": "boss_entry",
+      "pixels": 518400,
+      "sha256": "1077b9a78a08b4534cc4d6810de2969d7512539591e228d05c355538903b2565",
+      "identical": true
+    },
+    {
+      "frame": "boss_phase1",
+      "pixels": 518400,
+      "sha256": "dc10edfd275a70be53e6ded7990fa357614bf60f1693fbc2898385d1604cfae7",
+      "identical": true
+    },
+    {
+      "frame": "boss_phase2",
+      "pixels": 518400,
+      "sha256": "eecb568c3c9311f91d48e413a1920d2ae33cb501089c217f849951fb8555c8ab",
+      "identical": true
+    },
+    {
+      "frame": "boss_phase3",
+      "pixels": 518400,
+      "sha256": "8034f273791cde8abebcf94970477ffb16cfa20f1f94b3adc0cd48202fdc8b39",
+      "identical": true
+    },
+    {
+      "frame": "burst_dash",
+      "pixels": 518400,
+      "sha256": "f40d6139776fabdf6455d0650fad9ac57849243324b543ea78e589364df2054c",
+      "identical": true
+    },
+    {
+      "frame": "pause",
+      "pixels": 518400,
+      "sha256": "0ead698860d46074066c7a2aa24fd1b0c3807d6658c6b017a5468ca0f1cab968",
+      "identical": true
+    },
+    {
+      "frame": "restart",
+      "pixels": 518400,
+      "sha256": "f591511ea8f8020aefd95732669cb6b3a4d313d1e490ca00efd54b313770ab3b",
+      "identical": true
+    },
+    {
+      "frame": "title",
+      "pixels": 518400,
+      "sha256": "c182d79ba268a6887659789af54bd0ea41921046ed3d01aee433c17b1b6cc769",
+      "identical": true
+    },
+    {
+      "frame": "upgrade",
+      "pixels": 518400,
+      "sha256": "72319ffa8452230240e545651c0f29651616ae5aaae9047d84d2173f496c2e8b",
+      "identical": true
+    },
+    {
+      "frame": "victory",
+      "pixels": 518400,
+      "sha256": "255520943f417f4a070f4f665e54344c67c92a8981b5f4e3e00d3256f6fdcbe8",
+      "identical": true
+    }
+  ]
+}

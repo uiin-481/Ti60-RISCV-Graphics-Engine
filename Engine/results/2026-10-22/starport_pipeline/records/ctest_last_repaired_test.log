@@ -1,0 +1,19 @@
+Start testing: Oct 22 21:13 中国标准时间
+----------------------------------------------------------
+39/53 Testing: v7p_fx_geometry_contract
+39/53 Test: v7p_fx_geometry_contract
+Command: "C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe" "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7p_fx_geometry.py"
+Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_pc
+"v7p_fx_geometry_contract" start time: Oct 22 21:13 中国标准时间
+Output:
+----------------------------------------------------------
+OK: blast 6x96, plasma 6x64, spider 6x48, unchanged UI/stealth art
+<end of output>
+Test time =   0.54 sec
+----------------------------------------------------------
+Test Passed.
+"v7p_fx_geometry_contract" end time: Oct 22 21:13 中国标准时间
+"v7p_fx_geometry_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 22 21:13 中国标准时间

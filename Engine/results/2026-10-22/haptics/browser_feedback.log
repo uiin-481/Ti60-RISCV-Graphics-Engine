@@ -1,0 +1,19 @@
+✔ a different APP confirmation releases held input and blocks keyboard, touch and gamepad (6.2917ms)
+✔ FPGA booting into game mode cannot leave Demo handpad control active (1.8769ms)
+✔ the frame itself requires the current application to be confirmed (1.9949ms)
+✔ matching APP confirmation accepts gamepad input directly and preserves its event edge (1.1495ms)
+✔ real serial telemetry reaches the selected PC gamepad and stops on application change (1.3574ms)
+✔ hidden pages ignore feedback and explicit stop cancels the current pulse (1.0359ms)
+✔ a new action resumes control after matching confirmation without an enable step (0.9857ms)
+✔ disconnect stops new Demo submissions while completing serial cleanup (2.6179ms)
+✔ all FPGA event masks have bounded effects; malformed serial data is rejected (2.7387ms)
+✔ pad selection and disconnect stop the previous actuator, without replaying old feedback (0.4769ms)
+✔ disabled transport blocks effects and browser rejections are reported without unhandled promises (0.32ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.8401

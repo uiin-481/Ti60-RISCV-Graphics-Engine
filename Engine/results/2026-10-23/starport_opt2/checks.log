@@ -1,0 +1,16 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+    Start  1: riscv_memory_contract
+1/5 Test  #1: riscv_memory_contract ............   Passed    0.09 sec
+    Start  6: game_contract
+2/5 Test  #6: game_contract ....................   Passed    0.15 sec
+    Start 18: enemy_collision_behavior
+3/5 Test #18: enemy_collision_behavior .........   Passed    0.45 sec
+    Start 28: enemy_collision_exact_geometry
+4/5 Test #28: enemy_collision_exact_geometry ...   Passed    0.26 sec
+    Start 32: rectangle_list_transport
+5/5 Test #32: rectangle_list_transport .........   Passed    0.18 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   1.17 sec

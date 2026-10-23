@@ -1,0 +1,19 @@
+[0/2] Re-checking globbed directories...
+[1/19] Building C object CMakeFiles/sp_render.dir/src/render/assets.c.obj
+[2/19] Building C object CMakeFiles/sp_game_view.dir/src/view/camera.c.obj
+[3/19] Building C object CMakeFiles/sp_game_view.dir/src/view/assets_config.c.obj
+[4/19] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[5/19] Building C object CMakeFiles/sp_game.dir/src/core/demo_console.c.obj
+[6/19] Building C object CMakeFiles/sp_console_upgrades_tests.dir/tests/test_console_upgrades.c.obj
+[7/19] Building C object CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj
+[8/19] Linking C static library libsp_render.a
+[9/19] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+[10/19] Building C object CMakeFiles/starport_game.dir/platform/pc/win32_main.c.obj
+[11/19] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[12/19] Building C object CMakeFiles/sp_burst_skill_tests.dir/tests/test_burst_skill.c.obj
+[13/19] Linking C static library libsp_game.a
+[14/19] Linking C executable sp_burst_skill_tests.exe
+[15/19] Linking C static library libsp_game_view.a
+[16/19] Linking C executable sp_console_upgrades_tests.exe
+[17/19] Linking C executable sp_game_tests.exe
+[18/19] Linking C executable starport_game.exe

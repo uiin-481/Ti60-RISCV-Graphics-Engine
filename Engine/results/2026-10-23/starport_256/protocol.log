@@ -1,0 +1,16 @@
+✔ console framing preserves request identity and rejects invalid text (8.6145ms)
+✔ population configuration uses the same ordered UART queue (1.3448ms)
+✔ CRC reference and independently calculated down + pause packet (5.616ms)
+✔ stick drift, hysteresis, diagonals, opposite directions; burst button sends one edge (0.785ms)
+✔ pause/restart are one-shot, release/repress works, arming ignores already-held actions (1.153ms)
+✔ slow serial writer preserves short tap, one-shot event and release in exact order (0.6876ms)
+✔ write failure stops later packets and reports once (1.5519ms)
+✔ all six action buttons map to distinct Starport one-shot bits (0.3749ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.469

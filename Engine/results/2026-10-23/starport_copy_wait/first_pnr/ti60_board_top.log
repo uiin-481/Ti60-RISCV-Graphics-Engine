@@ -1,0 +1,503 @@
+Running: efx_run_pnr.py ti60_board_top --prj C:\Users\jinch\OneDrive\Competition\FPGA\Engine\ti60_board_top.xml --family Titanium --device Ti60F225 --timing_model I3 --output_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board --work_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\work_pnr --opt sdc_file=board/ti60f225/board_timing.sdc
+Running: E:/Efinity/2026.1\bin\efx_pnr.exe --circuit ti60_board_top --family Titanium --device Ti60F225 --operating_conditions I3 --vdb_file C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.vdb --use_vdb_file on --prj C:\Users\jinch\OneDrive\Competition\FPGA\Engine\ti60_board_top.xml --output_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board --work_dir C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\work_pnr --place_file C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.place --route_file C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.route --sync_file C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv --generate_prevpr_netlist off --sdc_file=board/ti60f225/board_timing.sdc
+INFO     : Reading project database "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\ti60_board_top.xml" [FlowMsg::ProjectDatabaseReading]
+INFO     : Maximum concurrency has been set to 1 [FlowMsg::MaxThreads]
+           
+           Elitestek FPGA Placement and Routing.
+           Version: 2026.1.132.4.5 
+           Compiled: May 29 2026.
+           
+           Copyright (C) 2013 - 2026 Efinix, Inc. All rights reserved.
+
+           
+           The Tool Is Based on VPR of University of Toronto,
+           a free open source code under MIT license.
+           
+WARNING  : Found 17 warnings in the post-synthesis netlist.
+INFO     : Reading core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileReading]
+INFO     : Successfully read core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileLoadSuccess]
+INFO     : Creating interface clock pin hdmi_fast_clk [DBMsg::NetlistInterfaceClockPinCreated]
+WARNING  : logical_block LUT__172341 #33995 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__172361 #34015 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__172407 #34061 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__172526 #34180 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__173637 #34441 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__173638 #34442 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[0]~FF #56954 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[1]~FF #56955 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[2]~FF #56956 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[3]~FF #56957 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[4]~FF #56958 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[5]~FF #56959 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__172341 #33995 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__172361 #34015 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__172407 #34061 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__172526 #34180 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__173637 #34441 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block LUT__173638 #34442 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[0]~FF #56954 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[1]~FF #56955 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[2]~FF #56956 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[3]~FF #56957 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[4]~FF #56958 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+WARNING  : logical_block graphics/system_core/cpu/system_cores_0_logic_cpu/IBusCachedPlugin_cache/lineLoader_address[5]~FF #56959 has no fanout [DBMsg::NetlistLogicalBlockNoFanout]
+INFO     : Reading core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileReading]
+INFO     : Successfully read core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileLoadSuccess]
+WARNING  : Clock source "jtag_tck" does not use a dedicated clock pad, extra clock insertion delay will been added
+INFO     : Counting 1 clocks that are not assigned to clock resources as global clocks.
+INFO     : XLR count after merging: 56219
+INFO     : Netlist has 34444 luts, 26001 ffs and 8004 adders [PackerMsg::NetlistStatistics]
+INFO     : Packed into 56219 clusters with 2.5934293(1.0457319) inputs(outputs) per cluster for a total of 145800(58790) inputs(outputs) [PackerMsg::ClusterPackingStatistics]
+INFO     : Packed into 56219 xlrs with 2.5934293(1.0457319) inputs(outputs) per xlr for a total of 145800(58790) inputs(outputs) [PackerMsg::XLRPackingStatistics]
+INFO     : Packed 0 fracturable DSPs into 0 clusters [PackerMsg::DSPPackingStatistics]
+INFO     : Packing took 9.711447 seconds [FlowMsg::StageDuration]
+INFO     :     Packing took 8.78125 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : Packing virtual memory usage: begin = 61.568 MB, end = 486.336 MB, delta = 424.768 MB [FlowMsg::VMUsage]
+INFO     :     Packing peak virtual memory usage = 486.336 MB [FlowMsg::VMUsage::Peak]
+INFO     : Packing resident set memory usage: begin = 66.044 MB, end = 470.06 MB, delta = 404.016 MB [FlowMsg::RSSUsage]
+INFO     :     Packing peak resident set memory usage = 470.06 MB [FlowMsg::RSSUsage::Peak]
+INFO     : SDC file 'board/ti60f225/board_timing.sdc' parsed successfully.
+INFO     : Reading core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileReading]
+INFO     : Successfully read core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileLoadSuccess]
+INFO     : Counting 1 clocks that are not assigned to clock resources as global clocks.
+WARNING  : Synchronizer chain starting at cell graphics/ddr/lb2_axi_clk.u_lb2_axi_clk/core_release[0]~FF is driven by a non-sequential source VCC:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/lb2_axi_clk.u_lb2_axi_clk/u3_dout_fifo/u_efx_fifo_top/genblk2.wr_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/ddr_wren_r3~FF is driven by a non-sequential source graphics/ddr/u_phy_top/u_ddr_phy_if/i181_2:Q [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_hardJtag_debug_logic_jtagBridge/system_rsp_valid~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_bridge_bmb_crossClock/io_output_rsp_ccToggle/system_bridge_bmb_crossClock_toplevel_peripheralCd_logic_outputReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_hardJtag_debug_logic_jtagBridge/system_rsp_payload_data[3]~FF is driven by a non-sequential source LUT__158033:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[6]~FF is driven by a non-sequential source buttons_raw[6]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/lb2_axi_clk.u_lb2_axi_clk/u1_cmd_fifo/u_efx_fifo_top/genblk2.wr_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/u1_cmd_fifo/u_efx_fifo_top/genblk2.rd_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/peripheralCd_logic_outputReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[3]~FF is driven by a non-sequential source buttons_raw[3]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell startup_monitor/dff_29/i1_2 is driven by a non-sequential source reset_n:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/u2_ctl_fifo/u_efx_fifo_top/genblk2.rd_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_i2c_0_io_logic/i2cCtrl/io_i2c_scl_read_buffercc/buffers_0~FF is driven by a non-sequential source VCC:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/lb2_axi_clk.u_lb2_axi_clk/axi_release[0]~FF is driven by a non-sequential source VCC:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/u3_dout_fifo/u_efx_fifo_top/genblk2.wr_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/io_asyncReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[8]~FF is driven by a non-sequential source buttons_raw[8]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/debugCd_logic_outputReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_hardJtag_debug_logic_jtagBridge/system_rsp_payload_data[2]~FF is driven by a non-sequential source LUT__158034:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_bridge_bmb_crossClock/io_input_cmd_ccToggle/system_bridge_bmb_crossClock_toplevel_systemCd_logic_outputReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[0]~FF is driven by a non-sequential source buttons_raw[0]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/u1_cmd_fifo/u_efx_fifo_top/genblk2.wr_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/ddrCd_logic_outputReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_cores_0_debugReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[5]~FF is driven by a non-sequential source buttons_raw[5]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/lb2_axi_clk.u_lb2_axi_clk/u2_din_fifo/u_efx_fifo_top/genblk2.rd_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/u2_ctl_fifo/u_efx_fifo_top/genblk2.wr_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_i2c_0_io_logic/i2cCtrl/io_i2c_sda_read_buffercc/buffers_0~FF is driven by a non-sequential source VCC:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/pixel_reset_release[0]~FF is driven by a non-sequential source VCC:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_hardJtag_debug_logic_jtagBridge/system_rsp_payload_data[1]~FF is driven by a non-sequential source LUT__158035:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_hardJtag_debug_logic_jtagBridge/system_rsp_payload_error~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell startup_monitor/dff_29/i8_2 is driven by a non-sequential source LUT__138690:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_ddr_ddrLogic_cc_fifo/io_input_cmd_queue/system_ddr_ddrLogic_cc_fifo_toplevel_systemCd_logic_outputReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_uart_0_io_logic/uartCtrl_1/rx/io_rxd_buffercc/buffers_0~FF is driven by a non-sequential source uart_rx:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[2]~FF is driven by a non-sequential source buttons_raw[2]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/i530_2 is driven by a non-sequential source LUT__168247:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/urgency_sync[0]~FF is driven by a non-sequential source LUT__138701:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell startup_monitor/dff_29/i3_2 is driven by a non-sequential source user_pll_locked:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[7]~FF is driven by a non-sequential source buttons_raw[7]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/dq_check_en_r3~FF is driven by a non-sequential source graphics/ddr/u_phy_top/u_ddr_phy_if/i356_2:Q [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/u4_din_fifo/u_efx_fifo_top/genblk2.rd_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/lb2_axi_clk.u_lb2_axi_clk/u2_din_fifo/u_efx_fifo_top/genblk2.wr_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_hardJtag_debug_logic_jtagBridge/system_rsp_payload_data[0]~FF is driven by a non-sequential source LUT__158036:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/i181_2 is driven by a non-sequential source LUT__168176:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_ddr_ddrLogic_cc_fifo/io_output_rsp_queue/system_ddr_ddrLogic_cc_fifo_toplevel_ddrCd_logic_outputReset_asyncAssertSyncDeassert_buffercc/buffers_0~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/system_hardJtag_debug_logic_jtagBridge/system_rsp_payload_data[4]~FF is driven by a non-sequential source LUT__158029:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[4]~FF is driven by a non-sequential source buttons_raw[4]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell startup_monitor/dff_29/i2_2 is driven by a non-sequential source pll_locked:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/lb2_axi_clk.u_lb2_axi_clk/u3_dout_fifo/u_efx_fifo_top/genblk2.rd_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/ddr_rden_r3~FF is driven by a non-sequential source graphics/ddr/u_phy_top/u_ddr_phy_if/i530_2:Q [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/u4_din_fifo/u_efx_fifo_top/genblk2.wr_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell startup_monitor/dff_29/i7_2 is driven by a non-sequential source LUT__138692:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/lb2_axi_clk.u_lb2_axi_clk/u1_cmd_fifo/u_efx_fifo_top/genblk2.rd_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/platform/sync1[1]~FF is driven by a non-sequential source buttons_raw[1]:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/system_core/cpu/userInterruptA_buffercc/i7_2 is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell graphics/ddr/u_phy_top/u_ddr_phy_if/u3_dout_fifo/u_efx_fifo_top/genblk2.rd_rst[0]~FF is driven by a non-sequential source GND:O [FlowMsg::SyncHeadDrivenByNonSeq]
+WARNING  : Synchronizer chain starting at cell startup_monitor/dff_29/i4_2 is driven by a non-sequential source pixel_pll_locked:inpad [FlowMsg::SyncHeadDrivenByNonSeq]
+INFO     : Starting Global Placer with 1 threads ...
+            ----------     -------  --------------     -------
+             Iteration       WHPWL Worst Slack (ps) Convergence
+            ----------     -------  --------------     -------
+INFO     :           1    44650080            -256         1.2%
+INFO     :           2    31308562            -238         1.9%
+INFO     :           3    23389374            -136         3.3%
+INFO     :           4    18200970            -136         5.6%
+INFO     :           5    11741224            -229        10.2%
+INFO     :           6     7606874           -1093        21.3%
+INFO     :           7     5532033           -2267        35.9%
+INFO     :           8     4716634           -2406        46.1%
+INFO     :           9     4334869           -2200        52.6%
+INFO     :          10     4247427           -2095        55.1%
+INFO     :          11     4165609           -2026        56.8%
+INFO     :          12     4040952           -2087        59.1%
+INFO     :          13     3993781           -2300        60.4%
+INFO     :          14     3986383           -2076        61.3%
+INFO     :          15     3934473           -2005        63.5%
+INFO     :          16     3887136           -1973        65.0%
+INFO     :          17     3832519           -2132        67.1%
+INFO     :          18     3788136           -2065        69.3%
+INFO     :          19     3764409           -2144        70.4%
+INFO     :          20     3746564           -1995        71.0%
+INFO     :          21     3731998           -2035        72.1%
+INFO     :          22     3705684           -2095        73.4%
+INFO     :          23     3685564           -1871        74.9%
+INFO     :          24     3664737           -1919        76.1%
+INFO     :          25     3679402           -2104        77.8%
+INFO     :          26     3589397           -2194        80.9%
+INFO     :          27     3555786           -2302        82.1%
+INFO     :          28     3532060           -2271        83.8%
+INFO     :          29     3523524           -2724        85.1%
+INFO     :          30     3526944           -2610        85.9%
+INFO     :          31     3514880           -2457        87.0%
+INFO     :          32     3513903           -2463        87.8%
+INFO     :          33     3510363           -2518        88.7%
+INFO     :          34     3507544           -2362        89.5%
+INFO     :          35     3515386           -2745        90.2%
+INFO     :          36     3521218           -2843        91.0%
+INFO     :          37     3532720           -2633        91.9%
+INFO     :          38     3548405           -2933        92.8%
+INFO     :          39     3568754           -2833        93.1%
+INFO     :          40     3572899           -2725        94.8%
+INFO     :          41     3588318           -2707        95.3%
+INFO     :          42     3440585           -2830        95.4%
+INFO     :          43     3453356           -2947        96.4%
+INFO     :          44     3461496           -2602        97.1%
+INFO     :          45     3466916           -2713        97.5%
+INFO     :          46     3475415           -2841        97.7%
+INFO     :          47     3483947           -2959        98.0%
+INFO     :          48     3490623           -3009        98.3%
+INFO     : GP: best_placement: wpd: 5778.3
+INFO     : Starting Annealer
+            ----------     -------  --------------     -------
+             Iteration       WHPWL  Delay Max (ps)     R Limit
+            ----------     -------  --------------     -------
+INFO     :           0     2405831            7887        30.0
+INFO     :           1     3145171            6080        90.0
+INFO     :           2     2996971            6562        90.0
+INFO     :           3     2787833            5568        90.0
+INFO     :           4     2658200            5115        90.0
+INFO     :           5     3475952            6655        90.0
+INFO     :           6     3262972            6320        90.0
+INFO     :           7     2994535            5859        90.0
+INFO     :           8     2842067            5557        90.0
+INFO     :           9     2721345            5921        90.0
+INFO     :          10     2627171            5611        12.1
+INFO     :          11     2485749            5376        11.0
+INFO     :          12     2397948            5216         9.9
+INFO     :          13     2335420            5174         9.0
+INFO     :          14     2282184            5141         8.1
+INFO     :          15     2243513            5141         7.3
+INFO     :          16     2210805            5140         6.5
+INFO     :          17     2186649            5132         5.9
+INFO     :          18     2164461            5068         5.3
+INFO     :          19     2143329            5013         4.7
+INFO     :          20     2126020            5058         4.3
+INFO     :          21     2110223            5058         3.8
+INFO     :          22     2098732            5058         3.4
+INFO     :          23     2084177            5013         3.1
+INFO     :          24     2074786            5013         2.7
+INFO     : DP: best_placement: wpd: 1530.17
+INFO     : Placement successful: 56511 cells are placed
+INFO     : Peak congestion smeared over 4x4 of the chip is 2.19718 at 16,311
+INFO     : Peak congestion smeared over 1/16 of the chip is 1.72308 at 63,266
+INFO     : Peak congestion smeared over 1/4 of the chip is 1.08112 at 99,235
+INFO     : Congestion-weighted HPWL per net: 42.8191
+INFO     : Post-placement cluster-level checks is successful
+INFO     : Post-placement primitive-level checks is successful
+INFO     : Placement took 437.9255228 seconds [FlowMsg::StageDuration]
+INFO     :     Placement took 413.6875 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : Placement virtual memory usage: begin = 69.152 MB, end = 319.756 MB, delta = 250.604 MB [FlowMsg::VMUsage]
+INFO     :     Placement peak virtual memory usage = 486.336 MB [FlowMsg::VMUsage::Peak]
+INFO     : Placement resident set memory usage: begin = 85.356 MB, end = 340.556 MB, delta = 255.2 MB [FlowMsg::RSSUsage]
+INFO     :     Placement peak resident set memory usage = 470.116 MB [FlowMsg::RSSUsage::Peak]
+INFO     : SDC file 'board/ti60f225/board_timing.sdc' parsed successfully.
+Maximum possible analyzed clocks frequency
+   Clock Name     Period (ns)  Frequency (MHz)     Edge
+jtag_tck             6.250        159.999         (F-R)
+ddr_core_clk         3.874        258.131         (R-R)
+core_clk             5.139        194.590         (R-R)
+cpu_clk              3.754        266.383         (R-R)
+tx_cal_clk_90edge    2.193        455.996         (R-R)
+sdram_clk            1.863        536.769         (R-R)
+rx_cal_clk           1.832        545.852         (R-R)
+tx_cal_clk           1.958        510.725         (R-R)
+pixel_clk            5.548        180.245         (R-R)
+
+Geomean max period: 3.227
+
+Setup (Max) Clock Relationship
+  Launch Clock      Capture Clock   Constraint (ns)     Slack (ns)          Edge
+jtag_tck          jtag_tck              166.667          160.518           (R-R)
+jtag_tck          cpu_clk                 0.001            3.521           (R-R)
+jtag_tck          jtag_tck               83.334           80.209           (F-R)
+ddr_core_clk      ddr_core_clk           10.000            6.126           (R-R)
+ddr_core_clk      core_clk                5.000            4.594           (R-R)
+ddr_core_clk      tx_cal_clk_90edge       2.500            1.119           (R-R)
+ddr_core_clk      sdram_clk               2.500            1.408           (R-R)
+ddr_core_clk      rx_cal_clk              2.500            0.729           (R-R)
+ddr_core_clk      tx_cal_clk              2.500            0.781           (R-R)
+core_clk          ddr_core_clk            5.000            4.579           (R-R)
+core_clk          core_clk                5.000           -0.139           (R-R)
+core_clk          cpu_clk                 1.000            3.516           (R-R)
+core_clk          pixel_clk               0.002            4.035           (R-R)
+cpu_clk           jtag_tck                0.001            3.124           (R-R)
+cpu_clk           core_clk                1.000            3.514           (R-R)
+cpu_clk           cpu_clk                 4.000            0.246           (R-R)
+tx_cal_clk_90edge ddr_core_clk            2.500            2.094           (R-R)
+tx_cal_clk_90edge tx_cal_clk_90edge       2.500            0.307           (R-R)
+tx_cal_clk_90edge tx_cal_clk              2.500            1.530           (R-R)
+sdram_clk         ddr_core_clk            2.500            2.079           (R-R)
+sdram_clk         tx_cal_clk_90edge       2.500            0.854           (R-R)
+sdram_clk         sdram_clk               2.500            0.637           (R-R)
+sdram_clk         rx_cal_clk              2.500            0.849           (R-R)
+rx_cal_clk        ddr_core_clk            2.500            1.461           (R-R)
+rx_cal_clk        rx_cal_clk              2.500            0.668           (R-R)
+tx_cal_clk        ddr_core_clk            2.500            2.039           (R-R)
+tx_cal_clk        tx_cal_clk              2.500            0.542           (R-R)
+pixel_clk         core_clk                0.002            2.842           (R-R)
+pixel_clk         pixel_clk               6.734            1.186           (R-R)
+
+Hold (Min) Clock Relationship
+  Launch Clock      Capture Clock   Constraint (ns)     Slack (ns)          Edge
+jtag_tck          jtag_tck                0.000            0.179           (R-R)
+jtag_tck          cpu_clk                 0.000            0.195           (R-R)
+jtag_tck          jtag_tck              -83.333           81.380           (F-R)
+ddr_core_clk      ddr_core_clk            0.000           -0.709           (R-R)
+ddr_core_clk      core_clk                0.000            0.149           (R-R)
+ddr_core_clk      tx_cal_clk_90edge       0.000            0.149           (R-R)
+ddr_core_clk      sdram_clk               0.000            0.149           (R-R)
+ddr_core_clk      rx_cal_clk              0.000            0.149           (R-R)
+ddr_core_clk      tx_cal_clk              0.000            0.149           (R-R)
+core_clk          ddr_core_clk            0.000            0.149           (R-R)
+core_clk          core_clk                0.000           -0.805           (R-R)
+core_clk          cpu_clk                 0.000            0.195           (R-R)
+core_clk          pixel_clk               0.000            0.195           (R-R)
+cpu_clk           core_clk                0.000            0.195           (R-R)
+cpu_clk           cpu_clk                 0.000           -0.799           (R-R)
+tx_cal_clk_90edge ddr_core_clk            0.000            0.149           (R-R)
+tx_cal_clk_90edge tx_cal_clk_90edge       0.000           -0.428           (R-R)
+tx_cal_clk_90edge tx_cal_clk              0.000            0.585           (R-R)
+sdram_clk         ddr_core_clk            0.000            0.149           (R-R)
+sdram_clk         tx_cal_clk_90edge       0.000            0.372           (R-R)
+sdram_clk         sdram_clk               0.000           -0.525           (R-R)
+sdram_clk         rx_cal_clk              0.000            0.772           (R-R)
+rx_cal_clk        ddr_core_clk            0.000            0.149           (R-R)
+rx_cal_clk        rx_cal_clk              0.000           -0.814           (R-R)
+tx_cal_clk        ddr_core_clk            0.000            0.149           (R-R)
+tx_cal_clk        tx_cal_clk              0.000           -0.067           (R-R)
+pixel_clk         core_clk                0.000            0.195           (R-R)
+pixel_clk         pixel_clk               0.000            0.179           (R-R)
+
+WARNING  : Clock domain between core_clk (rising) and core_clk (rising) may not meet (slack: -0.139 ns) the setup (max) timing requirement
+WARNING  : Clock domain between ddr_core_clk (rising) and ddr_core_clk (rising) may not meet (slack: -0.709 ns) the hold (min) timing requirement
+WARNING  : Clock domain between core_clk (rising) and core_clk (rising) may not meet (slack: -0.805 ns) the hold (min) timing requirement
+WARNING  : Clock domain between cpu_clk (rising) and cpu_clk (rising) may not meet (slack: -0.799 ns) the hold (min) timing requirement
+WARNING  : Clock domain between tx_cal_clk_90edge (rising) and tx_cal_clk_90edge (rising) may not meet (slack: -0.428 ns) the hold (min) timing requirement
+WARNING  : Clock domain between sdram_clk (rising) and sdram_clk (rising) may not meet (slack: -0.525 ns) the hold (min) timing requirement
+WARNING  : Clock domain between rx_cal_clk (rising) and rx_cal_clk (rising) may not meet (slack: -0.814 ns) the hold (min) timing requirement
+WARNING  : Clock domain between tx_cal_clk (rising) and tx_cal_clk (rising) may not meet (slack: -0.067 ns) the hold (min) timing requirement
+INFO     : Write Timing Report to "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board/ti60_board_top.place.timing.rpt" ...
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Router Setup
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : High utilization design detected; tuning for routability.
+INFO     : [Setup Parallel Routing Scheduler]
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Route Circuit with 1 thread
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Beneficial skew enabled! Optimizing clock skews ... 
+INFO     : Non-legalized beneficial skew improved geomean CPD by 4.14% (from 3019ps to 2894ps)
+INFO     : CSS improved CPD of clock jtag_tck by 0.00% (from 3064ps to 3064ps)
+INFO     : CSS improved CPD of clock ddr_core_clk by 0.00% (from 3593ps to 3593ps)
+INFO     : CSS improved CPD of clock core_clk by 5.90% (from 5256ps to 4946ps)
+INFO     : CSS improved CPD of clock cpu_clk by 6.35% (from 3954ps to 3703ps)
+INFO     : CSS improved CPD of clock tx_cal_clk_90edge by 0.00% (from 2006ps to 2006ps)
+INFO     : CSS improved CPD of clock sdram_clk by 0.00% (from 2060ps to 2060ps)
+INFO     : CSS improved CPD of clock rx_cal_clk by 0.00% (from 1932ps to 1932ps)
+INFO     : CSS improved CPD of clock tx_cal_clk by 2.30% (from 2176ps to 2126ps)
+INFO     : CSS improved CPD of clock pixel_clk by 0.00% (from 5245ps to 5245ps)
+INFO     : Discretized beneficial skew improved geomean CPD by 1.66% (from 3019ps to 2969ps in 14 iterations and 9.1 sec)
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Overridding delay budgets for 387 synchronizer-related pins
+INFO     : Iter  1: overlap=198680  heapops=17652438   (0%) cpd=4946  frr=1.00  msec=20671
+INFO     : [Setup Delay Budgets | 4108.8 ms]
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Hold Fixing
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Total min wire delay:  21002809
+INFO     : Hold fix wire delay:       1474
+INFO     : Hold fix delay ratio:     0.01%
+INFO     : Pins requiring hold fix:  0.03%
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Iter  2: overlap=114053  heapops=15663684   (11%) cpd=4914  frr=0.99  msec=7252
+INFO     : Iter  3: overlap=82051   heapops=15966420   (20%) cpd=4913  frr=0.99  msec=6964
+INFO     : Iter  4: overlap=57819   heapops=16971840   (28%) cpd=4917  frr=0.99  msec=7611
+INFO     : Iter  5: overlap=39526   heapops=17639122   (37%) cpd=4914  frr=0.99  msec=7577
+INFO     : Iter  6: overlap=26901   heapops=17682009   (52%) cpd=4917  frr=0.99  msec=7908
+INFO     : Iter  7: overlap=18857   heapops=18321420   (63%) cpd=4920  frr=0.99  msec=14811
+INFO     : Iter  8: overlap=13987   heapops=17695682   (66%) cpd=4918  frr=0.99  msec=14188
+INFO     : Iter  9: overlap=10212   heapops=16493710   (71%) cpd=4915  frr=0.99  msec=13501
+INFO     : [Rebuild Parallel Routing Scheduler]
+INFO     : Iter 10: overlap=7553    heapops=16743239   (75%) cpd=4915  frr=0.99  msec=16834
+INFO     : Iter 11: overlap=5535    heapops=16400080   (78%) cpd=4915  frr=0.99  msec=18692
+INFO     : Iter 12: overlap=4185    heapops=16573346   (82%) cpd=4915  frr=0.99  msec=21131
+INFO     : Iter 13: overlap=3162    heapops=16540039   (83%) cpd=4915  frr=0.99  msec=20669
+INFO     : Iter 14: overlap=2268    heapops=16384576   (84%) cpd=4915  frr=0.99  msec=22871
+INFO     : [Rebuild Parallel Routing Scheduler]
+INFO     : Iter 15: overlap=1597    heapops=13402839   (85%) cpd=4915  frr=0.99  msec=20795
+INFO     : Iter 16: overlap=1041    heapops=12873512   (87%) cpd=4952  frr=1.00  msec=20796
+INFO     : Iter 17: overlap=711     heapops=10521456   (87%) cpd=4973  frr=1.01  msec=17455
+INFO     : Iter 18: overlap=488     heapops=9236222    (88%) cpd=4960  frr=1.00  msec=15844
+INFO     : Iter 19: overlap=369     heapops=6786664    (88%) cpd=4950  frr=1.00  msec=14294
+INFO     : Iter 20: overlap=248     heapops=4496419    (88%) cpd=4915  frr=0.99  msec=8421
+INFO     : [Rebuild Parallel Routing Scheduler]
+INFO     : Iter 21: overlap=151     heapops=3688790    (88%) cpd=4948  frr=1.00  msec=8148
+INFO     : Iter 22: overlap=90      heapops=3364170    (88%) cpd=4915  frr=0.99  msec=6688
+INFO     : Iter 23: overlap=47      heapops=1933127    (87%) cpd=4915  frr=0.99  msec=3259
+INFO     : Iter 24: overlap=27      heapops=1650797    (88%) cpd=4915  frr=0.99  msec=2560
+INFO     : Iter 25: overlap=14      heapops=1056581    (88%) cpd=4915  frr=0.99  msec=1739
+INFO     : Iter 26: overlap=8       heapops=1021413    (88%) cpd=3926  frr=0.79  msec=1548
+INFO     : Iter 27: overlap=11      heapops=922891     (88%) cpd=4915  frr=0.99  msec=1687
+INFO     : Iter 28: overlap=4       heapops=906932     (88%) cpd=4915  frr=0.99  msec=1361
+INFO     : Iter 29: overlap=1       heapops=842726     (88%) cpd=4915  frr=0.99  msec=1840
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Beneficial skew enabled! Optimizing clock skews ... 
+INFO     : Non-legalized beneficial skew improved geomean CPD by 0.00% (from 3217ps to 3217ps)
+INFO     : CSS improved CPD of clock jtag_tck by 0.00% (from 3206ps to 3206ps)
+INFO     : CSS improved CPD of clock ddr_core_clk by 0.00% (from 5803ps to 5803ps)
+INFO     : CSS improved CPD of clock core_clk by 0.00% (from 4915ps to 4915ps)
+INFO     : CSS improved CPD of clock cpu_clk by 1.29% (from 3862ps to 3812ps)
+INFO     : CSS improved CPD of clock tx_cal_clk_90edge by 0.00% (from 2107ps to 2107ps)
+INFO     : CSS improved CPD of clock sdram_clk by 0.00% (from 2070ps to 2070ps)
+INFO     : CSS improved CPD of clock rx_cal_clk by 0.00% (from 2046ps to 2046ps)
+INFO     : CSS improved CPD of clock tx_cal_clk by 0.00% (from 2139ps to 2139ps)
+INFO     : CSS improved CPD of clock pixel_clk by 0.00% (from 5476ps to 5476ps)
+INFO     : Discretized beneficial skew improved geomean CPD by 0.16% (from 3217ps to 3212ps in 1 iterations and 10.6 sec)
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Iter 30: overlap=0       heapops=686630     (88%) cpd=4915  frr=0.99  msec=12407
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Routing Result
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Routing Succeeded in 344.63 seconds taking 30 iterations! 
+INFO     : 
+INFO     : First iteration critical path delay = 4.946 ns 
+INFO     : Last iteration critical path delay  = 4.915 ns (ratio = 0.99)
+INFO     : Max Routing Heap Size = 100,007
+INFO     : Routing trace written to file 'C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.troutingtraces' 
+INFO     : ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+INFO     : Routing took 363.5490214 seconds [FlowMsg::StageDuration]
+INFO     :     Routing took 343.671875 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : Routing virtual memory usage: begin = 153.636 MB, end = 612.528 MB, delta = 458.892 MB [FlowMsg::VMUsage]
+INFO     :     Routing peak virtual memory usage = 612.528 MB [FlowMsg::VMUsage::Peak]
+INFO     : Routing resident set memory usage: begin = 175.952 MB, end = 616.28 MB, delta = 440.328 MB [FlowMsg::RSSUsage]
+INFO     :     Routing peak resident set memory usage = 616.28 MB [FlowMsg::RSSUsage::Peak]
+           ***** Beginning stage final timing analysis ... *****
+INFO     : SDC file 'board/ti60f225/board_timing.sdc' parsed successfully.
+Maximum possible analyzed clocks frequency
+   Clock Name     Period (ns)  Frequency (MHz)     Edge
+jtag_tck             7.441        134.391         (R-R)
+ddr_core_clk         5.929        168.663         (R-R)
+core_clk             5.041        198.373         (R-R)
+cpu_clk              3.938        253.936         (R-R)
+tx_cal_clk_90edge    2.233        447.828         (R-R)
+sdram_clk            2.196        455.373         (R-R)
+rx_cal_clk           2.172        460.405         (R-R)
+tx_cal_clk           2.265        441.501         (R-R)
+pixel_clk            5.602        178.508         (R-R)
+
+Geomean max period: 3.662
+
+Setup (Max) Clock Relationship
+  Launch Clock      Capture Clock   Constraint (ns)     Slack (ns)          Edge
+jtag_tck          jtag_tck              166.667          159.226           (R-R)
+jtag_tck          cpu_clk                 0.001            2.476           (R-R)
+jtag_tck          jtag_tck               83.334           80.002           (F-R)
+ddr_core_clk      ddr_core_clk           10.000            4.071           (R-R)
+ddr_core_clk      core_clk                5.000            4.548           (R-R)
+ddr_core_clk      tx_cal_clk_90edge       2.500            0.873           (R-R)
+ddr_core_clk      sdram_clk               2.500            0.774           (R-R)
+ddr_core_clk      rx_cal_clk              2.500            0.497           (R-R)
+ddr_core_clk      tx_cal_clk              2.500            0.582           (R-R)
+core_clk          ddr_core_clk            5.000            4.585           (R-R)
+core_clk          core_clk                5.000           -0.041           (R-R)
+core_clk          cpu_clk                 1.000            3.365           (R-R)
+core_clk          pixel_clk               0.002            2.513           (R-R)
+cpu_clk           jtag_tck                0.001            3.407           (R-R)
+cpu_clk           core_clk                1.000            3.504           (R-R)
+cpu_clk           cpu_clk                 4.000            0.062           (R-R)
+tx_cal_clk_90edge ddr_core_clk            2.500            2.122           (R-R)
+tx_cal_clk_90edge tx_cal_clk_90edge       2.500            0.267           (R-R)
+tx_cal_clk_90edge tx_cal_clk              2.500            0.751           (R-R)
+sdram_clk         ddr_core_clk            2.500            2.027           (R-R)
+sdram_clk         tx_cal_clk_90edge       2.500            0.545           (R-R)
+sdram_clk         sdram_clk               2.500            0.304           (R-R)
+sdram_clk         rx_cal_clk              2.500            0.555           (R-R)
+rx_cal_clk        ddr_core_clk            2.500            2.080           (R-R)
+rx_cal_clk        rx_cal_clk              2.500            0.328           (R-R)
+tx_cal_clk        ddr_core_clk            2.500            2.067           (R-R)
+tx_cal_clk        tx_cal_clk              2.500            0.235           (R-R)
+pixel_clk         core_clk                0.002            1.884           (R-R)
+pixel_clk         pixel_clk               6.734            1.132           (R-R)
+
+Hold (Min) Clock Relationship
+  Launch Clock      Capture Clock   Constraint (ns)     Slack (ns)          Edge
+jtag_tck          jtag_tck                0.000            0.090           (R-R)
+jtag_tck          cpu_clk                 0.000            0.721           (R-R)
+jtag_tck          jtag_tck              -83.333           81.902           (F-R)
+ddr_core_clk      ddr_core_clk            0.000            0.030           (R-R)
+ddr_core_clk      core_clk                0.000            0.111           (R-R)
+ddr_core_clk      tx_cal_clk_90edge       0.000            0.123           (R-R)
+ddr_core_clk      sdram_clk               0.000            0.078           (R-R)
+ddr_core_clk      rx_cal_clk              0.000            0.130           (R-R)
+ddr_core_clk      tx_cal_clk              0.000            0.128           (R-R)
+core_clk          ddr_core_clk            0.000            0.081           (R-R)
+core_clk          core_clk                0.000            0.027           (R-R)
+core_clk          cpu_clk                 0.000            0.108           (R-R)
+core_clk          pixel_clk               0.000            0.038           (R-R)
+cpu_clk           core_clk                0.000            0.118           (R-R)
+cpu_clk           cpu_clk                 0.000            0.028           (R-R)
+tx_cal_clk_90edge ddr_core_clk            0.000            0.069           (R-R)
+tx_cal_clk_90edge tx_cal_clk_90edge       0.000            0.072           (R-R)
+tx_cal_clk_90edge tx_cal_clk              0.000            0.794           (R-R)
+sdram_clk         ddr_core_clk            0.000            0.114           (R-R)
+sdram_clk         tx_cal_clk_90edge       0.000            0.591           (R-R)
+sdram_clk         sdram_clk               0.000            0.063           (R-R)
+sdram_clk         rx_cal_clk              0.000            0.449           (R-R)
+rx_cal_clk        ddr_core_clk            0.000            0.062           (R-R)
+rx_cal_clk        rx_cal_clk              0.000            0.034           (R-R)
+tx_cal_clk        ddr_core_clk            0.000            0.064           (R-R)
+tx_cal_clk        tx_cal_clk              0.000            0.090           (R-R)
+pixel_clk         core_clk                0.000            0.134           (R-R)
+pixel_clk         pixel_clk               0.000            0.090           (R-R)
+
+WARNING  : Clock domain between core_clk (rising) and core_clk (rising) may not meet (slack: -0.041 ns) the setup (max) timing requirement
+INFO     : Write Timing Report to "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.timing.rpt" ...
+INFO     : final timing analysis took 27.322823 seconds [FlowMsg::StageDuration]
+INFO     :     final timing analysis took 24.921875 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : final timing analysis virtual memory usage: begin = 507.288 MB, end = 697.484 MB, delta = 190.196 MB [FlowMsg::VMUsage]
+INFO     :     final timing analysis peak virtual memory usage = 713.516 MB [FlowMsg::VMUsage::Peak]
+INFO     : final timing analysis resident set memory usage: begin = 510.092 MB, end = 700.796 MB, delta = 190.704 MB [FlowMsg::RSSUsage]
+INFO     :     final timing analysis peak resident set memory usage = 714.6 MB [FlowMsg::RSSUsage::Peak]
+           ***** Ending stage final timing analysis *****
+           
+           ***** Beginning stage bitstream generation ... *****
+INFO     : Reading core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileReading]
+INFO     : Successfully read core interface constraints file "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\ti60_board_top.interface.csv" [DBMsg::CoreInterfaceConstraintsFileLoadSuccess]
+INFO     : Finished writing bitstream file C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\board\work_pnr\ti60_board_top.lbf.
+INFO     : Bitstream generation took 4.6330842 seconds [FlowMsg::StageDuration]
+INFO     :     Bitstream generation took 3.859375 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : Bitstream generation virtual memory usage: begin = 430.404 MB, end = 636.792 MB, delta = 206.388 MB [FlowMsg::VMUsage]
+INFO     :     Bitstream generation peak virtual memory usage = 713.516 MB [FlowMsg::VMUsage::Peak]
+INFO     : Bitstream generation resident set memory usage: begin = 436.864 MB, end = 644.356 MB, delta = 207.492 MB [FlowMsg::RSSUsage]
+INFO     :     Bitstream generation peak resident set memory usage = 714.6 MB [FlowMsg::RSSUsage::Peak]
+INFO     : The entire flow of EFX_PNR took 870.8322496 seconds [FlowMsg::StageDuration]
+INFO     :     The entire flow of EFX_PNR took 820.46875 seconds (approximately) in total CPU time [FlowMsg::StageDuration::CPUTime]
+INFO     : The entire flow of EFX_PNR virtual memory usage: begin = 20.072 MB, end = 637.268 MB, delta = 617.196 MB [FlowMsg::VMUsage]
+INFO     :     The entire flow of EFX_PNR peak virtual memory usage = 713.516 MB [FlowMsg::VMUsage::Peak]
+INFO     : The entire flow of EFX_PNR resident set memory usage: begin = 23.32 MB, end = 644.876 MB, delta = 621.556 MB [FlowMsg::RSSUsage]
+INFO     :     The entire flow of EFX_PNR peak resident set memory usage = 714.6 MB [FlowMsg::RSSUsage::Peak]
+Stage completed: pnr

@@ -1,49 +1,18 @@
-# 构建、仿真及工具缓存；仅排除根目录输出，不匹配自有源码。
-/build/
-/outflow/
-/work*/
-/ooc/
+# 仅管理三个工程及仓库入口文件。
+/*
+!/Engine/
+!/ESP32S3/
+!/SoftwareBoard/
+!/.gitignore
+!/.gitattributes
+!/README.md
+
+# 本机缓存与私有配置。
 __pycache__/
 *.pyc
-*.wlf
-transcript
-modelsim.ini
-EngineSim.*
 .pytest_cache/
 .venv/
 .DS_Store
 Thumbs.db
 .env
 .env.*
-
-# 历史结果只跟踪报告、摘要、原始表格和日志。
-# 固件、波形、像素夹具和重复源码留在本地。
-/results/**/*
-!/results/**/
-!/results/**/*.md
-!/results/**/*.json
-!/results/**/*.csv
-!/results/**/*.log
-!/results/**/*.txt
-!/results/**/*.png
-!/results/**/*.svg
-!/results/**/*.pdf
-/results/**/package/
-/results/**/fixtures/
-/results/**/bsp_include/
-/results/**/source/
-/results/**/source_*/
-/results/**/vendor/
-/results/**/software/
-/results/**/rtl/
-/results/**/board/
-/results/**/sim/
-/results/**/scripts/
-/results/**/tests/
-/results/**/tools/
-/results/**/spec/
-/results/**/web/
-/results/**/before/
-/results/**/baseline_source/
-/results/**/final_candidate/
-/results/**/integrated_baseline/

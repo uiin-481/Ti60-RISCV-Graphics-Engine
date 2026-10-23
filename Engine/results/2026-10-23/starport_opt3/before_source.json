@@ -1,0 +1,6 @@
+{
+  "software/include/starport_commands.h": "44d7f8b8dbaefbaa8d2572b1d5c14563bc23e8ed52c7550335e9ebb7069e463c",
+  "software/drivers/starport_commands.c": "15f72a92668302e91d0027e923dd96580b9b0651fbfe044441ac5f88a4c13039",
+  "software/apps/soc_controller/game_mode.c": "50512ca0cef8f7c47cae3ff75ea67b6bb51db5923683d863491535379ffc05b7",
+  "software/Game-Starport/tests/test_rect_transport.c": "f881427f36ec10e0268dea09ffb9745622ba4302ae4a14976cf696a466344b97"
+}

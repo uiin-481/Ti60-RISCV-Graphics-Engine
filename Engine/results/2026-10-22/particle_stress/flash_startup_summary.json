@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "firmware_loaded_by_host": false,
+  "fpga_configuration_loaded_by_host": true,
+  "cold_boot_tested": false,
+  "uart_port": "COM14",
+  "observed_lines": [
+    "CONTROLLER_READY DEMO=0 GAME=1",
+    "SURVIVOR_READY AUTO=MELEE,FIRE,WAVE MENU=PAUSE VIEW=RESTART"
+  ]
+}

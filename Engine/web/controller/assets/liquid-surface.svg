@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="1400" y2="1000" gradientUnits="userSpaceOnUse"><stop stop-color="#eaf2f7"/><stop offset=".48" stop-color="#c5dcf0"/><stop offset="1" stop-color="#e4def1"/></linearGradient>
+    <linearGradient id="blue" x1="300" y1="850" x2="1200" y2="100" gradientUnits="userSpaceOnUse"><stop stop-color="#6b9dcb"/><stop offset=".45" stop-color="#9fc8e7"/><stop offset=".7" stop-color="#e0f0fa"/><stop offset="1" stop-color="#7f9dcd"/></linearGradient>
+    <linearGradient id="pearl" x1="100" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#f1ded1"/><stop offset=".45" stop-color="#edf3fa"/><stop offset=".72" stop-color="#b3b1d8"/><stop offset="1" stop-color="#ddc5df"/></linearGradient>
+    <linearGradient id="edge" x1="400" y1="950" x2="1200" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#a3bee4" stop-opacity=".3"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v1000H0z"/>
+  <path fill="url(#pearl)" d="M-100-100h1390C1060 20 1370 164 1018 340 776 461 210 445 92 740L-100 1000Z"/>
+  <path fill="url(#blue)" d="M1540-120c-300 118-104 284-420 446C846 467 281 459 164 759 103 914 357 1037 544 1120h1156V-120Z"/>
+  <path stroke="url(#edge)" stroke-opacity=".8" stroke-width="3" d="M1500-100c-298 120-87 279-391 438C834 482 293 474 173 765 111 918 365 1040 544 1120"/>
+  <path fill="#f4f8fc" fill-opacity=".43" d="M1710 185c-308 13-397 225-658 341C820 630 536 627 426 838c-64 123 31 223 100 270h1184Z"/>
+  <path stroke="#5d87b3" stroke-opacity=".28" stroke-width="2" d="M1640 203c-258 23-353 221-588 327C813 638 551 634 437 843c-66 121 32 223 100 269"/>
+  <path fill="#f2d8d5" fill-opacity=".44" d="M-140 685c250-212 486-78 691-200C789 344 765 75 1042-70H-140Z"/>
+  <path stroke="#fff" stroke-opacity=".4" stroke-width="1.5" d="M-110 686c234-199 466-72 670-195C793 351 778 88 1048-58"/>
+  <ellipse cx="1230" cy="220" rx="450" ry="330" fill="url(#glow)"/>
+  <ellipse cx="385" cy="835" rx="440" ry="260" fill="url(#glow)"/>
+</svg>

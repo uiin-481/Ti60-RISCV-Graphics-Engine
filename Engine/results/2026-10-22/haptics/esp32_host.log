@@ -1,0 +1,6 @@
+PASS browser_console_cases=5 command_payload_parser=pass corrupt_packets=pass
+PASS browser_config_cases=136 fpga_parser=pass game_edges=pass disconnect_release=pass shortcuts=pass
+PASS multi_client_commands=pass reply_ownership=pass disconnect_slot_reuse=pass late_reply_isolation=pass timeout_wrap=pass
+PASS BLE/web takeover, stale refresh, multi-client release, timeout/wrap, automatic resume
+HAPTICS_PROTOCOL_PASS masks=64 invalid=12 bounded_duration=pass
+PASS DOM references, local assets, and current Engine protocol snapshot

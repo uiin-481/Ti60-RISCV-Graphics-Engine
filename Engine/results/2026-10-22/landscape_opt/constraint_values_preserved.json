@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "时钟与延时数值、规则数量一致；仅具体get_cells端点按映射更新",
+  "old_sha256": "f5104eabed7e5087afd353113d62ed338fc43ce5b7d6a72a8237ffd3ddf27be6",
+  "new_sha256": "4740c71d476d825bf1ee5c526a4a21d04f7bf02908e0103b29e451c71c7a2d90"
+}

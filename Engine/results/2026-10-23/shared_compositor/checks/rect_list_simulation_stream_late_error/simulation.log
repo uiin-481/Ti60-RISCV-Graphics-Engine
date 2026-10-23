@@ -1,0 +1,44 @@
+# do copy.do
+# vsim -voptargs="+acc" -onfinish exit -wlf copy.wlf work.copy_tb "+CASES=196" -gRECT_LIST_MODE=1 -gLATE_READ_ERROR=1 -gCONTINUOUS_READ=1 
+# Start time: 11:57:02 on Oct 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-143) Recognized 1 FSM in module "copy_axi128(fast)".
+# ** Note: (vopt-143) Recognized 2 FSMs in module "scene_engine(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "rect_engine(fast)".
+# ** Note: (vopt-143) Recognized 2 FSMs in module "texture_cache(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "rect_batch(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "fill_axi128(fast)".
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.copy_tb(fast)
+# Loading work.axi_ddr_shared(fast)
+# Loading work.axi128_memory(fast)
+# Loading work.Engine(fast)
+# Loading work.pixel_workspace(fast)
+# Loading work.rect_batch(fast)
+# Loading work.rect_engine(fast)
+# Loading work.fill_axi128(fast)
+# Loading work.copy_axi128(fast)
+# Loading work.blend_rgb565_pipeline(fast)
+# Loading work.scene_engine(fast)
+# Loading work.texture_cache(fast)
+# COPY_BACKGROUND_PIPELINE continuous=1 late_error=1 max_run=16
+# COPY_PASS rect_list=1 cases=196 read_beats=8164 write_beats=4290 copy_write_beats=4265 copy_write_bursts=726 max_copy_burst=16 stall_checks=4491
+# COPY_PERF alpha_cases=58 alpha_command_cycles=31990
+# COPY_SOURCE_REQUESTS bursts=900
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/copy_tb.sv(331)
+#    Time: 743090 ns  Iteration: 1  Instance: /copy_tb
+# End time: 11:57:08 on Oct 23,2026, Elapsed time: 0:00:06
+# Errors: 0, Warnings: 0

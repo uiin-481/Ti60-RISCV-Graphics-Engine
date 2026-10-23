@@ -1,0 +1,221 @@
+{
+  "status": "CURRENT_BUILDS_PACKAGES_AND_SINGLE_BOARD_PIXELS_PASS",
+  "hardware_tested": true,
+  "physical_two_board_hdmi_tested": false,
+  "software_board_loaded": false,
+  "physical_gamepad_tested": false,
+  "flash_written": false,
+  "boards": {
+    "Engine": {
+      "before": {
+        "logic": 52788,
+        "ram": 220,
+        "dsp": 51
+      },
+      "after": {
+        "logic": 52393,
+        "ram": 220,
+        "dsp": 51
+      },
+      "delta": {
+        "logic": -395,
+        "ram": 0,
+        "dsp": 0
+      },
+      "setup_min_ns": 0.088,
+      "hold_min_ns": 0.019,
+      "bit_sha256": "57d0b9b87ddfc5238b243aa8e08aae84d3b3a28f9d7fd8e73961cc56b5508b5f"
+    },
+    "SoftwareBoard": {
+      "before": {
+        "logic": 27956,
+        "ram": 174,
+        "dsp": 9
+      },
+      "after": {
+        "logic": 27956,
+        "ram": 174,
+        "dsp": 9
+      },
+      "delta": {
+        "logic": 0,
+        "ram": 0,
+        "dsp": 0
+      },
+      "setup_min_ns": 0.312,
+      "hold_min_ns": 0.026,
+      "bit_sha256": "962980fb5e5522b5370a449dfb3eb921fa0191eaeac740d2d5450a2e6ddf9d96"
+    }
+  },
+  "firmware": {
+    "Engine": {
+      "allocated_before": 287470,
+      "allocated_after": 290270,
+      "allocated_delta": 2800
+    },
+    "SoftwareBoard": {
+      "allocated_before": 16210,
+      "allocated_after": 18750,
+      "allocated_delta": 2540
+    }
+  },
+  "added_framebuffers": 0,
+  "added_texture_bytes": 0,
+  "picture_bytes": 1966080,
+  "particle_table_reserved_bytes": 18874368,
+  "board_record": "Engine/results/2026-10-20/pixel_gallery_word_reader_board/summary.json",
+  "load_record": "SoftwareBoard/build/loads/20261020_accelerator_gallery_word_reader/summary.json",
+  "motion_pixel_samples": 23040,
+  "motion_phases": [
+    27,
+    55,
+    80
+  ],
+  "stationary_samples_per_surface": 15360,
+  "uart": {
+    "status": "PASS",
+    "samples": 10,
+    "present_fps": [
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0,
+      60.0
+    ],
+    "repeats": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "repeat_counter_increase": 0,
+    "errors": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "duration_seconds": 5.2,
+    "debug_polling": false,
+    "config": {
+      "count": 17,
+      "size": 1,
+      "concentrated": 0,
+      "mode": 0,
+      "speed": 1,
+      "paused": 0,
+      "width": 768,
+      "height": 640,
+      "color": 63488,
+      "alpha": 128,
+      "test": 2,
+      "picture": 0,
+      "key_enable": 1
+    }
+  },
+  "user_visual_feedback": {
+    "original_photo": "D:\\HONOR Share\\Honor Share\\1050.jpg",
+    "photo_sha256": "103e46db1a7588a7cb1a7a716b02064c6fd192b3046792ebcd56133d9a1c3744",
+    "old_firmware_observations": [
+      "大部分正常，但有撕裂感",
+      "暂停后细线消失",
+      "细线位置相对图片固定，间距相同"
+    ],
+    "new_firmware_confirmed": true,
+    "new_firmware_observation": "无细线，移动顺畅",
+    "first_copy_fix_confirmed": true,
+    "first_copy_fix_user_observation": "固定细线已消失",
+    "first_copy_fix_load": "SoftwareBoard/build/loads/20261020_accelerator_gallery_copy_fix/summary.json",
+    "new_firmware_load": "SoftwareBoard/build/loads/20261020_accelerator_gallery_word_reader/summary.json",
+    "new_firmware_bit_sha256": "57d0b9b87ddfc5238b243aa8e08aae84d3b3a28f9d7fd8e73961cc56b5508b5f"
+  },
+  "checks": [
+    {
+      "record": "Engine/build/board/pnr_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/board/pgm_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/board/pnr_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/board/pgm_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/download/soc_controller/manifest.json",
+      "status": "PACKAGE_PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/download/software_board/manifest.json",
+      "status": "PACKAGE_PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/mode_switch_20261018/host/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/bitblt_checks/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/checks/cpu/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/copy_simulation/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/scene_simulation/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/demo_visual_20261020/link/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/demo_visual_20261020/assets/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/results/2026-10-20/pixel_gallery_word_reader_board/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    }
+  ]
+}

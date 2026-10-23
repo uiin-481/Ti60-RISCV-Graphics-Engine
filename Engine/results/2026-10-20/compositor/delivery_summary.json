@@ -1,0 +1,144 @@
+{
+  "status": "COMPOSITOR_IMPLEMENTED_PACKAGED_AND_SINGLE_BOARD_CHECKED",
+  "scene": {
+    "count": 32,
+    "size": 1,
+    "concentrated": 0,
+    "mode": 0,
+    "speed": 1,
+    "paused": 0,
+    "width": 128,
+    "height": 80,
+    "color": 2047,
+    "alpha": 112,
+    "test": 0,
+    "picture": 0,
+    "key_enable": 1
+  },
+  "resources": {
+    "added_fpga_logic": 0,
+    "added_fpga_ram": 0,
+    "added_fpga_dsp": 0,
+    "added_framebuffers": 0,
+    "added_picture_bytes": 0,
+    "added_trajectory_tables": 0,
+    "command_batch_bytes_before": 288,
+    "command_batch_bytes_after": 352,
+    "firmware": {
+      "Engine": {
+        "bitstream_sha256": "80797e9b17876ec5d166acd86b1b377cc00e2728368e9488bdaf416963ca4a3f",
+        "bitstream_unchanged": true,
+        "allocated_elf_bytes_before": 290654,
+        "allocated_elf_bytes_after": 291110,
+        "allocated_elf_bytes_delta": 456
+      },
+      "SoftwareBoard": {
+        "bitstream_sha256": "cf48b0ac7fb41af6e952a613d548a5777816e3fc459569f5977b70adcf8fe311",
+        "bitstream_unchanged": true,
+        "allocated_elf_bytes_before": 18750,
+        "allocated_elf_bytes_after": 18846,
+        "allocated_elf_bytes_delta": 96
+      }
+    }
+  },
+  "presentation_fps_observed": [
+    54.3,
+    51.5,
+    48.1
+  ],
+  "draw_us_observed": [
+    15694,
+    15753,
+    15791
+  ],
+  "display_errors_observed": [
+    0,
+    0,
+    0
+  ],
+  "repeat_frames_observed": [
+    5,
+    11,
+    21
+  ],
+  "running_observation_seconds": 2,
+  "pixel_samples_passed": 24,
+  "fill_elision_equivalent_pixels": 3110400,
+  "accelerator_board_tested": true,
+  "software_board_loaded": false,
+  "physical_two_board_hdmi_tested": false,
+  "flash_written": false,
+  "visual_user_confirmed": false,
+  "long_stability_tested": false,
+  "cpu_acceleration_ratio_measured": false,
+  "final_state": "32 windows, 128x80 images, 1 alpha layer, Alpha 112; running",
+  "scope": "one paused configuration, 24 pixel reads, two-second UART observation; no parameter sweep or long stability claim",
+  "records": [
+    {
+      "record": "Engine/build/board/pnr_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/board/pgm_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/board/pnr_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/board/pgm_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/download/soc_controller/manifest.json",
+      "status": "PACKAGE_PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/download/software_board/manifest.json",
+      "status": "PACKAGE_PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/compositor_20261020/preview/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/mode_switch_20261018/host/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/checks/cpu/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/loads/20261020_accelerator_compositor_visible_fill/loaded_build.json",
+      "status": "LOADED_BUILD_IDENTIFIED",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/loads/20261020_accelerator_compositor_visible_fill/readback.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/loads/20261020_accelerator_compositor_visible_fill/summary.json",
+      "status": "LOAD_AND_READBACK_PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/results/2026-10-20/compositor/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    }
+  ],
+  "previous_manifest": "Engine/build/compositor_20261020/previous_delivery_manifest.json"
+}

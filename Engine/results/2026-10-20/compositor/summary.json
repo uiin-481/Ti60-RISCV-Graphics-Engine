@@ -1,0 +1,242 @@
+{
+  "status": "PASS",
+  "hardware_tested": true,
+  "physical_two_board_hdmi_tested": false,
+  "flash_written": false,
+  "config": {
+    "count": 32,
+    "size": 1,
+    "concentrated": 0,
+    "mode": 0,
+    "speed": 1,
+    "paused": 0,
+    "width": 128,
+    "height": 80,
+    "color": 2047,
+    "alpha": 112,
+    "test": 0,
+    "picture": 0,
+    "key_enable": 1
+  },
+  "pixel_samples": [
+    {
+      "x": 26,
+      "y": 242,
+      "actual": 14892,
+      "expected": 14892
+    },
+    {
+      "x": 180,
+      "y": 242,
+      "actual": 19085,
+      "expected": 19085
+    },
+    {
+      "x": 520,
+      "y": 242,
+      "actual": 44599,
+      "expected": 44599
+    },
+    {
+      "x": 850,
+      "y": 242,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 26,
+      "y": 420,
+      "actual": 19151,
+      "expected": 19151
+    },
+    {
+      "x": 180,
+      "y": 420,
+      "actual": 10891,
+      "expected": 10891
+    },
+    {
+      "x": 520,
+      "y": 420,
+      "actual": 6634,
+      "expected": 6634
+    },
+    {
+      "x": 850,
+      "y": 420,
+      "actual": 6632,
+      "expected": 6632
+    },
+    {
+      "x": 26,
+      "y": 600,
+      "actual": 2114,
+      "expected": 2114
+    },
+    {
+      "x": 180,
+      "y": 600,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 520,
+      "y": 600,
+      "actual": 19537,
+      "expected": 19537
+    },
+    {
+      "x": 850,
+      "y": 600,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 26,
+      "y": 800,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 180,
+      "y": 800,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 520,
+      "y": 800,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 850,
+      "y": 800,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 26,
+      "y": 1020,
+      "actual": 19151,
+      "expected": 19151
+    },
+    {
+      "x": 180,
+      "y": 1020,
+      "actual": 10891,
+      "expected": 10891
+    },
+    {
+      "x": 520,
+      "y": 1020,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 850,
+      "y": 1020,
+      "actual": 4325,
+      "expected": 4325
+    },
+    {
+      "x": 0,
+      "y": 260,
+      "actual": 21102,
+      "expected": 21102
+    },
+    {
+      "x": 959,
+      "y": 260,
+      "actual": 15215,
+      "expected": 15215
+    },
+    {
+      "x": 0,
+      "y": 1079,
+      "actual": 19151,
+      "expected": 19151
+    },
+    {
+      "x": 959,
+      "y": 1079,
+      "actual": 4325,
+      "expected": 4325
+    }
+  ],
+  "snapshot": {
+    "STATUS": [
+      1112298545,
+      0,
+      1,
+      32,
+      82,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2097152,
+      0,
+      0,
+      0,
+      18874368,
+      0,
+      0
+    ],
+    "DISPLAY": [
+      60,
+      0,
+      0
+    ],
+    "LINK": [
+      1396856581,
+      0,
+      5373984,
+      2,
+      0,
+      13794102,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      8470656,
+      7342079
+    ]
+  },
+  "running_observation_seconds": 2,
+  "running": [
+    {
+      "present_fps": 54.3,
+      "draw_us": 15694,
+      "max_us": 16237,
+      "repeats": 5,
+      "errors": 0
+    },
+    {
+      "present_fps": 51.5,
+      "draw_us": 15753,
+      "max_us": 16237,
+      "repeats": 11,
+      "errors": 0
+    },
+    {
+      "present_fps": 48.1,
+      "draw_us": 15791,
+      "max_us": 16237,
+      "repeats": 21,
+      "errors": 0
+    }
+  ],
+  "final_state": "32 windows, 128x80 images, 1 alpha layer, Alpha 112; running",
+  "scope": "one paused configuration, 24 pixel reads, two-second UART observation; no parameter sweep or long stability claim",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\compositor_20261020\\check_loaded.py": "bd86f0dd7f9773820d33da4cd779806ff5d29ce0fcc32294e4beb6dd7825d4c4"
+  },
+  "reference_sha256": "a88621a43c886b566ace462419aed44ebd685b80e5ad2eda85594eb64b4bd2ab"
+}

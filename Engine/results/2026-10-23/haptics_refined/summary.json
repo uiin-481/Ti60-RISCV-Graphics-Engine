@@ -1,0 +1,164 @@
+{
+  "status": "IMPLEMENTED_AND_HOST_VERIFIED",
+  "target": "PC Web Serial controller / Xbox Series dual-rumble",
+  "tests_passed": 17,
+  "tests_failed": 0,
+  "served_source_matches": true,
+  "physical_feel_verified": false,
+  "firmware_programming_required": false,
+  "patterns": [
+    {
+      "mask": 1,
+      "priority": 1,
+      "phases": [
+        {
+          "duration": 25,
+          "strongMagnitude": 0,
+          "weakMagnitude": 0.24,
+          "startDelay": 0
+        },
+        {
+          "duration": 20,
+          "strongMagnitude": 0,
+          "weakMagnitude": 0.12,
+          "startDelay": 0
+        }
+      ]
+    },
+    {
+      "mask": 2,
+      "priority": 2,
+      "phases": [
+        {
+          "duration": 25,
+          "strongMagnitude": 0.08,
+          "weakMagnitude": 0.36,
+          "startDelay": 0
+        },
+        {
+          "duration": 30,
+          "strongMagnitude": 0.06,
+          "weakMagnitude": 0.23,
+          "startDelay": 0
+        },
+        {
+          "duration": 25,
+          "strongMagnitude": 0.02,
+          "weakMagnitude": 0.1,
+          "startDelay": 0
+        }
+      ]
+    },
+    {
+      "mask": 4,
+      "priority": 3,
+      "phases": [
+        {
+          "duration": 30,
+          "strongMagnitude": 0.12,
+          "weakMagnitude": 0.38,
+          "startDelay": 0
+        },
+        {
+          "duration": 45,
+          "strongMagnitude": 0.42,
+          "weakMagnitude": 0.18,
+          "startDelay": 0
+        },
+        {
+          "duration": 75,
+          "strongMagnitude": 0.16,
+          "weakMagnitude": 0.06,
+          "startDelay": 0
+        }
+      ]
+    },
+    {
+      "mask": 8,
+      "priority": 4,
+      "phases": [
+        {
+          "duration": 30,
+          "strongMagnitude": 0.5,
+          "weakMagnitude": 0.22,
+          "startDelay": 0
+        },
+        {
+          "duration": 40,
+          "strongMagnitude": 0.24,
+          "weakMagnitude": 0.1,
+          "startDelay": 0
+        },
+        {
+          "duration": 50,
+          "strongMagnitude": 0.09,
+          "weakMagnitude": 0,
+          "startDelay": 0
+        }
+      ]
+    },
+    {
+      "mask": 16,
+      "priority": 6,
+      "phases": [
+        {
+          "duration": 55,
+          "strongMagnitude": 0.55,
+          "weakMagnitude": 0.14,
+          "startDelay": 0
+        },
+        {
+          "duration": 75,
+          "strongMagnitude": 0.26,
+          "weakMagnitude": 0.06,
+          "startDelay": 0
+        },
+        {
+          "duration": 90,
+          "strongMagnitude": 0.08,
+          "weakMagnitude": 0,
+          "startDelay": 0
+        }
+      ]
+    },
+    {
+      "mask": 32,
+      "priority": 5,
+      "phases": [
+        {
+          "duration": 55,
+          "strongMagnitude": 0.08,
+          "weakMagnitude": 0.32,
+          "startDelay": 0
+        },
+        {
+          "duration": 70,
+          "strongMagnitude": 0.04,
+          "weakMagnitude": 0.22,
+          "startDelay": 65
+        },
+        {
+          "duration": 30,
+          "strongMagnitude": 0,
+          "weakMagnitude": 0.09,
+          "startDelay": 0
+        }
+      ]
+    }
+  ],
+  "validation": [
+    "phase order and completion",
+    "distinct motor balance and attack shape",
+    "priority and duplicate-event handling",
+    "stop and disconnect invalidate remaining phases",
+    "external preemption and driver errors",
+    "late phases skipped without extending an effect",
+    "actual application telemetry and mode lifecycle"
+  ],
+  "source_sha256": {
+    "Engine/web/controller/haptics.mjs": "40fc3cd81f9f0cf278794635d0d679dd47d648a586d511a3129052699a17a318",
+    "Engine/web/controller/tests/haptics.test.mjs": "01eab09e503d2d72bff448fd458fb246893d0beabada549a1c4b1d7cc0bef771",
+    "Engine/web/controller/tests/app-lifecycle.test.mjs": "393c9851e3a2324fc34f74eb1d17a57d162d047ab19e60caa245e90fc06b33c0",
+    "Engine/docs/xbox_serial_control.md": "0cd37664dfad28827213a2c28b22187190b7fc25a185d4e8662bf7daf326b6ad"
+  }
+}

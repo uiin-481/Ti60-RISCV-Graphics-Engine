@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "identical_bytes": {
+    "overview.rgb565": true,
+    "overview_motion.rgb565": true,
+    "overview_64.rgb565": true,
+    "picture_a.rgb565": true,
+    "picture_b.rgb565": true
+  },
+  "sha256": {
+    "overview.rgb565": "7c2952e5eebd42f318cb0fbd5a9d0d947aeb10b528d51b7318be1eadc6f8427b",
+    "overview_motion.rgb565": "655e82fcc257a9ac6c56abdf48c09750dd8eadc88ce6a1f2435dd2916425e8ae",
+    "overview_64.rgb565": "c8a29b5a3897793071d1c8afdccadb3b0ec3250e07749126b7623977b4d211c0",
+    "picture_a.rgb565": "a2d1fc24350bb7bfcaf0c1a413979fd68851f38def55d3a752fd9fbced0b0c6f",
+    "picture_b.rgb565": "81eaaf8c79c4a68dd4b75a04af05b963a2dea444114b44c49ad907b3fd0ec719"
+  }
+}

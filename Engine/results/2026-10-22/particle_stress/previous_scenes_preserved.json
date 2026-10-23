@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "identical_renders": {
+    "galaxy.rgb565": true,
+    "galaxy_cluster.rgb565": true,
+    "galaxy_motion.rgb565": true,
+    "landscape.rgb565": true,
+    "landscape_day.rgb565": true,
+    "landscape_motion.rgb565": true,
+    "landscape_night.rgb565": true,
+    "landscape_no_forest.rgb565": true,
+    "overview.rgb565": true,
+    "overview_64.rgb565": true,
+    "overview_motion.rgb565": true,
+    "picture_a.rgb565": true,
+    "picture_b.rgb565": true,
+    "picture_night_aligned.rgb565": true,
+    "wave.rgb565": true,
+    "wave_motion.rgb565": true
+  }
+}

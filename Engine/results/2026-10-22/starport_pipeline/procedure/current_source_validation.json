@@ -1,0 +1,55 @@
+{
+  "pnr": {
+    "status": "PASS",
+    "record": "build/board/pnr_summary.json",
+    "record_sha256": "1c5cebbb26ae0ffe78e35f190ddb49f2674f22da14073159817df216f9bbb377",
+    "source_files_verified": 56,
+    "unrelated_changes": {}
+  },
+  "pgm": {
+    "status": "PASS",
+    "record": "build/board/pgm_summary.json",
+    "record_sha256": "2cfd84c50fe13d1ecea5e2ca8c5208ee797d27680e58a89fb495bf767bfc50d4",
+    "source_files_verified": 56,
+    "unrelated_changes": {}
+  },
+  "firmware": {
+    "status": "COMPILE_AND_LINK_PASS",
+    "record": "build/platform_software/soc_controller/summary.json",
+    "record_sha256": "9cbfa4e2cf5463bec4894894db7ece5d80060ba0ecb49e2d461e49f07d52e7f0",
+    "source_files_verified": 120,
+    "unrelated_changes": {}
+  },
+  "rect_list": {
+    "status": "PASS",
+    "record": "build/rect_list_simulation/summary.json",
+    "record_sha256": "7914ea3b5f7fa1916c93265c959a4404404fa62bb1eb51f81d9778a319d6354f",
+    "source_files_verified": 215,
+    "unrelated_changes": {}
+  },
+  "frame_list": {
+    "status": "PASS",
+    "record": "build/frame_rect_list_tb/summary.json",
+    "record_sha256": "44e218db4fe50c8fe87b02d607c7270c695c904647e7416fbed4ad1bdd0f407b",
+    "source_files_verified": 28,
+    "unrelated_changes": {}
+  },
+  "core": {
+    "status": "PASS",
+    "record": "build/results/summary_seed_20260920.json",
+    "record_sha256": "d8a23474e6f12affb6ef25f7b6077f8e62973c92f4a90c0686ed74e2d6587b62",
+    "source_files_verified": 435,
+    "unrelated_changes": {
+      "software/apps/soc_controller/README.md": {
+        "recorded": "8e91f064d40b1ce546ad48dc679c27a5b1acf2498dc56cd93c1083b0509266f2",
+        "current": "1635e85e8885ea878f7a0831684e18a145a028a1c013cd2e7c8fc1d5b6b8a2da",
+        "reason": "Documentation only; not run_checks input"
+      },
+      "software/Game-Starport/tests/test_v7p_fx_geometry.py": {
+        "recorded": "67cdb865d6676bc65641609b056f08e7a82b6b11b0261f2acc6e8b682260d082",
+        "current": "694d008919d0c00b3afc7deb58521acba0749dc98494f2e19b4533d4ea7c812d",
+        "reason": "UTF-8 read correction; separate CTest passed; not invoked by run_checks"
+      }
+    }
+  }
+}

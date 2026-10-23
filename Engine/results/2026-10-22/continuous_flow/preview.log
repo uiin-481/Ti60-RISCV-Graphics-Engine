@@ -1,0 +1,2 @@
+FLOW_PIXEL_CONTINUITY_PASS 45 frames, 15 FPS samples, coherent translated pixels; cached tiles identical to direct rendering
+DEMO_PREVIEW_PASS production renderer; crop continuity including loop seam, HUD updates and memory guards

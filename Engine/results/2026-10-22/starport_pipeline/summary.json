@@ -1,0 +1,1072 @@
+{
+  "status": "IMPLEMENTATION_AND_BOARD_VALIDATION_PASS",
+  "project": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine",
+  "changes": [
+    "Fixed 64-byte rectangle command protocol and hardware frame executor",
+    "Two immutable command slots and three framebuffers",
+    "CPU logic, command generation, rendering and presentation overlap",
+    "Fixed 60 Hz gameplay independent of render cadence",
+    "Per-frame CPU, VIEW, SUB, DRAW, WAIT, BUF and display error telemetry",
+    "Exact-frame capture handshake and tools"
+  ],
+  "dimensions": [
+    960,
+    540
+  ],
+  "max_enemies": 96,
+  "core_clock_hz": 200000000,
+  "cpu_clock_hz": 250000000,
+  "engine_version": "0x00050001",
+  "engine_caps": 4095,
+  "hardware": {
+    "setup_slack_min_ns": 0.082,
+    "hold_slack_min_ns": 0.014,
+    "xlrs_used": 56105,
+    "xlrs_total": 60800,
+    "ram_blocks": 220,
+    "dsp_blocks": 72
+  },
+  "measured_comparison": {
+    "title": {
+      "before": {
+        "fps_min": 60.0,
+        "fps_max": 60.0,
+        "fps_mean": 60.0
+      },
+      "after": {
+        "fps_min": 60.0,
+        "fps_max": 60.0,
+        "fps_mean": 60.0
+      }
+    },
+    "paused_96_chaser": {
+      "before": {
+        "fps_min": 60.0,
+        "fps_max": 60.0,
+        "fps_mean": 60.0
+      },
+      "after": {
+        "fps_min": 60.0,
+        "fps_max": 60.0,
+        "fps_mean": 60.0
+      }
+    },
+    "active_demo_96": {
+      "before": {
+        "fps_min": 30.0,
+        "fps_max": 32.0,
+        "fps_mean": 31.160000000000004
+      },
+      "after": {
+        "fps_min": 60.0,
+        "fps_max": 60.0,
+        "fps_mean": 60.0
+      }
+    },
+    "boss_phase3": {
+      "before": {
+        "fps_min": 30.0,
+        "fps_max": 60.0,
+        "fps_mean": 46.4
+      },
+      "after": {
+        "fps_min": 60.0,
+        "fps_max": 60.0,
+        "fps_mean": 60.0
+      }
+    }
+  },
+  "performance_scope": "Five samples per scene after 1.1 seconds settling each; same scene settings with independently started games, not cycle-identical replay or an all-scenario worst-case guarantee. JTAG capture screenshots include debug pauses and are not performance samples.",
+  "pixel_comparisons": [
+    {
+      "scene": "active_96_pixels",
+      "pixels": 518400,
+      "mismatches": 0,
+      "files": {
+        "json": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\active_96_pixels.json",
+          "sha256": "af96a01f635fe77e958fcea8733e3bb680c81689811d20b7f17122346d91b7f4"
+        },
+        "commands": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\active_96_pixels.commands",
+          "sha256": "e657c4a996c2a7675ebc9e73049ceba884faf1ffe19aa3f17a731164b1cb97d2"
+        },
+        "rgb565": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\active_96_pixels.rgb565",
+          "sha256": "a770079685f07d616e10bd0dc39687ead74567b1e9beb7cccde470d37798bbf2"
+        },
+        "log": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\active_96_pixels.log",
+          "sha256": "8322d6a2433d91bc18138edcb7873779e870e3e2c209d4ec284b97616df30848"
+        },
+        "comparison": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\active_96_pixels_comparison.log",
+          "sha256": "96e7f65102c333fb6a9e451457bff816f046cfcbda31e7266af620cde0d42f89"
+        }
+      }
+    },
+    {
+      "scene": "boss_phase3_pixels",
+      "pixels": 518400,
+      "mismatches": 0,
+      "files": {
+        "json": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\boss_phase3_pixels.json",
+          "sha256": "aacbca511a3f9b7811af4da7260d264498a87983c47b1116f65d7cf3e5c80717"
+        },
+        "commands": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\boss_phase3_pixels.commands",
+          "sha256": "03555757692296f40c130a5ce683dfe2d27c81c8321e7fdf6b9fd75083a737f5"
+        },
+        "rgb565": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\boss_phase3_pixels.rgb565",
+          "sha256": "e36d817a39c0bd69110292a6e3d8dfb1909d13a0bc5448c2e2757efa9decbdb6"
+        },
+        "log": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\boss_phase3_pixels.log",
+          "sha256": "4b6711a38e92e2b00dff97240e1814f4cb3a44d3d88d55804f0cf12b533f1e3f"
+        },
+        "comparison": {
+          "path": "results\\2026-10-22\\starport_pipeline\\pixels\\boss_phase3_pixels_comparison.log",
+          "sha256": "0a1d12c14ea7ba0f9f2508d6c280a1db51edf070a0b3d728c683b9f02a068830"
+        }
+      }
+    }
+  ],
+  "functional_acceptance": {
+    "status": "BOARD_FUNCTION_AND_PIXELS_PASS",
+    "temporary_setup": "Existing debug console commands set 96 enemies, god mode, Boss phases and Boss defeat; firmware/game rules unchanged",
+    "checks": [
+      {
+        "name": "title",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            35,
+            33,
+            0,
+            0,
+            0,
+            2629,
+            1,
+            1293855,
+            1283,
+            1064859,
+            0,
+            0,
+            745709033,
+            10658,
+            0,
+            0,
+            0,
+            0,
+            1777597779,
+            0,
+            0,
+            0,
+            6291456,
+            0,
+            270,
+            478,
+            2941350,
+            0,
+            123731968,
+            121634816,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "active_96",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            206,
+            205,
+            217,
+            1,
+            96,
+            511228,
+            1,
+            1557749,
+            1360,
+            2151192,
+            0,
+            0,
+            1416434033,
+            10757,
+            0,
+            0,
+            0,
+            100,
+            2371883008,
+            0,
+            0,
+            0,
+            2097152,
+            0,
+            600,
+            772,
+            2953441,
+            1273293,
+            123731968,
+            121634816,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "active_96_pixel_compare",
+        "record": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\work\\starport_pipeline\\board_acceptance\\active_96_pixels_pixels.log"
+      },
+      {
+        "name": "paused",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            230,
+            228,
+            254,
+            3,
+            96,
+            42415,
+            1,
+            1605922,
+            1423,
+            2174111,
+            0,
+            0,
+            1639184033,
+            10824,
+            0,
+            0,
+            0,
+            100,
+            2970498678,
+            0,
+            0,
+            0,
+            6291456,
+            0,
+            220,
+            576,
+            2882623,
+            1700781,
+            123731968,
+            122683392,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "continued",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            250,
+            248,
+            279,
+            1,
+            96,
+            3149167,
+            8,
+            1578929,
+            1379,
+            2256468,
+            0,
+            0,
+            1790159033,
+            10865,
+            0,
+            0,
+            0,
+            100,
+            871685072,
+            0,
+            0,
+            0,
+            4194304,
+            0,
+            178,
+            671,
+            775842,
+            0,
+            123731968,
+            122683392,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "capture_cancelled_by_mode",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            17,
+            16,
+            0,
+            0,
+            0,
+            3319,
+            1,
+            1291501,
+            1281,
+            1050420,
+            0,
+            0,
+            2166359033,
+            10978,
+            0,
+            0,
+            0,
+            0,
+            1777597779,
+            0,
+            0,
+            0,
+            4194304,
+            0,
+            240,
+            676,
+            4321012,
+            1969871,
+            123731968,
+            122683392,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "mode_cycle_0",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            35,
+            33,
+            0,
+            0,
+            0,
+            3445,
+            1,
+            1294562,
+            1284,
+            1051608,
+            0,
+            0,
+            2671259033,
+            11106,
+            0,
+            0,
+            0,
+            0,
+            1777597779,
+            0,
+            0,
+            0,
+            6291456,
+            0,
+            283,
+            375,
+            4317196,
+            2030945,
+            123731968,
+            121634816,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "mode_cycle_1",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            31,
+            29,
+            0,
+            0,
+            0,
+            2970,
+            1,
+            1292661,
+            1281,
+            1053475,
+            0,
+            0,
+            3245459033,
+            11257,
+            0,
+            0,
+            0,
+            0,
+            1777597779,
+            0,
+            0,
+            0,
+            6291456,
+            0,
+            300,
+            576,
+            4316744,
+            1970227,
+            123731968,
+            121634816,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "mode_cycle_2",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            28,
+            27,
+            0,
+            0,
+            0,
+            2825,
+            1,
+            1291007,
+            1281,
+            1053187,
+            0,
+            0,
+            3695909033,
+            11369,
+            0,
+            0,
+            0,
+            0,
+            1777597779,
+            0,
+            0,
+            0,
+            2097152,
+            0,
+            300,
+            576,
+            4318856,
+            1969513,
+            123731968,
+            121634816,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "boss_phase1",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            207,
+            205,
+            223,
+            1,
+            0,
+            79891,
+            1,
+            1648698,
+            1604,
+            1866947,
+            0,
+            0,
+            113741737,
+            11479,
+            0,
+            0,
+            0,
+            100,
+            1693568815,
+            1597,
+            0,
+            0,
+            4194304,
+            0,
+            600,
+            774,
+            3147010,
+            1600953,
+            123731968,
+            121634816,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            1
+          ]
+        }
+      },
+      {
+        "name": "boss_phase2",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            353,
+            351,
+            423,
+            1,
+            0,
+            117740,
+            1,
+            1639920,
+            1579,
+            1930611,
+            0,
+            0,
+            623591737,
+            11539,
+            0,
+            0,
+            0,
+            100,
+            2870753071,
+            991,
+            0,
+            0,
+            2097152,
+            0,
+            600,
+            774,
+            3091800,
+            1568757,
+            123731968,
+            121634816,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            2
+          ]
+        }
+      },
+      {
+        "name": "boss_phase3",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            500,
+            498,
+            625,
+            1,
+            0,
+            138116,
+            1,
+            1649572,
+            1578,
+            1935321,
+            0,
+            0,
+            1133441737,
+            11598,
+            0,
+            0,
+            0,
+            100,
+            3532586613,
+            454,
+            0,
+            0,
+            2097152,
+            0,
+            600,
+            1018,
+            3077043,
+            1552213,
+            123731968,
+            122683392,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            3
+          ]
+        }
+      },
+      {
+        "name": "boss_phase3_pixels_resumed",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            587,
+            586,
+            740,
+            1,
+            0,
+            342886,
+            1,
+            1806793,
+            1572,
+            1990927,
+            0,
+            0,
+            2012805257,
+            20542,
+            0,
+            0,
+            0,
+            100,
+            1112135067,
+            448,
+            0,
+            0,
+            4194304,
+            0,
+            600,
+            774,
+            2864674,
+            943273,
+            123731968,
+            122683392,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            3
+          ]
+        }
+      },
+      {
+        "name": "boss_phase3_pixels_pixel_compare",
+        "result": "STARPORT_BOARD_PIXELS commands=1619 pixels=518400 mismatches=0\n",
+        "commands": 1619
+      },
+      {
+        "name": "victory",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            632,
+            631,
+            809,
+            4,
+            0,
+            4925,
+            1,
+            1498264,
+            1483,
+            1833413,
+            0,
+            0,
+            2277630257,
+            20604,
+            0,
+            0,
+            0,
+            100,
+            602661110,
+            0,
+            0,
+            0,
+            4194304,
+            0,
+            320,
+            810,
+            3330961,
+            1281175,
+            123731968,
+            121634816,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      },
+      {
+        "name": "restart",
+        "data": {
+          "active": [
+            1
+          ],
+          "status": [
+            1397773361,
+            653,
+            651,
+            0,
+            0,
+            0,
+            10193,
+            8,
+            1292178,
+            1284,
+            1070067,
+            0,
+            0,
+            2418705257,
+            20641,
+            0,
+            0,
+            0,
+            0,
+            1777597779,
+            0,
+            0,
+            0,
+            2097152,
+            0,
+            240,
+            640,
+            4298323,
+            2960263,
+            123731968,
+            121634816,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "engine": [
+            843531077,
+            327681,
+            4095
+          ],
+          "boss_phase": [
+            0
+          ]
+        }
+      }
+    ],
+    "final_state": "clean_title"
+  },
+  "flash": {
+    "readback_pass": true,
+    "assets_unchanged": true,
+    "cold_boot_tested": false,
+    "package": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller",
+    "backup": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\starport_pipeline\\flash_program_connected\\flash_before.bin",
+    "backup_sha256": "8bba6509c273484fbe2829dbe00e839d06be8c4f204815e0e578bceb805708e5",
+    "programmer_notes": "Initial USB address changed; official programmer had status-register timeouts and a typical-wait verify failure; the official maximum-wait retry completed, write protection restoration completed, and separate readbacks matched. All original logs retained in build/starport_pipeline/flash_program_connected."
+  },
+  "source_sha256": {
+    "Engine.v": "5b27ef9c17137a68f936ef84dd27e905c79397da8eb2da2e3aff281d52cf077d",
+    "Engine.xml": "c4f52133cd23b2c2942868a0510446bf338ff8dbbfa28f797ad30db5f4c49537",
+    "ti60_board_top.xml": "4c5e37fbf6d9d9524d4abbe3082b1a8f73f3b3161bcd13395f7b421ba32e2d4a",
+    "spec/engine.json": "72567b2baad02d7ce86e4477fdfc6246f03072017beb8dffe739318a1866192f",
+    "rtl/bus/frame_dispatch.v": "6da6be3b15464046941a7ab568e8190d8248278b9baec44d5d28d6076870d031",
+    "rtl/render/rect_batch.v": "0eba117a9069b28f1f1f11a10f4ddff5f2bae1c8ed67100e40c84a501cf3cabe",
+    "software/drivers/frame.c": "02309a5ca01dfae1f3b2ce5a39576c47908d59c568e9bad475f1355dc1e042e6",
+    "software/include/frame.h": "daa6e8362840a7bf532d4db36b9436a72b1750bd733e40779d951b32ec88d533",
+    "software/include/starport_board.h": "815ba1c8e0540ca127889914450df9ec2ff6992410efe04e93a0bff8ea629ae7",
+    "scripts/build_platform_software.py": "b176746bb7bd558e7f930d8f73f31ce4d16427f94f234a3924c53d206425d0dd",
+    "software/drivers/starport_commands.c": "bf87dabaf8c09d10b41141adcb32fd1017bc0b1e0eda063d7546ccbdc315ab63",
+    "software/include/rect_list.h": "0e180f2eaa6c51bb10779d3f5a34d0a19884e48ce878f745434b5de9a8dd5f04",
+    "software/include/starport_commands.h": "44d7f8b8dbaefbaa8d2572b1d5c14563bc23e8ed52c7550335e9ebb7069e463c",
+    "software/apps/soc_controller/game_mode.c": "5f5a61d7b1a8396c1897dfaccdf1f4050a8697510116b121b132bc3dbd977e2a",
+    "software/Game-Starport/include/sp/game_view.h": "8db00f4ee09c860658cf3e45f6c05117d3482ca45d485b9a032a6361a745a2d1",
+    "software/Game-Starport/src/view/game_view.c": "c3f9d34bdc6e6c9c5ab12c313ac4420f82d973d3626a01f1b20a45054a98c376",
+    "software/Game-Starport/src/view/runtime.c": "8a8542a810b1d6dc797152c606ef3355d478ecd84a4874ee47362263fc12755d",
+    "scripts/simulate_frame_dispatch.py": "4d9d84766d857df4f92e268564e4908a4e4a85413ed860bcef70a37b81e6c20e",
+    "sim/copy_tb.sv": "48c786d655ec97b18b6ef010dcd7fba91628bc3dd1e45512385ee70875d0a2f4",
+    "sim/frame_system_tb.sv": "ff10b157eb3a25cf2f5d15af2e596eae89ff94a13989744b2087258757809cc4",
+    "scripts/simulate_copy.py": "952447d32b882e122cfeb0c34547eca75073a3757571ed3ac4dd22f7c749d9db",
+    "software/Game-Starport/CMakeLists.txt": "1a0928a7564e01e0b186007e4912edf6a446048948229099f2541df153e6d004",
+    "software/Game-Starport/tests/test_rect_transport.c": "672e6406ae8dcdce9537c23e29e9f4945b2fa610003bd76f1ad4161962300f85",
+    "software/Game-Starport/tests/test_runtime_cadence.c": "17fca930056022b88bd5fca4276f638a987da2477984645a7b3f76a9c47867a3",
+    "software/Game-Starport/tests/test_port.c": "f7ac3da956fa6ea8fab9d62187cccea89c41d8274b2424e26aca55af33218e1c",
+    "scripts/capture_starport_board.py": "39376b697c6825b59019d8706ebc70a164b6ab95ec9c20d487a10b86e94ee4f5",
+    "scripts/probe_starport_board.py": "c2c5411a13c2f9fd77348c481ff5155447b024684d0b869317574bbe5cad4944",
+    "scripts/simulate.do": "60ce8c24afbdd21c51403ed4d1cc59790882ec5bda5ca8269bdc12cbdcb70f01",
+    "docs/frame_dispatch.md": "c1c7f8506e08335d1be7471d60647b1621dc7db7d5d2c117d7040005bd2ee5e9",
+    "docs/rect_list.md": "2d0ae4516e0ee60c32b647272c8480a614a4e6611bbada424ced1f34f790cf9c",
+    "docs/starport.md": "40707996baf0da541b2fbcfc04d7729810a1a6e61f12113fcb268ed99afc020e",
+    "software/apps/soc_controller/README.md": "1635e85e8885ea878f7a0831684e18a145a028a1c013cd2e7c8fc1d5b6b8a2da",
+    "software/Game-Starport/tests/test_v7p_fx_geometry.py": "694d008919d0c00b3afc7deb58521acba0749dc98494f2e19b4533d4ea7c812d",
+    "scripts/check_starport_endgame.py": "d0c74d7ca454296266ed2a2f8b92e840e876caa28842aaff646dacd7d176824e"
+  },
+  "records": {
+    "pnr": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\pnr.json",
+      "sha256": "1c5cebbb26ae0ffe78e35f190ddb49f2674f22da14073159817df216f9bbb377"
+    },
+    "pgm": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\pgm.json",
+      "sha256": "2cfd84c50fe13d1ecea5e2ca8c5208ee797d27680e58a89fb495bf767bfc50d4"
+    },
+    "firmware": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\firmware.json",
+      "sha256": "9cbfa4e2cf5463bec4894894db7ece5d80060ba0ecb49e2d461e49f07d52e7f0"
+    },
+    "flash": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\flash.json",
+      "sha256": "382082c2663080089fa3bc0f540d01e0f217fccfa7395b9e7b412349373179e3"
+    },
+    "package": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\package.json",
+      "sha256": "ea2fadf1875e479dbe3d2a3f78fe562d3c17fc5e4d5315874102c626fe7ee7f0"
+    },
+    "rect_list_sim": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\rect_list_sim.json",
+      "sha256": "7914ea3b5f7fa1916c93265c959a4404404fa62bb1eb51f81d9778a319d6354f"
+    },
+    "frame_list_sim": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\frame_list_sim.json",
+      "sha256": "44e218db4fe50c8fe87b02d607c7270c695c904647e7416fbed4ad1bdd0f407b"
+    },
+    "original_core_sim": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\original_core_sim.json",
+      "sha256": "d8a23474e6f12affb6ef25f7b6077f8e62973c92f4a90c0686ed74e2d6587b62"
+    },
+    "baseline": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\baseline.json",
+      "sha256": "bb67c4bc3e32d46ddd55d65847d1009958695a7f47b67c9a9b4d2b737c853d42"
+    },
+    "profile": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\profile.json",
+      "sha256": "3c6693dce653cbab1436f8504571fdc595196d457eb7d63f7368c131df75f339"
+    },
+    "comparison": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\comparison.json",
+      "sha256": "cae20e39ab2723cb961cee0aa06d72af050b4fd17f2ace95f688980e1219f38c"
+    },
+    "acceptance": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\acceptance.json",
+      "sha256": "7d50b594c727808e65c6241ed2ce45eeba9f23abcbe40c75fea1960d10e2aa11"
+    },
+    "stack": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\stack.json",
+      "sha256": "542139a3beec637ce74af992d5d46e02f682feca752fcfb1da30922acba0a550"
+    },
+    "startup": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\startup.json",
+      "sha256": "050b1b451a209c9eca4eff1a563e7711559cb8616df792db6d372f20ef019aac"
+    },
+    "final_running": {
+      "path": "results\\2026-10-22\\starport_pipeline\\records\\final_running.json",
+      "sha256": "b8fa104cd49351e6370e9d1b05063cc8e754f76e2a43bad5b6ed7124a49b023e"
+    }
+  },
+  "remaining": "Physical power-off/power-on and visible HDMI confirmation by the user; new hardware is currently running after JTAG configuration with firmware/assets loaded from Flash."
+}

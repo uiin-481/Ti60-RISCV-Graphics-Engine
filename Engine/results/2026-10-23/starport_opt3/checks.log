@@ -1,0 +1,25 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+UpdateCTestConfiguration  from :C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022/DartConfiguration.tcl
+UpdateCTestConfiguration  from :C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022/DartConfiguration.tcl
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 32
+    Start 32: rectangle_list_transport
+
+32: Test command: C:\Users\jinch\OneDrive\Competition\FPGA\Engine\build\haptics_20261022\sp_rect_transport_tests.exe "C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022/starport.spak"
+32: Working Directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+32: Test timeout computed to be: 10000000
+32: RECT_TRANSPORT_PASS frames=93 sprite_cases=1532 pixels=48211200 no_mismatches
+1/1 Test #32: rectangle_list_transport .........   Passed    0.21 sec
+
+The following tests passed:
+	rectangle_list_transport
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.22 sec

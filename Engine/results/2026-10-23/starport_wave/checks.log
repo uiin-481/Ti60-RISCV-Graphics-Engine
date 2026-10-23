@@ -1,0 +1,20 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+    Start  5: game_contract
+1/3 Test  #5: game_contract ....................***Failed    0.13 sec
+deterministic replay hash: 0x3bd5347e
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:130: sa.state_hash == UINT32_C(0x16e20ca1)
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:271: test_deterministic_replay() == 0
+
+    Start 10: console_upgrades_contract
+2/3 Test #10: console_upgrades_contract ........   Passed    0.14 sec
+    Start 25: burst_skill_contract
+3/3 Test #25: burst_skill_contract .............   Passed    0.11 sec
+
+67% tests passed, 1 tests failed out of 3
+
+Total Test time (real) =   0.40 sec
+
+The following tests FAILED:
+	  5 - game_contract (Failed)
+Errors while running CTest

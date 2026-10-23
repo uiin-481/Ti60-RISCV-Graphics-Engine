@@ -1,0 +1,165 @@
+{
+  "status": "HOST_PIXELS_BEHAVIOR_AND_FIRMWARE_BUILD_PASS",
+  "changes": [
+    "Original font glyphs/colors/scales rendered as one keyed texture command per character",
+    "Preserve grid iteration order while avoiding per-tick clears of all cells and 2048 slots",
+    "Compute swept-path length and exact comparison product once per neighbor query"
+  ],
+  "comparisons": [
+    {
+      "scene": "title",
+      "commands_before": 1171,
+      "commands_after": 136,
+      "command_reduction_percent": 88.39,
+      "state_hash": "69f3fd53",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "c182d79ba268a6887659789af54bd0ea41921046ed3d01aee433c17b1b6cc769"
+    },
+    {
+      "scene": "battle",
+      "commands_before": 1217,
+      "commands_after": 377,
+      "command_reduction_percent": 69.02,
+      "state_hash": "2dc3bd58",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "0e8f5bd237b0e1c2977d6e0723d8a9faf6124d9a8066c5fa29fce2d1145673c2"
+    },
+    {
+      "scene": "burst_dash",
+      "commands_before": 1188,
+      "commands_after": 375,
+      "command_reduction_percent": 68.43,
+      "state_hash": "a2850fcd",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "f40d6139776fabdf6455d0650fad9ac57849243324b543ea78e589364df2054c"
+    },
+    {
+      "scene": "pause",
+      "commands_before": 1249,
+      "commands_after": 382,
+      "command_reduction_percent": 69.42,
+      "state_hash": "de0124bb",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "0ead698860d46074066c7a2aa24fd1b0c3807d6658c6b017a5468ca0f1cab968"
+    },
+    {
+      "scene": "upgrade",
+      "commands_before": 3140,
+      "commands_after": 896,
+      "command_reduction_percent": 71.46,
+      "state_hash": "661f0d1d",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "72319ffa8452230240e545651c0f29651616ae5aaae9047d84d2173f496c2e8b"
+    },
+    {
+      "scene": "boss_entry",
+      "commands_before": 1321,
+      "commands_after": 344,
+      "command_reduction_percent": 73.96,
+      "state_hash": "99cb1246",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "1077b9a78a08b4534cc4d6810de2969d7512539591e228d05c355538903b2565"
+    },
+    {
+      "scene": "boss_phase1",
+      "commands_before": 1452,
+      "commands_after": 399,
+      "command_reduction_percent": 72.52,
+      "state_hash": "38b6feec",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "d00892b7ef66081d1c3ea0b0d6be5c28ddb20e545ecd186989c2213bd8a3dabc"
+    },
+    {
+      "scene": "boss_phase2",
+      "commands_before": 1540,
+      "commands_after": 438,
+      "command_reduction_percent": 71.56,
+      "state_hash": "fe9efdd2",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "b3f7cba243ebe9cda310665dadf28e998e5bc1ce385dc28404f7788a66fd341b"
+    },
+    {
+      "scene": "boss_phase3",
+      "commands_before": 1489,
+      "commands_after": 428,
+      "command_reduction_percent": 71.26,
+      "state_hash": "96f01fad",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "8034f273791cde8abebcf94970477ffb16cfa20f1f94b3adc0cd48202fdc8b39"
+    },
+    {
+      "scene": "victory",
+      "commands_before": 1388,
+      "commands_after": 347,
+      "command_reduction_percent": 75.0,
+      "state_hash": "decddaff",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "255520943f417f4a070f4f665e54344c67c92a8981b5f4e3e00d3256f6fdcbe8"
+    },
+    {
+      "scene": "restart",
+      "commands_before": 1171,
+      "commands_after": 136,
+      "command_reduction_percent": 88.39,
+      "state_hash": "69f3fd53",
+      "pixels_equal": true,
+      "pixels": 518400,
+      "sha256": "f591511ea8f8020aefd95732669cb6b3a4d313d1e490ca00efd54b313770ab3b"
+    }
+  ],
+  "validation": {
+    "reference_frames": 11,
+    "targeted_ctest_cases": 6,
+    "tests": [
+      "game_view_contract",
+      "rectangle_list_transport",
+      "v7j_native_ui_contract",
+      "v7k_ui_atlas_contract",
+      "enemy_collision_behavior",
+      "enemy_collision_exact_geometry"
+    ],
+    "port": "Existing production runtime/asset corruption/all-phase test with before-and-after RGB565 captures",
+    "rtl_changed": false,
+    "board_fps_measured": false,
+    "hardware_programmed": false,
+    "flash_written": false
+  },
+  "assets": {
+    "packed_bytes": 3955916,
+    "packed_capacity": 4194304,
+    "decoded_bytes": 12202368,
+    "decoded_capacity": 16777216,
+    "sha256": "6ca36d542016f593fab8ebf576e1146c55ce154d5e335715cb5e3898fe77c16c"
+  },
+  "artifacts": {
+    "pc": "build/starport_collision/starport_game.exe",
+    "firmware": "build/platform_software/soc_controller/soc_controller.elf",
+    "download": "build/download/soc_controller",
+    "elf_sha256": "4868dfcd746d1fa402be866c9fb7d11c67e285941afc3ee10437c0d95a8b8e33"
+  },
+  "scope": "Command counts are from identical host replay frames. They are not measured FPGA render time or FPS gains.",
+  "source_sha256": {
+    "software/Game-Starport/src/view/game_view.c": "991d552491fb3b984665cb4536e687b1366faa2ed9bede00e114f23a67d78d41",
+    "software/Game-Starport/src/core/game.c": "be50cc7d757761e3917dde9e62a1c2533b6ee5dc295c2d76df19c7738dbb9d13",
+    "software/Game-Starport/include/sp/pixel_font.h": "f4f862dd9ba589fe62c63bd235251a33a828cf7875dc1ab54aa98888f8f23e30",
+    "software/Game-Starport/include/sp/assets.h": "9897e9f069a759a2d61b498a18f1e6b7440838215da642630de2532107b0faea",
+    "software/Game-Starport/src/view/assets_config.c": "644c24dd40270f44549e208e3a84bd47826903d421b3effbbac6082a76f804a4",
+    "software/Game-Starport/tools/build_asset_pack.py": "ae590c984255633bd276d5b8d45a51c9729fd11635fcba1d916d7bb3838260aa",
+    "software/Game-Starport/CMakeLists.txt": "b8da299de5b56203e67fe2cd45fedb51506da6362bcd5a9287109b3302e96c32",
+    "software/Game-Starport/tests/font_fixture.h": "e207f06af4ea2705a5e1f18e5aec21a2be1866d5597a99f72bf5b04d90997a83",
+    "software/Game-Starport/tests/test_enemy_collision.c": "7a4ed97fb735bd085916dd707d451829f249245fac893589951aa79f372abb58",
+    "software/Game-Starport/tests/test_v7j_ui.c": "8c209fce5c0465cd7166aa4027608e8d2cf4ae2b7294dee8f3681f2126b6cb77",
+    "software/Game-Starport/tests/test_v7k_ui.c": "bdd4f83d8ec5df9259dd7258331afd69da73fddd7d48a6859e73f185077623f3",
+    "docs/starport.md": "4a30e72cdb3367e456d15df204d087ff5287a4fdc3fcd250351bb60b36e147f6"
+  }
+}

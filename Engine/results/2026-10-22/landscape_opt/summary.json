@@ -1,0 +1,660 @@
+{
+  "status": "GENERAL_ALPHA_AND_LANDSCAPE_60FPS_FLASH_PASS",
+  "recorded_at": "2026-10-22T13:44:14+08:00",
+  "scope": "通用矩形复制/颜色键/透明混合核心；山湖为共享C视觉与减少遮挡绘制；单加速板短窗口实测",
+  "core_simd_pixels": 8,
+  "rtl_copy_cases": 193,
+  "alpha_command_cases": 58,
+  "alpha_cycles_before": 63592,
+  "alpha_cycles_after": 47674,
+  "alpha_cycle_reduction_percent": 25.031450496917852,
+  "landscape_before": {
+    "name": "landscape_full_cycle",
+    "config": {
+      "count": 32,
+      "size": 1,
+      "concentrated": 0,
+      "mode": 0,
+      "speed": 1,
+      "paused": 0,
+      "width": 768,
+      "height": 640,
+      "color": 2047,
+      "alpha": 255,
+      "test": 1,
+      "picture": 0,
+      "key_enable": 1
+    },
+    "status": "PASS",
+    "cpu_submit_us_median": 15482.0,
+    "draw_us_median": 21312.5,
+    "present_fps_median": 46.6,
+    "prepare_us_last": 0,
+    "errors": 0
+  },
+  "landscape_after": [
+    {
+      "name": "landscape_full_cycle",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 255,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 11851.0,
+      "draw_us_median": 15661.5,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 1580,
+      "errors": 0
+    },
+    {
+      "name": "landscape_without_forest",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 255,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 0
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 11434.5,
+      "draw_us_median": 12418.0,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 3,
+      "errors": 0
+    },
+    {
+      "name": "landscape_day_only",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 0,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 5680.5,
+      "draw_us_median": 9578.5,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 1609,
+      "errors": 0
+    },
+    {
+      "name": "landscape_return",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 255,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 11664,
+      "draw_us_median": 15622,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 1605,
+      "errors": 0
+    }
+  ],
+  "landscape_steady_fps_range": [
+    60.0,
+    60.0
+  ],
+  "landscape_steady_repeat_delta": 0,
+  "landscape_steady_max_draw_us": 15986,
+  "landscape_phase_count": 8192,
+  "landscape_cycle_seconds_1x": 24,
+  "disc_motion_range": {
+    "center_x": [
+      394,
+      618
+    ],
+    "center_y": [
+      127,
+      199
+    ],
+    "radius": 64
+  },
+  "color_quantization": "fixed 4x4 ordered quantization of shared landscape source assets; original other-scene artwork unchanged",
+  "generic_before": [
+    {
+      "name": "overview_default",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 112,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 10177.5,
+      "draw_us_median": 11709.5,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 0,
+      "errors": 0
+    },
+    {
+      "name": "overview_alpha2",
+      "config": {
+        "count": 2,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 128,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 13468.0,
+      "draw_us_median": 26103.0,
+      "present_fps_median": 38.25,
+      "prepare_us_last": 0,
+      "errors": 0
+    },
+    {
+      "name": "overview_alpha4",
+      "config": {
+        "count": 4,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 128,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 36506,
+      "draw_us_median": 48777,
+      "present_fps_median": 20.5,
+      "prepare_us_last": 0,
+      "errors": 0
+    },
+    {
+      "name": "wave_default",
+      "config": {
+        "count": 224,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 40,
+        "height": 40,
+        "color": 56434,
+        "alpha": 31,
+        "test": 2,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 6198.0,
+      "draw_us_median": 8407.0,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 0,
+      "errors": 0
+    },
+    {
+      "name": "landscape_return",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 255,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 15541.5,
+      "draw_us_median": 18983.5,
+      "present_fps_median": 48.7,
+      "prepare_us_last": 4,
+      "errors": 0
+    }
+  ],
+  "generic_after": [
+    {
+      "name": "overview_default",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 112,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 9920.5,
+      "draw_us_median": 11418.0,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 0,
+      "errors": 0
+    },
+    {
+      "name": "overview_alpha2",
+      "config": {
+        "count": 2,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 128,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 12414,
+      "draw_us_median": 23768,
+      "present_fps_median": 41.8,
+      "prepare_us_last": 0,
+      "errors": 0
+    },
+    {
+      "name": "overview_alpha4",
+      "config": {
+        "count": 4,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 128,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 32963,
+      "draw_us_median": 43915,
+      "present_fps_median": 22.7,
+      "prepare_us_last": 0,
+      "errors": 0
+    },
+    {
+      "name": "wave_default",
+      "config": {
+        "count": 224,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 40,
+        "height": 40,
+        "color": 56434,
+        "alpha": 31,
+        "test": 2,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 5775.0,
+      "draw_us_median": 7798.0,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 0,
+      "errors": 0
+    },
+    {
+      "name": "galaxy_default",
+      "config": {
+        "count": 768,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 255,
+        "test": 3,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 3958.0,
+      "draw_us_median": 6791.5,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 3814,
+      "errors": 0
+    },
+    {
+      "name": "stress_default",
+      "config": {
+        "count": 16384,
+        "size": 2,
+        "concentrated": 0,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 96,
+        "test": 4,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 6831.0,
+      "draw_us_median": 39645.5,
+      "present_fps_median": 25.0,
+      "prepare_us_last": 2826,
+      "errors": 0
+    },
+    {
+      "name": "landscape_return",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 255,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "status": "PASS",
+      "cpu_submit_us_median": 11786.0,
+      "draw_us_median": 15785.0,
+      "present_fps_median": 60.0,
+      "prepare_us_last": 3,
+      "errors": 0
+    }
+  ],
+  "timing": {
+    "status": "PASS",
+    "min_setup_slack_ns": 0.045,
+    "min_hold_slack_ns": 0.023,
+    "clock_constraints_relaxed": false
+  },
+  "resources": {
+    "xlr": [
+      54675,
+      60800
+    ],
+    "ram": [
+      220,
+      256
+    ],
+    "dsp": [
+      72,
+      160
+    ]
+  },
+  "fpga_flash_written": true,
+  "application_flash_written": true,
+  "fpga_readback_identical": true,
+  "application_readback_identical": true,
+  "bitstream_bytes": 962300,
+  "application_bytes": 66046,
+  "application_flash_offset": 3670016,
+  "firmware_elf_sha256": "450955f80950f715fac51c6a615229a6da9d5276bb256131962e2993cb84ce22",
+  "package_manifest_sha256": "848babfc7ea783537af197855c3fa3474682596b77fc86199043f9ccb25d4b5c",
+  "cold_boot_tested": false,
+  "physical_hdmi_observed": false,
+  "two_board_tested": false,
+  "long_run_tested": false,
+  "esp32_flash_written": false,
+  "software_board_flash_written": false,
+  "left_running": "landscape_default",
+  "esp32_build": {
+    "status": "SUCCESS",
+    "ram_bytes": 53196,
+    "flash_bytes": 1050889,
+    "current_embedded_assets": 14
+  },
+  "audit": {
+    "accelerator_build": {
+      "status": "COMPILE_AND_LINK_PASS",
+      "source_files_checked": 79,
+      "report_sha256": "24d83424665d347b8e3c95466d6f531c49bd143d93256c98763f95d86a7b2633"
+    },
+    "cpu_build": {
+      "status": "COMPILE_AND_LINK_PASS",
+      "source_files_checked": 64,
+      "report_sha256": "838bbc9ed511050686465fcc511a768f4c3d1f708c038ce9f78623f6b6bd07b0"
+    },
+    "scene_host": {
+      "status": "PASS",
+      "source_files_checked": 10,
+      "report_sha256": "d53d9e8e554a64deda3eb845704aa880f1516dac6b5419b2aafbe6cc70264efb"
+    },
+    "controller_host": {
+      "status": "PASS",
+      "source_files_checked": 9,
+      "report_sha256": "03aa5583b9a0db8a3f2bed3661cafeee5817a78f5ec240548ea4e678fe0291f7"
+    },
+    "esp32_host": {
+      "status": "PASS",
+      "source_files_checked": 8,
+      "report_sha256": "eb3f580ae657e66366e190fc9ca4a3bd50e43820d697671a03f67af3dd4ff52c"
+    },
+    "offline_preview": {
+      "status": "PASS",
+      "source_files_checked": 13,
+      "report_sha256": "83f40cdef6162ef4d889338858ef411b5e97d626b244899705224c036170284b"
+    },
+    "pixel_equivalence": {
+      "status": "PASS",
+      "source_files_checked": 12,
+      "report_sha256": "3efece4eed7c113bdbd056bab8c2f7ccb2f395544410c2d145c046a3244fed50"
+    },
+    "movie": {
+      "status": "PASS",
+      "source_files_checked": 11,
+      "report_sha256": "3b3c5f318304b0cd2baffaba24c853455b28f9a0be026cbe982b3ade31d41929"
+    },
+    "rtl_copy": {
+      "status": "PASS",
+      "source_files_checked": 214,
+      "report_sha256": "e2647149d67216737f3aecb5457429a429d90ebcb5e76e97231c09d0eb0fb3f7"
+    },
+    "rtl_copy_reference": {
+      "status": "PASS",
+      "source_files_checked": 214,
+      "report_sha256": "28bed004bd4dc6e5135e8fbd9cf23c2119f1733df59b3491c719368ff1dbbc95"
+    },
+    "rtl_scene": {
+      "status": "PASS",
+      "source_files_checked": 21,
+      "report_sha256": "7ee78c5f1731175a5f35493c17f0cf953ea0600c1a6fb00800de4d5d802b8636"
+    },
+    "rtl_shared_axi": {
+      "status": "PASS",
+      "source_files_checked": 10,
+      "report_sha256": "21487110a65084bb12459fceaff57ec1d4543a7b2d0beff15c998fdadade80bb"
+    },
+    "pnr": {
+      "status": "PASS",
+      "source_files_checked": 55,
+      "report_sha256": "d14a4eb2694bd894672f54c01edb68e34208f2568762e05d2e28b0e0878202ef"
+    },
+    "pgm": {
+      "status": "PASS",
+      "source_files_checked": 55,
+      "report_sha256": "365593e297a53dc0763e9fdcb0f3cbd93f515e67fe14037b98c0565ea2b1c3ee"
+    }
+  },
+  "source_sha256": {
+    "Engine\\rtl\\render\\copy_axi128.v": "a7eb8c9f1a7134737c7212df6ebec8972cb30b2d28678990d68e501837a9cc57",
+    "Engine\\sim\\copy_tb.sv": "77847673529bc264ccf4f2a140df956db06cf542d405ce80fe200a07b87df5c3",
+    "Engine\\tools\\generate_copy_fixtures.py": "11ae97702220763c1a4e21bd84e16f58e493d1d9852534769bbd24bac4867c6d",
+    "Engine\\software\\include\\bitblt_demo.h": "3262e376ecca03793ad29cd39ece136f42056a63aaa7d27f0833421ff075e8f9",
+    "Engine\\software\\apps\\soc_controller\\demo_mode.c": "784ccdf4d97e859868f9b4c550f76e24087c973ac7080e1a32ca2089854d5dba",
+    "SoftwareBoard\\software\\main.c": "5b00fb92593d26298a8d7891c3205ec3ad9d9eca6fbb7eb1ef16dbd8296e9985",
+    "Engine\\software\\bitblt_demo\\art.c": "d223cfaef2575e3c57a6ed54e24156f2ec027999e3c41b7f8c75d9c5c652f7c8",
+    "Engine\\software\\bitblt_demo\\basic.c": "1891f968e1179343f2ef4910c6dfa70f3e88b9226b551918273696ec84bf8721",
+    "Engine\\software\\bitblt_demo\\demo.c": "76796953d3ae7b0db194e5a776ecc5fd40660112d24daed92deeef874caaf7ad",
+    "Engine\\software\\bitblt_demo\\galaxy.c": "bb4b0192ea78ae93dcd24af673789c3e4f8e881e96702e61e8351b8f4c3641ba",
+    "Engine\\software\\bitblt_demo\\landscape.c": "ef4e3ad57cfb785185c16c2cc2db5b72518ed37a1183e2047c9011b462904652",
+    "Engine\\software\\bitblt_demo\\motion.c": "22c85409fbfc98e8c2a8b28dc908e5cd1dc273b08ddc56cf9576f02692dc8a7d",
+    "Engine\\software\\bitblt_demo\\scenic.c": "6f0c59387c237f80918152244d9bbe3e9a3554a05facbdb13e460fcacdba0ed6",
+    "Engine\\software\\bitblt_demo\\stress.c": "7870e1390b75aaf0dce00db3471e29aed40d6912e5ecb370981c44c2d7771d11",
+    "Engine\\web\\controller\\app.mjs": "f9bebe80c60b7d7f342ac625a8503f06d92a51d7fb769ddd4ab1f19eda77e5ee",
+    "Engine\\web\\controller\\assets\\landscape.webp": "32048161f07d10ae7ca62884fd5e162805c81687fb5d7d093287f72448428782",
+    "ESP32S3\\web\\app.mjs": "7fa7c29c0bfe8d71ff661c72b4f939b8febccd469af7c8f53b9b91e2ecbb1367",
+    "ESP32S3\\web\\assets\\landscape.webp": "32048161f07d10ae7ca62884fd5e162805c81687fb5d7d093287f72448428782"
+  },
+  "artifact_sha256": {
+    "Engine\\build\\board\\ti60_board_top.bit": "284f46dff4e25513f3e951cc9dc242547d5f814e9374779364c5ccc19f481c29",
+    "Engine\\build\\board\\ti60_board_top.hex": "c0ffcbd1e259722db8d09555b4ba549bf8ba7dfd28312f097e0311c5fd474823",
+    "Engine\\build\\platform_software\\soc_controller\\soc_controller.elf": "450955f80950f715fac51c6a615229a6da9d5276bb256131962e2993cb84ce22",
+    "Engine\\build\\platform_software\\soc_controller\\soc_controller.bin": "60578c8449b50176e070fdfe418e5e1a6340aab617557a34fc5cbf7474667607",
+    "SoftwareBoard\\build\\software\\software_board.elf": "e554cb0c238be8b204467d9a370e29195677ea84fcb107b45ab0fec7a065dd42",
+    "SoftwareBoard\\build\\software\\software_board.bin": "23b5058b3df82bdcba9171626ae676c13640089ead245eceb89fb858b724a0e7",
+    "ESP32S3\\.pio\\build\\esp32s3_supermini\\firmware.elf": "6fd91131877b5a19218c1178aafab1df0314486dbe7e50e85d6d8f750f045e61",
+    "ESP32S3\\.pio\\build\\esp32s3_supermini\\firmware.bin": "7fe26067f8573681fc4a68a29c5fd31737b512c49e28b09469e4ce8687ac8847"
+  },
+  "backup_paths": {
+    "core": "Engine\\build\\landscape_opt_20261022\\flash_parallel\\bitstream_before.bin",
+    "application": "Engine\\build\\landscape_opt_20261022\\flash_final\\application_before.bin"
+  },
+  "result_file_sha256": {
+    "accelerator_build.json": "24d83424665d347b8e3c95466d6f531c49bd143d93256c98763f95d86a7b2633",
+    "clear_equivalence.json": "bebce59ba183b943a599414e3c9301763c78731fefcdf86468d95e04bbde328b",
+    "constraint_values_preserved.json": "817894e14c0159f51a90ac3beed3b252640a3ddd012a8b71c9237267cd597b88",
+    "controller_host.json": "03aa5583b9a0db8a3f2bed3661cafeee5817a78f5ec240548ea4e678fe0291f7",
+    "copy_after.log": "146f336819185e26812868e116b839ddbc17c0fa2723866e47441cb0ce4fbd50",
+    "copy_before.log": "cc6848fa5db8d7fb4e7199301feef93a8ff5138a6b83dba65e43d8e71c07abdd",
+    "core_backup.json": "68b1ad1ed35910632aea326d522d9b76bda6da4ec8cae831311c9f2dbfa10161",
+    "core_program_application.log": "4224e6e93ad2de13faedecf69978add74be20eb619f26573e59c6358715e1032",
+    "core_program_bitstream.log": "a32691a1161304dba9bf356afaf1b9e6ac5d69fbcf156e348cb781c4e20794a8",
+    "core_program_summary.json": "71ad6d2ab4259b35c9fe717df23cda6a737d41449a54810420f6dc21f3dbb97f",
+    "core_startup_summary.json": "e5e14a170360742554f76315e81a8c3917a9350106a8c4de37cfd2ff4f27d707",
+    "core_startup_uart.log": "fd55d8661ad21cd3b741c9665fc82b39e16b1954c49105a583a28db677d49bc7",
+    "cpu_build.json": "838bbc9ed511050686465fcc511a768f4c3d1f708c038ce9f78623f6b6bd07b0",
+    "esp32_current_assets.json": "77a266406f1edf262bc8ac07b72413a52b654b9f0b584eae5dd3bcab22de1abe",
+    "esp32_host.json": "eb3f580ae657e66366e190fc9ca4a3bd50e43820d697671a03f67af3dd4ff52c",
+    "final_backup.json": "fd2f5aedd706aeb54a11d40cee4b4065574a4f0f50e36530c2e9941c62a4e343",
+    "final_program_application.log": "4224e6e93ad2de13faedecf69978add74be20eb619f26573e59c6358715e1032",
+    "final_program_summary.json": "26f78aeec6991471ceeae9a3281a4ebbef041f8eec0a22d6c47c68b0cb521bf9",
+    "final_startup_summary.json": "e5e14a170360742554f76315e81a8c3917a9350106a8c4de37cfd2ff4f27d707",
+    "final_startup_uart.log": "fd55d8661ad21cd3b741c9665fc82b39e16b1954c49105a583a28db677d49bc7",
+    "landscape.png": "ff04d362e753ebde27e5389805f4accff1ae72a08ad8f7d71c1c1c4980735380",
+    "landscape_day_only.log": "66b91052223337cda96ee6331f30521a408b409b8307f76781c1d418f2a68770",
+    "landscape_full_cycle.log": "41438f67761cc5831b3eccd27233ee65dadae5ee801805512bc0de6f5577bab5",
+    "landscape_motion.mp4": "0105c1e06566ba17b8242557a6555bec9573128cd59716b22d79aa2e3593f285",
+    "landscape_motion.png": "7ca66ba1700cefc3f54e8deff8e140d6b046627037ccf295268968a448093383",
+    "landscape_night.png": "0603375912a3d20222f942072f494df817d8f0ad6120898fa6161b6773cdf62d",
+    "landscape_return.log": "b6519f5cae4e39fa98ba362f9aa572f7c8f275a3f0e1f2d503010fd0134749b1",
+    "landscape_without_forest.log": "1a4e21769b0554811fe80358d4969fe6a73584f3ba5799bf1fcff29b8774d4f0",
+    "movie.json": "3b3c5f318304b0cd2baffaba24c853455b28f9a0be026cbe982b3ade31d41929",
+    "offline_preview.json": "83f40cdef6162ef4d889338858ef411b5e97d626b244899705224c036170284b",
+    "other_scenes_preserved.json": "3d657fc0cd53d67dbf91aeedcd6838e2bc9d710bbec51bab0425ce2edd47bf60",
+    "package_manifest.json": "848babfc7ea783537af197855c3fa3474682596b77fc86199043f9ccb25d4b5c",
+    "pgm.json": "365593e297a53dc0763e9fdcb0f3cbd93f515e67fe14037b98c0565ea2b1c3ee",
+    "pixel_equivalence.json": "3efece4eed7c113bdbd056bab8c2f7ccb2f395544410c2d145c046a3244fed50",
+    "pnr.json": "d14a4eb2694bd894672f54c01edb68e34208f2568762e05d2e28b0e0878202ef",
+    "rtl_copy.json": "e2647149d67216737f3aecb5457429a429d90ebcb5e76e97231c09d0eb0fb3f7",
+    "rtl_copy_reference.json": "28bed004bd4dc6e5135e8fbd9cf23c2119f1733df59b3491c719368ff1dbbc95",
+    "rtl_scene.json": "7ee78c5f1731175a5f35493c17f0cf953ea0600c1a6fb00800de4d5d802b8636",
+    "rtl_shared_axi.json": "21487110a65084bb12459fceaff57ec1d4543a7b2d0beff15c998fdadade80bb",
+    "runtime_packets.json": "bc3c36ab875051163fa1010a9bebcaeea13a40baac4c67df0b8d2d9f5f250090",
+    "runtime_summary.json": "647eaa20bc90410fe8b42de750e6feed26a939880f31d8cec275eeee37456dea",
+    "scene_host.json": "d53d9e8e554a64deda3eb845704aa880f1516dac6b5419b2aafbe6cc70264efb",
+    "baseline\\landscape_day_only.log": "d2a7b349fe00d5447003e3ce709f11ec1a106ce4f9ee9cf7511eca98fbc14e47",
+    "baseline\\landscape_full_cycle.log": "45dde923b001d7fef3ec1cf67fe785006edbae46a40eef8703aaa8dd5b808f21",
+    "baseline\\landscape_return.log": "3de5338b3d7d2bee0b1707ea180c5bec0f80b7da69b5e5d707a0e9a9c505e965",
+    "baseline\\landscape_without_forest.log": "27a5c2a1dc1902d8411555f9d0255c7c8e009705925d33f9b45611338c57323f",
+    "baseline\\runtime_packets.json": "bc3c36ab875051163fa1010a9bebcaeea13a40baac4c67df0b8d2d9f5f250090",
+    "baseline\\runtime_summary.json": "5fae1196b16df45b2c88b940d404d1d50ebeaa16abd1aa323ace252ab3c77e9b",
+    "generic_after\\galaxy_default.log": "487431ac5b2d52298f669f42d20ce1ebd8c585e69d69a46e27076da204ce7750",
+    "generic_after\\landscape_return.log": "8bf1e783952edc142c69a3e8541e073dd9749c7339a73e88ac158295764fe8c1",
+    "generic_after\\overview_alpha2.log": "63e5dc4425dab3090b31311b39df9368a25d1f5e3058461d60c4a3d5d6a5caa4",
+    "generic_after\\overview_alpha4.log": "2f38eb9732785f84f28a1500e69fc6b6691f50d7fee3c24909c51423bf1b3d4e",
+    "generic_after\\overview_default.log": "ab73d90f6e1ff35fe6469fe94251a1a05f72d619f2117d8718e6b9836fe22ab7",
+    "generic_after\\runtime_packets.json": "d5dd6cb5fbb2d0a3db136dd092426f2468b4ae4ae7ddadd58d94cd51f2e33dd7",
+    "generic_after\\runtime_summary.json": "52b33cd2a56773739ae14c8061132094f5f28cff1988f412be13dd9090ad01e3",
+    "generic_after\\stress_default.log": "d5b699ae9245d7f096c3085bff1c9ce50ad2929b133a37555a8d70289eaf9e40",
+    "generic_after\\wave_default.log": "3e4c31cc16b55db96b53d41f3998069bc2eaf4fdda8ee1639df795bfa2ae3373",
+    "generic_before\\landscape_return.log": "64241aca1ec36e3cf25ac3db042ec4c316d6fc7bc564492c7c843c09a6d81d7c",
+    "generic_before\\overview_alpha2.log": "57737ca3414c5c1cf7ee6ae4f2d0c0cdd1b6b7927c19614b3f21cf3d166cf4f9",
+    "generic_before\\overview_alpha4.log": "7fa1dc9e0be77320073ed89b4c6e2ac58bef9e09d88f139fa18666445c3f54e3",
+    "generic_before\\overview_default.log": "1816bbf5f126aa77440d0662f41afd3184dcddf2d716f4b62de67adf1460a9fd",
+    "generic_before\\runtime_packets.json": "ea9907351f27b8da54b14cad780a207c4aef02f8ff57f0a188dcd6c5cc40fc93",
+    "generic_before\\runtime_summary.json": "e867e0393e9e8af2b26f87c02a39864597f7925b9bb9143d9053898d61df4140",
+    "generic_before\\wave_default.log": "448a4142e0878a586cda14e067737cc6256f7033a04090ab6f0a48eab55015fd"
+  },
+  "constraint_values_preserved": true
+}

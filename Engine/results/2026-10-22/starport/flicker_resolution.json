@@ -1,0 +1,14 @@
+{
+  "status": "RESOLVED_BY_USER_CHANGING_DISPLAY",
+  "user_observation": "FPGA HDMI initially flashed black; changing the monitor resolved the symptom.",
+  "diagnosis": "Display-dependent behavior. The controlled rendering/publication experiments alone did not establish a software or RTL defect. Exact electrical or receiver compatibility cause was not measured.",
+  "temporary_ram_experiments_restored": true,
+  "restoration_evidence": "build/starport_integration/flicker/restoration_confirmed.log",
+  "production_source_modified": false,
+  "flash_modified": false,
+  "game_phase_after_restore": 1,
+  "underflow_frames_after_restore": 0,
+  "read_errors_after_restore": 0,
+  "buffer_reference_comparison": "All three captured 960x540 title buffers matched the command reference, 518400 pixels per buffer.",
+  "physical_acceptance_basis": "User observation after changing the monitor; no direct HDMI signal measurement."
+}

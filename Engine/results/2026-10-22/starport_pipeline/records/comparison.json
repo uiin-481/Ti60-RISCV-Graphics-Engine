@@ -1,0 +1,50 @@
+{
+  "title": {
+    "before": {
+      "fps_min": 60.0,
+      "fps_max": 60.0,
+      "fps_mean": 60.0
+    },
+    "after": {
+      "fps_min": 60.0,
+      "fps_max": 60.0,
+      "fps_mean": 60.0
+    }
+  },
+  "paused_96_chaser": {
+    "before": {
+      "fps_min": 60.0,
+      "fps_max": 60.0,
+      "fps_mean": 60.0
+    },
+    "after": {
+      "fps_min": 60.0,
+      "fps_max": 60.0,
+      "fps_mean": 60.0
+    }
+  },
+  "active_demo_96": {
+    "before": {
+      "fps_min": 30.0,
+      "fps_max": 32.0,
+      "fps_mean": 31.160000000000004
+    },
+    "after": {
+      "fps_min": 60.0,
+      "fps_max": 60.0,
+      "fps_mean": 60.0
+    }
+  },
+  "boss_phase3": {
+    "before": {
+      "fps_min": 30.0,
+      "fps_max": 60.0,
+      "fps_mean": 46.4
+    },
+    "after": {
+      "fps_min": 60.0,
+      "fps_max": 60.0,
+      "fps_mean": 60.0
+    }
+  }
+}

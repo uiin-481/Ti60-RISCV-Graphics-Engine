@@ -1,0 +1,8 @@
+{
+  "status": "PC_INTERACTIVE_WINDOW_AND_FINAL_ARTIFACTS_PASS",
+  "observed_pid": 16436,
+  "observed_running_after_seconds": 3,
+  "normal_window_title": "STARPORT | F11 Full screen | P Pause | R Restart",
+  "exe_sha256": "e2ae04273383a9b280a27e4fe59be5030663948b5541ebdb797cbdd65f953342",
+  "flash_application_matches_current_binary": true
+}

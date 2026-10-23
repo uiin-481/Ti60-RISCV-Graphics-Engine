@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {InputState,directions,keyMap} from '../input.mjs';
+const packets=[],input=new InputState((...args)=>packets.push(args));
+input.update('keyboard',keyMap.KeyW,0,true);
+input.update('keyboard',1,keyMap.Space,true);
+input.heartbeat();
+assert.deepEqual(packets.slice(-2).map(p=>p.slice(0,2)),[[1,256],[1,0]],'movement plus one-shot action; heartbeat must not repeat burst');
+input.update('pad',8,0,true);input.update('keyboard',1);input.heartbeat();
+assert.equal(input.owner,'pad');assert.equal(input.held,8,'old held key must not steal ownership');
+input.release('keyboard');assert.equal(input.held,8,'unrelated key release must not stop active pad');
+input.update('touch',5,512,true);assert.deepEqual(packets.at(-1).slice(0,2),[5,512],'diagonal movement plus dash');
+input.update('touch',0);assert.equal(input.held,0,'pointer release stops movement');
+input.release();input.update('keyboard',2,0,true);assert.equal(input.held,2,'new action resumes without enable');
+assert.equal(directions(15),0);assert.equal(directions(7),4);
+console.log('PASS input arbitration, combined actions, release, automatic resume');

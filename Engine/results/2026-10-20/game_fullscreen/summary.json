@@ -1,0 +1,123 @@
+{
+  "status": "CURRENT_FULLSCREEN_BUILDS_SIMULATION_AND_SINGLE_BOARD_PASS",
+  "hardware_tested": true,
+  "physical_two_board_hdmi_tested": false,
+  "software_board_loaded": false,
+  "physical_gamepad_tested": false,
+  "flash_written": false,
+  "boards": {
+    "Engine": {
+      "before": {
+        "logic": 52393,
+        "ram": 220,
+        "dsp": 51
+      },
+      "after": {
+        "logic": 53527,
+        "ram": 220,
+        "dsp": 51
+      },
+      "delta": {
+        "logic": 1134,
+        "ram": 0,
+        "dsp": 0
+      },
+      "setup_min_ns": 0.074,
+      "hold_min_ns": 0.026,
+      "bit_sha256": "3d31cdd9381777608e9d914ef7f93783e724d0a113273fdee0c24ccdd5143dca"
+    },
+    "SoftwareBoard": {
+      "before": {
+        "logic": 27956,
+        "ram": 174,
+        "dsp": 9
+      },
+      "after": {
+        "logic": 28011,
+        "ram": 174,
+        "dsp": 9
+      },
+      "delta": {
+        "logic": 55,
+        "ram": 0,
+        "dsp": 0
+      },
+      "setup_min_ns": 0.292,
+      "hold_min_ns": 0.026,
+      "bit_sha256": "c803756aa3ad25fc244470165f46055ca227227fd470dbe87f892d566050a217"
+    }
+  },
+  "mode_switch_board_tested": false,
+  "stress_tested": false,
+  "board_status_snapshots": 1,
+  "game_render_size": [
+    960,
+    540
+  ],
+  "hdmi_game_size": [
+    1920,
+    1080
+  ],
+  "hdmi_refresh_hz": 60,
+  "added_framebuffers": 0,
+  "added_texture_bytes": 0,
+  "accelerator_game_scan_bytes_per_frame": 1036800,
+  "software_board_game_capture_bytes_per_frame": 1038720,
+  "user_visual_feedback": {
+    "fullscreen_user_confirmed": false,
+    "status": "PENDING_USER_SCREEN_CHECK"
+  },
+  "load_record": "SoftwareBoard/build/loads/20261020_accelerator_game_fullscreen/summary.json",
+  "records": [
+    {
+      "record": "Engine/build/board/pnr_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/board/pgm_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/board/pnr_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/board/pgm_summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/build/download/soc_controller/manifest.json",
+      "status": "PACKAGE_PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/download/software_board/manifest.json",
+      "status": "PACKAGE_PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/fullscreen_20261020/rtl/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/fullscreen_20261020/video_system/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "SoftwareBoard/build/loads/20261020_accelerator_game_fullscreen/summary.json",
+      "status": "LOAD_AND_READBACK_PASS",
+      "recorded_inputs_current": true
+    },
+    {
+      "record": "Engine/results/2026-10-20/game_fullscreen/game/summary.json",
+      "status": "PASS",
+      "recorded_inputs_current": true
+    }
+  ]
+}

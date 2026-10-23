@@ -1,0 +1,28 @@
+{
+  "matched_source_baseline": {
+    "fps_samples": [
+      34.8,
+      46.0,
+      28.0
+    ],
+    "fps_mean": 36.266666666666666,
+    "fps_median": 34.8,
+    "logic_ms_per_step_mean": 11.942818333333333,
+    "view_ms_mean": 5.9047583333333336,
+    "draw_ms_mean": 17.286296666666665
+  },
+  "crop": {
+    "fps_samples": [
+      28.0,
+      46.0,
+      48.0
+    ],
+    "fps_mean": 40.666666666666664,
+    "fps_median": 46.0,
+    "logic_ms_per_step_mean": 12.0142375,
+    "view_ms_mean": 5.807188333333333,
+    "draw_ms_mean": 15.345366666666667
+  },
+  "draw_reduction_percent": 11.22814236864691,
+  "stable_fps_gain_established": false
+}

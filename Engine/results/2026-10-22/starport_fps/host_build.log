@@ -1,0 +1,26 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Configuring done (1.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_collision
+[0/4] Re-checking globbed directories...
+[1/22] Building C object CMakeFiles/sp_game_view.dir/src/view/assets_config.c.obj
+[2/22] Building C object CMakeFiles/sp_render.dir/src/render/assets.c.obj
+[3/22] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[4/22] Linking C static library libsp_render.a
+[5/22] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+[6/22] Linking C static library libsp_game_view.a
+[7/22] Linking C executable sp_game_view_tests.exe
+[8/22] Generating starport.spak
+STARPORT_ASSETS_OK textures=40 packed=3955916 decoded=12202368
+[9/22] Building C object CMakeFiles/sp_rect_transport_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[10/22] Building C object CMakeFiles/sp_rect_transport_tests.dir/tests/test_rect_transport.c.obj
+[11/22] Building C object CMakeFiles/starport_game.dir/platform/pc/win32_main.c.obj
+[12/22] Linking C executable sp_rect_transport_tests.exe
+[13/22] Linking C executable starport_game.exe
+[14/22] Building C object CMakeFiles/sp_port_tests.dir/tests/test_port.c.obj
+[15/22] Linking C executable sp_port_tests.exe
+[16/22] Building C object CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj
+[17/22] Building C object CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj
+[18/22] Linking C executable sp_v7j_ui_tests.exe
+[19/22] Linking C executable sp_v7k_ui_tests.exe

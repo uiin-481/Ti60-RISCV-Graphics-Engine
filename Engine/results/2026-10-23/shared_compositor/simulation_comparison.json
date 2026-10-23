@@ -1,0 +1,254 @@
+{
+  "status": "PASS",
+  "same_fixtures": true,
+  "read_write_beats_identical_for_every_case": true,
+  "per_version_cases": 612,
+  "comparisons": {
+    "random": [
+      {
+        "name": "profile_copy_aligned",
+        "before_cycles": 3197,
+        "after_cycles": 3197,
+        "reduction_percent": 0.0,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 512
+      },
+      {
+        "name": "profile_key_dense",
+        "before_cycles": 3737,
+        "after_cycles": 3324,
+        "reduction_percent": 11.051645705111051,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 511
+      },
+      {
+        "name": "profile_alpha_aligned",
+        "before_cycles": 5497,
+        "after_cycles": 5011,
+        "reduction_percent": 8.841186101509914,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 1024,
+        "write_beats": 512
+      },
+      {
+        "name": "profile_key_holes",
+        "before_cycles": 4349,
+        "after_cycles": 4141,
+        "reduction_percent": 4.7827086686594615,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 384
+      },
+      {
+        "name": "profile_alpha_key_holes",
+        "before_cycles": 7046,
+        "after_cycles": 6040,
+        "reduction_percent": 14.277604314504684,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 896,
+        "write_beats": 384
+      },
+      {
+        "name": "profile_alpha_misaligned",
+        "before_cycles": 6514,
+        "after_cycles": 5876,
+        "reduction_percent": 9.794289223211544,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 1090,
+        "write_beats": 530
+      },
+      {
+        "name": "profile_small_alpha",
+        "before_cycles": 741,
+        "after_cycles": 721,
+        "reduction_percent": 2.699055330634278,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 64,
+        "write_beats": 32
+      },
+      {
+        "name": "profile_alpha_wide",
+        "before_cycles": 8335,
+        "after_cycles": 7517,
+        "reduction_percent": 9.814037192561488,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 1536,
+        "write_beats": 768
+      }
+    ],
+    "stream": [
+      {
+        "name": "profile_copy_aligned",
+        "before_cycles": 2215,
+        "after_cycles": 2215,
+        "reduction_percent": 0.0,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 512
+      },
+      {
+        "name": "profile_key_dense",
+        "before_cycles": 2794,
+        "after_cycles": 2354,
+        "reduction_percent": 15.748031496062993,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 511
+      },
+      {
+        "name": "profile_alpha_aligned",
+        "before_cycles": 4092,
+        "after_cycles": 3092,
+        "reduction_percent": 24.437927663734115,
+        "before_receive_stalls": 480,
+        "after_receive_stalls": 0,
+        "read_beats": 1024,
+        "write_beats": 512
+      },
+      {
+        "name": "profile_key_holes",
+        "before_cycles": 3394,
+        "after_cycles": 3159,
+        "reduction_percent": 6.9239835002946375,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 384
+      },
+      {
+        "name": "profile_alpha_key_holes",
+        "before_cycles": 5875,
+        "after_cycles": 4588,
+        "reduction_percent": 21.906382978723403,
+        "before_receive_stalls": 256,
+        "after_receive_stalls": 0,
+        "read_beats": 896,
+        "write_beats": 384
+      },
+      {
+        "name": "profile_alpha_misaligned",
+        "before_cycles": 5042,
+        "after_cycles": 3913,
+        "reduction_percent": 22.391907973026576,
+        "before_receive_stalls": 460,
+        "after_receive_stalls": 0,
+        "read_beats": 1090,
+        "write_beats": 530
+      },
+      {
+        "name": "profile_small_alpha",
+        "before_cycles": 691,
+        "after_cycles": 664,
+        "reduction_percent": 3.907380607814761,
+        "before_receive_stalls": 16,
+        "after_receive_stalls": 0,
+        "read_beats": 64,
+        "write_beats": 32
+      },
+      {
+        "name": "profile_alpha_wide",
+        "before_cycles": 6133,
+        "after_cycles": 4614,
+        "reduction_percent": 24.767650415783468,
+        "before_receive_stalls": 720,
+        "after_receive_stalls": 0,
+        "read_beats": 1536,
+        "write_beats": 768
+      }
+    ],
+    "late_b": [
+      {
+        "name": "profile_copy_aligned",
+        "before_cycles": 4091,
+        "after_cycles": 4091,
+        "reduction_percent": 0.0,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 512
+      },
+      {
+        "name": "profile_key_dense",
+        "before_cycles": 4640,
+        "after_cycles": 4212,
+        "reduction_percent": 9.224137931034482,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 511
+      },
+      {
+        "name": "profile_alpha_aligned",
+        "before_cycles": 6396,
+        "after_cycles": 5896,
+        "reduction_percent": 7.817385866166354,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 1024,
+        "write_beats": 512
+      },
+      {
+        "name": "profile_key_holes",
+        "before_cycles": 8076,
+        "after_cycles": 7854,
+        "reduction_percent": 2.74888558692422,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 512,
+        "write_beats": 384
+      },
+      {
+        "name": "profile_alpha_key_holes",
+        "before_cycles": 10748,
+        "after_cycles": 9725,
+        "reduction_percent": 9.518049869743209,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 896,
+        "write_beats": 384
+      },
+      {
+        "name": "profile_alpha_misaligned",
+        "before_cycles": 7905,
+        "after_cycles": 7335,
+        "reduction_percent": 7.2106261859582546,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 1090,
+        "write_beats": 530
+      },
+      {
+        "name": "profile_small_alpha",
+        "before_cycles": 1223,
+        "after_cycles": 1192,
+        "reduction_percent": 2.534750613246116,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 64,
+        "write_beats": 32
+      },
+      {
+        "name": "profile_alpha_wide",
+        "before_cycles": 9633,
+        "after_cycles": 8872,
+        "reduction_percent": 7.899927333125714,
+        "before_receive_stalls": 0,
+        "after_receive_stalls": 0,
+        "read_beats": 1536,
+        "write_beats": 768
+      }
+    ]
+  }
+}

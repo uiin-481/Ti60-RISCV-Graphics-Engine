@@ -1,0 +1,63 @@
+{
+  "status": "IMPLEMENTED_AND_PROGRAMMED",
+  "requested_feedback": [
+    "menu_confirm",
+    "dash",
+    "burst",
+    "hurt",
+    "defeat",
+    "victory"
+  ],
+  "host": {
+    "game_event_steps": 35,
+    "protocol_masks": 64,
+    "invalid_lines": 12,
+    "game_tests_passed": 55,
+    "game_tests_total": 56,
+    "baseline_failure": {
+      "test": "attack_fx_sprite_contract",
+      "line": 98,
+      "reproduced_before_changes": true,
+      "baseline_core_sha256": "be50cc7d757761e3917dde9e62a1c2533b6ee5dc295c2d76df19c7738dbb9d13"
+    }
+  },
+  "esp32": {
+    "port": "COM22",
+    "upload_verified": true,
+    "firmware_sha256": "5d0af06a980be2e7b57e07e3d6fccdf0c646e232ea5cf433a9eab6e4764d9597",
+    "startup_verified": true,
+    "ble_rumble_channel_verified": false,
+    "rumble_writes": []
+  },
+  "fpga": {
+    "programming_summary": "flash_verified/summary.json",
+    "application_only_updated": true,
+    "all_flash_regions_readback_equal": true,
+    "package_sha256": "a48dfbaa93583a35c779fdfd416ac8b003b1e06350d475aeab93b9330b0292db",
+    "cold_boot_tested": false
+  },
+  "physical_feedback_confirmed": false,
+  "pc_controller": {
+    "browser_tests_passed": 11,
+    "served_source_verified": true
+  },
+  "source_sha256": {
+    "ESP32S3/include/haptics.h": "ea8df358769cc736e9df0f76cae71632f007bd15de0891975befa29af41cd1a4",
+    "ESP32S3/include/xbox_ble.h": "60b7c046020b2da5ba947df751227f03f6379e912a1a39bcc7df0fb2eefc8e35",
+    "ESP32S3/src/xbox_ble.cpp": "b5531db3e348e1117fcdb9ce45963d3ccd8ba0bbd42105241a9a5ec8fe4df0ae",
+    "ESP32S3/src/main.cpp": "cc33971e12dc5c5ffe447d1f20f591163aecb4ac04468e4636b7c8b221f3160a",
+    "ESP32S3/tests/haptics_check.cpp": "376d720f9da997ee45a17fe4eb9613bbd81498c61bec5ae57ef94f12c856924e",
+    "ESP32S3/scripts/check_host.py": "cd305569cc352a66a14c5118bf6b4f9ae586d4e6f401d36d26bf38797818c5a9",
+    "Engine/software/Game-Starport/include/sp/game.h": "5a2257d3165a87ad0ab3448e40f30d7e7a3d432a53448a308e18424c8e1e34b6",
+    "Engine/software/Game-Starport/src/core/game.c": "8a0a2fa94d91bcb2fce0450292065a11f0d9109f9236d266655842ef89fd60d2",
+    "Engine/software/Game-Starport/include/sp/runtime.h": "378030643d93c1b129af42bdfe13968fdaf4845dceb4a4f90f82ea3ed1d0234b",
+    "Engine/software/Game-Starport/src/view/runtime.c": "971ee7f86fc9ad098f2cacf095eaf1e0dee57b478f36aedf3208a9c9e8d87f34",
+    "Engine/software/Game-Starport/tests/test_feedback.c": "b1197bf92d5f37485789dc805f31f88c869aa436b268bd08e82cf71e918485a0",
+    "Engine/software/Game-Starport/CMakeLists.txt": "a84e85c391ec12fec1e8880ea0da3c996c72af4cc6e4079e2199bee5f66586f5",
+    "Engine/software/apps/soc_controller/game_mode.c": "50512ca0cef8f7c47cae3ff75ea67b6bb51db5923683d863491535379ffc05b7",
+    "Engine/web/controller/app.mjs": "3721a0ba9ea6cf7c6c38554934cadc4669bfb99b015fdc083e4ce454aad7088b",
+    "Engine/web/controller/haptics.mjs": "aeabb2169b95d943fe041f7283ff5a1208500fea7ae74ec10856388e64dfbd81",
+    "Engine/web/controller/tests/haptics.test.mjs": "d23e2405589e3d9824e3254cccf4eb831dd697a21d9786acff18fb4b014d11f3",
+    "Engine/web/controller/tests/app-lifecycle.test.mjs": "317ebdbbb1b089959ad168cba8b8b5efa4031953a9bd1efca8240891ce1d95ed"
+  }
+}

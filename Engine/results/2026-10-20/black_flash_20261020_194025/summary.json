@@ -1,0 +1,89 @@
+{
+  "status": "SNAPSHOT_READ_AND_CPU_RESTORED",
+  "hardware_tested": true,
+  "device_reprogrammed": false,
+  "cpu_temporarily_halted": true,
+  "flash_event_captured": false,
+  "scope": "One cumulative-counter read after reported black flashes; not an HDMI signal capture.",
+  "record": {
+    "BEFORE_FLAGS": [
+      4
+    ],
+    "STATUS": [
+      1398166065,
+      215738,
+      211464,
+      100,
+      155388,
+      23971,
+      8990,
+      1439,
+      1009,
+      2467311,
+      930786,
+      0,
+      0,
+      3343801337,
+      4276,
+      0,
+      0,
+      122880,
+      69120,
+      0,
+      0,
+      0,
+      1186,
+      2097152,
+      580,
+      13197,
+      2158,
+      4741,
+      4096,
+      1,
+      426831,
+      17039,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "DISPLAY_STATUS": [
+      3
+    ],
+    "SIZE": [
+      960,
+      540
+    ],
+    "FRONT_ID": [
+      2147695114
+    ],
+    "DISPLAY_COUNTERS": [
+      4281,
+      0,
+      0
+    ],
+    "FAULT_RECORD": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "LINK": [
+      1396856581,
+      1,
+      0,
+      1,
+      97,
+      428518,
+      0,
+      1
+    ],
+    "AFTER_FLAGS": [
+      4
+    ]
+  }
+}

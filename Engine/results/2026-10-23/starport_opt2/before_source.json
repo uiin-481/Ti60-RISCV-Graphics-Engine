@@ -1,0 +1,9 @@
+{
+  "software/Game-Starport/platform/riscv/memory.c": "d3969949275661b8171a784010d1e2ddc9937f427db5c320105e631292b70975",
+  "software/Game-Starport/src/core/game.c": "3069017c46080f8acfcdbd5915ac37358e651342f1ebb7e07976660a2a0e9df2",
+  "software/Game-Starport/src/view/game_view.c": "991d552491fb3b984665cb4536e687b1366faa2ed9bede00e114f23a67d78d41",
+  "software/Game-Starport/include/sp/game.h": "992c09739505e52f983f2ec363f3f5aedff6aacfa9bb46a31c8ef6af8c844498",
+  "software/drivers/starport_commands.c": "bf87dabaf8c09d10b41141adcb32fd1017bc0b1e0eda063d7546ccbdc315ab63",
+  "software/Game-Starport/CMakeLists.txt": "71fce0616c6cfc241ff09291a2e8857687afa9d2ece84c9515fe937a36bb5d0b",
+  "software/apps/soc_controller/README.md": "780108f7b07c8bc04f8864b09b13d8c779821cb4d8a7a2cbb20996b421eebb29"
+}

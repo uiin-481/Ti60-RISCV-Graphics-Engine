@@ -1,0 +1,66 @@
+{
+  "status": "FLASH_READBACK_AND_SHORT_BOARD_FPS_PASS",
+  "elf_sha256": "4868dfcd746d1fa402be866c9fb7d11c67e285941afc3ee10437c0d95a8b8e33",
+  "package_sha256": "a5ac07b46b3cc11862b28f2d512780fff68ccbe07d07222727963bb686caaa2f",
+  "flash_written": true,
+  "independent_readback_pass": true,
+  "flash_boot_runtime_observed": true,
+  "physical_power_cycle_tested": false,
+  "scenes": {
+    "active_demo_target96": {
+      "samples": 3,
+      "fps_min": 60.0,
+      "fps_max": 60.0,
+      "fps_mean": 60.0,
+      "enemy_min": 96,
+      "enemy_max": 96,
+      "logic_ms_range": [
+        3.033525,
+        3.477585
+      ],
+      "view_ms_range": [
+        3.80848,
+        4.85782
+      ],
+      "draw_ms_range": [
+        11.10328,
+        14.076665
+      ],
+      "underflows": 0,
+      "read_errors": 0,
+      "firmware_errors": 0
+    },
+    "boss_phase3": {
+      "samples": 3,
+      "fps_min": 60.0,
+      "fps_max": 60.0,
+      "fps_mean": 60.0,
+      "enemy_min": 0,
+      "enemy_max": 0,
+      "logic_ms_range": [
+        0.522275,
+        1.823235
+      ],
+      "view_ms_range": [
+        3.0186,
+        4.66995
+      ],
+      "draw_ms_range": [
+        9.783995,
+        11.96662
+      ],
+      "underflows": 0,
+      "read_errors": 0,
+      "firmware_errors": 0
+    }
+  },
+  "final_state": "clean_title",
+  "scope": "Short board check only: 3 samples per scene, each after 1.1 s settling. FPS uses actual presented frames. REPEAT includes debugger pauses; no long-run or all-scene guarantee.",
+  "version_scope": "Previous-turn validated optimization package. Workspace changes made after programming started are excluded.",
+  "programmer_recovery": "Initial application write ended with status-register restoration timeout. Reinitialized the JTAG bridge; official maximum-wait retry, write protection restoration, and independent readbacks completed successfully.",
+  "records": {
+    "flash": "flash/summary.json",
+    "profile": "board/summary.json",
+    "identity": "flash/package_identity.json"
+  }
+}

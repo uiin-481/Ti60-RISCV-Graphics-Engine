@@ -1,0 +1,70 @@
+{
+  "status": "REGEN_IMPLEMENTED_FLASHED_SHORT_CHECK_PASS",
+  "rule": {
+    "delay_seconds_without_damage": 5,
+    "max_hp_recovered_per_second_percent": 5,
+    "clamp_to_max_hp": true,
+    "actual_damage_resets_delay_and_fraction": true,
+    "time_source": "60 Hz game ticks; pauses during menus, settlement and hitstop"
+  },
+  "source_sha256": {
+    "software/Game-Starport/src/core/game.c": "f0b261894172fe28b4dd0b6b14f59cf56d74b21b756bfbabafecdce58eca3536",
+    "software/Game-Starport/tests/test_regeneration.c": "cf2285802bdab1ad4f610d7b8cb7dd2a835642c126597c3519d20614468ff718",
+    "software/Game-Starport/tests/test_game.c": "53aacc2d03731541fcc330bf0481b57ff925f8672c4c29fe92fcd6639b708494",
+    "software/Game-Starport/CMakeLists.txt": "71fce0616c6cfc241ff09291a2e8857687afa9d2ece84c9515fe937a36bb5d0b",
+    "software/apps/soc_controller/README.md": "576a5bce49b258ee604a844980bd19e7fac75048316973da884073d5a70990e6"
+  },
+  "host_checks": {
+    "player_regeneration": "PASS",
+    "starport_production_port": "PASS",
+    "game_feedback_events": "PASS",
+    "game_contract": "PASS",
+    "logs": [
+      "checks.log",
+      "replay_check.log"
+    ],
+    "replay_hash_note": "Added deterministic regeneration state to state hash. Updated golden replay hash to 0x16e20ca1; reran only the previously failed game_contract check."
+  },
+  "pc_executable": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\haptics_20261022\\starport_game.exe",
+  "firmware": {
+    "status": "COMPILE_AND_LINK_PASS",
+    "elf_sha256": "6d43e942220406cc13f9f876065f756324578b57c59f2f3c92e2321665dfdd28",
+    "binary_sha256": "a8dacb6374799dc0375208e99218ce1a5d76b9dbd7c61ceff4cc1632458202cb",
+    "package": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\starport_regen_20261023",
+    "current_core_matches_build": true
+  },
+  "flash": {
+    "status": "FLASH_PROGRAM_AND_READBACK_PASS",
+    "application_written": true,
+    "independent_readback_pass": true,
+    "physical_cold_boot_tested": false,
+    "record": "flash/summary.json"
+  },
+  "board": {
+    "status": "BOARD_REGEN_SHORT_CHECK_PASS",
+    "elf_sha256": "6d43e942220406cc13f9f876065f756324578b57c59f2f3c92e2321665dfdd28",
+    "observations": [
+      {
+        "tick": 42,
+        "hp": 50,
+        "entity_hp": 50
+      },
+      {
+        "tick": 293,
+        "hp": 50,
+        "entity_hp": 50
+      },
+      {
+        "tick": 447,
+        "hp": 58,
+        "entity_hp": 58
+      }
+    ],
+    "final_state": "clean_title",
+    "setup": "Temporary RAM fixture: 50 HP, last hurt timestamp set to current game tick, ghost mode prevents additional damage. Real hurt/reset semantics covered by host tests. Fixture cleared by returning to title."
+  },
+  "board_record": "board/summary.json",
+  "temporary_test_state_cleared": true,
+  "task_debugger_closed": true,
+  "scope": "Shared Starport software core only; no FPGA RTL or ESP32 firmware changes for regeneration. Focused host checks and one short board regeneration observation; no FPS sweep or extended stress test."
+}

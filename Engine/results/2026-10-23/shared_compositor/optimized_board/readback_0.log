@@ -1,0 +1,6 @@
+Using board profile: 'Generic Board Profile Using FT4232H' for pinout connection
+Connecting to JTAG_TAP: efx_ti
+Failed to read SFDP table: SFDP Table is not valid
+Flash device: Winbond W25Q 8 MiB (JEDEC ID: 0xEF6017) @ JTAG freq 3.0 MHz
+Reading 978 KiB from flash @ 0x00000000 ...
+Finished read in 6 seconds

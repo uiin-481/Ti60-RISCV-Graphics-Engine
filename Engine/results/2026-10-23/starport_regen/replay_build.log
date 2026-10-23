@@ -1,0 +1,3 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building C object CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj
+[2/3] Linking C executable sp_game_tests.exe

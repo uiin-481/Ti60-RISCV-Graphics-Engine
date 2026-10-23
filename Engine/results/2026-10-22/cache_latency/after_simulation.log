@@ -1,0 +1,72 @@
+# do run.do
+# vsim -onfinish exit -wlf stress.wlf work.render_stress_tb -gCORE_CLOCK_HZ=200000000 
+# Start time: 15:02:20 on Oct 22,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  ModelSim SE-64 2020.4 Oct 13 2020
+# //
+# //  Copyright 1991-2020 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  ModelSim SE-64 and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.render_stress_tb(fast)
+# STRESS_METRIC case=0 cycles=84763 reads=631 writes=7200 texture_bytes=2816 hits=10701
+# STRESS_PROFILE case=0 draw=40293 row_wait=6470 metadata_read=2726 write=20123 clear=7680
+# STRESS_METRIC case=1 cycles=83461 reads=453 writes=7200 texture_bytes=0 hits=10704
+# STRESS_PROFILE case=1 draw=39932 row_wait=5875 metadata_read=2738 write=19781 clear=7680
+# STRESS_METRIC case=2 cycles=84619 reads=450 writes=7200 texture_bytes=0 hits=10706
+# STRESS_PROFILE case=2 draw=40828 row_wait=5947 metadata_read=2686 write=20093 clear=7680
+# STRESS_METRIC case=3 cycles=93649 reads=631 writes=7200 texture_bytes=2816 hits=10701
+# STRESS_PROFILE case=3 draw=40293 row_wait=6620 metadata_read=4886 write=26664 clear=7680
+# STRESS_METRIC case=4 cycles=91396 reads=453 writes=7200 texture_bytes=0 hits=10704
+# STRESS_PROFILE case=4 draw=39932 row_wait=5875 metadata_read=4216 write=26243 clear=7680
+# STRESS_METRIC case=5 cycles=92911 reads=450 writes=7200 texture_bytes=0 hits=10706
+# STRESS_PROFILE case=5 draw=40828 row_wait=5947 metadata_read=4349 write=26723 clear=7680
+# STRESS_METRIC case=6 cycles=253837 reads=1919 writes=7200 texture_bytes=2816 hits=42920
+# STRESS_PROFILE case=6 draw=161206 row_wait=25181 metadata_read=10522 write=20127 clear=7680
+# STRESS_METRIC case=7 cycles=250264 reads=1756 writes=7200 texture_bytes=0 hits=42678
+# STRESS_PROFILE case=7 draw=159083 row_wait=23650 metadata_read=10513 write=20011 clear=7680
+# STRESS_METRIC case=8 cycles=253234 reads=1748 writes=7200 texture_bytes=0 hits=42503
+# STRESS_PROFILE case=8 draw=162103 row_wait=23719 metadata_read=10580 write=19963 clear=7680
+# STRESS_METRIC case=9 cycles=267097 reads=1919 writes=7200 texture_bytes=2816 hits=42920
+# STRESS_PROFILE case=9 draw=161206 row_wait=25332 metadata_read=17332 write=26449 clear=7680
+# STRESS_METRIC case=10 cycles=263065 reads=1756 writes=7200 texture_bytes=0 hits=42678
+# STRESS_PROFILE case=10 draw=159083 row_wait=23650 metadata_read=16874 write=26396 clear=7680
+# STRESS_METRIC case=11 cycles=266032 reads=1748 writes=7200 texture_bytes=0 hits=42503
+# STRESS_PROFILE case=11 draw=162103 row_wait=23719 metadata_read=17039 write=26302 clear=7680
+# STRESS_METRIC case=12 cycles=81481 reads=551 writes=7200 texture_bytes=2816 hits=11812
+# STRESS_PROFILE case=12 draw=47330 row_wait=5054 metadata_read=2232 write=19705 clear=1024
+# STRESS_METRIC case=13 cycles=79435 reads=366 writes=7200 texture_bytes=0 hits=11504
+# STRESS_PROFILE case=13 draw=46592 row_wait=3730 metadata_read=2129 write=19972 clear=1024
+# STRESS_METRIC case=14 cycles=80524 reads=367 writes=7200 texture_bytes=0 hits=11720
+# STRESS_PROFILE case=14 draw=47360 row_wait=4033 metadata_read=2213 write=19891 clear=1024
+# STRESS_METRIC case=15 cycles=89197 reads=551 writes=7200 texture_bytes=2816 hits=11812
+# STRESS_PROFILE case=15 draw=47330 row_wait=5427 metadata_read=2897 write=26395 clear=1024
+# STRESS_METRIC case=16 cycles=87220 reads=366 writes=7200 texture_bytes=0 hits=11504
+# STRESS_PROFILE case=16 draw=46592 row_wait=3730 metadata_read=3606 write=26284 clear=1024
+# STRESS_METRIC case=17 cycles=87685 reads=367 writes=7200 texture_bytes=0 hits=11720
+# STRESS_PROFILE case=17 draw=47360 row_wait=4033 metadata_read=3149 write=26115 clear=1024
+# STRESS_METRIC case=18 cycles=262582 reads=1606 writes=7200 texture_bytes=2816 hits=47276
+# STRESS_PROFILE case=18 draw=189315 row_wait=19980 metadata_read=8484 write=19931 clear=1024
+# STRESS_METRIC case=19 cycles=254131 reads=1398 writes=7200 texture_bytes=0 hits=46072
+# STRESS_PROFILE case=19 draw=186368 row_wait=15227 metadata_read=8297 write=19885 clear=1024
+# STRESS_METRIC case=20 cycles=258082 reads=1398 writes=7200 texture_bytes=0 hits=46880
+# STRESS_PROFILE case=20 draw=189440 row_wait=16017 metadata_read=8421 write=19851 clear=1024
+# STRESS_METRIC case=21 cycles=271954 reads=1606 writes=7200 texture_bytes=2816 hits=47276
+# STRESS_PROFILE case=21 draw=189315 row_wait=20201 metadata_read=11488 write=26038 clear=1024
+# STRESS_METRIC case=22 cycles=265843 reads=1398 writes=7200 texture_bytes=0 hits=46072
+# STRESS_PROFILE case=22 draw=186368 row_wait=15227 metadata_read=13704 write=26187 clear=1024
+# STRESS_METRIC case=23 cycles=268249 reads=1398 writes=7200 texture_bytes=0 hits=46880
+# STRESS_PROFILE case=23 draw=189440 row_wait=16017 metadata_read=12184 write=26207 clear=1024
+# STRESS_PASS frames=24 pixels=1382400
+# ** Note: $finish    : C:/Users/jinch/OneDrive/Competition/FPGA/Engine/sim/render_stress_tb.sv(129)
+#    Time: 20855320 ns  Iteration: 1  Instance: /render_stress_tb
+# End time: 15:02:41 on Oct 22,2026, Elapsed time: 0:00:21
+# Errors: 0, Warnings: 0

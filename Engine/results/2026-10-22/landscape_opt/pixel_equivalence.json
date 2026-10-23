@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "frames": 104,
+  "pixels": 107827200,
+  "commands": [
+    {
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+        "-Ddemo_scenic_commands=demo_scenic_commands_reference",
+        "-c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\landscape_opt_20261022\\parallel_first\\scenic.c",
+        "-o",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\landscape_opt_20261022\\reference.o"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\art.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\basic.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\demo.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\galaxy.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\landscape.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\motion.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\scenic.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\stress.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\software_render.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\landscape_opt_20261022\\equivalence.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\landscape_opt_20261022\\reference.o",
+        "-o",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\landscape_opt_20261022\\equivalence.exe"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\landscape_opt_20261022\\equivalence.exe"
+      ],
+      "exit_code": 0,
+      "output": "LANDSCAPE_PIXEL_EQUIVALENCE_PASS frames=104 pixels=107827200\n"
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\art.c": "d223cfaef2575e3c57a6ed54e24156f2ec027999e3c41b7f8c75d9c5c652f7c8",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\basic.c": "1891f968e1179343f2ef4910c6dfa70f3e88b9226b551918273696ec84bf8721",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\demo.c": "76796953d3ae7b0db194e5a776ecc5fd40660112d24daed92deeef874caaf7ad",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\galaxy.c": "bb4b0192ea78ae93dcd24af673789c3e4f8e881e96702e61e8351b8f4c3641ba",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\landscape.c": "ef4e3ad57cfb785185c16c2cc2db5b72518ed37a1183e2047c9011b462904652",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\motion.c": "22c85409fbfc98e8c2a8b28dc908e5cd1dc273b08ddc56cf9576f02692dc8a7d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\scenic.c": "6f0c59387c237f80918152244d9bbe3e9a3554a05facbdb13e460fcacdba0ed6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\stress.c": "7870e1390b75aaf0dce00db3471e29aed40d6912e5ecb370981c44c2d7771d11",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\software_render.c": "e79a9cbae62e9c8b6b9a0beefa1f9c7c41c7bcf74a4b173e696b74bba637a6de",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\landscape_opt_20261022\\equivalence.c": "b3cb5d155c6873579df4434b38dbf75ad7b61ffb82c12467b5fe9bf2ddbab0e1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\landscape_opt_20261022\\parallel_first\\scenic.c": "b7f72b282c96789600a0267aed40384a922908724781ec2402beae2fd988c98e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\bitblt_demo.h": "3262e376ecca03793ad29cd39ece136f42056a63aaa7d27f0833421ff075e8f9"
+  }
+}

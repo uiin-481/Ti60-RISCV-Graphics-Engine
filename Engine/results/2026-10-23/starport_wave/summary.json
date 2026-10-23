@@ -1,0 +1,151 @@
+{
+  "status": "SHOCKWAVE_ENHANCED_FLASHED_SHORT_CHECK_PASS",
+  "balance": {
+    "initial_cooldown_seconds": {
+      "before": 10,
+      "after": 5
+    },
+    "minimum_cooldown_seconds": {
+      "before": 6,
+      "after": 3
+    },
+    "cooldown_reduction_seconds_per_upgrade": {
+      "before": 1,
+      "after": 0.5
+    },
+    "base_damage": {
+      "before": 2,
+      "after": 4
+    },
+    "damage_per_upgrade": {
+      "before": 1,
+      "after": 2
+    },
+    "radius_pixels": 160,
+    "boss_bonus_damage": 3
+  },
+  "source_sha256": {
+    "software/Game-Starport/include/sp/game.h": "992c09739505e52f983f2ec363f3f5aedff6aacfa9bb46a31c8ef6af8c844498",
+    "software/Game-Starport/src/core/game.c": "3069017c46080f8acfcdbd5915ac37358e651342f1ebb7e07976660a2a0e9df2",
+    "software/Game-Starport/tests/test_console_upgrades.c": "e538ec9741ced0a953a940aaa58d3061409f56608464e825620658fba4c96aa3",
+    "software/Game-Starport/tests/test_game.c": "c82e31b9a61dfb1e94c80aadec7b0cac79150f459b4a69f849301712b8f574f7",
+    "software/apps/soc_controller/README.md": "780108f7b07c8bc04f8864b09b13d8c779821cb4d8a7a2cbb20996b421eebb29"
+  },
+  "host_checks": {
+    "burst_skill_contract": "PASS",
+    "console_upgrades_contract": "PASS",
+    "game_contract": "PASS",
+    "logs": [
+      "checks.log",
+      "replay_check.log"
+    ],
+    "replay_hash_note": "Shockwave initial damage and interval are part of deterministic state. Updated golden replay hash to 0x3bd5347e; reran only game_contract."
+  },
+  "firmware": {
+    "status": "COMPILE_AND_LINK_PASS",
+    "elf_sha256": "034564db0f5e36da3d6d09aa506e1c50ed3d8d5d3d4d6dc833ed5d51068ae227",
+    "binary_sha256": "a1e6bbaea8aabb062b373de7262bb5efe88fb0900492ac05f777a68a1cd4378b",
+    "package": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\starport_wave_20261023",
+    "current_core_and_header_match_build": true
+  },
+  "flash": {
+    "status": "FLASH_PROGRAM_AND_READBACK_PASS",
+    "independent_readback_pass": true,
+    "physical_cold_boot_tested": false,
+    "record": "flash/summary.json"
+  },
+  "board": {
+    "status": "BOARD_WAVE_SHORT_CHECK_PASS",
+    "elf_sha256": "034564db0f5e36da3d6d09aa506e1c50ed3d8d5d3d4d6dc833ed5d51068ae227",
+    "observations": {
+      "initial": {
+        "tick": 55,
+        "damage": 4,
+        "radius": 160,
+        "cooldown": 0,
+        "interval": 300
+      },
+      "cast": {
+        "tick": 121,
+        "damage": 4,
+        "radius": 160,
+        "cooldown": 289,
+        "interval": 300
+      },
+      "ready": {
+        "tick": 431,
+        "damage": 4,
+        "radius": 160,
+        "cooldown": 0,
+        "interval": 300
+      },
+      "upgrade": {
+        "tick": 471,
+        "damage": 6,
+        "radius": 160,
+        "cooldown": 0,
+        "interval": 270
+      },
+      "runtime": {
+        "active": [
+          1
+        ],
+        "status": [
+          1397773361,
+          397,
+          396,
+          470,
+          1,
+          11,
+          525113,
+          9,
+          510029,
+          451,
+          1698799,
+          0,
+          0,
+          311448764,
+          590,
+          0,
+          0,
+          0,
+          100,
+          3044324812,
+          0,
+          0,
+          0,
+          4194304,
+          0,
+          120,
+          760,
+          889067,
+          42182828,
+          123731968,
+          122683392,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "engine": [
+          843531077,
+          327681,
+          4095
+        ],
+        "boss_phase": [
+          0
+        ]
+      }
+    },
+    "final_state": "clean_title",
+    "setup": "Temporary god mode prevents interruptions. Triggered real burst input and observed the 300 tick recharge. Applied one upgrade to confirm 6 damage and 270 ticks. All temporary settings cleared at title. Damage amounts read from live game state; hit behavior covered by existing host test."
+  },
+  "board_record": "board/summary.json",
+  "task_debugger_closed": true,
+  "scope": "Shared game core tuning; existing host tests only and one brief board cast/recharge/upgrade check. Temporary god mode and upgrade cleared by returning to title. No extended stress test."
+}

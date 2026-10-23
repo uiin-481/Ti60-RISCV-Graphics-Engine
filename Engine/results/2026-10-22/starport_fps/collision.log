@@ -1,0 +1,10 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_collision
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/starport_collision
+    Start 16: enemy_collision_behavior
+1/2 Test #16: enemy_collision_behavior .........   Passed    0.41 sec
+    Start 26: enemy_collision_exact_geometry
+2/2 Test #26: enemy_collision_exact_geometry ...   Passed    0.23 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.66 sec

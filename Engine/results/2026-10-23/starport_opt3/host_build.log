@@ -1,0 +1,4 @@
+[0/2] Re-checking globbed directories...
+[1/4] Building C object CMakeFiles/sp_rect_transport_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[2/4] Building C object CMakeFiles/sp_rect_transport_tests.dir/tests/test_rect_transport.c.obj
+[3/4] Linking C executable sp_rect_transport_tests.exe

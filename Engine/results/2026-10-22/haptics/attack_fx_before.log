@@ -1,0 +1,2 @@
+FAIL Engine/software/Game-Starport/tests/test_attack_fx.c:98: early.count > 10 && !early.bad_op && early.color == SP_COLOR_YELLOW
+FAIL Engine/software/Game-Starport/tests/test_attack_fx.c:236: test_score_popup_glyphs() == 0

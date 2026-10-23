@@ -1,0 +1,43 @@
+/* The selected application is the only source of truth for the background.
+   All moving artwork stays behind the existing glass backdrop filters. */
+.liquid-background { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; background: #dce8f4; }
+.background-scene { --scene-play: paused; position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .65s ease,visibility 0s linear .65s; }
+.background-scene::before { content: ''; position: absolute; inset: -4%; background-position: center; background-size: cover; background-repeat: no-repeat; animation: backdrop-drift 38s ease-in-out infinite alternate; }
+.background-demo { --scene-play: running; opacity: 1; visibility: visible; transition-delay: 0s; background: #eaf0f3; }
+.background-demo::before { background-image: radial-gradient(ellipse 64% 100% at 50% 33%,#edf4fbb8 0%,#edf4fb80 54%,transparent 95%),linear-gradient(#eef5fc14,#eef5fc14),var(--scene-image,none); animation: landscape-drift 42s ease-in-out infinite alternate; }
+.background-game::before { background-image: radial-gradient(ellipse 60% 150% at 50% 45%,#eef4fbb3 0%,#edf4fb8c 50%,#eaf3fc14 90%,transparent 100%),linear-gradient(#eaf3fc33,#eaf3fc33),var(--scene-image,none); animation-duration: 46s; animation-direction: alternate-reverse; }
+body:has(#tab-game[aria-selected="true"]) .background-demo { --scene-play: paused; opacity: 0; visibility: hidden; transition-delay: 0s,.65s; }
+body:has(#tab-game[aria-selected="true"]) .background-game { --scene-play: running; opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* Demo: the landscape test's mountains, lake and pine forest. */
+.lake-mist { position: absolute; left: -12%; top: 57%; width: 110%; height: 23%; background: radial-gradient(ellipse 46% 19% at 43% 54%,#f0f6fb38,transparent 100%),radial-gradient(ellipse 26% 14% at 73% 26%,#fff5e829,transparent 100%); animation: lake-mist-drift 32s ease-in-out infinite alternate; }
+.lake-shimmer { position: absolute; left: 59%; top: 74%; width: 25%; height: 20%; background: repeating-linear-gradient(0deg,transparent 0 13px,#fff0ce9c 14px,transparent 16px 29px); mask-image: radial-gradient(ellipse 50% 44% at center,#0009,transparent); -webkit-mask-image: radial-gradient(ellipse 50% 44% at center,#0009,transparent); mix-blend-mode: screen; animation: lake-ripples 9s ease-in-out infinite alternate; }
+.lake-shimmer-near { left: 32%; top: 83%; width: 48%; height: 19%; background: repeating-linear-gradient(0deg,transparent 0 17px,#eaf6ff75 18px,transparent 20px 36px); animation-duration: 13s; animation-delay: -6s; }
+
+@keyframes lake-mist-drift { from { opacity: .35; transform: translate3d(-2%,.4vh,0); } to { opacity: .85; transform: translate3d(4%,-.4vh,0); } }
+@keyframes lake-ripples { from { opacity: .25; transform: translate3d(-1.2vw,-.3vh,0) scaleX(.94); } to { opacity: .7; transform: translate3d(1.2vw,.3vh,0) scaleX(1.06); } }
+@keyframes landscape-drift { from { transform: translate3d(-.6%,.2%,0) scale(1.01); } to { transform: translate3d(.6%,-.2%,0) scale(1.025); } }
+
+/* Starport: hangar light passes and a quiet glow from the planet horizon. */
+.hangar-light { position: absolute; left: -38vw; top: 42%; width: 38vw; height: 2px; background: linear-gradient(90deg,transparent,#78dfff80 42%,#ffffffd9 60%,transparent); box-shadow: 0 0 10px #a0e5ff59; animation: hangar-light-pass 18s linear infinite; }
+.hangar-light-amber { top: 70%; width: 30vw; background: linear-gradient(90deg,transparent,#ffc98a66 42%,#fff2d4b3 60%,transparent); box-shadow: 0 0 12px #ffda9b33; animation-duration: 25s; animation-delay: -11s; }
+.horizon-glow { position: absolute; right: -8%; top: 28%; width: 48vw; height: 44vh; border-radius: 50%; background: radial-gradient(ellipse,#ffdfa64d,transparent 68%); animation: horizon-light 15s ease-in-out infinite alternate; }
+
+@keyframes backdrop-drift { from { transform: translate3d(-.7%,-.4%,0) scale(1.01); } to { transform: translate3d(.7%,.4%,0) scale(1.035); } }
+@keyframes hangar-light-pass { 0% { opacity: 0; transform: translate3d(0,16vh,0) rotate(-13deg); } 12%,82% { opacity: .85; } 100% { opacity: 0; transform: translate3d(150vw,-18vh,0) rotate(-13deg); } }
+@keyframes horizon-light { from { opacity: .25; transform: translate3d(0,1vh,0) scale(.95); } to { opacity: .7; transform: translate3d(-3vw,-1vh,0) scale(1.08); } }
+.background-scene::before,.background-scene * { animation-play-state: var(--scene-play); }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .background-demo::before { background-position: center,center,58% center; }
+  .background-game::before { background-position: center,center,68% center; }
+  .horizon-glow { width: 80vw; }
+}
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  .background-game::before { background-position: center,center,center 42%; }
+}
+@media (prefers-color-scheme: dark) {
+  .liquid-background { background: #13243a; }
+  .background-scene::before { filter: brightness(.32) saturate(.9); }
+  .background-demo { background: #142638; }
+}

@@ -1,0 +1,480 @@
+{
+  "status": "PASS",
+  "flow": "pnr",
+  "hardware_tested": false,
+  "started_unix": 1792652799.1559713,
+  "elapsed_seconds": 541.0569252967834,
+  "tool_exit": 0,
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\board_timing.sdc": "636fc521ea0559017d5de467de81b721cef7d7ca17e62eafa2a37266636ba142",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\ti60_board_top.v": "ffdbd4c127f51ec096e0d18ce7fee2ee105dc9630c191a27dd5d94aa2037b8f6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol0.bin": "2d869408d45e7737ae05d4b45566e1c3440b3099745f93a5e45c8ba6a9b3ec19",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol1.bin": "fdee1a521ae33d4659e19d06e613658787981de32881dc8a37e93e401d783f62",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol2.bin": "6a51758a0f8d4a0e5591eb1ce75e7aff65f953dde924adc76d19ce221298852e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol3.bin": "c5136aec89d239327e6899032fbae2f89463fcb331e167185d2cbd01e49e529a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "ca2d2b628f160d3b9c8912ee0dfdc66d8e3af51d2236dd72cfce701b8599c97c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "90cd418746606b715fb1bd7fa04ee1d9a23176023de9a03817a6c721d55af793",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\display_apb_cdc.v": "6aa9f2db163c6c0bde8006b4c82a896e1b66ae556a6043aa8b090541fc68c113",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\display_read_cdc.v": "cfde10671fe21d550805c15728f66e6ab206833511f8db7bc608903274e15a87",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\frame_dispatch.v": "7cc7c24e4cb20a1b62ea9618a32ea26aa339b8178d1e21d09f504e1760f2388c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\graphics_apb_decode.v": "0ad4042d1a4976e75b2b32068adad9ca0d372997f98ce30f293b0c591d036a23",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\lb2_axi_clk.v": "2b9d85a69a753b78071c4789448533676660e3c3be4709b7f781d98c1851907f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\display_apb.v": "9d75d034ec3633251a6a9a4ae7cfc0ef101c09b7e32e44c13c46129e82cab980",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\frame_scanout.v": "a537a7e930a630c5d4da89fc78f4436b7329fbaba694b847ebf63e4b46a82fe9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\hdmi_tx.v": "45a44472ed7f66f25a859329d9317f69c2048d837d8e7b0d8f87fb5eb594a3d9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\video_link_tx.v": "b2334ce283ddc05d6246512ce00be94de3d47e1cf3f0f6117101ce3b98a1a08e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\video_timing.v": "6b722f0c489cfc48a930c37440cc5e550d58af7f5de1529615cf1ccbc8c73b4e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\board_config.vh": "cf69031dfc18b41c93b47524e7be8fe9bc32993ba068f020215565cdd9923fee",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\display_regs.vh": "fd27805c6c13f2fe94a8759174fb7e2c584b6aa7d70c8f6bef3c391d3f0c5041",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "04118ce5f0c026c2d3e12aa700831fb7ff20ff90632d440408ff818c6cee4a41",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\platform_regs.vh": "050fe9b696ae7aabc3dafc2b0e103f5a52d05c469da4993bcb12289c2d3cd591",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\blend_rgb565.v": "68066d9a03717a5995d4aafc32ed8094c9e8693bd53d5371ddaa1f8c3bd17ca0",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\copy_axi128.v": "a7eb8c9f1a7134737c7212df6ebec8972cb30b2d28678990d68e501837a9cc57",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "6e38a71550dcbfd16589cb213cf63055fd695b28fc603cf5043b1a37da452355",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\pixel_workspace.v": "da8a76cffce10a12b7d13180dd9be9ffbe21c59ca7028a441c93d8be4b74cbe3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\rect_engine.v": "25b1c0cce6be8d057b6006505dce4deaf5f050c15edfdb4541450287d44ef36c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\scene_engine.v": "4a08b9d0ad7a7f882b14516ce3cb7c8cbd9a54db0cec1849d8cb189417bd3b9a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\texture_cache.v": "1151e51b3730e20dd4248eb8d08b2beb6dca8ac182ea36fe9db30a0e1a8f5dee",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\graphics_soc.v": "f42e84f62dea4fc639c8db8aedc11e2a7983730cc7cc38e5ab6d572767400267",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\platform_apb.v": "c636676ca97c973bbaa1cd0d16d0cbb7b6d8acd12a6dc40d8f03f423e3e9137b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\startup_jtag_status.v": "e82eca56d7b758e1bc45dc0468ae829735ad4a8957d2f337e9205d89ff4115bb",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\system_reset.v": "817baa01f2e98b94f39105f5447cef5ef8a564ec2563625cf2a308da3ccdd206",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\ti60_graphics_top.v": "1a76863a68bf30b3b44dc76da11dd295871e80e1dab6750b1bd920c199c82834",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\ti60_board_top.peri.xml": "b2b4c860a0c5c865aef84bbf65446b286e91588e69ad38f019f06b63142650e6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\ti60_board_top.xml": "f66128f49c04ea4218699d0cf58aa91700d33f8ee866480a8ef579f2629fbcb8",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\cpu\\EfxSapphireSoc.v": "4319d3d57a51e0432090c0e47e5706641601e85ecdab0b1556e65e1e5766f5ba",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\cpu\\source_efinity\\EfxCPUSp1.v": "46709c7849e55dfe13350b831a8a7f86ec7481db6244f51ea01f5ffb34531a7d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\cpu\\source_efinity\\EfxCPUSp2.v": "9edd094a69f5d0734204111dcd1f6614d8ab49152b635e8c2ae48fd9544ff4b4",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\hdmi\\rtl\\hdmi_src\\dvi_tx\\dvi_encoder.v": "fd82889ac3b607a68c960170893d1afd78dcc7bcc194695e6b0fb3f2ab7822d3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\hdmi\\rtl\\hdmi_src\\dvi_tx\\encode.v": "1ce86cfe0d112c5de3c022366e4e8a060f27dfc3b303e6429cb93f386fbedc6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\common\\simple_dual_port_ram.v": "ecb40539c1a25bcf4917c6d492767d90886316f286b4f26ecb63f008c721ca2a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\axi4_bus_ctl\\axi4_bus_ctl.v": "f4145b3920b2666396a5161122bef7ba1b1bdb56aba8504e0c08214ae8237c0e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\common\\efx_fifo_v2.3\\efx_fifo_wrapper.v": "dc6dc5f101340802a52a4790e0c02d721121b9add161dc6737f3610e98431af9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\ddr3_parameter.vh": "abe0c6f3207c30d5468c82cdcf73726ea03fab515274be62dd4bc3c031f52f48",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\ddr3_top.v": "5fd49b04f9c289133b923fcc33296b032f2ad9253af688b013df1967e496dd4a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\local_bus_ctl\\local_bus_ctl.v": "a3a97a8c5c3da29318df090d84f5292a5bc8d5abb9e051f80478b568056e4cf3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\memory_bus_ctl\\memory_bus_ctl.v": "cb7b2498d9612b6978d09a059ed6fddc909700986bbc099c62f00980f7b5c55d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_calibration_ini.v": "64b819a7e4f7d0966203cf47aaef55b29eecc6d76a9db36b372719e2adf9410a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_mpr_rdlvl.v": "db1922363adece86e57dd87e3b828c63e832997bf4687517abdd78ebf1de6367",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_phy_if.v": "91ba41274e4d2b25d336661be8444b5e2fc2ccd7b0bef383bd1dff1b9b152c31",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_phy_rdlvl_dqs.v": "45fc0f1ac4b12d9f993a5bfd335f31a6e929f55a01c60e79641e733f09d2f8a6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_phy_wrcal.v": "4cd5f5c5f1c0aa4a6d4caae1df15ae97863240cb680f0a956782c9e762fd3abb",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_phy_wrlvl.v": "1c84a0d63071372202d1c33e28c79532da6cf087c2d0ec8e80b6185673a34e0c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\phy_ctl.v": "d59329e8844f20eadcea6f78a7d360e4d509e9b05a1497f8c293ea1c0e90e4b5"
+  },
+  "source_sha256_after": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\board_timing.sdc": "636fc521ea0559017d5de467de81b721cef7d7ca17e62eafa2a37266636ba142",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\board\\ti60f225\\ti60_board_top.v": "ffdbd4c127f51ec096e0d18ce7fee2ee105dc9630c191a27dd5d94aa2037b8f6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol0.bin": "2d869408d45e7737ae05d4b45566e1c3440b3099745f93a5e45c8ba6a9b3ec19",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol1.bin": "fdee1a521ae33d4659e19d06e613658787981de32881dc8a37e93e401d783f62",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol2.bin": "6a51758a0f8d4a0e5591eb1ce75e7aff65f953dde924adc76d19ce221298852e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\EfxSapphireSoc.v_toplevel_system_ramA_logic_ram_symbol3.bin": "c5136aec89d239327e6899032fbae2f89463fcb331e167185d2cbd01e49e529a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\Engine.v": "ca2d2b628f160d3b9c8912ee0dfdc66d8e3af51d2236dd72cfce701b8599c97c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "90cd418746606b715fb1bd7fa04ee1d9a23176023de9a03817a6c721d55af793",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\display_apb_cdc.v": "6aa9f2db163c6c0bde8006b4c82a896e1b66ae556a6043aa8b090541fc68c113",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\display_read_cdc.v": "cfde10671fe21d550805c15728f66e6ab206833511f8db7bc608903274e15a87",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\frame_dispatch.v": "7cc7c24e4cb20a1b62ea9618a32ea26aa339b8178d1e21d09f504e1760f2388c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\graphics_apb_decode.v": "0ad4042d1a4976e75b2b32068adad9ca0d372997f98ce30f293b0c591d036a23",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\lb2_axi_clk.v": "2b9d85a69a753b78071c4789448533676660e3c3be4709b7f781d98c1851907f",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\display_apb.v": "9d75d034ec3633251a6a9a4ae7cfc0ef101c09b7e32e44c13c46129e82cab980",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\frame_scanout.v": "a537a7e930a630c5d4da89fc78f4436b7329fbaba694b847ebf63e4b46a82fe9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\hdmi_tx.v": "45a44472ed7f66f25a859329d9317f69c2048d837d8e7b0d8f87fb5eb594a3d9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\video_link_tx.v": "b2334ce283ddc05d6246512ce00be94de3d47e1cf3f0f6117101ce3b98a1a08e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\display\\video_timing.v": "6b722f0c489cfc48a930c37440cc5e550d58af7f5de1529615cf1ccbc8c73b4e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\board_config.vh": "cf69031dfc18b41c93b47524e7be8fe9bc32993ba068f020215565cdd9923fee",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\display_regs.vh": "fd27805c6c13f2fe94a8759174fb7e2c584b6aa7d70c8f6bef3c391d3f0c5041",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\engine_regs.vh": "04118ce5f0c026c2d3e12aa700831fb7ff20ff90632d440408ff818c6cee4a41",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\include\\platform_regs.vh": "050fe9b696ae7aabc3dafc2b0e103f5a52d05c469da4993bcb12289c2d3cd591",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\blend_rgb565.v": "68066d9a03717a5995d4aafc32ed8094c9e8693bd53d5371ddaa1f8c3bd17ca0",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\copy_axi128.v": "a7eb8c9f1a7134737c7212df6ebec8972cb30b2d28678990d68e501837a9cc57",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\fill_axi128.v": "6e38a71550dcbfd16589cb213cf63055fd695b28fc603cf5043b1a37da452355",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\pixel_workspace.v": "da8a76cffce10a12b7d13180dd9be9ffbe21c59ca7028a441c93d8be4b74cbe3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\rect_engine.v": "25b1c0cce6be8d057b6006505dce4deaf5f050c15edfdb4541450287d44ef36c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\scene_engine.v": "4a08b9d0ad7a7f882b14516ce3cb7c8cbd9a54db0cec1849d8cb189417bd3b9a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\render\\texture_cache.v": "1151e51b3730e20dd4248eb8d08b2beb6dca8ac182ea36fe9db30a0e1a8f5dee",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\graphics_soc.v": "f42e84f62dea4fc639c8db8aedc11e2a7983730cc7cc38e5ab6d572767400267",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\platform_apb.v": "c636676ca97c973bbaa1cd0d16d0cbb7b6d8acd12a6dc40d8f03f423e3e9137b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\startup_jtag_status.v": "e82eca56d7b758e1bc45dc0468ae829735ad4a8957d2f337e9205d89ff4115bb",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\system_reset.v": "817baa01f2e98b94f39105f5447cef5ef8a564ec2563625cf2a308da3ccdd206",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\system\\ti60_graphics_top.v": "1a76863a68bf30b3b44dc76da11dd295871e80e1dab6750b1bd920c199c82834",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\ti60_board_top.peri.xml": "b2b4c860a0c5c865aef84bbf65446b286e91588e69ad38f019f06b63142650e6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\ti60_board_top.xml": "f66128f49c04ea4218699d0cf58aa91700d33f8ee866480a8ef579f2629fbcb8",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\cpu\\EfxSapphireSoc.v": "4319d3d57a51e0432090c0e47e5706641601e85ecdab0b1556e65e1e5766f5ba",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\cpu\\source_efinity\\EfxCPUSp1.v": "46709c7849e55dfe13350b831a8a7f86ec7481db6244f51ea01f5ffb34531a7d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\cpu\\source_efinity\\EfxCPUSp2.v": "9edd094a69f5d0734204111dcd1f6614d8ab49152b635e8c2ae48fd9544ff4b4",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\hdmi\\rtl\\hdmi_src\\dvi_tx\\dvi_encoder.v": "fd82889ac3b607a68c960170893d1afd78dcc7bcc194695e6b0fb3f2ab7822d3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\hdmi\\rtl\\hdmi_src\\dvi_tx\\encode.v": "1ce86cfe0d112c5de3c022366e4e8a060f27dfc3b303e6429cb93f386fbedc6a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\common\\simple_dual_port_ram.v": "ecb40539c1a25bcf4917c6d492767d90886316f286b4f26ecb63f008c721ca2a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\axi4_bus_ctl\\axi4_bus_ctl.v": "f4145b3920b2666396a5161122bef7ba1b1bdb56aba8504e0c08214ae8237c0e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\common\\efx_fifo_v2.3\\efx_fifo_wrapper.v": "dc6dc5f101340802a52a4790e0c02d721121b9add161dc6737f3610e98431af9",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\ddr3_parameter.vh": "abe0c6f3207c30d5468c82cdcf73726ea03fab515274be62dd4bc3c031f52f48",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\ddr3_top.v": "5fd49b04f9c289133b923fcc33296b032f2ad9253af688b013df1967e496dd4a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\local_bus_ctl\\local_bus_ctl.v": "a3a97a8c5c3da29318df090d84f5292a5bc8d5abb9e051f80478b568056e4cf3",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\memory_bus_ctl\\memory_bus_ctl.v": "cb7b2498d9612b6978d09a059ed6fddc909700986bbc099c62f00980f7b5c55d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_calibration_ini.v": "64b819a7e4f7d0966203cf47aaef55b29eecc6d76a9db36b372719e2adf9410a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_mpr_rdlvl.v": "db1922363adece86e57dd87e3b828c63e832997bf4687517abdd78ebf1de6367",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_phy_if.v": "91ba41274e4d2b25d336661be8444b5e2fc2ccd7b0bef383bd1dff1b9b152c31",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_phy_rdlvl_dqs.v": "45fc0f1ac4b12d9f993a5bfd335f31a6e929f55a01c60e79641e733f09d2f8a6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_phy_wrcal.v": "4cd5f5c5f1c0aa4a6d4caae1df15ae97863240cb680f0a956782c9e762fd3abb",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\ddr_phy_wrlvl.v": "1c84a0d63071372202d1c33e28c79532da6cf087c2d0ec8e80b6185673a34e0c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\vendor\\soc_ddr\\rtl\\ddr3_controller\\phy_ctl\\phy_ctl.v": "d59329e8844f20eadcea6f78a7d360e4d509e9b05a1497f8c293ea1c0e90e4b5"
+  },
+  "timing": {
+    "setup": [
+      {
+        "launch": "jtag_tck",
+        "capture": "jtag_tck",
+        "constraint_ns": 166.667,
+        "slack_ns": 159.865
+      },
+      {
+        "launch": "jtag_tck",
+        "capture": "cpu_clk",
+        "constraint_ns": 0.001,
+        "slack_ns": 2.484
+      },
+      {
+        "launch": "jtag_tck",
+        "capture": "jtag_tck",
+        "constraint_ns": 83.334,
+        "slack_ns": 79.982
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 10.0,
+        "slack_ns": 4.57
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 5.0,
+        "slack_ns": 4.483
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.455
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "sdram_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.843
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.565
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.355
+      },
+      {
+        "launch": "core_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 5.0,
+        "slack_ns": 4.545
+      },
+      {
+        "launch": "core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 5.0,
+        "slack_ns": 0.066
+      },
+      {
+        "launch": "core_clk",
+        "capture": "cpu_clk",
+        "constraint_ns": 1.0,
+        "slack_ns": 3.516
+      },
+      {
+        "launch": "core_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 0.002,
+        "slack_ns": 3.21
+      },
+      {
+        "launch": "cpu_clk",
+        "capture": "jtag_tck",
+        "constraint_ns": 0.001,
+        "slack_ns": 3.898
+      },
+      {
+        "launch": "cpu_clk",
+        "capture": "core_clk",
+        "constraint_ns": 1.0,
+        "slack_ns": 3.466
+      },
+      {
+        "launch": "cpu_clk",
+        "capture": "cpu_clk",
+        "constraint_ns": 4.0,
+        "slack_ns": 0.071
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 2.069
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.351
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.624
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 2.027
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.353
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "sdram_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.322
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.933
+      },
+      {
+        "launch": "rx_cal_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 2.12
+      },
+      {
+        "launch": "rx_cal_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.296
+      },
+      {
+        "launch": "tx_cal_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 2.131
+      },
+      {
+        "launch": "tx_cal_clk",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 2.5,
+        "slack_ns": 0.356
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.002,
+        "slack_ns": 1.838
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 6.734,
+        "slack_ns": 1.039
+      }
+    ],
+    "hold": [
+      {
+        "launch": "jtag_tck",
+        "capture": "jtag_tck",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.092
+      },
+      {
+        "launch": "jtag_tck",
+        "capture": "cpu_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.694
+      },
+      {
+        "launch": "jtag_tck",
+        "capture": "jtag_tck",
+        "constraint_ns": -83.333,
+        "slack_ns": 82.024
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.027
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.111
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.123
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "sdram_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.088
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.13
+      },
+      {
+        "launch": "ddr_core_clk",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.135
+      },
+      {
+        "launch": "core_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.081
+      },
+      {
+        "launch": "core_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.013
+      },
+      {
+        "launch": "core_clk",
+        "capture": "cpu_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.108
+      },
+      {
+        "launch": "core_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.027
+      },
+      {
+        "launch": "cpu_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.118
+      },
+      {
+        "launch": "cpu_clk",
+        "capture": "cpu_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.026
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.071
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.037
+      },
+      {
+        "launch": "tx_cal_clk_90edge",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.864
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.124
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "tx_cal_clk_90edge",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.831
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "sdram_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.061
+      },
+      {
+        "launch": "sdram_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.286
+      },
+      {
+        "launch": "rx_cal_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.062
+      },
+      {
+        "launch": "rx_cal_clk",
+        "capture": "rx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.029
+      },
+      {
+        "launch": "tx_cal_clk",
+        "capture": "ddr_core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.064
+      },
+      {
+        "launch": "tx_cal_clk",
+        "capture": "tx_cal_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.098
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "core_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.15
+      },
+      {
+        "launch": "pixel_clk",
+        "capture": "pixel_clk",
+        "constraint_ns": 0.0,
+        "slack_ns": 0.089
+      }
+    ],
+    "passed": true
+  },
+  "output_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\board\\ti60_board_top.timing.rpt": "a5a65797643424ffb6005ffb1e31af75f9545954934da69150eb4f5360201a40",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\board\\ti60_board_top.place.rpt": "48a77ee94bb08b8cfb65dbd0c76d02d403f419446a170f4160b7ac85f47c5397",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\board\\ti60_board_top.route.rpt": "c116d30a00bc1e48761603bd5c8a0b7d14a6e445d06a41372d9b31976b844a9b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\board\\ti60_board_top.place": "154f95d5413576d5c860d8053fef08ce686a11873d6288d68f979cd6b14e94b1",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\board\\ti60_board_top.troutingtraces": "ca0a1794d557e4e547a4e2f1faf3d8905934db94e437fffd9f14638815b27002",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\board\\ti60_board_top.netlist": "fcc049130832b2e24e848c1b259a40244bdc7c42ce596fddc6e73bc67f658a65",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\board\\work_pnr\\ti60_board_top.lbf": "98b1f82d329909e81891c521aea3e85ff92725318e0e59fa3b321a1672773c40"
+  }
+}

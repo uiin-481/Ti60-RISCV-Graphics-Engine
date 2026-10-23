@@ -1,0 +1,14 @@
+#ifndef STARPORT_BOARD_H
+#define STARPORT_BOARD_H
+/* All ranges are disjoint from the demo, scanout buffers and firmware. */
+#define STARPORT_TEXTURE_ADDRESS 0x06000000u
+#define STARPORT_PACK_ADDRESS 0x07000000u
+#define STARPORT_COMMAND_ADDRESS 0x07600000u
+#define STARPORT_WIRE_ADDRESS 0x07400000u
+#define STARPORT_WIRE_SLOT_BYTES 0x00100000u
+#define STARPORT_STATUS_ADDRESS 0x00a00000u
+#define STARPORT_FLASH_ADDRESS 0x00400000u
+#define STARPORT_FLASH_SOURCE 0x464c5348u
+#define STARPORT_JTAG_SOURCE 0x4a544147u
+extern volatile unsigned starport_asset_source;
+#endif

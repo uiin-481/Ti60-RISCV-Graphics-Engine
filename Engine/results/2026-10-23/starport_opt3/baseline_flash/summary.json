@@ -1,0 +1,95 @@
+{
+  "status": "CROP_REMOVED_AND_READBACK_PASS",
+  "package": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\starport_opt3_baseline_20261023",
+  "elf_sha256": "9c0fb5d664ffd8bfd62fb3a99fb9fe0265ce08861c1c7822948ed321271b873d",
+  "application_sha256": "905091a5609f59bd95eac32ff5137e992e68d06d256b35b1e74c8ff9406197b3",
+  "prior_backup": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-23\\starport_opt3\\flash\\flash_before.bin",
+  "commands": [
+    {
+      "stage": "bridge",
+      "command": [
+        "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+        "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+        "E:\\Efinity\\2026.1\\pgm\\fli\\titanium\\u10660A79.bit",
+        "-m",
+        "jtag",
+        "-u",
+        "ftdi://0x0403:0x6011:3:5/1",
+        "-b",
+        "Generic Board Profile Using FT4232H",
+        "--jtag_clock_freq",
+        "3000000"
+      ],
+      "returncode": 0,
+      "seconds": 5.530999999988126
+    },
+    {
+      "stage": "program_1",
+      "command": [
+        "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\work\\haptics_20261022\\vendor_flash.py",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\starport_opt3_baseline_20261023\\application.hex",
+        "-m",
+        "jtag_bridge",
+        "--address",
+        "3670016",
+        "--jtag_bridge_mode",
+        "all",
+        "--verify_method",
+        "hostx1",
+        "-u",
+        "ftdi://0x0403:0x6011:3:5/1",
+        "-b",
+        "Generic Board Profile Using FT4232H",
+        "--jtag_clock_freq",
+        "3000000"
+      ],
+      "returncode": 0,
+      "seconds": 9.312000000005355
+    },
+    {
+      "stage": "readback_1",
+      "command": [
+        "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\work\\haptics_20261022\\vendor_flash.py",
+        "-m",
+        "jtag_bridge",
+        "--jtag_bridge_mode",
+        "read",
+        "--address",
+        "3670016",
+        "--num_bytes",
+        "128362",
+        "-o",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-23\\starport_opt3\\baseline_flash\\readback_1.hex",
+        "-u",
+        "ftdi://0x0403:0x6011:3:5/1",
+        "-b",
+        "Generic Board Profile Using FT4232H",
+        "--jtag_clock_freq",
+        "3000000"
+      ],
+      "returncode": 0,
+      "seconds": 2.687999999994645
+    },
+    {
+      "stage": "boot",
+      "command": [
+        "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+        "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\starport_opt3_baseline_20261023\\ti60_board_top.bit",
+        "-m",
+        "jtag",
+        "-u",
+        "ftdi://0x0403:0x6011:3:5/1",
+        "-b",
+        "Generic Board Profile Using FT4232H",
+        "--jtag_clock_freq",
+        "3000000"
+      ],
+      "returncode": 0,
+      "seconds": 9.937000000005355
+    }
+  ],
+  "cold_boot_tested": false
+}

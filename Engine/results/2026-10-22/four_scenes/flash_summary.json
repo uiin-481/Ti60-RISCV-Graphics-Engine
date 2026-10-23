@@ -1,0 +1,55 @@
+{
+  "status": "FLASH_PROGRAM_AND_RUNTIME_PASS",
+  "recorded_at": "2026-10-22T11:14:46+08:00",
+  "role": "Ti60 accelerator",
+  "flash_written": true,
+  "cold_boot_tested": false,
+  "physical_hdmi_observed": false,
+  "software_board_flash_written": false,
+  "esp32_flash_written": false,
+  "esp32_usb_detected": false,
+  "application_bytes": 59846,
+  "application_flash_offset": 3670016,
+  "application_readback_identical": true,
+  "fpga_flash_matches_current_package": true,
+  "fpga_flash_written": false,
+  "firmware_booted_from_flash": true,
+  "fpga_reconfiguration_performed": true,
+  "left_running_scene": "多窗口合成",
+  "next_power_on_default_mode": "game",
+  "runtime_scope": "推荐配置的短切换与运行错误检查；不是持续性能测量",
+  "source_inputs_current": true,
+  "package": "Engine\\build\\flash\\four_scenes_20261022",
+  "package_manifest_sha256": "af938e5c86fd0951fbf4626e4d12c04c318e02a522a8034b724d1a57124fb63b",
+  "firmware_elf_sha256": "1d5550ba0bd953adedb892699fd392d3041d264b6a91fd8bbfd675a8fda414cc",
+  "records": {
+    "program_summary.json": {
+      "path": "Engine\\results\\2026-10-22\\four_scenes\\flash_program_summary.json",
+      "sha256": "e4461c1125cc76983074aecd258cd79ee4040e8fa895f4f5828b7b5cbdb36dcb"
+    },
+    "startup_summary.json": {
+      "path": "Engine\\results\\2026-10-22\\four_scenes\\flash_startup_summary.json",
+      "sha256": "e5e14a170360742554f76315e81a8c3917a9350106a8c4de37cfd2ff4f27d707"
+    },
+    "runtime_summary.json": {
+      "path": "Engine\\results\\2026-10-22\\four_scenes\\flash_runtime_summary.json",
+      "sha256": "a30324d42e42ab757aa9e2660ab91d40f879edb47a99bc013966876490eaff65"
+    },
+    "backup.json": {
+      "path": "Engine\\results\\2026-10-22\\four_scenes\\flash_backup.json",
+      "sha256": "aa4281716a737590f6f97a07215fe94f7956c77c5e2f0ed2bfa9c291b9f18412"
+    },
+    "program_application.log": {
+      "path": "Engine\\results\\2026-10-22\\four_scenes\\flash_program_application.log",
+      "sha256": "fc5ff88fd71b9c992958b2c72e0340f5c70c1e7864fd0bcff0dea1c1fd650b6b"
+    },
+    "startup_uart.log": {
+      "path": "Engine\\results\\2026-10-22\\four_scenes\\flash_startup_uart.log",
+      "sha256": "fd55d8661ad21cd3b741c9665fc82b39e16b1954c49105a583a28db677d49bc7"
+    }
+  },
+  "backup_path": "Engine\\build\\four_scenes_20261022\\flash\\application_before.bin",
+  "backup_sha256": "4b68a9d9de02343f987493de6773adab5ccbaf918ccc76bfca9aa8ecc0d9ca9a",
+  "programmer_script_sha256": "66209ff44592a1889022262880a5758df097aa1cebf2044505fb28eeceb5978c",
+  "runtime_check_script_sha256": "b10fc6d9fcb372f91de467c2dcbbc1e3b03bb66c39db23767d8049feee33dab6"
+}

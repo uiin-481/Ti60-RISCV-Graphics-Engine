@@ -1,0 +1,6 @@
+{
+  "bytes": 8388608,
+  "sha256": "bb1de553af7426de7d53bb0d90b65c773a8bb9a3a61d79c8550f59c45001bbe7",
+  "ftdi_url": "ftdi://0x0403:0x6011:3:7/1",
+  "package_sha256": "411a4a4121fae1fed37cde550822f277b678c470415466f56aa13291c9a99f68"
+}

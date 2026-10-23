@@ -1,0 +1,13 @@
+{
+  "package_sha256": "a5ac07b46b3cc11862b28f2d512780fff68ccbe07d07222727963bb686caaa2f",
+  "elf_sha256": "4868dfcd746d1fa402be866c9fb7d11c67e285941afc3ee10437c0d95a8b8e33",
+  "binary_sha256": "b9704c49ff9d09605ab863f74caa0f120ec3a09460b45e6ac2b747b8f02825e8",
+  "source_validation": "All original inputs verified immediately before the first programming attempt; firmware matches the retained successful build and host validation record.",
+  "workspace_changed_after_start": [
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\src\\core\\game.c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\src\\view\\runtime.c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\apps\\soc_controller\\game_mode.c",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\include\\sp\\game.h",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\include\\sp\\runtime.h"
+  ]
+}

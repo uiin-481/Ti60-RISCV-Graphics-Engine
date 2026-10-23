@@ -1,0 +1,19 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Configuring done (1.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+[0/4] Re-checking globbed directories...
+[1/16] Building C object CMakeFiles/sp_riscv_memory_tests.dir/tests/test_riscv_memory.c.obj
+[2/16] Building C object CMakeFiles/sp_rect_transport_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[3/16] Building C object CMakeFiles/sp_rect_transport_tests.dir/tests/test_rect_transport.c.obj
+[4/16] Linking C executable sp_riscv_memory_tests.exe
+[5/16] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[6/16] Building C object CMakeFiles/sp_port_tests.dir/tests/test_port.c.obj
+[7/16] Building C object CMakeFiles/sp_enemy_collision_tests.dir/tests/test_enemy_collision.c.obj
+[8/16] Linking C static library libsp_game.a
+[9/16] Linking C executable sp_enemy_collision_tests.exe
+[10/16] Linking C executable sp_game_tests.exe
+[11/16] Linking C executable sp_port_tests.exe
+[12/16] Linking C executable sp_rect_transport_tests.exe
+[13/16] Linking C executable starport_game.exe

@@ -1,0 +1,28 @@
+.game-console { grid-column: 1 / -1; padding: 28px; min-width: 0; }
+.command-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.command-heading h2 { margin: 5px 0 0; font-size: 23px; }
+.command-heading p { max-width: 390px; margin: 0; }
+.command-grid { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 24px; }
+.command-grid h3 { font-size: 14px; margin: 0 0 14px; }
+.command-grid > section { min-width: 0; }
+.command-row,.command-text { display: flex; align-items: end; gap: 8px; margin: 0 0 12px; }
+.command-field { display: grid; gap: 7px; flex: 1; min-width: 0; }
+.game-console label { font-size: 11px; color: var(--muted); }
+.game-console .select-trigger { gap: 8px; padding: 0 10px; font-size: 12px; }
+.command-field:has(select[name="count"]) { flex: 0 0 65px; }
+.game-console .command-number { flex: 0 0 96px; }
+.command-row .button { flex-shrink: 0; padding: 0 13px; min-height: 40px; }
+.command-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.command-text { border-top: 1px solid var(--line); padding-top: 20px; margin: 20px 0 8px; }
+.command-text input { font-family: ui-monospace, Consolas, monospace; }
+.command-queries { column-gap: 18px; margin-bottom: 14px; }
+.command-status { display: block; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 16px; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; color: var(--muted); }
+.command-log { list-style: none; padding: 0; margin: 12px 0 0; max-height: 230px; overflow: auto; }
+.command-log li { display: grid; gap: 5px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12px; overflow-wrap: anywhere; }
+.command-log code { font-size: 12px; }
+.game-console .error { color: #b33239; }
+.command-help { margin-top: 16px; font-size: 11px; color: var(--muted); }
+.command-help summary { cursor: pointer; }
+.command-help p { line-height: 1.8; overflow-wrap: anywhere; }
+@media(max-width: 950px) { .command-grid { grid-template-columns: 1fr 1fr; } .command-grid > section:last-child { grid-column: 1 / -1; } }
+@media(max-width: 600px) { .game-console { padding: 20px 16px; } .command-heading { display: block; } .command-heading p { margin-top: 10px; } .command-grid { grid-template-columns: 1fr; gap: 20px; } .command-text .button { padding: 0 12px; white-space: nowrap; } }

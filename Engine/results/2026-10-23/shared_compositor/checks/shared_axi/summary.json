@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "result": "# SHARED_AXI_PASS checks=124 grants=59 simultaneous_requests=1 read_write_overlap=298 read_contentions=1 peak_reads=2 peak_writes=4",
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\rtl\\bus\\axi_ddr_shared.v": "90cd418746606b715fb1bd7fa04ee1d9a23176023de9a03817a6c721d55af793",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi128_memory.sv": "931bf1caa4ec4d3e6763437111f05a9b3c877d8d3e4685f47fb7bceab2e00d22",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_ddr_shared_tb.sv": "d74d1dd7d400beb614f596571b2bc59ad6b437344c389de1187d66798cc00bcb",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_outstanding_tb.sv": "f9bbc03a0842c5a9254d521b23cfb22a86229300df4d46ea32888e763e43cc31",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_priority_tb.sv": "106ce98b5f7c9428da55a00a4e08df42ac61041b637a8c3231fb84ee7148aa99",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_urgent_direction_tb.sv": "331a458f0978577609b1fc30136c6209981fa9bce7e89415bd93611053c1402b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_request_valid_tb.sv": "c673830b342f676d82b58c7b3ab52b44bc142c8f77b640108315ecdd319fcb53",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_dependency_tb.sv": "e01971cab800f7e0c4e9e60fd35e0504bf2ff666b7d580e90253e317c2e38b57",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\sim\\axi_shared_bus.svh": "5f6fd915e3aa01398d569f2d3b3fc1c61da088223c65230d06952482ee3dc38e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\simulate_shared_axi.py": "f91fd59c0306a297cbbec6a22ab6a939ea2d7a22e45ab52ad25fddd77bd23b23"
+  },
+  "waveform_sha256": "af63dae41bf3ee84ed2491dc2c12c588c1f794fe4d5d66ea7aedb97661570187",
+  "scope": "两写、两/三读、持续显示优先公平性、紧急读跨写方向且保留背压AW、地址校验与原算法等价性；单AXI行为从端，未验证物理DDR、板级时序或显示带宽"
+}

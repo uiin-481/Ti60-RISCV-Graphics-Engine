@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "ftdi_url": "ftdi://0x0403:0x6011:3:5/1",
+  "device_id": "0x10660A79",
+  "application_offset": 3670016,
+  "backup_bytes": 69632,
+  "application_before_sha256": "e85b3122f48812c7dbf7f39b1811e67a78b9eee77201401f047fb59704570ff6",
+  "bitstream_flash_matches_before_build": true,
+  "bitstream_sha256": "e280cbd522d83b6102e3d599177fbe05fe32f7398bdfa7961e721c50f488463b"
+}

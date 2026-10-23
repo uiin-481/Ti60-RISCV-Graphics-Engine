@@ -1,0 +1,242 @@
+{
+  "mode": [
+    170,
+    87,
+    0,
+    0,
+    81
+  ],
+  "cases": [
+    {
+      "name": "overview_default",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 112,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 6,
+      "packet": [
+        170,
+        114,
+        32,
+        0,
+        18,
+        128,
+        64,
+        129,
+        255,
+        7,
+        112,
+        214
+      ]
+    },
+    {
+      "name": "overview_alpha2",
+      "config": {
+        "count": 2,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 128,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 6,
+      "packet": [
+        170,
+        114,
+        2,
+        0,
+        22,
+        0,
+        3,
+        138,
+        255,
+        7,
+        128,
+        138
+      ]
+    },
+    {
+      "name": "overview_alpha4",
+      "config": {
+        "count": 4,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 128,
+        "test": 0,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 6,
+      "packet": [
+        170,
+        114,
+        4,
+        0,
+        22,
+        0,
+        3,
+        138,
+        255,
+        7,
+        128,
+        155
+      ]
+    },
+    {
+      "name": "wave_default",
+      "config": {
+        "count": 224,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 40,
+        "height": 40,
+        "color": 56434,
+        "alpha": 31,
+        "test": 2,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 6,
+      "packet": [
+        170,
+        114,
+        224,
+        0,
+        18,
+        40,
+        160,
+        160,
+        114,
+        220,
+        31,
+        62
+      ]
+    },
+    {
+      "name": "galaxy_default",
+      "config": {
+        "count": 768,
+        "size": 3,
+        "concentrated": 0,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 255,
+        "test": 3,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 3,
+      "packet": [
+        170,
+        114,
+        0,
+        3,
+        23,
+        128,
+        64,
+        177,
+        255,
+        7,
+        255,
+        73
+      ]
+    },
+    {
+      "name": "stress_default",
+      "config": {
+        "count": 16384,
+        "size": 2,
+        "concentrated": 0,
+        "mode": 1,
+        "speed": 1,
+        "paused": 0,
+        "width": 128,
+        "height": 80,
+        "color": 2047,
+        "alpha": 96,
+        "test": 4,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 3,
+      "packet": [
+        170,
+        114,
+        0,
+        64,
+        21,
+        128,
+        64,
+        129,
+        255,
+        7,
+        96,
+        100
+      ]
+    },
+    {
+      "name": "landscape_return",
+      "config": {
+        "count": 32,
+        "size": 1,
+        "concentrated": 0,
+        "mode": 0,
+        "speed": 1,
+        "paused": 0,
+        "width": 768,
+        "height": 640,
+        "color": 2047,
+        "alpha": 255,
+        "test": 1,
+        "picture": 0,
+        "key_enable": 1
+      },
+      "seconds": 6,
+      "packet": [
+        170,
+        114,
+        32,
+        0,
+        18,
+        0,
+        3,
+        154,
+        255,
+        7,
+        255,
+        29
+      ]
+    }
+  ]
+}

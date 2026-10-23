@@ -1,0 +1,180 @@
+{
+  "status": "IMPLEMENTED_AND_PROGRAMMED",
+  "checks": [
+    "JS syntax",
+    "input ownership and simultaneous action unit checks",
+    "ESP32 BLE/web arbitration, stale heartbeat, disconnect, timeout and wrap checks",
+    "browser real keyboard down/up, burst and touch dash events",
+    "landscape touch layout and portrait return without horizontal overflow"
+  ],
+  "fpga_programming": {
+    "status": "FLASH_PROGRAM_AND_READBACK_PASS",
+    "flash_written": true,
+    "cold_boot_tested": false,
+    "ftdi_url": "ftdi://0x0403:0x6011:3:5/1",
+    "package": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller",
+    "package_sha256": "f166771df9cd9cf872e79d7c20cb8ee21a3d55288c27f5359b668abdfdce8b49",
+    "backup": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\starport_input\\flash_program\\flash_before.bin",
+    "readbacks": [
+      {
+        "file": "ti60_board_top.hex",
+        "offset": 0,
+        "bytes": 955908,
+        "sha256": "670dbfeed499e33df97a4cfab4517c4dd7ebff2c4e03c46d38079f9180bc2da2",
+        "written": false
+      },
+      {
+        "file": "application.hex",
+        "offset": 3670016,
+        "bytes": 118034,
+        "sha256": "607f583ec03dc21e6ffe36502de088ab03269c228f2589d8842519c23b57dccd",
+        "written": true
+      },
+      {
+        "file": "starport_assets.hex",
+        "offset": 4194304,
+        "bytes": 3258488,
+        "sha256": "9f067e47b75a73b41aa0f1b16f340441ca19fe38e2f04d02611e489ceba107fe",
+        "written": false
+      }
+    ],
+    "commands": [
+      {
+        "stage": "bridge",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "E:\\Efinity\\2026.1\\pgm\\fli\\titanium\\u10660A79.bit",
+          "-m",
+          "jtag",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0,
+        "seconds": 6.70582914352417
+      },
+      {
+        "stage": "backup",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "-m",
+          "jtag_bridge",
+          "--jtag_bridge_mode",
+          "read",
+          "--address",
+          "0",
+          "--num_bytes",
+          "8388608",
+          "-o",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\starport_input\\flash_program\\flash_before.hex",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0,
+        "seconds": 48.10477542877197
+      },
+      {
+        "stage": "program_1",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller\\application.hex",
+          "-m",
+          "jtag_bridge",
+          "--address",
+          "3670016",
+          "--jtag_bridge_mode",
+          "all",
+          "--verify_method",
+          "hostx1",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0,
+        "seconds": 5.978487491607666
+      },
+      {
+        "stage": "readback_1",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "-m",
+          "jtag_bridge",
+          "--jtag_bridge_mode",
+          "read",
+          "--address",
+          "3670016",
+          "--num_bytes",
+          "118034",
+          "-o",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\starport_input\\flash_program\\readback_1.hex",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0,
+        "seconds": 2.599702835083008
+      },
+      {
+        "stage": "boot",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller\\ti60_board_top.bit",
+          "-m",
+          "jtag",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0,
+        "seconds": 6.331619501113892
+      }
+    ],
+    "startup_uart": [
+      "CONTROLLER_READY DEMO=0 GAME=1",
+      "STARPORT_READY 960x540 A=START B=BACK X=BURST Y=DASH MENU=PAUSE VIEW=RESTART"
+    ],
+    "starport_ready": true
+  },
+  "esp32": {
+    "port": "COM22",
+    "upload": "PlatformIO SUCCESS; esptool Hash of data verified",
+    "bytes": 1249152,
+    "sha256": "a4bbac996b6be401e6cb7f37afa5c964a35a3ceedeb6b2583e1c350f74171536"
+  },
+  "physical_phone_multitouch_tested": false,
+  "physical_xbox_to_hdmi_tested_this_change": false,
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\input.mjs": "bee38468808b06e0012aca0c376e5a1ef54e9c91b973e54584e0d5cab103b44b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\input.css": "684af76f4e08bcd15b8cb8ad895e503ccb43065f72ced7eb673f3e8c2d458b29",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\app.mjs": "7eeace002ea5cc83382e2c19f3817987008ab3d19941f977b778fa8deecb30b6",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\index.html": "3b08a6330c65d0de9a0c0ab2b8d88e3c292589e5fbb9a8d07cb5a73cb01a76cf",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\apps\\soc_controller\\main.c": "90b256e3622d94ef7d712296dc322fd274d53d979444cd255c07f6df0c7ec9ce",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\gamepad_serial.c": "0640797565167e542765e6aba1af505b6aa07bae1a254ff6fd3dd3c62ca64f60",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\gamepad_serial.h": "abd1a7285574780a29db781bfdb71e96227394e906ed6130a8d0661148dfc366",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\control.h": "b585d2c304f7b8c46811f8be6afb5c41c7d9dd01219136197191b0e7ed71e405",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\src\\main.cpp": "fbed4ac42a0d0b53a8ae1011517c53625b314738fffc5e19b2fd09e1a73dab49",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\web\\app.mjs": "107ee47c2bb08089fbf8273df60f5121bce440abd6752104d9fd7349005c8f3a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\web\\index.html": "77978701eb793779e4153728fd439ba9d3ae59e25e2f96a83d54ee09f30cdb26"
+  }
+}

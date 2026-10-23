@@ -1,7 +1,7 @@
-# 自动识别文本；启动数据保持字节不变，避免换行转换。
 * text=auto
 *.bin -text
 *.hex -text
 *.png -text
+*.webp -text
 *.pdf -text
 *.cmd text eol=crlf

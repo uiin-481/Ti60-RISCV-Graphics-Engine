@@ -1,0 +1,4 @@
+DENSE_PASS population=96 ticks=240 two_instances
+DENSE_PASS population=768 ticks=240 two_instances
+COLLISION_PASS invariant_steps=3571 speeds=32 steering dash blink lifecycle replay
+COLLISION_MATH_PASS exact_rational_cases=24060

@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "physical_two_board_hdmi_tested": false,
+  "boards": {
+    "Engine": {
+      "before": {
+        "logic": 52158,
+        "ram": 220,
+        "dsp": 51
+      },
+      "after": {
+        "logic": 52788,
+        "ram": 220,
+        "dsp": 51
+      },
+      "delta": {
+        "logic": 630,
+        "ram": 0,
+        "dsp": 0
+      },
+      "setup_min_ns": 0.056,
+      "hold_min_ns": 0.009,
+      "bit_sha256": "3d24d1cc601a3c2bdb95c9380a77c36ab67f9c84ff3b457fde6f01230a3a1dd9"
+    },
+    "SoftwareBoard": {
+      "before": {
+        "logic": 27549,
+        "ram": 174,
+        "dsp": 9
+      },
+      "after": {
+        "logic": 27956,
+        "ram": 174,
+        "dsp": 9
+      },
+      "delta": {
+        "logic": 407,
+        "ram": 0,
+        "dsp": 0
+      },
+      "setup_min_ns": 0.312,
+      "hold_min_ns": 0.026,
+      "bit_sha256": "6e9e162b13878ec1c3ae5566bae18f3cf0a831f85d10d672740e8070353cf0b8"
+    }
+  },
+  "checks": {
+    "controller": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\mode_switch_20261018\\host\\summary.json",
+    "particles": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\bitblt_checks\\summary.json",
+    "pixels": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\SoftwareBoard\\build\\checks\\cpu\\summary.json",
+    "metadata": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\demo_controls_20261020\\rtl\\summary.json"
+  },
+  "framebuffer_count": 3,
+  "added_framebuffers": 0,
+  "added_texture_bytes": 0,
+  "particle_table_reserved_bytes": 18874368,
+  "browser": "Codex in-app browser; scene controls checked without UART connection"
+}

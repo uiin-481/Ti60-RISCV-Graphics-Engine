@@ -1,0 +1,11 @@
+# 可重新生成的构建、仿真及下载输出。
+/build/
+/outflow/
+/work*/
+/ooc/
+__pycache__/
+*.pyc
+*.wlf
+transcript
+modelsim.ini
+.pytest_cache/

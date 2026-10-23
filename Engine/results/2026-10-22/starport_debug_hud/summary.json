@@ -1,0 +1,281 @@
+{
+  "status": "IMPLEMENTED_FLASH_READBACK_AND_DISPLAY_PASS",
+  "fields": [
+    "FPS",
+    "CPU",
+    "VIEW",
+    "DRAW",
+    "STEPS",
+    "ENEMY",
+    "CMD",
+    "FRAME",
+    "REPEAT",
+    "UF",
+    "RD"
+  ],
+  "refresh_seconds": 0.5,
+  "checks": [
+    "game_view_contract",
+    "title_animation_contract",
+    "starport_production_port"
+  ],
+  "font_pixel_comparison": {
+    "frames": [
+      "title",
+      "battle",
+      "pause",
+      "waiting"
+    ],
+    "different_bytes": 0
+  },
+  "visual_preview_commands": {
+    "before": 1944,
+    "after": 1244
+  },
+  "board": {
+    "phase": "TITLE",
+    "fps": 60.0,
+    "underflows": 0,
+    "read_errors": 0,
+    "firmware_error": 0
+  },
+  "flashing": {
+    "status": "FLASH_PROGRAM_AND_READBACK_PASS",
+    "cold_boot_tested": false,
+    "startup_verified": false,
+    "package": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller",
+    "package_sha256": "d80e50cd3f8bdfa9c8eda9f8c80370a2d05b4cf14c4b4d8d3bddf37fe2005ff2",
+    "backup": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\starport_debug_hud\\flash_final\\flash_before.bin",
+    "backup_sha256": "bfaa70e84a398ac72b35d1212f4e9ed5d5fc4e02b87b46712045c34e6de9a636",
+    "readbacks": [
+      {
+        "file": "ti60_board_top.hex",
+        "offset": 0,
+        "bytes": 955908,
+        "written": false,
+        "sha256": "670dbfeed499e33df97a4cfab4517c4dd7ebff2c4e03c46d38079f9180bc2da2"
+      },
+      {
+        "file": "application.hex",
+        "offset": 3670016,
+        "bytes": 119482,
+        "written": true,
+        "sha256": "c89088429215fe814ba1b4c7c55b0d97ab03f00004bb642a09d5f1242f895648"
+      },
+      {
+        "file": "starport_assets.hex",
+        "offset": 4194304,
+        "bytes": 3269052,
+        "written": true,
+        "sha256": "ffe288b589932744e9fa46748721896d22200bc98c376b1251e496933e27c0f8"
+      }
+    ],
+    "commands": [
+      {
+        "stage": "bridge",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "E:\\Efinity\\2026.1\\pgm\\fli\\titanium\\u10660A79.bit",
+          "-m",
+          "jtag",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0
+      },
+      {
+        "stage": "backup",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "-m",
+          "jtag_bridge",
+          "--jtag_bridge_mode",
+          "read",
+          "--address",
+          "0",
+          "--num_bytes",
+          "8388608",
+          "-o",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\starport_debug_hud\\flash_final\\flash_before.hex",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0
+      },
+      {
+        "stage": "program_1",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller\\application.hex",
+          "-m",
+          "jtag_bridge",
+          "--address",
+          "3670016",
+          "--jtag_bridge_mode",
+          "all",
+          "--verify_method",
+          "hostx1",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0
+      },
+      {
+        "stage": "readback_1",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "-m",
+          "jtag_bridge",
+          "--jtag_bridge_mode",
+          "read",
+          "--address",
+          "3670016",
+          "--num_bytes",
+          "119482",
+          "-o",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\starport_debug_hud\\flash_final\\readback_1.hex",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0
+      },
+      {
+        "stage": "program_2",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller\\starport_assets.hex",
+          "-m",
+          "jtag_bridge",
+          "--address",
+          "4194304",
+          "--jtag_bridge_mode",
+          "all",
+          "--verify_method",
+          "hostx1",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 1
+      },
+      {
+        "stage": "bridge_retry",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "E:\\Efinity\\2026.1\\pgm\\fli\\titanium\\u10660A79.bit",
+          "-m",
+          "jtag",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0
+      },
+      {
+        "stage": "program_2_retry",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller\\starport_assets.hex",
+          "-m",
+          "jtag_bridge",
+          "--address",
+          "4194304",
+          "--jtag_bridge_mode",
+          "all",
+          "--verify_method",
+          "hostx1",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0
+      },
+      {
+        "stage": "readback_2",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "-m",
+          "jtag_bridge",
+          "--jtag_bridge_mode",
+          "read",
+          "--address",
+          "4194304",
+          "--num_bytes",
+          "3269052",
+          "-o",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\starport_debug_hud\\flash_final\\readback_2.hex",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0
+      },
+      {
+        "stage": "boot",
+        "command": [
+          "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+          "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+          "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller\\ti60_board_top.bit",
+          "-m",
+          "jtag",
+          "-u",
+          "ftdi://0x0403:0x6011:3:5/1",
+          "-b",
+          "Generic Board Profile Using FT4232H",
+          "--jtag_clock_freq",
+          "6000000"
+        ],
+        "returncode": 0
+      }
+    ]
+  },
+  "startup_verified_by_running_state": true,
+  "normal_restart_after_capture": true,
+  "cold_boot_tested": false,
+  "source_sha256": {
+    "software/Game-Starport/include/sp/game_view.h": "29a96697e91d9219de2e7ee00a0eddf5a1598c0fd926988dde83aff01561c3e4",
+    "software/Game-Starport/include/sp/assets.h": "3140803533de13eedc9eb7ab52a089e4b7bac24cd703c945a1c3df783e6c3e18",
+    "software/Game-Starport/src/view/game_view.c": "70d2cbb11946ce900bb46e57a1600ba5a851ffd96b556eeba436d72c57acb83c",
+    "software/Game-Starport/src/view/assets_config.c": "e6dc50924990ea0479d01215b47e54b56bb9d72914b0d1504aa507b6cedb7b82",
+    "software/Game-Starport/tools/build_asset_pack.py": "a69224498c469121837bcb9a7e919424faee4251bfa6f7c9ea434afb753126d2",
+    "software/Game-Starport/CMakeLists.txt": "2ab21dbfefd5fc350e0a05975219c69092ad6b60df5827026840d369d221a4c4",
+    "software/apps/soc_controller/game_mode.c": "371488a948707a6b84389b88d5c2e4a5226ad3975fdb0d81b87ffd20fb5e9ca0",
+    "docs/starport.md": "fe4111ee662dae8e1085848fde425344a45b9e508c2af1e7f39e100a126717c5"
+  }
+}

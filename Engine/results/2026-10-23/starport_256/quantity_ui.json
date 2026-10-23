@@ -1,0 +1,28 @@
+{
+  "status": "UI_UPDATED_AND_BROWSER_VERIFIED",
+  "fields": {
+    "population": {
+      "type": "number",
+      "min": 0,
+      "max": 256
+    },
+    "spawn": {
+      "type": "number",
+      "min": 1,
+      "max": 256
+    }
+  },
+  "browser": "Both fields accept typed 256; existing custom decrement changes population from 256 to 255.",
+  "console_tests_passed": 2,
+  "esp32_build_pass": true,
+  "esp32_uploaded": false,
+  "source_sha256": {
+    "web/controller/index.html": "48e8bab728bb9742c6c2fa2df1671f106e2b8d4ef5ff691e330b5758a8b9cab0",
+    "web/controller/game-console.mjs": "74c86cd7fd157107be9ad4e772b2853f942619e199faa7a9e2c357a4830e30b9",
+    "web/controller/game-console.css": "4a6921391a7dbf95c7214b702b1297dcaaef7f55df6982fcfed63ca560d05bbe",
+    "../ESP32S3/web/index.html": "1aa9d54eb7e581ce0fcf23e700a756cbb5b64bc22d539afa26a9a38edeea2a77",
+    "../ESP32S3/web/game-console.mjs": "74c86cd7fd157107be9ad4e772b2853f942619e199faa7a9e2c357a4830e30b9",
+    "../ESP32S3/web/game-console.css": "4a6921391a7dbf95c7214b702b1297dcaaef7f55df6982fcfed63ca560d05bbe"
+  },
+  "esp32_firmware_sha256": "63134af37dca5bad2ed47d2838e844aa064e147ec6651616f3069d9db43ccdfb"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "bridge",
+    "command": [
+      "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+      "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+      "E:\\Efinity\\2026.1\\pgm\\fli\\titanium\\u10660A79.bit",
+      "-m",
+      "jtag",
+      "-u",
+      "ftdi://0x0403:0x6011:3:5/1",
+      "-b",
+      "Generic Board Profile Using FT4232H",
+      "--jtag_clock_freq",
+      "6000000"
+    ],
+    "returncode": 1,
+    "seconds": 1.2126753330230713
+  }
+]

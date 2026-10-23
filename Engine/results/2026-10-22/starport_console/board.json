@@ -1,0 +1,89 @@
+{
+  "status": "STARPORT_CONSOLE_BOARD_PASS",
+  "port": "COM14",
+  "checks": [
+    {
+      "command": "help 2",
+      "reply": "SP 40001 OK HELP 2/5: spawn chaser|sprinter|armored|stealth N (1..96); god|ghost on/off; demo on/off; demo count N (1..96); status."
+    },
+    {
+      "command": "god on",
+      "reply": "SP 40002 ERR Start a game with ENTER first."
+    },
+    {
+      "command": "god off",
+      "reply": "SP 40003 OK Ghost + invincibility: OFF"
+    },
+    {
+      "command": "status",
+      "reply": "SP 40004 OK Enemies: 1 / 96 | Ghost: OFF | Demo: OFF | Target: 0 | Tick: 8"
+    },
+    {
+      "command": "god on",
+      "reply": "SP 40005 OK Ghost + invincibility: ON"
+    },
+    {
+      "command": "spawn chaser 12",
+      "reply": "SP 40006 OK Spawned 12/12 chaser (total limit 96)."
+    },
+    {
+      "command": "spawn stealth 4",
+      "reply": "SP 40007 OK Spawned 4/4 stealth (total limit 96)."
+    },
+    {
+      "command": "upgrade damage 2",
+      "reply": "SP 40008 OK damage: +2/2 levels (Lv2), value 3->7"
+    },
+    {
+      "command": "upgrades",
+      "reply": "SP 40009 OK Dmg:7 Rate:36 Count:1 HP:100 Speed:2 Pickup:96 Drone:1 Wave:2/CD:600"
+    },
+    {
+      "command": "weapon bolt blast",
+      "reply": "SP 40010 OK Weapon bolt: blast"
+    },
+    {
+      "command": "weapons",
+      "reply": "SP 40011 OK Bolt:BLAST Drone:ORBIT Boost:OFF"
+    },
+    {
+      "command": "evolve reset",
+      "reply": "SP 40012 OK Evolution reset: Bolt NORMAL, Drone ORBIT, perks cleared. Base stats untouched."
+    },
+    {
+      "command": "evolve preset plasma",
+      "reply": "SP 40013 OK PLASMA FIELD unlocked (2 evolution steps). Type evolutions to inspect build."
+    },
+    {
+      "command": "evolutions",
+      "reply": "SP 40014 OK Evo stage:2 branch:4 unlocked:BLAST,PLASMA FIELD"
+    },
+    {
+      "command": "boss spawn",
+      "reply": "SP 40015 OK Boss command OK: spawn . Use boss status."
+    },
+    {
+      "command": "boss phase 2",
+      "reply": "SP 40016 OK Boss command OK: phase 2. Use boss status."
+    },
+    {
+      "command": "boss status",
+      "reply": "SP 40017 OK AEGIS-OMEGA: mode=ON phase=2 hp=1000/1600 bullets=0 weak=0 victory=0. help boss"
+    },
+    {
+      "command": "boss phase 3",
+      "reply": "SP 40018 OK Boss command OK: phase 3. Use boss status."
+    },
+    {
+      "command": "boss status",
+      "reply": "SP 40019 OK AEGIS-OMEGA: mode=ON phase=3 hp=460/1600 bullets=0 weak=0 victory=0. help boss"
+    },
+    {
+      "command": "boss kill",
+      "reply": "SP 40020 OK Boss command OK: kill . Use boss status."
+    }
+  ],
+  "browser_encoder_used": true,
+  "final_state": "TITLE",
+  "final_reply": "SP 41000 OK Enemies: 0 / 96 | Ghost: OFF | Demo: OFF | Target: 0 | Tick: 0"
+}

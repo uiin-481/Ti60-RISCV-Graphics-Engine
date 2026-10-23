@@ -1,0 +1,299 @@
+{
+  "status": "IMPLEMENTED_AND_OFFLINE_VERIFIED",
+  "recorded_at": "2026-10-22T11:07:10+08:00",
+  "scope": "共享场景与两板固件、网页和 ESP32 控制；生产 C 离线渲染、主机检查及编译",
+  "hardware_tested": false,
+  "runtime_performance_measured": false,
+  "flash_written": false,
+  "rtl_changed_for_this_task": false,
+  "scenes": [
+    {
+      "test": 0,
+      "name": "多窗口合成",
+      "mode": 0,
+      "count": 32,
+      "width": 128,
+      "height": 80,
+      "size": 1,
+      "alpha": 112
+    },
+    {
+      "test": 1,
+      "name": "昼夜山湖",
+      "mode": 0,
+      "width": 768,
+      "height": 640,
+      "alpha": 255,
+      "forest": true
+    },
+    {
+      "test": 2,
+      "name": "色彩律动",
+      "mode": 0,
+      "count": 224,
+      "width": 40,
+      "height": 40,
+      "color_rgb565": "0xdc72",
+      "alpha": 31
+    },
+    {
+      "test": 3,
+      "name": "星河精灵",
+      "mode": 1,
+      "count": 768,
+      "size": 3,
+      "maximum_size_pixels": 24,
+      "alpha": 255,
+      "concentrated": false,
+      "decorations": 191
+    }
+  ],
+  "compositor_preserved": {
+    "status": "PASS",
+    "identical_bytes": {
+      "overview.rgb565": true,
+      "overview_motion.rgb565": true,
+      "overview_64.rgb565": true,
+      "picture_a.rgb565": true,
+      "picture_b.rgb565": true
+    },
+    "sha256": {
+      "overview.rgb565": "7c2952e5eebd42f318cb0fbd5a9d0d947aeb10b528d51b7318be1eadc6f8427b",
+      "overview_motion.rgb565": "655e82fcc257a9ac6c56abdf48c09750dd8eadc88ce6a1f2435dd2916425e8ae",
+      "overview_64.rgb565": "c8a29b5a3897793071d1c8afdccadb3b0ec3250e07749126b7623977b4d211c0",
+      "picture_a.rgb565": "a2d1fc24350bb7bfcaf0c1a413979fd68851f38def55d3a752fd9fbced0b0c6f",
+      "picture_b.rgb565": "81eaaf8c79c4a68dd4b75a04af05b963a2dea444114b44c49ad907b3fd0ec719"
+    }
+  },
+  "report_audit": {
+    "offline_render": {
+      "path": "Engine/build/four_scenes_20261022/preview/summary.json",
+      "sha256": "b55f7c13932bc627e5219390af0c9e9fa371dc4e04836eea4e87c48d6d979597",
+      "status": "PASS",
+      "source_files_checked": 11,
+      "source_mismatches": []
+    },
+    "scene_host": {
+      "path": "Engine/build/bitblt_checks/summary.json",
+      "sha256": "ed9ed0720b9c09f5f857ffdbc44cdd495791feb500b792d392a298395aa16ba4",
+      "status": "PASS",
+      "source_files_checked": 8,
+      "source_mismatches": []
+    },
+    "controller_host": {
+      "path": "Engine/build/mode_switch_20261018/host/summary.json",
+      "sha256": "e0e2699088d41c173b7a9c892695ea50919e39bde791b28b1ee1699053c68942",
+      "status": "PASS",
+      "source_files_checked": 9,
+      "source_mismatches": []
+    },
+    "esp32_host": {
+      "path": "ESP32S3/.pio/host-check/summary.json",
+      "sha256": "01af6cef1cb61d363b3c6570f78afe79f78669a8c47f993b320f277c5371293e",
+      "status": "PASS",
+      "source_files_checked": 8,
+      "source_mismatches": []
+    },
+    "accelerator_firmware": {
+      "path": "Engine/build/platform_software/soc_controller/summary.json",
+      "sha256": "743d1dea16fcdb1dcd6ff0b6c0af4e4766461f10829f601b27bf4de0b8e1d3be",
+      "status": "COMPILE_AND_LINK_PASS",
+      "source_files_checked": 77,
+      "source_mismatches": []
+    },
+    "cpu_firmware": {
+      "path": "SoftwareBoard/build/software/summary.json",
+      "sha256": "a4d7c7bfe2a6177ffd7bec4967fa11721f2f06c0dd89c287010322b04827b7e4",
+      "status": "COMPILE_AND_LINK_PASS",
+      "source_files_checked": 62,
+      "source_mismatches": []
+    }
+  },
+  "host_checks": {
+    "scene_host": "PASS：四场景边界、星河分块覆盖及顺序、周期首尾、24 秒相位",
+    "controller_cases": 16,
+    "esp32_browser_config_cases": 134
+  },
+  "browser_ui": {
+    "status": "PASS",
+    "scene_defaults_checked": 4,
+    "control_visibility_checked": true,
+    "console_errors": [],
+    "serial_connected_for_this_check": false
+  },
+  "esp32_build": {
+    "status": "SUCCESS",
+    "environment": "esp32s3_supermini",
+    "web_asset_count": 13,
+    "ram_bytes": 53196,
+    "ram_capacity_bytes": 327680,
+    "flash_bytes": 1026361,
+    "flash_capacity_bytes": 4128768,
+    "upload_performed": false
+  },
+  "web_source_sync": {
+    "status": "PASS",
+    "identical_files": {
+      "assets/compositor.webp": "2945c3f24ebf1096406f144e9111ddddbe144d28a976193a12d2008e4fdee1a6",
+      "assets/galaxy.webp": "5b0138e50dfe0afd52405f19b67596d980b73f75dc0ae0563f753f47b0009c5f",
+      "assets/landscape.webp": "7e67e0a60931de1d20ac937354ee7ea27c8300d700c58fd7315200a0e88278c9",
+      "assets/liquid-surface.svg": "d2a19dc51681bc5b3b0167029dfe734f4fb3b85c10f50fca5d2f89e18d89b0ab",
+      "assets/wave.webp": "c74e87dcff866cdb80493420fef930726da8393c79febc4be5310ed7e3c6d885",
+      "glass.mjs": "8d403a51699e1cfdf2c41fd7d3ba2f6ba77b405e13ab4bb52583d81f7c1615c8",
+      "protocols/demo.mjs": "dc19a66a28095e326737d18d6c4fc8e97f227370578d2727e2e9e769c28031fa",
+      "protocols/game.mjs": "7d1885b283241f5a9e53e4eff998414bc4bb9d15c51d2ec59a39611d99a4b85f",
+      "protocols/mode.mjs": "1b6ba78a44f028eca6ba059d8015f1273f700389716106d1bb48eff1c157638a",
+      "select.mjs": "ecbfc593627d228acf580c7322204025d44de070c772861840eadbade69835b0",
+      "styles.css": "f44856406e3695e937579f1bc85fa4bb033be83ab555ba5d3a5ca4ddc79346c7"
+    },
+    "identical_demo_panel": true,
+    "connection_adapter_files": [
+      "app.mjs",
+      "index.html"
+    ],
+    "adapter_note": "网页串口与 ESP32 WebSocket 连接方式各用原实现"
+  },
+  "whitespace_check": {
+    "status": "PASS",
+    "command": "git -c core.whitespace=cr-at-eol diff --check"
+  },
+  "changed_from_task_baseline": [
+    "ESP32S3/include/control.h",
+    "ESP32S3/scripts/check_host.py",
+    "ESP32S3/web/app.mjs",
+    "ESP32S3/web/index.html",
+    "ESP32S3/web/protocols/demo.mjs",
+    "Engine/README.md",
+    "Engine/docs/bitblt_demo.md",
+    "Engine/docs/xbox_serial_control.md",
+    "Engine/scripts/check_bitblt_demo.py",
+    "Engine/scripts/check_controller.py",
+    "Engine/scripts/preview_demo.py",
+    "Engine/software/apps/soc_controller/demo_mode.c",
+    "Engine/software/bitblt_demo/basic.c",
+    "Engine/software/bitblt_demo/demo.c",
+    "Engine/software/include/bitblt_demo.h",
+    "Engine/software/tests/bitblt_demo_checks.c",
+    "Engine/software/tests/controller_checks.c",
+    "Engine/software/tests/demo_preview.c",
+    "Engine/web/controller/app.mjs",
+    "Engine/web/controller/index.html",
+    "Engine/web/controller/protocols/demo.mjs",
+    "SoftwareBoard/software/main.c"
+  ],
+  "source_sha256": {
+    "Engine/docs/bitblt_demo.md": "7f0b39d474042a9907ab3cbd472f57573ae12a51587fb05fa6e520005ae87fb5",
+    "Engine/docs/four_scenes_20261022.md": "16d2cfdf1f30c825ad3ddcfcf4ba85f2ae7d421d58a0d489bd78be99fdfcbcbc",
+    "Engine/docs/xbox_serial_control.md": "8428534444cd068d19cf2e149dd93c3a044f1609d96b5e3fb4e417db85e5866f",
+    "Engine/README.md": "5b2f0703cb5cd2361a97196c70696b7a919cab4ef279378676d196c2387793af",
+    "Engine/scripts/build_platform_software.py": "634c18c9baaf6c3be2b2372daa30d41cf5e6555442608256ba8ca619d1cb0bf7",
+    "Engine/scripts/check_bitblt_demo.py": "b7224a99fd4e9e3ab5655e3f09e3ea212404e06b16e79b8c36205ce10bd9a240",
+    "Engine/scripts/check_controller.py": "0df0f198e04bee19f9b5a32dddcc140398d7cb88a0adbab8f96b8b9d8a4f1367",
+    "Engine/scripts/preview_demo.py": "e418a0b4576123f58ab1a5a5ce2389bbd5a200379c4c2a5c96597c16f1d41437",
+    "Engine/software/apps/soc_controller/demo_mode.c": "8a363ff12a68f873045d63301b38a009790aaafffa0ed14f96028770cdf9801e",
+    "Engine/software/bitblt_demo/art.c": "d223cfaef2575e3c57a6ed54e24156f2ec027999e3c41b7f8c75d9c5c652f7c8",
+    "Engine/software/bitblt_demo/basic.c": "1891f968e1179343f2ef4910c6dfa70f3e88b9226b551918273696ec84bf8721",
+    "Engine/software/bitblt_demo/demo.c": "e1409a9e6b50a6ddaeee0c3b4fa0443fee0eb252990dfc7c18f66b189ce32e38",
+    "Engine/software/bitblt_demo/galaxy.c": "4a6b014e8c4fa8180dfc81739f39f08288a88613d831ba35bdc58f0719a398db",
+    "Engine/software/bitblt_demo/motion.c": "e46c5695c558ab743a4870c28653544f4e644286291ab44064e1658457b62925",
+    "Engine/software/bitblt_demo/scenic.c": "56922f37e5b4443f35d42481167589f2d743081f91b147c55cd4212fd545d87e",
+    "Engine/software/bitblt_demo/sine_table.h": "48700e03292bf8ed09233fec4911e77b931881fc5ca15ad1e7dce49ff9c64326",
+    "Engine/software/include/bitblt_demo.h": "e20ccd634d812143d3305e83427669c8de786b8a1214a4af01d921fffb366aef",
+    "Engine/software/tests/bitblt_demo_checks.c": "ef62c3ffed13afa4669c79d29324cd9df94ed32812be86f09af73ca30c1f3b5e",
+    "Engine/software/tests/controller_checks.c": "81b465e87fc5b850cb2ab4eb5ca268d76ec415fd8520e79de5aa543c6a13e1e3",
+    "Engine/software/tests/demo_preview.c": "c7518e25b3c0d8a3609a6b86fb53662fc0abbce1a4303eaaeed4695ce6ab2691",
+    "Engine/web/controller/app.mjs": "4cabdd74a7d7bd823929a3b456a2c17d44e9cc6c4187c0f322d297f620fc4540",
+    "Engine/web/controller/assets/compositor.webp": "2945c3f24ebf1096406f144e9111ddddbe144d28a976193a12d2008e4fdee1a6",
+    "Engine/web/controller/assets/galaxy.webp": "5b0138e50dfe0afd52405f19b67596d980b73f75dc0ae0563f753f47b0009c5f",
+    "Engine/web/controller/assets/landscape.webp": "7e67e0a60931de1d20ac937354ee7ea27c8300d700c58fd7315200a0e88278c9",
+    "Engine/web/controller/assets/liquid-surface.svg": "d2a19dc51681bc5b3b0167029dfe734f4fb3b85c10f50fca5d2f89e18d89b0ab",
+    "Engine/web/controller/assets/wave.webp": "c74e87dcff866cdb80493420fef930726da8393c79febc4be5310ed7e3c6d885",
+    "Engine/web/controller/glass.mjs": "8d403a51699e1cfdf2c41fd7d3ba2f6ba77b405e13ab4bb52583d81f7c1615c8",
+    "Engine/web/controller/index.html": "a1c923a2cb02aafc75da13113197eeaaab953958574ad1fb08c72e251c66de35",
+    "Engine/web/controller/protocols/demo.mjs": "dc19a66a28095e326737d18d6c4fc8e97f227370578d2727e2e9e769c28031fa",
+    "Engine/web/controller/protocols/game.mjs": "7d1885b283241f5a9e53e4eff998414bc4bb9d15c51d2ec59a39611d99a4b85f",
+    "Engine/web/controller/protocols/mode.mjs": "1b6ba78a44f028eca6ba059d8015f1273f700389716106d1bb48eff1c157638a",
+    "Engine/web/controller/select.mjs": "ecbfc593627d228acf580c7322204025d44de070c772861840eadbade69835b0",
+    "Engine/web/controller/styles.css": "f44856406e3695e937579f1bc85fa4bb033be83ab555ba5d3a5ca4ddc79346c7",
+    "Engine/web/controller/tests/export-fixtures.mjs": "a9abfe24f6ccf20e0427b0a5a665ad08f6892ed35755d37e4c8ccc6c01a2170e",
+    "Engine/web/controller/tests/protocol.test.mjs": "2c807e7c06268d6f7eba1db199275430d6a22c50f2326a1db89368323928f1ec",
+    "Engine/web/controller/启动控制台.cmd": "fd5e9ad8e09d7448577e91c02ee2291ad88cab0508250cfd7f0511d2587c9a6c",
+    "ESP32S3/.pio/generated/web_assets.h": "a455574500e217c08608b4dc60413351ae5ead9fdbffb45b761f2f0494121f11",
+    "ESP32S3/include/config.h": "d2163044a8682c579ae06704ce4babac71b92c5d0cde4ec957b5c78fd1e08dc2",
+    "ESP32S3/include/control.h": "571be1cd535f6c23179bd94cb34d0064a80fd0c60810daab3b1adc72672aaec7",
+    "ESP32S3/include/xbox_ble.h": "4686b00c1882ff87a4fdfdc0883a8fa886d4e20ed46cfb3aed3570eae01f23dc",
+    "ESP32S3/platformio.ini": "96448cf7b3c0d03ceee06709017260f788168ed04e04d4350cd23ef11f2758c3",
+    "ESP32S3/README.md": "17e907f0249bb3987ac7773e7a855c27eb5d2fcb58c055c32aa4db57ccad36d2",
+    "ESP32S3/scripts/check_host.py": "2fe959c57463836c52ac11c004758da31114eac70f425bdc4990dee182e21423",
+    "ESP32S3/scripts/embed_web.py": "6b4534eac30664af45cc1a08dfc62181785ef85c292a60efaedc067fc7a02cf6",
+    "ESP32S3/src/main.cpp": "f55d98665b4b4e51f073c800de3706f62dcb6fefd93716ef9731222b5b031d37",
+    "ESP32S3/src/xbox_ble.cpp": "b51999d597e872ce4dc7e3f249e711672f4dae850055800afeb3aa96870a6ed6",
+    "ESP32S3/tests/control_check.cpp": "770d5da1b895d56c120b93faeec3e9de8b2b19f4eb59e0178531c4132044f187",
+    "ESP32S3/web/app.mjs": "db796699e11409b608ad914f59c6a5b5b8a905491a69bb5d062db4464e338934",
+    "ESP32S3/web/assets/compositor.webp": "2945c3f24ebf1096406f144e9111ddddbe144d28a976193a12d2008e4fdee1a6",
+    "ESP32S3/web/assets/galaxy.webp": "5b0138e50dfe0afd52405f19b67596d980b73f75dc0ae0563f753f47b0009c5f",
+    "ESP32S3/web/assets/landscape.webp": "7e67e0a60931de1d20ac937354ee7ea27c8300d700c58fd7315200a0e88278c9",
+    "ESP32S3/web/assets/liquid-surface.svg": "d2a19dc51681bc5b3b0167029dfe734f4fb3b85c10f50fca5d2f89e18d89b0ab",
+    "ESP32S3/web/assets/wave.webp": "c74e87dcff866cdb80493420fef930726da8393c79febc4be5310ed7e3c6d885",
+    "ESP32S3/web/glass.mjs": "8d403a51699e1cfdf2c41fd7d3ba2f6ba77b405e13ab4bb52583d81f7c1615c8",
+    "ESP32S3/web/index.html": "5ec764bf5f347b4bc16dd51125d5e4f94fbb6dc6a27b6bb9b8857b526bdbb16a",
+    "ESP32S3/web/protocols/demo.mjs": "dc19a66a28095e326737d18d6c4fc8e97f227370578d2727e2e9e769c28031fa",
+    "ESP32S3/web/protocols/game.mjs": "7d1885b283241f5a9e53e4eff998414bc4bb9d15c51d2ec59a39611d99a4b85f",
+    "ESP32S3/web/protocols/mode.mjs": "1b6ba78a44f028eca6ba059d8015f1273f700389716106d1bb48eff1c157638a",
+    "ESP32S3/web/select.mjs": "ecbfc593627d228acf580c7322204025d44de070c772861840eadbade69835b0",
+    "ESP32S3/web/styles.css": "f44856406e3695e937579f1bc85fa4bb033be83ab555ba5d3a5ca4ddc79346c7",
+    "SoftwareBoard/software/main.c": "045abac2f3f41c5b20bf8641b5a8d60aa2412fc10c611843c59b431df4e43e32"
+  },
+  "firmware_artifacts": {
+    "Engine/build/platform_software/soc_controller/soc_controller.elf": {
+      "sha256": "1d5550ba0bd953adedb892699fd392d3041d264b6a91fd8bbfd675a8fda414cc",
+      "bytes": 371916
+    },
+    "Engine/build/platform_software/soc_controller/soc_controller.bin": {
+      "sha256": "c01c7c86fc6ee6a78b3062947d939ff0d0be13fbf3ca5ae43d1366c64c94a57c",
+      "bytes": 59842
+    },
+    "Engine/build/platform_software/soc_controller/soc_controller.hex": {
+      "sha256": "64349519594f206e17214ead52a749aeb118de1cc7de8542410b5aa8e072c8c2",
+      "bytes": 168351
+    },
+    "SoftwareBoard/build/software/software_board.elf": {
+      "sha256": "0e76f6cfcff712e02570128c66bc50e8f0b3cfc0faaf9628c3a6a9fc9739daf4",
+      "bytes": 140164
+    },
+    "SoftwareBoard/build/software/software_board.bin": {
+      "sha256": "25d6b58af2da80f110ba942f04a6e33167ac7f24266760cf2416a0fce822a6f2",
+      "bytes": 21378
+    },
+    "SoftwareBoard/build/software/software_board.hex": {
+      "sha256": "b31aba713caedf8854158e853cda31e7c2e6ed86de1bd1776727a5b91116d172",
+      "bytes": 60171
+    },
+    "ESP32S3/.pio/build/esp32s3_supermini/firmware.elf": {
+      "sha256": "cde81ef104dd2d322424b1cef7d260c6bcf478e659330d57a363635a840d89c7",
+      "bytes": 20456080
+    },
+    "ESP32S3/.pio/build/esp32s3_supermini/firmware.bin": {
+      "sha256": "89984ade82886eb00b38c1e5501f6d6d5424a88e4e2151573eff95173311b381",
+      "bytes": 1026720
+    },
+    "ESP32S3/.pio/build/esp32s3_supermini/bootloader.bin": {
+      "sha256": "e01a2300de23c8d601e9f2a37684b5dbc83ae37132d5a8833e23520afd895f92",
+      "bytes": 15104
+    },
+    "ESP32S3/.pio/build/esp32s3_supermini/partitions.bin": {
+      "sha256": "355ac8468c6a86ec381f2447d20acf7cb2efa488d87632eca3cecc85e6602ec2",
+      "bytes": 3072
+    }
+  },
+  "preview_artifacts": {
+    "four-scenes.png": "ad7ce300cfdc31ccf6cd0f4c67a3e9381cb204be034c128b1b4543adfd8fb425",
+    "overview.png": "90f5602b8bb890fc796a751b8cb33abc86eea99142f989bf8cdd6c4333ddd112",
+    "landscape.png": "98580912d5e2a78cb499ff374036bb6174d5619677478824b893519ad38f88fd",
+    "landscape_day.png": "89e8ae257155a96c0e9980b7c31948869d4e795e36e175ffa9a845e602d436ef",
+    "landscape_night.png": "520dd6f29689ef0067e7851ebbb551468569fce57a5d0df4a4632bd3fd92e7b5",
+    "wave.png": "3e1c98e07acaff1a15a88f171d71d37205d865280952596507bf506ae1ce1af6",
+    "galaxy.png": "349e9028b2894faaace380d3ccd98cae5bcc0145373bb2b26b1f3abdf27b7dbc",
+    "galaxy_cluster.png": "d54fd9d9a48f590ee2d50d30acfc62b06762c9039b382b13a2b1b9f7cd8d2829"
+  }
+}

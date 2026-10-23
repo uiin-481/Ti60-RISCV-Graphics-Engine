@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "flash_written": false,
+  "embedded_assets": [
+    {
+      "path": "ESP32S3\\web\\app.mjs",
+      "sha256": "5e856b24775cef9ac68bcd72045d1d7408e43e0be8ff840d1d04b8a30a93561f",
+      "firmware_offset": 73626
+    },
+    {
+      "path": "ESP32S3\\web\\assets\\compositor.webp",
+      "sha256": "2945c3f24ebf1096406f144e9111ddddbe144d28a976193a12d2008e4fdee1a6",
+      "firmware_offset": 63618
+    },
+    {
+      "path": "ESP32S3\\web\\assets\\galaxy.webp",
+      "sha256": "5b0138e50dfe0afd52405f19b67596d980b73f75dc0ae0563f753f47b0009c5f",
+      "firmware_offset": 62520
+    },
+    {
+      "path": "ESP32S3\\web\\assets\\landscape.webp",
+      "sha256": "7e67e0a60931de1d20ac937354ee7ea27c8300d700c58fd7315200a0e88278c9",
+      "firmware_offset": 61566
+    },
+    {
+      "path": "ESP32S3\\web\\assets\\liquid-surface.svg",
+      "sha256": "d2a19dc51681bc5b3b0167029dfe734f4fb3b85c10f50fca5d2f89e18d89b0ab",
+      "firmware_offset": 60693
+    },
+    {
+      "path": "ESP32S3\\web\\assets\\stress.webp",
+      "sha256": "0ff6cc1a3e4d216032e297700ccf4f63ef3c12010ff4cd9b6a73f89d3bd2266b",
+      "firmware_offset": 38911
+    },
+    {
+      "path": "ESP32S3\\web\\assets\\wave.webp",
+      "sha256": "c74e87dcff866cdb80493420fef930726da8393c79febc4be5310ed7e3c6d885",
+      "firmware_offset": 37131
+    },
+    {
+      "path": "ESP32S3\\web\\glass.mjs",
+      "sha256": "8d403a51699e1cfdf2c41fd7d3ba2f6ba77b405e13ab4bb52583d81f7c1615c8",
+      "firmware_offset": 27668
+    },
+    {
+      "path": "ESP32S3\\web\\index.html",
+      "sha256": "f0b00158cafa6b0dfd694621fd08ebfc83f93b2cb361cb9d28a49889a26e8dc7",
+      "firmware_offset": 21114
+    },
+    {
+      "path": "ESP32S3\\web\\protocols\\demo.mjs",
+      "sha256": "8cadac6d2797af0a0ccb2d31ba87d960626749d31c298e7c0dec4069ac594e49",
+      "firmware_offset": 19957
+    },
+    {
+      "path": "ESP32S3\\web\\protocols\\game.mjs",
+      "sha256": "7d1885b283241f5a9e53e4eff998414bc4bb9d15c51d2ec59a39611d99a4b85f",
+      "firmware_offset": 18363
+    },
+    {
+      "path": "ESP32S3\\web\\protocols\\mode.mjs",
+      "sha256": "1b6ba78a44f028eca6ba059d8015f1273f700389716106d1bb48eff1c157638a",
+      "firmware_offset": 18106
+    },
+    {
+      "path": "ESP32S3\\web\\select.mjs",
+      "sha256": "ecbfc593627d228acf580c7322204025d44de070c772861840eadbade69835b0",
+      "firmware_offset": 15226
+    },
+    {
+      "path": "ESP32S3\\web\\styles.css",
+      "sha256": "f44856406e3695e937579f1bc85fa4bb033be83ab555ba5d3a5ca4ddc79346c7",
+      "firmware_offset": 6688
+    }
+  ],
+  "firmware_sha256": "6f4f506e5255fee9cea965f19a191b55e06327d0b850b1728c35205efa7ab3aa"
+}

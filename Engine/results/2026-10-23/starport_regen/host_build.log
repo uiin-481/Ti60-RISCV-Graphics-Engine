@@ -1,0 +1,16 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Configuring done (1.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/haptics_20261022
+[0/4] Re-checking globbed directories...
+[1/13] Building C object CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj
+[2/13] Building C object CMakeFiles/sp_regeneration_tests.dir/tests/test_regeneration.c.obj
+[3/13] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[4/13] Building C object CMakeFiles/sp_port_tests.dir/tests/test_port.c.obj
+[5/13] Linking C static library libsp_game.a
+[6/13] Linking C executable sp_regeneration_tests.exe
+[7/13] Linking C executable sp_game_tests.exe
+[8/13] Linking C executable sp_port_tests.exe
+[9/13] Linking C executable sp_feedback_tests.exe
+[10/13] Linking C executable starport_game.exe
