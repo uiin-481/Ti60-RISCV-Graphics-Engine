@@ -37,6 +37,7 @@ static sp_view_config config(void)
     c.assets.plasma_field_asset = 21;
     c.assets.stealth_cloak_in_asset = 22;
     c.assets.stealth_cloak_out_asset = 23;
+    c.assets.hud_font_asset = 24;
     c.assets.color_key = 0xf81f;
     return c;
 }
@@ -65,12 +66,22 @@ typedef struct score_view_capture {
     uint16_t color;
     int bad_op;
 } score_view_capture;
+/* 得分弹字改用资源包字库：每个字符一条 KEY 复制，颜色由字库颜色行（src_y）决定。 */
 static bool score_sink(const sp_render_command *cmd, void *user)
 {
+    static const uint16_t colors[] = SP_FONT_COLORS;
     score_view_capture *capture = (score_view_capture *)user;
-    if (cmd->op != SP_RENDER_FILL) capture->bad_op = 1;
+    const int32_t base = (int32_t)(SP_FONT_DEBUG_HEIGHT + 7u * 2u * (2u - 1u) / 2u);
+    const int32_t row = (cmd->src_y - base) / (int32_t)SP_FONT_COLOR_HEIGHT;
+    if (cmd->op != SP_RENDER_KEY || cmd->src_asset_id != 24u || cmd->width != 10u ||
+        cmd->height != 14u || cmd->src_y < base ||
+        (cmd->src_y - base) % (int32_t)SP_FONT_COLOR_HEIGHT != 0 ||
+        row >= (int32_t)(sizeof(colors) / sizeof(colors[0]))) {
+        capture->bad_op = 1;
+    } else {
+        capture->color = colors[row];
+    }
     if (cmd->dst_y < capture->top_y) capture->top_y = cmd->dst_y;
-    capture->color = cmd->fill_color;
     ++capture->count;
     return capture->count < 128u;
 }
@@ -95,20 +106,20 @@ static int test_score_popup_glyphs(void)
     early.top_y = INT32_MAX;
     ctx.user = &early;
     CHECK(sp_emit_entity(&view, &ctx));
-    CHECK(early.count > 10 && !early.bad_op && early.color == SP_COLOR_YELLOW);
+    CHECK(early.count == 3u && !early.bad_op && early.color == SP_COLOR_YELLOW);
     view.animation_frame = 28;
     memset(&late, 0, sizeof(late));
     late.top_y = INT32_MAX;
     ctx.user = &late;
     CHECK(sp_emit_entity(&view, &ctx));
-    CHECK(late.top_y < early.top_y && late.color != early.color);
+    CHECK(!late.bad_op && late.top_y < early.top_y && late.color != early.color);
     view.sprite_id = SP_SPRITE_KILL_30;
     view.animation_frame = 0;
     memset(&bonus, 0, sizeof(bonus));
     bonus.top_y = INT32_MAX;
     ctx.user = &bonus;
     CHECK(sp_emit_entity(&view, &ctx));
-    CHECK(bonus.count > 10 && bonus.color == SP_COLOR_WHITE);
+    CHECK(bonus.count == 3u && !bonus.bad_op && bonus.color == SP_COLOR_WHITE);
     return 0;
 }
 
@@ -123,7 +134,8 @@ static bool hud_test_sink(const sp_render_command *command, void *arg)
         if (command->fill_color==UINT16_C(0x3492)) capture->partial_fill=command->width;
         if (command->fill_color==UINT16_C(0xad91)) capture->ready_fill=command->width;
     }
-    if (command->op==SP_RENDER_FILL && command->dst_x>=113 &&
+    /* 分数文字为字库 KEY 复制（"%08u" 共 8 字）。 */
+    if (command->op==SP_RENDER_KEY && command->src_asset_id==24u && command->dst_x>=113 &&
         command->dst_x<=220 && command->dst_y>=41 && command->dst_y<=54)
         ++capture->score_glyphs;
     return true;
@@ -152,7 +164,7 @@ static int test_score_and_skill_hud(void)
     snap.burst_cooldown=SP_BURST_COOLDOWN_TICKS/2;
     CHECK(sp_emit_hud(&ctx,&snap));
     CHECK(capture.partial_fill==62);
-    CHECK(capture.score_glyphs>5);
+    CHECK(capture.score_glyphs==8u);
     memset(&capture,0,sizeof(capture));
     snap.burst_cooldown=0;
     CHECK(sp_emit_hud(&ctx,&snap));

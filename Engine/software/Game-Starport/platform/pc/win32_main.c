@@ -137,7 +137,7 @@ int WINAPI WinMain(HINSTANCE instance,HINSTANCE previous,LPSTR command_line,int 
     ShowWindow(window,show);
     QueryPerformanceFrequency(&frequency); QueryPerformanceCounter(&last);
     while (running) {
-        MSG message; LARGE_INTEGER now; double elapsed; unsigned steps=0;
+        MSG message; LARGE_INTEGER now; double elapsed;
         while (PeekMessageA(&message,NULL,0,0,PM_REMOVE)) {
             if (message.message==WM_QUIT) running=0;
             TranslateMessage(&message); DispatchMessageA(&message);
@@ -147,9 +147,11 @@ int WINAPI WinMain(HINSTANCE instance,HINSTANCE previous,LPSTR command_line,int 
         accumulator+=elapsed;
         input.held=held_keys(window);
         sp_runtime_input(&runtime,input); input.pressed=input.released=0;
-        while (accumulator>=1.0/SP_GAME_TICK_HZ && steps<8) {
+        /* 与板端一致：每帧最多 1 个逻辑步，落后的时间直接丢弃，不连续追赶。 */
+        if (accumulator>=1.0/SP_GAME_TICK_HZ) {
             if (sp_runtime_step(&runtime)) { running=0; break; }
-            accumulator-=1.0/SP_GAME_TICK_HZ; ++steps;
+            accumulator-=1.0/SP_GAME_TICK_HZ;
+            if (accumulator>=1.0/SP_GAME_TICK_HZ) accumulator=0.0;
         }
         if (sp_runtime_render(&runtime,&list) || sp_sw_execute(&target,&assets,&list)!=SP_RENDER_OK) {
             MessageBoxA(window,"Frame rendering failed","Starport",MB_ICONERROR); break;
