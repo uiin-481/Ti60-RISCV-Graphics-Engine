@@ -3,19 +3,25 @@
 int starport_prepare_sprite_bounds(const sp_texture *textures,starport_sprite_bounds *bounds)
 {
     /* Authored square animation cells; background/UI/font regions are not cells. */
-    static const uint16_t side[SP_ASSET_COUNT]={
+    static const uint16_t side[SP_TEXTURE_COUNT]={
         0,32,32,32,32,48,48,16,24,48,8,32,24,64,80,96,112,24,24,320,
-        24,24,40,40,48,48,48,32,0,24,0,0,96,64,96,24,32,96,64,0
+        24,24,40,40,48,48,48,32,0,24,0,0,96,64,96,24,32,96,64,0,
+        /* 地板整块复制不裁行；完整 80px 建筑格可跳过上下透明行。 */
+        0,80,
+        /* 运行时静态 HUD 层整条复制，不裁行。 */
+        0
     };
     unsigned used=0;
     if(!textures || !bounds) return -1;
-    for(unsigned asset=0;asset<SP_ASSET_COUNT;++asset) {
+    for(unsigned asset=0;asset<SP_TEXTURE_COUNT;++asset) {
         const sp_texture *t=&textures[asset];
         unsigned n=side[asset];
         bounds->side[asset]=(uint16_t)n;
         bounds->first[asset]=(uint16_t)used;
         bounds->columns[asset]=0;
+        bounds->reciprocal[asset]=0;
         if(!n) continue;
+        bounds->reciprocal[asset]=(UINT32_C(65536)+n-1u)/n;
         if(!t->pixels || !t->width || !t->height || t->width%n || t->height%n ||
            t->pitch_bytes<(uint64_t)t->width*2u ||
            (uint64_t)(t->height-1u)*t->pitch_bytes+(uint64_t)t->width*2u>t->byte_size) return -2;
@@ -47,7 +53,7 @@ int starport_encode_rects(const sp_render_list *list,const sp_texture *textures,
                           const starport_sprite_bounds *bounds,
                           engine_rect_command_t *output,size_t capacity)
 {
-    uint32_t checked[(SP_ASSET_COUNT+31u)/32u]={0};
+    uint32_t checked[(SP_TEXTURE_COUNT+31u)/32u]={0};
     if(!list || !textures || !bounds || !output || list->status!=SP_RENDER_OK || !list->count ||
        list->count>capacity || list->count>ENGINE_LAYOUT_RECT_LIST_MAX) return -1;
     for(size_t i=0;i<list->count;i++) {
@@ -60,7 +66,7 @@ int starport_encode_rects(const sp_render_list *list,const sp_texture *textures,
         r.destination_x=c->dst_x;r.destination_y=c->dst_y;
         r.width=c->width;r.height=c->height;r.color=c->fill_color;r.key=c->color_key;r.alpha=c->alpha;
         if(c->op!=SP_RENDER_FILL) {
-            if(c->src_asset_id>=SP_ASSET_COUNT) return -3;
+            if(c->src_asset_id>=SP_TEXTURE_COUNT) return -3;
             const sp_texture *t=&textures[c->src_asset_id];
             uintptr_t address=(uintptr_t)t->pixels;
             uint32_t bit=UINT32_C(1)<<(c->src_asset_id%32u);
@@ -75,12 +81,14 @@ int starport_encode_rects(const sp_render_list *list,const sp_texture *textures,
             r.source=(uint32_t)address;r.source_stride=t->pitch_bytes;
             r.source_width=t->width;r.source_height=t->height;
             unsigned side=bounds->side[c->src_asset_id];
+            /* 纹理宽高不超过 65535（上面已校验），src 坐标落在纹理内即 <65536。 */
+            uint32_t column=0,row=0;
             if(side && c->width==side && c->height==side && c->color_key==SP_COLOR_KEY &&
                (c->op==SP_RENDER_KEY || (c->op==SP_RENDER_ALPHA && c->flags==SP_RENDER_FLAG_KEY_ENABLE)) &&
                c->src_x>=0 && c->src_y>=0 && (uint32_t)c->src_x<t->width && (uint32_t)c->src_y<t->height &&
-               (uint32_t)c->src_x%side==0 && (uint32_t)c->src_y%side==0) {
-                unsigned frame=bounds->first[c->src_asset_id]+
-                    (uint32_t)c->src_y/side*bounds->columns[c->src_asset_id]+(uint32_t)c->src_x/side;
+               (column=((uint32_t)c->src_x*bounds->reciprocal[c->src_asset_id])>>16)*side==(uint32_t)c->src_x &&
+               (row=((uint32_t)c->src_y*bounds->reciprocal[c->src_asset_id])>>16)*side==(uint32_t)c->src_y) {
+                unsigned frame=bounds->first[c->src_asset_id]+row*bounds->columns[c->src_asset_id]+column;
                 const starport_sprite_rows *crop=&bounds->frames[frame];
                 if((int64_t)c->dst_y+crop->top<=INT32_MAX) {
                     r.source_y+=crop->top;r.destination_y+=crop->top;r.height=crop->height;

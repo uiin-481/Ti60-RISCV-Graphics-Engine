@@ -45,7 +45,7 @@ class PublishAssetContract(unittest.TestCase):
         self.assertIn('sp_assets_load(',pc)
         self.assertIn('"sp_armored_laser", 288, 384', pack)
         self.assertIn('"sp_armored_warning", 288, 384', pack)
-        self.assertIn('#define SP_COMMAND_CAPACITY 16384', (ROOT/'include/sp/assets.h').read_text())
+        self.assertIn('#define SP_COMMAND_CAPACITY 16384', (ROOT/'include/sp/assets.h').read_text(encoding='utf-8'))
 
 
         manifest_lines = (ROOT / 'tools/rgb565_assets.sha256').read_text(encoding='ascii').splitlines()

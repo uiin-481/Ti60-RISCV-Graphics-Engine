@@ -5,7 +5,10 @@
 #define STARPORT_SPRITE_FRAME_CAPACITY 1024u
 typedef struct { uint16_t top, height; } starport_sprite_rows;
 typedef struct {
-    uint16_t first[SP_ASSET_COUNT], side[SP_ASSET_COUNT], columns[SP_ASSET_COUNT];
+    uint16_t first[SP_TEXTURE_COUNT], side[SP_TEXTURE_COUNT], columns[SP_TEXTURE_COUNT];
+    /* ceil(65536/side)：坐标 x<65536 时 (x*r)>>16 在 x 为 side 整数倍时恰为商，
+     * 再乘回 side 即可同时判定整除，替代每条命令的硬件除法。 */
+    uint32_t reciprocal[SP_TEXTURE_COUNT];
     starport_sprite_rows frames[STARPORT_SPRITE_FRAME_CAPACITY];
 } starport_sprite_bounds;
 /* Prepare once after loading the immutable RGB565 textures. Retain full row

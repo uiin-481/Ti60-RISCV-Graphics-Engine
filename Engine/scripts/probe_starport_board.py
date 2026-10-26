@@ -95,7 +95,8 @@ def probe(output,dump=False):
     print(json.dumps(dict(submitted=s[1],presented=s[2],tick=s[3],phase=s[4],enemies=s[5],
         logic_ms=s[6]/200000,logic_steps=s[7],view_ms=s[8]/200000,commands=s[9],
         draw_ms=s[10]/200000,submit_ms=s[26]/200000,present_wait_ms=s[27]/200000,buffer_wait_ms=s[28]/200000,pending=s[31],capture=s[35],underflows=s[11],read_errors=s[12],error=s[15],hp=s[18],
-        boss_hp=s[20],framebuffer=hex(s[23]),present_fps=s[25]/10),indent=2),flush=True)
+        boss_hp=s[20],framebuffer=hex(s[23]),present_fps=s[25]/10,total_steps=s[32],dropped_steps=s[33],
+        game_speed_percent=round(100*s[32]/(s[32]+s[33]),2) if s[32]+s[33] else None),indent=2),flush=True)
     return data
 
 if __name__=='__main__':

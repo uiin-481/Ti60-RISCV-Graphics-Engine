@@ -112,6 +112,7 @@ typedef struct sp_game_config {
     uint16_t max_projectiles;      /* zero means SP_GAME_MAX_PROJECTILES */
     uint16_t max_pickups;          /* zero means SP_GAME_MAX_PICKUPS */
     uint16_t max_effects;          /* zero means SP_GAME_MAX_EFFECTS */
+    uint8_t infinite_map;          /* 1: 无边界无限地图；0: 原固定地图（旧回放与测试） */
 } sp_game_config;
 
 /* A handle is valid only while both index and generation match the pool slot.
@@ -309,6 +310,10 @@ sp_game_status sp_game_get_world_size(const sp_game *game,
 
 sp_game_status sp_game_get_player_position(const sp_game *game,
                                            sp_fixed *out_x, sp_fixed *out_y);
+/* 无限地图的局部坐标按 256px 整步平移，世界原点用有符号 64 位像素累计。
+ * 绝对世界像素 = 原点 + 局部 Q16.16 坐标；固定地图下原点恒为 0。 */
+sp_game_status sp_game_get_world_origin(const sp_game *game,
+                                        int64_t *out_x, int64_t *out_y);
 sp_game_status sp_game_visit_entities(const sp_game *game,
                                       sp_entity_visitor visitor, void *user);
 

@@ -2,7 +2,7 @@
 
 当前正式构建入口为 `scripts/build_platform_software.py --app soc_controller`。`main.c` 处理 UART 与模式调度，`demo_mode.c` 运行基础 Demo，`game_mode.c` 将 Starport 的游戏逻辑、素材和绘制命令接到 FPGA。有效游戏核心位于 [`software/Game-Starport`](../../Game-Starport/)。
 
-Xbox 震动由游戏核心的实际事件触发：菜单确认、冲刺、爆发、受伤、失败和胜利分别产生一次反馈。`sp_runtime_step()` 在命中停顿时清空当步反馈；`game_mode.c` 合并补跑逻辑步的事件，通过 UART 输出 `HAP <mask>`，交给电脑串口网页或 ESP32 驱动各自连接的手柄。切离游戏输出 `HAP 0` 停止震动。此路径不修改战斗判定、技能冷却或状态哈希。
+Xbox 震动由游戏核心的实际事件触发：菜单确认、冲刺、爆发、受伤、失败和胜利分别产生一次反馈。`sp_runtime_step()` 在命中停顿时清空当步反馈；`game_mode.c` 每帧最多运行 1 个逻辑步，把当步事件通过 UART 输出 `HAP <mask>`，交给电脑串口网页或 ESP32 驱动各自连接的手柄。切离游戏输出 `HAP 0` 停止震动。此路径不修改战斗判定、技能冷却或状态哈希。
 
 切换模式先完成在途帧，再切换显示配置；`APP 0/1` 在新模式首帧实际呈现后回复。Demo 素材启动时准备，Starport 素材首次进入时解包并跨模式保留。重新进入游戏模式会回到标题页。
 

@@ -8,12 +8,49 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 import re
+import shutil
+import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class PublishAssetContract(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('powershell.exe'), 'Windows PowerShell required')
+    def test_publish_python_imports_sibling_converter_module(self) -> None:
+        # Execute the actual launcher selection from a foreign working directory.
+        # -I used to pass the Pillow probe but fail this sibling import.
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            shutil.copy(ROOT / 'tools/rgb565_sprites.py', directory)
+            (directory / 'probe.py').write_text(
+                'from rgb565_sprites import read_sprite\n', encoding='ascii')
+            script = '''
+param($Publisher, $Probe)
+$tokens = $null
+$errors = $null
+$tree = [System.Management.Automation.Language.Parser]::ParseFile($Publisher, [ref]$tokens, [ref]$errors)
+if ($errors.Count) { throw $errors[0] }
+$function = $tree.Find({param($node)
+    $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and
+    $node.Name -eq 'Find-WorkingPython'
+}, $true)
+Invoke-Expression $function.Extent.Text
+$candidate = Find-WorkingPython
+$launchArgs = @($candidate.Prefix) + @($Probe)
+& $candidate.Program @launchArgs
+exit $LASTEXITCODE
+'''
+            harness = directory / 'check.ps1'
+            harness.write_text(script, encoding='utf-8-sig')
+            result = subprocess.run([
+                'powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                '-File', str(harness), str(ROOT / 'publish_starport.ps1'),
+                str(directory / 'probe.py'),
+            ], cwd=ROOT.parent, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_windows_packager_agrees_with_png_converter_and_manifest(self) -> None:
         converter = ast.parse((ROOT / 'tools/build_attack_fx_header.py').read_text(encoding='utf-8'))
         sheets = None
@@ -48,6 +85,10 @@ class PublishAssetContract(unittest.TestCase):
 
         manifest_lines = (ROOT / 'tools/rgb565_assets.sha256').read_text(encoding='ascii').splitlines()
         manifest = {line.split('  ', 1)[1] for line in manifest_lines if re.match(r'^[0-9a-f]{64}  ', line)}
+        inputs = re.search(r'\$assetInputs\s*=\s*@\((.*?)\n\)', script, re.DOTALL)
+        self.assertIsNotNone(inputs)
+        self.assertEqual(set(re.findall(r"'([^']+)'", inputs.group(1))), manifest,
+                         'manifest rewrite must retain every checked asset group')
         self.assertTrue(expected.issubset(manifest), 'new PNGs must be in SHA256 manifest')
         self.assertIn('platform/pc/attack_fx.h', manifest)
         self.assertIn('platform/pc/title_art.h', manifest)

@@ -13,7 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = [
-    ("background", "sp_background_art_rgb565", 1024, 768),
+    # 旧 1024x768 固定地图背景压缩后约 1.18 MB，与无限地图贴图同时打包会超出
+    # Flash 4 MiB 资源区。正式版本只用无限地图，保留编号 0 并放一块纯色占位。
+    ("background", None, 16, 16),
     ("player", "sp_player_anim_rgb565", 192, 768),
     ("chaser", "sp_enemy_chaser", 128, 32),
     ("sprinter", "sp_enemy_sprinter", 128, 32),
@@ -53,7 +55,12 @@ ASSETS = [
     ("boss_cinematics", "sp_boss_cinematics", 768, 288),
     ("dash", "sp_player_dash_fx", 384, 256),
     ("font", None, 0, 0),
+    # 无限地图：512px 循环地板与六种 160px 建筑（色键贴图）。
+    ("floor", "sp_infinite_floor", 512, 512),
+    ("prefabs", "sp_infinite_prefabs", 480, 80),
 ]
+# 旧背景占位色，仅在关闭无限地图时可见。
+BACKGROUND_PLACEHOLDER = 0x18c3
 
 def fnv(data):
     h = 2166136261
@@ -173,9 +180,7 @@ def build(output):
         if name == "font":
             raw, width, height = pixel_font()
         elif name == "background":
-            raw = b"".join(b"".join(pixel(raw, min(767,max(0,y-4))*1024+min(1023,max(0,x-4)))
-                                   for x in range(1032)) for y in range(776))
-            width, height = 1032, 776
+            raw = struct.pack("<H", BACKGROUND_PLACEHOLDER) * (width * height)
         elif name == "title":
             # The authored scene occupies y=60..419 (640x360); its outer black
             # letterbox is not artwork. Present that 16:9 scene at native 960x540.

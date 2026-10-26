@@ -6,7 +6,7 @@
 #define SP_HUD_H 64
 #define SP_WORLD_H (SP_SCREEN_H-SP_HUD_H)
 #define SP_BG_PAD 4
-#define SP_ASSET_COUNT 40
+#define SP_ASSET_COUNT 42
 #define SP_COMMAND_CAPACITY 16384
 #define SP_COLOR_KEY UINT16_C(0xf81f)
 #define SP_ASSET_PACK_CAPACITY UINT32_C(0x400000)
@@ -23,8 +23,16 @@ enum sp_asset_id {
     ASSET_TITLE_BACKGROUND, ASSET_TITLE_AMBIENT_FX,
     ASSET_UI_COMPONENTS, ASSET_UPGRADE_ICONS,
     ASSET_BLAST_EXPLOSION, ASSET_PLASMA_FIELD, ASSET_BOSS,
-    ASSET_BOSS_BULLETS, ASSET_BOSS_LASER_FX, ASSET_BOSS_CINEMATICS, ASSET_PLAYER_DASH_FX, ASSET_FONT
+    ASSET_BOSS_BULLETS, ASSET_BOSS_LASER_FX, ASSET_BOSS_CINEMATICS, ASSET_PLAYER_DASH_FX, ASSET_FONT,
+    /* 无限地图：512px 循环地板、6 x 80px 色键建筑图集。 */
+    ASSET_MAP_FLOOR, ASSET_MAP_PREFABS
 };
+/* 资源包之后的运行时纹理：板端进入游戏时把静态 HUD 层渲染进这一槽，
+ * 资源包格式与 SP_ASSET_COUNT 不变。纹理表按 SP_TEXTURE_COUNT 分配。 */
+#define SP_ASSET_HUD_STATIC SP_ASSET_COUNT
+#define SP_TEXTURE_COUNT (SP_ASSET_COUNT + 1)
+/* 固定种子：同一世界坐标始终生成同一建筑，PC 与板端一致。 */
+#define SP_MAP_SEED UINT32_C(0x6ab93821)
 /* Pack bytes and pixels are caller-owned. No allocations or bus addresses. */
 int sp_assets_load(const void *pack, size_t pack_bytes, void *pixels,
                    size_t pixel_bytes, sp_texture textures[SP_ASSET_COUNT]);

@@ -1,0 +1,12 @@
+HAP 0
+BLT 32 18 0 0 0 0 0 0 0 0 8470656 7342079
+APP 0
+BLT 32 18 600 9087 9299 7856 0 1 0 0 8470656 7342079
+STARPORT_READY 960x540 RECT_LIST=1 A=START B=BACK X=BURST Y=DASH MENU=PAUSE VIEW=RESTART
+APP 1
+HAP 1
+SP 52001 OK Demo enemy target: 256.
+SP 52002 OK Demo ON (auto refill + ghost).
+SP 52003 OK Ghost + invincibility: ON
+SP 52004 OK Boss command OK: spawn . Use boss status.
+SP 52005 OK Boss command OK: phase 3. Use boss status.

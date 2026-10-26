@@ -1,0 +1,16 @@
+{
+  "routed_build": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\board",
+  "pnr_setup_min_ns": 0.086,
+  "pnr_hold_min_ns": 0.016,
+  "original_lbf_sha256": "6758fa14a1eec9477d5f26adf9c6131d0224d0943f306e7570795716f5913e67",
+  "original_bit_sha256": "04dd6e066831181afae682b5a678140cf3bbb7884070af2a86477192623d6c83",
+  "updated_lbf_sha256": "3fe42c65316373a66d17172dde61dcebee2a394a068ff4f444e64dfaf818f14e",
+  "wait_bit_sha256": "39f16b03234419ba7703e65e07392fac31779c320203c45abf78c25f41b816f4",
+  "wait_image_sha256": {
+    "ram_symbol0": "3122a8d02a02f3f0bdb73cf87f0a10f648464227d804eec9a32871f974005f3a",
+    "ram_symbol1": "6e234c0f1dc8065aa75e54058d2d8a8c2640fb37723ce150c903ec1bd971cebe",
+    "ram_symbol2": "5bed18e1eee2b7e709ed4ad7a285987b6980da52124c5e1a74205eb5994c93e6",
+    "ram_symbol3": "6a16cf0a8fa6660b427bf918e52a44ef88292ed4741c64140093286f6c2669d5"
+  },
+  "method": "efx_bram_edit --mode update of the four CPU boot RAM lanes, then efx_run pgm only; placement/routing/timing unchanged. Regenerating pgm from the original LBF reproduces the original bitstream except its Generated: timestamp."
+}

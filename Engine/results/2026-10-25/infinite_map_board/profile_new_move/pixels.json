@@ -1,0 +1,11 @@
+[
+  {
+    "scene": "after_move",
+    "returncode": 0,
+    "stdout": "STARPORT_BOARD_PIXELS commands=753 pixels=518400 mismatches=0",
+    "stderr": "",
+    "commands": 753,
+    "pixels": 518400,
+    "mismatches": 0
+  }
+]

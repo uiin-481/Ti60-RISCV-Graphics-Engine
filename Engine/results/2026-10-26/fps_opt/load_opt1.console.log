@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-10-25\infinite_map_board\load_jtag_board.py", line 122, in <module>
+    subprocess.run([str(home / 'python311/bin/python.exe'), str(home / 'pgm/bin/efx_pgm/ftdi_program.py'),
+  File "C:\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['E:\\Efinity\\2026.1\\python311\\bin\\python.exe', 'E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py', 'C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\work\\usb_uart_20261026\\out_wait\\ti60_board_top.bit', '-m', 'jtag', '-u', 'ftdi://0x0403:0x6011:3:5/1', '-b', 'Generic Board Profile Using FT4232H', '--jtag_clock_freq', '6000000']' returned non-zero exit status 1.

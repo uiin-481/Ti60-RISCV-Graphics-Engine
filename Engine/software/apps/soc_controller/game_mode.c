@@ -14,7 +14,7 @@ _Static_assert(SP_RUNTIME_MAX_ENEMIES==GAMEPAD_SERIAL_MAX_POPULATION,"Starport p
 
 static SP_ALIGNAS_16 uint8_t game_storage[512*1024];
 static sp_runtime runtime;
-static sp_texture textures[SP_ASSET_COUNT];
+static sp_texture textures[SP_TEXTURE_COUNT];
 static starport_sprite_bounds sprite_bounds;
 static sp_render_list commands;
 static unsigned assets_ready;
@@ -67,6 +67,26 @@ static void load_assets(void) {
     publish(); assets_ready=1;
     status[16]=bytes; status[17]=starport_asset_source;
 }
+/* 静态 HUD 层（面板、图标、固定标签、进度条边框）用软件参考渲染一次，放在已解码
+ * 纹理之后、引擎源窗口之内；之后每帧 HUD 只复制这一层再叠加动态部分，少约 260
+ * 条命令。每次进入游戏都重画，不依赖其他模式是否动过这块 DDR。 */
+static void bake_hud_layer(void) {
+    uintptr_t end=STARPORT_TEXTURE_ADDRESS;
+    const uint32_t bytes=SP_SCREEN_W*SP_VIEW_HUD_STATIC_HEIGHT*2u;
+    for(unsigned i=0;i<SP_ASSET_COUNT;i++) {
+        uintptr_t texture_end=(uintptr_t)textures[i].pixels+textures[i].byte_size;
+        if(texture_end>end) end=texture_end;
+    }
+    end=(end+127u)&~(uintptr_t)127u;
+    if(end+bytes>STARPORT_TEXTURE_ADDRESS+SP_ASSET_TEXTURE_CAPACITY) fail(0x37);
+    sp_surface layer={(uint8_t *)end,SP_SCREEN_W,SP_VIEW_HUD_STATIC_HEIGHT,SP_SCREEN_W*2u,bytes};
+    sp_asset_registry registry={textures,SP_ASSET_COUNT};
+    if(sp_game_view_build_hud_static(&runtime.view,&commands)!=SP_VIEW_OK ||
+       sp_sw_execute(&layer,&registry,&commands)!=SP_RENDER_OK) fail(0x38);
+    textures[SP_ASSET_HUD_STATIC]=(sp_texture){layer.pixels,SP_SCREEN_W,SP_VIEW_HUD_STATIC_HEIGHT,SP_SCREEN_W*2u,bytes};
+    publish();
+    runtime.view.assets.hud_static_asset=SP_ASSET_HUD_STATIC;
+}
 static void sample_input(platform_t platform) {
     platform_input_t raw;
     platform_input(platform,&raw);
@@ -107,8 +127,11 @@ void game_run(void) {
     uint32_t logic_ticks=0,logic_steps=0,logic_generation=0,render_generation=~0u;
     uint32_t buffer_begin=0;unsigned waiting_buffer=0,capture_active=0;
     uint32_t profile_samples=0;
+    const uint32_t tick_period=(hz+SP_GAME_TICK_HZ-1u)/SP_GAME_TICK_HZ;
+    uint32_t total_steps=0,dropped_steps=0,dropped_time=0,frame_log_count=0;
     for(unsigned i=0;i<320;i++) status[i]=0;
     status[0]=0x53505431u;
+    status[36]=pixel_hz;status[37]=hz; /* 帧记录的时钟换算 */
     if(!hz || platform_init(platform)) fail(1);
     if(!assets_ready) load_assets();
     if(sp_runtime_init(&runtime,game_storage,sizeof(game_storage)) ||
@@ -118,6 +141,7 @@ void game_run(void) {
        engine_set_source_window(engine,STARPORT_TEXTURE_ADDRESS,STARPORT_TEXTURE_ADDRESS+SP_ASSET_TEXTURE_CAPACITY) ||
        engine_cache_configure(engine,1,1,1) || engine_cache_policy(engine,0,0,64) ||
        platform_schedule(platform,3,4,2,256) || frame_init(frame)) fail(3);
+    bake_hud_layer();
     runtime.view.debug.enabled=true;
     video_link_configure(display.base,VIDEO_LINK_GAME,0,0,0,0,controller_next_epoch());
     bsp_printf("STARPORT_READY 960x540 RECT_LIST=1 A=START B=BACK X=BURST Y=DASH MENU=PAUSE VIEW=RESTART\r\n");
@@ -165,6 +189,16 @@ void game_run(void) {
                     }
                 }
                 for(unsigned i=0;i<32;i++) status[40+i]=result.perf[i];
+                {
+                    /* 帧记录：呈现时刻（像素时钟）、逻辑/画面准备/硬件绘制耗时、步数、命令数、敌人数。
+                     * status[34] 为累计条数，主机按它取最近的 STARPORT_FRAME_LOG_ENTRIES 条。 */
+                    volatile uint32_t *entry=(volatile uint32_t *)STARPORT_FRAME_LOG_ADDRESS+
+                        (frame_log_count%STARPORT_FRAME_LOG_ENTRIES)*8u;
+                    entry[0]=(uint32_t)result.presented_time;entry[1]=record->logic_ticks;
+                    entry[2]=record->logic_steps;entry[3]=record->view_ticks;entry[4]=result.render_ticks;
+                    entry[5]=record->commands;entry[6]=record->enemies;entry[7]=record->tick;
+                    status[34]=++frame_log_count;
+                }
                 status[72]=retired;
                 if(profile_sample) {
                     /* Keep three completed half-second samples for one debug
@@ -196,11 +230,11 @@ void game_run(void) {
             char reply[360];
             int accepted=sp_demo_console_execute(runtime.game,controller.command,reply,sizeof(reply));
             bsp_printf("SP %d %s %s\r\n",(int)controller.command_id,accepted ? "OK" : "ERR",reply);
-            controller.command_pending=0;
+            controller.command_pending=0;runtime.snapshot_current=0;
         }
         if(!capturing && controller.game.population_pending &&
            (sp_game_get_phase(runtime.game)==SP_GAME_PHASE_RUNNING || sp_game_get_phase(runtime.game)==SP_GAME_PHASE_PAUSED)) {
-            controller.game.population_pending=0;
+            controller.game.population_pending=0;runtime.snapshot_current=0;
             if(!controller.game.population) (void)sp_game_debug_demo(runtime.game,false);
             else {
                 (void)sp_game_debug_demo_target(runtime.game,controller.game.population);
@@ -209,17 +243,31 @@ void game_run(void) {
         }
         uint64_t time=clint_getTime(SYSTEM_CLINT_CTRL);
         if(!capturing && time>=next_tick) {
-            uint32_t begin=now();unsigned steps=0,feedback=0;
-            while(time>=next_tick && steps<8) {
+            /* 每呈现一帧最多跑 1 个逻辑步：落后满一步时丢弃落后的时间，过载时
+             * 游戏时间放慢，不再补跑长逻辑步造成连锁掉帧。超过 1/4 秒视为调试
+             * 停顿，只重建时间基准，不计入丢弃。 */
+            /* status[38] 位 0 只供实板 A/B 测量：恢复旧策略（最多补跑 8 步，不丢时间）。 */
+            const unsigned legacy=status[38]&1u;
+            uint64_t late=time-next_tick;
+            unsigned steps=0,feedback=0;
+            if(!legacy && late>=tick_period) {
+                if(late<=hz/4u) {
+                    dropped_time+=(uint32_t)late;
+                    while(dropped_time>=tick_period) {dropped_time-=tick_period;++dropped_steps;}
+                }
+                next_tick=time;
+            }
+            uint32_t begin=now();
+            do {
                 if(sp_runtime_step(&runtime)) fail(5);
                 feedback|=runtime.feedback_events;
-                next_tick+=(hz+SP_GAME_TICK_HZ-1u)/SP_GAME_TICK_HZ;++steps;
-            }
-            /* 补跑多个逻辑步时合并事件，UART 不重复排队过时震动。 */
+                next_tick+=tick_period;++steps;
+            } while(legacy && time>=next_tick && steps<8u);
             if(feedback) bsp_printf("HAP %d\r\n",(int)feedback);
+            if(legacy && time>next_tick+(uint64_t)hz/4u) next_tick=time;
             logic_ticks+=now()-begin;logic_steps+=steps;logic_generation+=steps;
-            /* 保留原有调试停顿后的时间基准处理，不改变固定逻辑步长。 */
-            if(time>next_tick+(uint64_t)hz/4u) next_tick=time;
+            /* 游戏速度 = 已跑步数 / (已跑步数 + 丢弃步数)，只供 JTAG 读取，不上 HUD。 */
+            total_steps+=steps;status[32]=total_steps;status[33]=dropped_steps;
         }
         if(!capturing && render_generation==logic_generation) continue;
         if(pending==2) {

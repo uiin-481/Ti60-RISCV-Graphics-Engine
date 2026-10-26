@@ -77,7 +77,9 @@ $assetInputs = @(
     'platform/pc/title_art.h',
     'assets/ui/ui_components.png',
     'assets/ui/upgrade_icons.png',
-    'platform/pc/ui_art.h'
+    'platform/pc/ui_art.h',
+    'assets/map/floor_tile_512.png', 'assets/map/facility_prefabs_6x80.png',
+    'platform/pc/infinite_map_art.h'
 )
 
 function Relative-AssetPath([string]$Relative) {
@@ -233,6 +235,7 @@ try {
         'tools\build_boss_cinematics_header.py',
         'tools\build_boss_cinematics_art.py',
         'tools\build_background_header.py',
+        'tools\build_infinite_map_header.py',
         'tools\build_attack_fx_header.py',
         'tools\build_enemy_sprites_header.py',
         'tools\build_stealth_header.py',
@@ -291,6 +294,11 @@ try {
     }
     $bossLaserFiles = @('assets/boss/boss_laser_fx.png', 'platform/pc/boss_laser_fx.h')
     if (Convert-AssetGroup '更新 Boss 激光特效 RGB565' $bossLaserFiles (Join-Path $projectRoot 'tools\build_boss_laser_fx_header.py') @()) {
+        $convertedAny = $true
+    }
+    $mapFiles = @('assets/map/floor_tile_512.png',
+                 'assets/map/facility_prefabs_6x80.png', 'platform/pc/infinite_map_art.h')
+    if (Convert-AssetGroup '更新无限地图 RGB565' $mapFiles (Join-Path $projectRoot 'tools\build_infinite_map_header.py') @()) {
         $convertedAny = $true
     }
     $backgroundFiles = @('assets/backgrounds/starport_bg.png', 'platform/pc/background_art.h')

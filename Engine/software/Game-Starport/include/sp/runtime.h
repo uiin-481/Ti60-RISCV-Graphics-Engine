@@ -18,6 +18,10 @@ typedef struct sp_runtime {
     sp_game_phase previous_phase;
     uint32_t last_kill_events;
     unsigned kill_kick_frames;
+    int64_t map_origin_x, map_origin_y; /* 上一步的世界原点，用于同步平移摄像机 */
+    /* 1：snapshot 与游戏状态一致，绘制直接复用（每次快照要遍历全部实体槽）。
+     * 在 sp_runtime_step 之外修改游戏（控制台、调试命令）的调用方须清零。 */
+    uint8_t snapshot_current;
 } sp_runtime;
 
 int sp_runtime_init(sp_runtime *runtime, void *storage, size_t bytes);

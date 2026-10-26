@@ -1,0 +1,11 @@
+[
+  {
+    "scene": "static_demo_256",
+    "returncode": 0,
+    "stdout": "STARPORT_BOARD_PIXELS commands=923 pixels=518400 mismatches=0",
+    "stderr": "",
+    "commands": 923,
+    "pixels": 518400,
+    "mismatches": 0
+  }
+]

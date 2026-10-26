@@ -123,6 +123,11 @@ def main():
         link_optimization.append("-fstack-usage")
     if args.app=="soc_controller":
         flags += ["-I", str(ROOT/"software/Game-Starport/include")]
+        # 板端不使用逐步状态哈希（仅主机确定性测试需要），关闭以省去每步全实体遍历。
+        flags += ["-DSP_STATE_HASH_DISABLED=1"]
+        # 碰撞网格热数组放进 CPU 片上工作区（游戏模式不用它构表，进入游戏时重新初始化）。
+        flags += [f"-DSP_GRID_STORAGE_ADDRESS={local_memory['workspace_address']:#x}u",
+                  f"-DSP_GRID_STORAGE_BYTES={local_memory['workspace_bytes']}u"]
     if args.simulation:
         flags += ['-DSIMULATION=1','-DRENDER_SCALE=4']
     if args.app in runtime_apps:
@@ -169,7 +174,7 @@ def main():
             game_sources += [starport/p for p in (
                 "src/core/game.c","src/core/demo_console.c","src/view/game_view.c","src/view/camera.c",
                 "src/view/assets_config.c","src/view/runtime.c","src/render/assets.c",
-                "src/render/command_list.c","platform/riscv/memory.c")]
+                "src/render/command_list.c","src/render/sw_renderer.c","platform/riscv/memory.c")]
             game_sources += [source.parent/'demo_mode.c',source.parent/'game_mode.c',ROOT/'software/drivers/starport_commands.c']
         if args.app=="software_board":
             game_sources=sorted((ROOT/"software/bitblt_demo").glob("*.c"))

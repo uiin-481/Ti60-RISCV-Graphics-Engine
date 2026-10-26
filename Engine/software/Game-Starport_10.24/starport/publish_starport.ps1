@@ -39,6 +39,7 @@ $assetInputs = @(
     'assets/player/player_hurt_32.png',
     'assets/player/player_death_32.png',
     'platform/pc/player_anim.h',
+    'assets/boss/aegis_omega_idle_4f.png',
     'assets/boss/aegis_omega_actions_96.png', 'platform/pc/boss_aegis.h',
     'assets/backgrounds/starport_bg.png',
     'platform/pc/background_art.h',
@@ -77,7 +78,13 @@ $assetInputs = @(
     'platform/pc/title_art.h',
     'assets/ui/ui_components.png',
     'assets/ui/upgrade_icons.png',
-    'platform/pc/ui_art.h'
+    'platform/pc/ui_art.h',
+    'assets/boss/aegis_omega_cinematics_96.png', 'platform/pc/boss_cinematics.h',
+    'assets/boss/boss_bullets.png', 'platform/pc/boss_bullets.h',
+    'assets/player/player_dash_fx_64.png', 'platform/pc/player_dash_fx.h',
+    'assets/boss/boss_laser_fx.png', 'platform/pc/boss_laser_fx.h',
+    'assets/map/floor_tile_512.png', 'assets/map/facility_prefabs_6x160.png',
+    'platform/pc/infinite_map_art.h'
 )
 
 function Relative-AssetPath([string]$Relative) {
@@ -124,13 +131,14 @@ function Write-AssetManifest {
 }
 
 function Find-WorkingPython {
-    # -I ignores PYTHONHOME/PYTHONPATH and user site customizations. Try
+    # -E -s ignores PYTHONHOME/PYTHONPATH and user site customizations while
+    # keeping the converter directory importable for rgb565_sprites. Try
     # both launchers, because the first Python on PATH may be broken.
     $candidates = @()
     $py = Get-Command py.exe -ErrorAction SilentlyContinue
-    if ($py) { $candidates += @{ Program = $py.Source; Prefix = @('-3', '-I') } }
+    if ($py) { $candidates += @{ Program = $py.Source; Prefix = @('-3', '-E', '-s') } }
     $python = Get-Command python.exe -ErrorAction SilentlyContinue
-    if ($python) { $candidates += @{ Program = $python.Source; Prefix = @('-I') } }
+    if ($python) { $candidates += @{ Program = $python.Source; Prefix = @('-E', '-s') } }
     foreach ($candidate in $candidates) {
         $checkArgs = @($candidate.Prefix) + @('-c', 'import sys, enum, argparse; from PIL import Image; print(sys.executable)')
         try {

@@ -1,0 +1,35 @@
+CONSOLE demo count 256 -> SP 52001 OK Demo enemy target: 256.
+CONSOLE demo on -> SP 52002 OK Demo ON (auto refill + ghost).
+CONSOLE god on -> SP 52003 OK Ghost + invincibility: ON
+CONSOLE boss spawn -> SP 52004 OK Boss command OK: spawn . Use boss status.
+CONSOLE boss phase 3 -> SP 52005 OK Boss command OK: phase 3. Use boss status.
+{"name": "static_boss3_new", "legacy_catchup": false, "hud_layer": true, "direction": 0, "frames": 719, "logged_total": 1809, "average_fps": 60.0, "one_percent_low_fps": 60.0, "p99_frame_ms": 16.667, "logic_steps_per_frame": 1.0, "logic_ms": 2.085, "view_ms": 1.289, "draw_ms": 5.657, "commands": 285.2, "enemies": 0.0, "window_game_speed_percent": 100.0, "game_speed_percent": 98.64, "boss_hp": 424}
+{"name": "move_right_boss3_new", "legacy_catchup": false, "hud_layer": true, "direction": 8, "frames": 718, "logged_total": 2590, "average_fps": 60.0, "one_percent_low_fps": 60.0, "p99_frame_ms": 16.667, "logic_steps_per_frame": 1.0, "logic_ms": 1.981, "view_ms": 1.264, "draw_ms": 6.569, "commands": 280.3, "enemies": 0.0, "window_game_speed_percent": 100.0, "game_speed_percent": 99.04, "boss_hp": 390}
+{
+  "submitted": 2686,
+  "presented": 2686,
+  "tick": 2519,
+  "phase": 1,
+  "enemies": 0,
+  "logic_ms": 0.0,
+  "logic_steps": 0,
+  "view_ms": 1.478245,
+  "commands": 311,
+  "draw_ms": 7.644665,
+  "submit_ms": 0.003855,
+  "present_wait_ms": 6.77895,
+  "buffer_wait_ms": 0.0,
+  "pending": 0,
+  "capture": 3,
+  "underflows": 0,
+  "read_errors": 0,
+  "error": 0,
+  "hp": 100,
+  "boss_hp": 387,
+  "framebuffer": "0x400000",
+  "present_fps": 32.9,
+  "total_steps": 2685,
+  "dropped_steps": 39,
+  "game_speed_percent": 98.57
+}
+BENCH_DONE

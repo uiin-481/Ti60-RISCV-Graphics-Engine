@@ -12,6 +12,8 @@ sp_view_config sp_view_defaults(void)
     config.assets.hud_font_asset = ASSET_FONT;
     config.background_margin = SP_BG_PAD;
     config.assets.background_asset = ASSET_BACKGROUND;
+    config.assets.floor_tile_asset = ASSET_MAP_FLOOR;
+    config.assets.scenery_asset = ASSET_MAP_PREFABS;
     config.assets.title_background_asset = ASSET_TITLE_BACKGROUND;
     config.assets.title_ambient_fx_asset = ASSET_TITLE_AMBIENT_FX;
     config.assets.player_asset = ASSET_PLAYER;

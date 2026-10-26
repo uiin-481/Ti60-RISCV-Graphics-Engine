@@ -1,0 +1,862 @@
+{
+ "samples": 800,
+ "elf": "build\\download\\soc_controller\\soc_controller.elf",
+ "self": [
+  {
+   "name": "sp_enemy_path_blocker",
+   "samples": 216,
+   "percent": 27.0
+  },
+  {
+   "name": "sp_hash_u32",
+   "samples": 62,
+   "percent": 7.8
+  },
+  {
+   "name": "sp_enemy_segment_blocked",
+   "samples": 54,
+   "percent": 6.8
+  },
+  {
+   "name": "sp_game_visit_entities",
+   "samples": 51,
+   "percent": 6.4
+  },
+  {
+   "name": "__udivmoddi4",
+   "samples": 40,
+   "percent": 5.0
+  },
+  {
+   "name": "starport_encode_rects",
+   "samples": 39,
+   "percent": 4.9
+  },
+  {
+   "name": "sp_enemy_move",
+   "samples": 34,
+   "percent": 4.2
+  },
+  {
+   "name": "sp_update_enemies",
+   "samples": 31,
+   "percent": 3.9
+  },
+  {
+   "name": "memset",
+   "samples": 22,
+   "percent": 2.8
+  },
+  {
+   "name": "sp_grid_rebuild_enemies",
+   "samples": 21,
+   "percent": 2.6
+  },
+  {
+   "name": "sp_update_boss",
+   "samples": 19,
+   "percent": 2.4
+  },
+  {
+   "name": "sp_update_projectiles_and_collisions",
+   "samples": 18,
+   "percent": 2.2
+  },
+  {
+   "name": "sp_emit_entity",
+   "samples": 16,
+   "percent": 2.0
+  },
+  {
+   "name": "sp_game_get_snapshot",
+   "samples": 16,
+   "percent": 2.0
+  },
+  {
+   "name": "sp_infinite_cull_distant",
+   "samples": 15,
+   "percent": 1.9
+  },
+  {
+   "name": "sp_update_effects",
+   "samples": 14,
+   "percent": 1.8
+  },
+  {
+   "name": "sp_is_enemy_kind",
+   "samples": 12,
+   "percent": 1.5
+  },
+  {
+   "name": "sp_game_update",
+   "samples": 12,
+   "percent": 1.5
+  },
+  {
+   "name": "sp_collect_pickups",
+   "samples": 11,
+   "percent": 1.4
+  },
+  {
+   "name": "sp_grid_cell_for_position",
+   "samples": 9,
+   "percent": 1.1
+  },
+  {
+   "name": "sp_enemy_clamp_position",
+   "samples": 8,
+   "percent": 1.0
+  },
+  {
+   "name": "sp_flush_destroyed",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "sp_fixed_to_int",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "sp_grid_remove",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "sp_normalized_velocity.isra.0",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_refresh_hash",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_world_min_x",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_emit_ray_sprite",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_render_list_append",
+   "samples": 4,
+   "percent": 0.5
+  },
+  {
+   "name": "sp_multiply_wide",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_allocate_entity",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_distance_squared_pixels",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_enemy_prepare_sweep",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_count_group",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_emit_text",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_emit_debug_text",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_asset_for_kind",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_emit_copy_region",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_update_drone",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_kind_group_matches",
+   "samples": 2,
+   "percent": 0.2
+  }
+ ],
+ "inclusive": [
+  {
+   "name": "sp_enemy_path_blocker",
+   "samples": 276,
+   "percent": 34.5
+  },
+  {
+   "name": "sp_runtime_step",
+   "samples": 113,
+   "percent": 14.1
+  },
+  {
+   "name": "sp_game_update",
+   "samples": 111,
+   "percent": 13.9
+  },
+  {
+   "name": "game_run",
+   "samples": 91,
+   "percent": 11.4
+  },
+  {
+   "name": "sp_update_enemies",
+   "samples": 73,
+   "percent": 9.1
+  },
+  {
+   "name": "sp_refresh_hash",
+   "samples": 67,
+   "percent": 8.4
+  },
+  {
+   "name": "sp_hash_u32",
+   "samples": 62,
+   "percent": 7.8
+  },
+  {
+   "name": "sp_enemy_segment_blocked",
+   "samples": 55,
+   "percent": 6.9
+  },
+  {
+   "name": "sp_game_view_build",
+   "samples": 52,
+   "percent": 6.5
+  },
+  {
+   "name": "sp_game_view_emit",
+   "samples": 52,
+   "percent": 6.5
+  },
+  {
+   "name": "sp_runtime_render",
+   "samples": 52,
+   "percent": 6.5
+  },
+  {
+   "name": "sp_game_visit_entities",
+   "samples": 51,
+   "percent": 6.4
+  },
+  {
+   "name": "__udivmoddi4",
+   "samples": 40,
+   "percent": 5.0
+  },
+  {
+   "name": "starport_encode_rects",
+   "samples": 39,
+   "percent": 4.9
+  },
+  {
+   "name": "sp_enemy_move",
+   "samples": 34,
+   "percent": 4.2
+  },
+  {
+   "name": "__divdi3",
+   "samples": 33,
+   "percent": 4.1
+  },
+  {
+   "name": "sp_grid_rebuild_enemies",
+   "samples": 29,
+   "percent": 3.6
+  },
+  {
+   "name": "memset",
+   "samples": 22,
+   "percent": 2.8
+  },
+  {
+   "name": "sp_game_get_snapshot",
+   "samples": 21,
+   "percent": 2.6
+  },
+  {
+   "name": "sp_update_projectiles_and_collisions",
+   "samples": 20,
+   "percent": 2.5
+  },
+  {
+   "name": "sp_update_boss",
+   "samples": 19,
+   "percent": 2.4
+  },
+  {
+   "name": "sp_emit_entity",
+   "samples": 18,
+   "percent": 2.2
+  },
+  {
+   "name": "sp_infinite_cull_distant",
+   "samples": 15,
+   "percent": 1.9
+  },
+  {
+   "name": "sp_update_effects",
+   "samples": 14,
+   "percent": 1.8
+  },
+  {
+   "name": "sp_enemy_clamp_position",
+   "samples": 13,
+   "percent": 1.6
+  },
+  {
+   "name": "sp_is_enemy_kind",
+   "samples": 12,
+   "percent": 1.5
+  },
+  {
+   "name": "sp_grid_cell_for_position",
+   "samples": 11,
+   "percent": 1.4
+  },
+  {
+   "name": "sp_collect_pickups",
+   "samples": 11,
+   "percent": 1.4
+  },
+  {
+   "name": "sp_allocate_entity",
+   "samples": 8,
+   "percent": 1.0
+  },
+  {
+   "name": "sp_normalized_velocity.isra.0",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "sp_flush_destroyed",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "__udivdi3",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "sp_fixed_to_int",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "sp_grid_remove",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "sp_world_min_x",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_emit_ray_sprite",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_enemy_prepare_sweep",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_distance_squared_pixels",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_count_group",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_render_list_append",
+   "samples": 4,
+   "percent": 0.5
+  },
+  {
+   "name": "sp_list_sink",
+   "samples": 4,
+   "percent": 0.5
+  },
+  {
+   "name": "sp_multiply_wide",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_emit_repeat_region",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_emit_text",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_emit_debug_text",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_asset_for_kind",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_grid_insert",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_emit_copy_region",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_update_drone",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_kind_group_matches",
+   "samples": 2,
+   "percent": 0.2
+  }
+ ],
+ "stacks": [
+  {
+   "name": "sp_enemy_path_blocker",
+   "samples": 216,
+   "percent": 27.0
+  },
+  {
+   "name": "sp_hash_u32 < sp_refresh_hash",
+   "samples": 62,
+   "percent": 7.8
+  },
+  {
+   "name": "sp_enemy_segment_blocked < sp_enemy_path_blocker",
+   "samples": 54,
+   "percent": 6.8
+  },
+  {
+   "name": "sp_game_visit_entities < sp_game_visit_entities < sp_game_view_emit < sp_game_view_build",
+   "samples": 51,
+   "percent": 6.4
+  },
+  {
+   "name": "starport_encode_rects < game_run",
+   "samples": 39,
+   "percent": 4.9
+  },
+  {
+   "name": "sp_enemy_move < sp_update_enemies",
+   "samples": 34,
+   "percent": 4.2
+  },
+  {
+   "name": "__udivmoddi4 < __divdi3",
+   "samples": 33,
+   "percent": 4.1
+  },
+  {
+   "name": "sp_update_enemies",
+   "samples": 31,
+   "percent": 3.9
+  },
+  {
+   "name": "memset",
+   "samples": 22,
+   "percent": 2.8
+  },
+  {
+   "name": "sp_grid_rebuild_enemies < sp_game_update < sp_game_update < sp_runtime_step",
+   "samples": 21,
+   "percent": 2.6
+  },
+  {
+   "name": "sp_update_boss < sp_game_update < sp_game_update < sp_runtime_step",
+   "samples": 19,
+   "percent": 2.4
+  },
+  {
+   "name": "sp_update_projectiles_and_collisions < sp_game_update < sp_game_update < sp_runtime_step",
+   "samples": 18,
+   "percent": 2.2
+  },
+  {
+   "name": "sp_emit_entity",
+   "samples": 16,
+   "percent": 2.0
+  },
+  {
+   "name": "sp_game_get_snapshot",
+   "samples": 16,
+   "percent": 2.0
+  },
+  {
+   "name": "sp_infinite_cull_distant < sp_game_update < sp_game_update < sp_runtime_step",
+   "samples": 15,
+   "percent": 1.9
+  },
+  {
+   "name": "sp_update_effects < sp_game_update < sp_game_update < sp_runtime_step",
+   "samples": 14,
+   "percent": 1.8
+  },
+  {
+   "name": "sp_game_update < sp_game_update < sp_runtime_step",
+   "samples": 12,
+   "percent": 1.5
+  },
+  {
+   "name": "sp_collect_pickups",
+   "samples": 11,
+   "percent": 1.4
+  },
+  {
+   "name": "sp_grid_cell_for_position",
+   "samples": 8,
+   "percent": 1.0
+  },
+  {
+   "name": "sp_enemy_clamp_position",
+   "samples": 8,
+   "percent": 1.0
+  },
+  {
+   "name": "sp_flush_destroyed",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "__udivmoddi4 < __udivdi3",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "sp_grid_remove < sp_grid_rebuild_enemies < sp_game_update < sp_game_update",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "sp_normalized_velocity.isra.0",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_refresh_hash",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_world_min_x < sp_enemy_clamp_position",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_emit_ray_sprite",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_is_enemy_kind < sp_game_get_snapshot",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "sp_render_list_append < sp_render_list_append < sp_list_sink",
+   "samples": 4,
+   "percent": 0.5
+  },
+  {
+   "name": "sp_is_enemy_kind < sp_update_enemies",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_allocate_entity < sp_allocate_entity",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_distance_squared_pixels < sp_update_enemies",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_enemy_prepare_sweep < sp_enemy_path_blocker",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_count_group < sp_allocate_entity",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_emit_text",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_emit_debug_text",
+   "samples": 3,
+   "percent": 0.4
+  },
+  {
+   "name": "sp_fixed_to_int < sp_normalized_velocity.isra.0",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_asset_for_kind < sp_emit_entity",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_multiply_wide < sp_enemy_prepare_sweep < sp_enemy_path_blocker",
+   "samples": 2,
+   "percent": 0.2
+  },
+  {
+   "name": "sp_emit_copy_region < sp_emit_copy_region < sp_emit_repeat_region",
+   "samples": 2,
+   "percent": 0.2
+  }
+ ],
+ "hot_lines": [
+  {
+   "name": "game.c:409",
+   "samples": 130,
+   "percent": 16.2
+  },
+  {
+   "name": "game.c:524",
+   "samples": 40,
+   "percent": 5.0
+  },
+  {
+   "name": "libgcc2.c:1062",
+   "samples": 33,
+   "percent": 4.1
+  },
+  {
+   "name": "game.c:3190",
+   "samples": 31,
+   "percent": 3.9
+  },
+  {
+   "name": "game.c:408",
+   "samples": 30,
+   "percent": 3.8
+  },
+  {
+   "name": "game.c:405",
+   "samples": 28,
+   "percent": 3.5
+  },
+  {
+   "name": "game.c:287",
+   "samples": 20,
+   "percent": 2.5
+  },
+  {
+   "name": "game.c:380",
+   "samples": 15,
+   "percent": 1.9
+  },
+  {
+   "name": "game.c:3191",
+   "samples": 14,
+   "percent": 1.8
+  },
+  {
+   "name": "game.c:3147",
+   "samples": 13,
+   "percent": 1.6
+  },
+  {
+   "name": "game.c:104",
+   "samples": 12,
+   "percent": 1.5
+  },
+  {
+   "name": "game.c:523",
+   "samples": 12,
+   "percent": 1.5
+  },
+  {
+   "name": "game.c:1554",
+   "samples": 11,
+   "percent": 1.4
+  },
+  {
+   "name": "starport_commands.c:92",
+   "samples": 10,
+   "percent": 1.2
+  },
+  {
+   "name": "game.c:525",
+   "samples": 10,
+   "percent": 1.2
+  },
+  {
+   "name": "game.c:291",
+   "samples": 9,
+   "percent": 1.1
+  },
+  {
+   "name": "game.c:403",
+   "samples": 9,
+   "percent": 1.1
+  },
+  {
+   "name": "game.c:289",
+   "samples": 9,
+   "percent": 1.1
+  },
+  {
+   "name": "game.c:1397",
+   "samples": 9,
+   "percent": 1.1
+  },
+  {
+   "name": "game.c:2825",
+   "samples": 8,
+   "percent": 1.0
+  },
+  {
+   "name": "starport_commands.c:59",
+   "samples": 8,
+   "percent": 1.0
+  },
+  {
+   "name": "game.c:2282",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "game.c:2541",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "game.c:3059",
+   "samples": 7,
+   "percent": 0.9
+  },
+  {
+   "name": "starport_commands.c:58",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "game.c:215",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "memory.c:22",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "game.c:1662",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "game.c:2823",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "game.c:746",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "game.c:2791",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "game.c:2562",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "starport_commands.c:57",
+   "samples": 6,
+   "percent": 0.8
+  },
+  {
+   "name": "memory.c:26",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "game.c:2516",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "game.c:3189",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "game.c:1404",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "game.c:2788",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "game.c:292",
+   "samples": 5,
+   "percent": 0.6
+  },
+  {
+   "name": "game.c:457",
+   "samples": 4,
+   "percent": 0.5
+  }
+ ]
+}

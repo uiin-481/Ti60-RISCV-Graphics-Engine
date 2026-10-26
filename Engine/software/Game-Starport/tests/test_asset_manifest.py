@@ -27,6 +27,7 @@ EXPECTED = {
         'wave_48', 'wave_64', 'wave_80', 'wave_96', 'wave_112', 'sprinter_warning', 'armored_shield', 'blast_explosion', 'plasma_field')),
     *(f'assets/enemies/{name}_walk.png' for name in ('chaser', 'sprinter', 'armored')),
     'assets/enemies/armored_mech_idle.png', 'assets/enemies/armored_mech_warning.png', 'assets/enemies/armored_mech_laser.png',
+    'assets/map/floor_tile_512.png', 'assets/map/facility_prefabs_6x80.png', 'platform/pc/infinite_map_art.h',
 }
 
 

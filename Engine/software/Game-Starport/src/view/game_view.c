@@ -47,7 +47,9 @@ typedef struct sp_view_emit_context {
     sp_view_command_sink sink;
     void *user;
     uint8_t layer;
-    uint64_t tick;
+    /* 动画用 32 位刻度：RV32 上 64 位除法走 __udivdi3，每个敌人每帧数次（约 1% CPU）；
+     * 只在 2^32 刻（约 828 天）后与 64 位结果不同。 */
+    uint32_t tick;
     bool run_animation;
     sp_view_status status;
     uint16_t map_width, map_height; /* full map bounds, not camera viewport */
@@ -249,10 +251,13 @@ static bool sp_emit_ray_sprite(sp_view_emit_context *ctx, uint32_t asset,
         int32_t bottom = y0 + map_h - border_y - ctx->config->camera_y +
                          ctx->config->world_shake_y;
         int32_t cut;
-        if (left > x0) x0 = left;
-        if (right < x1) x1 = right;
-        if (top > y0) y0 = top;
-        if (bottom < y1) y1 = bottom;
+        /* 无限地图没有墙，只裁剪到战斗区。 */
+        if (!ctx->config->infinite_map) {
+            if (left > x0) x0 = left;
+            if (right < x1) x1 = right;
+            if (top > y0) y0 = top;
+            if (bottom < y1) y1 = bottom;
+        }
         if (dest_x < x0) {
             cut = x0 - dest_x;
             if (cut >= (int32_t)width) return true;
@@ -292,7 +297,7 @@ static bool sp_emit_armored_ray(sp_view_emit_context *ctx, int32_t cx, int32_t c
     map_x = cx + ctx->config->camera_x - ctx->config->world_shake_x;
     map_y = cy - (int32_t)ctx->config->hud_height +
             ctx->config->camera_y - ctx->config->world_shake_y;
-    range = sp_armored_ray_limit(map_x, map_y,
+    range = ctx->config->infinite_map ? SP_ARMORED_RAY_MAX_LENGTH : sp_armored_ray_limit(map_x, map_y,
         ctx->map_width ? (int32_t)ctx->map_width : (int32_t)ctx->config->world_width,
         ctx->map_height ? (int32_t)ctx->map_height : (int32_t)ctx->config->world_height,
         direction);
@@ -462,6 +467,29 @@ static bool sp_emit_boss_laser_horizontal(sp_view_emit_context *ctx, int32_t ori
                              6u, wide ? 18u : 12u, UINT16_C(0x55FF))) {
         return false;
     }
+    return true;
+}
+
+/* 按图层分桶的可见实体（静态存储：板端栈只有 4 KiB）。 */
+static struct {
+    const sp_entity_view *views[SP_GAME_MAX_ENTITIES];
+    uint16_t next[SP_GAME_MAX_ENTITIES];
+    uint16_t head[8], tail[8];
+    uint16_t count;
+} sp_layer_buckets;
+
+static bool sp_bucket_entity(const sp_entity_view *view, void *user)
+{
+    (void)user;
+    uint16_t n;
+    uint8_t layer = view->layer;
+    if (layer >= 8u || sp_layer_buckets.count >= SP_GAME_MAX_ENTITIES) return true;
+    n = sp_layer_buckets.count++;
+    sp_layer_buckets.views[n] = view;
+    sp_layer_buckets.next[n] = UINT16_MAX;
+    if (sp_layer_buckets.head[layer] == UINT16_MAX) sp_layer_buckets.head[layer] = n;
+    else sp_layer_buckets.next[sp_layer_buckets.tail[layer]] = n;
+    sp_layer_buckets.tail[layer] = n;
     return true;
 }
 
@@ -874,9 +902,100 @@ static bool sp_emit_text(sp_view_emit_context *ctx, int32_t x, int32_t y,
     return true;
 }
 
+/* 无限地图：不保存区块表，也不分配内存。地板按绝对世界坐标循环平铺，
+ * 每个 256px 区块由坐标哈希决定是否放一个建筑，回到同一位置画面一致。
+ * 地板图是 256px 细节 2x2 平铺成的 512px 块，建筑 80px；比例与固定地图背景一致。 */
+#define SP_MAP_TILE 512
+#define SP_MAP_TILE_SHIFT 9
+#define SP_MAP_CELL 256
+#define SP_MAP_CELL_SHIFT 8
+#define SP_MAP_PREFAB 80
+#define SP_MAP_PREFAB_MIN 64    /* 建筑在区块内的最小偏移 */
+#define SP_MAP_PREFAB_SPAN 64   /* 偏移随机范围，建筑最远到 64+63+80=207 < 256 */
+#define SP_MAP_PREFAB_KINDS 6u
+
+/* 向下取整除以 2^shift，不用 64 位除法（RV32 上是 libgcc 慢调用）且不依赖负数右移。 */
+static int64_t sp_map_floor_div(int64_t n, unsigned shift)
+{
+    return n >= 0 ? (int64_t)((uint64_t)n >> shift) : -(int64_t)(((uint64_t)(-(n + 1)) >> shift) + 1u);
+}
+
+static uint32_t sp_scene_hash(int64_t cx, int64_t cy, uint32_t seed)
+{
+    uint64_t a = (uint64_t)cx * UINT64_C(0x9e3779b185ebca87) ^
+                 (uint64_t)cy * UINT64_C(0xc2b2ae3d27d4eb4f) ^ seed;
+    a ^= a >> 33;
+    a *= UINT64_C(0xff51afd7ed558ccd);
+    a ^= a >> 33;
+    a *= UINT64_C(0xc4ceb9fe1a85ec53);
+    a ^= a >> 33;
+    return (uint32_t)a;
+}
+
+/* 源与目标同步裁剪到战斗区：不覆盖 HUD，也不读出图集边界。 */
+static bool sp_emit_map_piece(sp_view_emit_context *ctx, uint32_t asset,
+                              int32_t sx, int32_t sy, int64_t dx, int64_t dy,
+                              uint32_t w, uint32_t h, bool keyed)
+{
+    const int64_t right = ctx->config->world_width;
+    const int64_t top = ctx->config->hud_height;
+    const int64_t bottom = top + ctx->config->world_height;
+    int64_t sx0 = sx, sy0 = sy, rx = dx + w, by = dy + h;
+    sp_render_command cmd;
+    if (dx >= right || rx <= 0 || dy >= bottom || by <= top) return true;
+    if (dx < 0) { sx0 -= dx; dx = 0; }
+    if (dy < top) { sy0 += top - dy; dy = top; }
+    if (rx > right) rx = right;
+    if (by > bottom) by = bottom;
+    memset(&cmd, 0, sizeof(cmd));
+    cmd.op = keyed ? SP_RENDER_KEY : SP_RENDER_COPY;
+    cmd.src_asset_id = asset;
+    cmd.src_x = (int32_t)sx0; cmd.src_y = (int32_t)sy0;
+    cmd.dst_x = (int32_t)dx; cmd.dst_y = (int32_t)dy;
+    cmd.width = (uint32_t)(rx - dx); cmd.height = (uint32_t)(by - dy);
+    cmd.color_key = ctx->config->assets.color_key;
+    cmd.alpha = UINT8_MAX;
+    return sp_emit(ctx, &cmd);
+}
+
+static bool sp_emit_endless_map(sp_view_emit_context *ctx)
+{
+    const sp_view_config *c = ctx->config;
+    const int64_t cam_x = c->map_origin_x + c->camera_x - c->world_shake_x;
+    const int64_t cam_y = c->map_origin_y + c->camera_y - c->world_shake_y;
+    const int64_t top = c->hud_height;
+    int64_t tx, ty;
+    /* 960x476 视野最多 3x2 块地板，像素量与原整屏背景复制相同。 */
+    for (ty = sp_map_floor_div(cam_y, SP_MAP_TILE_SHIFT);
+         ty <= sp_map_floor_div(cam_y + c->world_height - 1, SP_MAP_TILE_SHIFT); ++ty)
+        for (tx = sp_map_floor_div(cam_x, SP_MAP_TILE_SHIFT);
+             tx <= sp_map_floor_div(cam_x + c->world_width - 1, SP_MAP_TILE_SHIFT); ++tx)
+            if (!sp_emit_map_piece(ctx, c->assets.floor_tile_asset, 0, 0,
+                                   tx * SP_MAP_TILE - cam_x, ty * SP_MAP_TILE - cam_y + top,
+                                   SP_MAP_TILE, SP_MAP_TILE, false)) return false;
+    /* 只遍历建筑可能与视野相交的区块（建筑占区块内 [64,207]），最多 6x4 次哈希。 */
+    for (ty = sp_map_floor_div(cam_y - (SP_MAP_PREFAB_MIN + SP_MAP_PREFAB_SPAN + SP_MAP_PREFAB - 1), SP_MAP_CELL_SHIFT);
+         ty <= sp_map_floor_div(cam_y + c->world_height - 1 - SP_MAP_PREFAB_MIN, SP_MAP_CELL_SHIFT); ++ty) {
+        for (tx = sp_map_floor_div(cam_x - (SP_MAP_PREFAB_MIN + SP_MAP_PREFAB_SPAN + SP_MAP_PREFAB - 1), SP_MAP_CELL_SHIFT);
+             tx <= sp_map_floor_div(cam_x + c->world_width - 1 - SP_MAP_PREFAB_MIN, SP_MAP_CELL_SHIFT); ++tx) {
+            uint32_t h = sp_scene_hash(tx, ty, c->map_seed);
+            int64_t px, py;
+            if ((h & 3u) != 0u) continue; /* 约四分之一区块有建筑 */
+            px = tx * SP_MAP_CELL + SP_MAP_PREFAB_MIN + (int64_t)((h >> 8) & (SP_MAP_PREFAB_SPAN - 1));
+            py = ty * SP_MAP_CELL + SP_MAP_PREFAB_MIN + (int64_t)((h >> 16) & (SP_MAP_PREFAB_SPAN - 1));
+            if (!sp_emit_map_piece(ctx, c->assets.scenery_asset,
+                                   (int32_t)(((h >> 2) % SP_MAP_PREFAB_KINDS) * SP_MAP_PREFAB), 0,
+                                   px - cam_x, py - cam_y + top,
+                                   SP_MAP_PREFAB, SP_MAP_PREFAB, true)) return false;
+        }
+    }
+    return true;
+}
+
 static bool sp_emit_background(sp_view_emit_context *ctx)
 {
     sp_render_command command;
+    if (ctx->config->infinite_map) return sp_emit_endless_map(ctx);
     memset(&command, 0, sizeof(command));
     command.op = SP_RENDER_COPY;
     command.src_asset_id = ctx->config->assets.background_asset;
@@ -1007,35 +1126,47 @@ static bool sp_emit_nine_patch(sp_view_emit_context *ctx, uint32_t asset,
     return true;
 }
 
+/* HUD 拆成静态与动态两部分。两者一起画时命令顺序与原来完全相同；平台预渲染
+ * 静态层后，每帧只画动态部分。动态部分与后画的静态内容在屏幕上互不重叠
+ * （动态文字都在第 3 块面板左侧），进度条填充后补画被盖住的刻度，所以叠在静态层
+ * 上与逐条绘制逐像素一致（tests/test_hud_static.c 对照验证）。 */
+#define SP_HUD_STATIC 1u
+#define SP_HUD_DYNAMIC 2u
+
 static bool sp_emit_progress_bar(sp_view_emit_context *ctx, int32_t x, int32_t y,
                                  uint32_t width, uint32_t height,
                                  uint32_t filled, uint16_t fill_color,
-                                 uint16_t glow_color)
+                                 uint16_t glow_color, unsigned parts)
 {
     uint32_t inner_w, inner_h, draw, tick;
     if (width < 6u || height < 6u) return true;
-    if (!sp_emit_fill(ctx, x, y, width, height, UINT16_C(0x18c3)) ||
-        !sp_emit_fill(ctx, x + 1, y + 1, width - 2u, height - 2u, SP_COLOR_BLACK) ||
-        !sp_emit_fill(ctx, x + 1, y + 1, width - 2u, 1u, UINT16_C(0x4a69)) ||
-        !sp_emit_fill(ctx, x + 1, y + (int32_t)height - 2, width - 2u, 1u, UINT16_C(0x0841)))
+    if ((parts & SP_HUD_STATIC) &&
+        (!sp_emit_fill(ctx, x, y, width, height, UINT16_C(0x18c3)) ||
+         !sp_emit_fill(ctx, x + 1, y + 1, width - 2u, height - 2u, SP_COLOR_BLACK) ||
+         !sp_emit_fill(ctx, x + 1, y + 1, width - 2u, 1u, UINT16_C(0x4a69)) ||
+         !sp_emit_fill(ctx, x + 1, y + (int32_t)height - 2, width - 2u, 1u, UINT16_C(0x0841))))
         return false;
     inner_w = width - 4u;
     inner_h = height - 4u;
     draw = filled > inner_w ? inner_w : filled;
-    if (draw > 0u &&
+    if ((parts & SP_HUD_DYNAMIC) && draw > 0u &&
         (!sp_emit_fill(ctx, x + 2, y + 2, draw, inner_h, fill_color) ||
          !sp_emit_fill(ctx, x + 2, y + 2, draw, 1u, glow_color))) return false;
     for (tick = 12u; tick + 1u < inner_w; tick += 14u) {
+        /* 只画动态部分时，静态层里的刻度只有被填充盖住的那些需要补画。 */
+        if (!(parts & SP_HUD_STATIC) && tick >= draw) break;
         if (!sp_emit_fill(ctx, x + 2 + (int32_t)tick, y + 2, 1u, inner_h,
                           UINT16_C(0x2104))) return false;
     }
     return true;
 }
 
-static bool sp_emit_hud(sp_view_emit_context *ctx, const sp_game_snapshot *snapshot)
+static bool sp_emit_hud_parts(sp_view_emit_context *ctx, const sp_game_snapshot *snapshot,
+                              unsigned parts)
 {
     {
         static const sp_ui_patch module = {0, 0, 48u, 48u, 8u, 8u, 8u, 8u};
+        const bool fixed = (parts & SP_HUD_STATIC) != 0u, live = (parts & SP_HUD_DYNAMIC) != 0u;
         uint32_t hp_fill, xp_fill, cd_fill;
         uint32_t cd_available;
         char hp_text[24], xp_text[24], score_text[20], graze_text[20], cd_text[20];
@@ -1043,23 +1174,25 @@ static bool sp_emit_hud(sp_view_emit_context *ctx, const sp_game_snapshot *snaps
          * separated by a 16px gutter. Icons stay EXACTLY 16x16; bar frames,
          * fills and values each own a non-overlapping pixel rectangle. */
         const int32_t p0 = 8, p1 = 328;
-        if (!sp_emit_fill(ctx, 0, 0, ctx->config->framebuffer_width, 64u, UINT16_C(0x0841)) ||
-            !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
-                                &module, p0, 3, 304u, 27u) ||
-            !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
-                                &module, p1, 3, 304u, 27u) ||
-            !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
-                                &module, p0, 34, 304u, 27u) ||
-            !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
-                                &module, p1, 34, 304u, 27u)) return false;
-        if (!sp_emit_copy_region(ctx, ctx->config->assets.ui_components_asset,
-                                 144, 0, 16, 9, 16u, 16u) ||
-            !sp_emit_copy_region(ctx, ctx->config->assets.ui_components_asset,
-                                 160, 0, 336, 9, 16u, 16u) ||
-            !sp_emit_copy_region(ctx, ctx->config->assets.ui_components_asset,
-                                 176, 0, 16, 39, 16u, 16u) ||
-            !sp_emit_copy_region(ctx, ctx->config->assets.ui_components_asset,
-                                 144, 48, 336, 39, 16u, 16u)) return false;
+        if (fixed &&
+            (!sp_emit_fill(ctx, 0, 0, ctx->config->framebuffer_width, SP_VIEW_HUD_STATIC_HEIGHT, UINT16_C(0x0841)) ||
+             !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
+                                 &module, p0, 3, 304u, 27u) ||
+             !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
+                                 &module, p1, 3, 304u, 27u) ||
+             !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
+                                 &module, p0, 34, 304u, 27u) ||
+             !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
+                                 &module, p1, 34, 304u, 27u))) return false;
+        if (fixed &&
+            (!sp_emit_copy_region(ctx, ctx->config->assets.ui_components_asset,
+                                  144, 0, 16, 9, 16u, 16u) ||
+             !sp_emit_copy_region(ctx, ctx->config->assets.ui_components_asset,
+                                  160, 0, 336, 9, 16u, 16u) ||
+             !sp_emit_copy_region(ctx, ctx->config->assets.ui_components_asset,
+                                  176, 0, 16, 39, 16u, 16u) ||
+             !sp_emit_copy_region(ctx, ctx->config->assets.ui_components_asset,
+                                  144, 48, 336, 39, 16u, 16u))) return false;
         hp_fill = snapshot->player_max_hp == 0u ? 0u :
             (uint32_t)((uint64_t)snapshot->player_hp * 142u /
                        snapshot->player_max_hp);
@@ -1074,64 +1207,80 @@ static bool sp_emit_hud(sp_view_emit_context *ctx, const sp_game_snapshot *snaps
         if (hp_fill > 142u) hp_fill = 142u;
         if (xp_fill > 142u) xp_fill = 142u;
         if (cd_fill > 124u) cd_fill = 124u;
-        if (!sp_emit_text(ctx, 43, 10, "HP", UINT16_C(0xc6db), 2) ||
-            !sp_emit_text(ctx, 363, 10, "XP", UINT16_C(0xc6db), 2) ||
-            !sp_emit_text(ctx, 43, 43, "SCORE", UINT16_C(0xc6db), 1) ||
-            !sp_emit_text(ctx, 363, 43, "BURST", UINT16_C(0xc6db), 1) ||
-            !sp_emit_progress_bar(ctx, 88, 10, 146u, 14u, hp_fill,
-                                  UINT16_C(0xb38f), UINT16_C(0xe535)) ||
+        if (fixed &&
+            (!sp_emit_text(ctx, 43, 10, "HP", UINT16_C(0xc6db), 2) ||
+             !sp_emit_text(ctx, 363, 10, "XP", UINT16_C(0xc6db), 2) ||
+             !sp_emit_text(ctx, 43, 43, "SCORE", UINT16_C(0xc6db), 1) ||
+             !sp_emit_text(ctx, 363, 43, "BURST", UINT16_C(0xc6db), 1))) return false;
+        if (!sp_emit_progress_bar(ctx, 88, 10, 146u, 14u, hp_fill,
+                                  UINT16_C(0xb38f), UINT16_C(0xe535), parts) ||
             !sp_emit_progress_bar(ctx, 408, 10, 146u, 14u, xp_fill,
-                                  UINT16_C(0x3516), UINT16_C(0x8e5b)) ||
+                                  UINT16_C(0x3516), UINT16_C(0x8e5b), parts) ||
             !sp_emit_progress_bar(ctx, 418, 43, 128u, 14u, cd_fill,
                                   snapshot->burst_cooldown == 0u ?
                                      UINT16_C(0xad91) : UINT16_C(0x3492),
-                                  UINT16_C(0xb63a))) return false;
-        sp_format_numbers(hp_text, sizeof(hp_text), "%u/%u",
-                 (unsigned)snapshot->player_hp,
-                 (unsigned)snapshot->player_max_hp);
-        sp_format_numbers(xp_text, sizeof(xp_text), "%u%%",
-                 (unsigned)(snapshot->experience_to_next == 0u ? 0u :
-                 (uint32_t)((uint64_t)snapshot->experience * 100u /
-                            snapshot->experience_to_next)));
-        sp_format_numbers(score_text, sizeof(score_text), "%08u", (unsigned)snapshot->score);
-        sp_format_numbers(graze_text, sizeof(graze_text), "GZ %04u", (unsigned)(snapshot->graze_count % 10000u));
-        if (snapshot->burst_cooldown_total == 0u ||
-            snapshot->burst_cooldown == 0u) {
-            sp_format_numbers(cd_text, sizeof(cd_text), "READY");
-        } else {
-            sp_format_numbers(cd_text, sizeof(cd_text), "%u%%",
-                     (unsigned)((uint64_t)cd_available * 100u /
-                                snapshot->burst_cooldown_total));
-        }
-        if (!sp_emit_text(ctx, 242, 13, hp_text, SP_COLOR_WHITE, 1) ||
-            !sp_emit_text(ctx, 562, 13, xp_text, SP_COLOR_WHITE, 1) ||
-            !sp_emit_text(ctx, 113, 41, score_text, SP_COLOR_WHITE, 2) ||
-            !sp_emit_text(ctx, 224, 45, graze_text, UINT16_C(0x8E7F), 1) ||
-            !sp_emit_text(ctx, 554, 45, cd_text,
-                          snapshot->burst_cooldown == 0u ?
-                              UINT16_C(0xe535) : SP_COLOR_WHITE, 1)) return false;
-        if (snapshot->bolt_mode != SP_BOLT_NORMAL || snapshot->drone_mode == SP_DRONE_HUNT) {
-            const char *bolt_name = snapshot->bolt_mode == SP_BOLT_PIERCE ? "PIERCE" :
-                                    snapshot->bolt_mode == SP_BOLT_BLAST ? "BLAST" : "NORMAL";
-            if (!sp_emit_text(ctx, 230, 54, bolt_name, UINT16_C(0x7e39), 1)) return false;
-            if (snapshot->drone_mode == SP_DRONE_HUNT &&
-                !sp_emit_text(ctx, 270, 54, "HUNT", UINT16_C(0xadd8), 1)) return false;
+                                  UINT16_C(0xb63a), parts)) return false;
+        if (live) {
+            sp_format_numbers(hp_text, sizeof(hp_text), "%u/%u",
+                     (unsigned)snapshot->player_hp,
+                     (unsigned)snapshot->player_max_hp);
+            sp_format_numbers(xp_text, sizeof(xp_text), "%u%%",
+                     (unsigned)(snapshot->experience_to_next == 0u ? 0u :
+                     (uint32_t)((uint64_t)snapshot->experience * 100u /
+                                snapshot->experience_to_next)));
+            sp_format_numbers(score_text, sizeof(score_text), "%08u", (unsigned)snapshot->score);
+            sp_format_numbers(graze_text, sizeof(graze_text), "GZ %04u", (unsigned)(snapshot->graze_count % 10000u));
+            if (snapshot->burst_cooldown_total == 0u ||
+                snapshot->burst_cooldown == 0u) {
+                sp_format_numbers(cd_text, sizeof(cd_text), "READY");
+            } else {
+                sp_format_numbers(cd_text, sizeof(cd_text), "%u%%",
+                         (unsigned)((uint64_t)cd_available * 100u /
+                                    snapshot->burst_cooldown_total));
+            }
+            if (!sp_emit_text(ctx, 242, 13, hp_text, SP_COLOR_WHITE, 1) ||
+                !sp_emit_text(ctx, 562, 13, xp_text, SP_COLOR_WHITE, 1) ||
+                !sp_emit_text(ctx, 113, 41, score_text, SP_COLOR_WHITE, 2) ||
+                !sp_emit_text(ctx, 224, 45, graze_text, UINT16_C(0x8E7F), 1) ||
+                !sp_emit_text(ctx, 554, 45, cd_text,
+                              snapshot->burst_cooldown == 0u ?
+                                  UINT16_C(0xe535) : SP_COLOR_WHITE, 1)) return false;
+            if (snapshot->bolt_mode != SP_BOLT_NORMAL || snapshot->drone_mode == SP_DRONE_HUNT) {
+                const char *bolt_name = snapshot->bolt_mode == SP_BOLT_PIERCE ? "PIERCE" :
+                                        snapshot->bolt_mode == SP_BOLT_BLAST ? "BLAST" : "NORMAL";
+                if (!sp_emit_text(ctx, 230, 54, bolt_name, UINT16_C(0x7e39), 1)) return false;
+                if (snapshot->drone_mode == SP_DRONE_HUNT &&
+                    !sp_emit_text(ctx, 270, 54, "HUNT", UINT16_C(0xadd8), 1)) return false;
+            }
         }
         {
             uint32_t seconds = snapshot->remaining_ticks / SP_GAME_TICK_HZ;
             char time_text[24], level_text[24];
-            sp_format_numbers(time_text, sizeof(time_text), "%02u:%02u", (unsigned)(seconds/60u), (unsigned)(seconds%60u));
-            sp_format_numbers(level_text, sizeof(level_text), "LEVEL %u", (unsigned)snapshot->player_level);
-            if (!sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
-                                    &module, 648, 3, 304u, 58u) ||
-                !sp_emit_text(ctx, 665, 13, snapshot->boss_max_hp ? "FINAL BOSS" : "SURVIVE", SP_COLOR_CYAN, 1) ||
-                !sp_emit_text(ctx, 800, 12, time_text, SP_COLOR_WHITE, 2) ||
-                !sp_emit_text(ctx, 665, 38, level_text, SP_COLOR_WHITE, 1) ||
-                !sp_emit_text(ctx, 780, 38, "Y / SHIFT  DASH", UINT16_C(0x8e7f), 1) ||
-                !sp_emit_text(ctx, 665, 50, "AUTO FIRE   X / SPACE  BURST", UINT16_C(0x8e7f), 1)) return false;
+            if (fixed && !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
+                                             &module, 648, 3, 304u, 58u)) return false;
+            if (live) {
+                sp_format_numbers(time_text, sizeof(time_text), "%02u:%02u", (unsigned)(seconds/60u), (unsigned)(seconds%60u));
+                sp_format_numbers(level_text, sizeof(level_text), "LEVEL %u", (unsigned)snapshot->player_level);
+                if (!sp_emit_text(ctx, 665, 13, snapshot->boss_max_hp ? "FINAL BOSS" : "SURVIVE", SP_COLOR_CYAN, 1) ||
+                    !sp_emit_text(ctx, 800, 12, time_text, SP_COLOR_WHITE, 2) ||
+                    !sp_emit_text(ctx, 665, 38, level_text, SP_COLOR_WHITE, 1)) return false;
+            }
+            if (fixed &&
+                (!sp_emit_text(ctx, 780, 38, "Y / SHIFT  DASH", UINT16_C(0x8e7f), 1) ||
+                 !sp_emit_text(ctx, 665, 50, "AUTO FIRE   X / SPACE  BURST", UINT16_C(0x8e7f), 1))) return false;
         }
         return true;
     }
+}
+
+static bool sp_emit_hud(sp_view_emit_context *ctx, const sp_game_snapshot *snapshot)
+{
+    uint32_t layer = ctx->config->assets.hud_static_asset;
+    if (layer == 0u) return sp_emit_hud_parts(ctx, snapshot, SP_HUD_STATIC | SP_HUD_DYNAMIC);
+    /* 静态层不透明地盖住整条 HUD，与逐条绘制时第一条底色的作用相同。 */
+    return sp_emit_copy_region(ctx, layer, 0, 0, 0, 0,
+                               ctx->config->framebuffer_width, SP_VIEW_HUD_STATIC_HEIGHT) &&
+           sp_emit_hud_parts(ctx, snapshot, SP_HUD_DYNAMIC);
 }
 
 /* Tiered pixel-art damage vignette: deliberately thin so it does not cover
@@ -1658,7 +1807,7 @@ sp_view_status sp_game_view_emit(const sp_game *game,
     ctx.sink = sink;
     ctx.user = user;
     ctx.tick = snapshot->phase == SP_GAME_PHASE_TITLE ?
-        (uint64_t)config->title_animation_tick : snapshot->tick;
+        (uint32_t)config->title_animation_tick : (uint32_t)snapshot->tick;
     if (sp_game_get_world_size(game, &ctx.map_width, &ctx.map_height) != SP_GAME_OK)
         return SP_VIEW_GAME_ERROR;
     ctx.run_animation = (snapshot->phase == SP_GAME_PHASE_RUNNING);
@@ -1669,11 +1818,18 @@ sp_view_status sp_game_view_emit(const sp_game *game,
         return ctx.status;
     }
     if (!sp_emit_background(&ctx)) return ctx.status;
+    /* 实体槽只遍历一遍：按槽号升序挂到各图层链上，再逐层输出，
+     * 输出顺序与原来逐层各遍历一次相同（原做法每帧把 2048 个 96 字节槽读 8 遍）。 */
+    for (layer = 0; layer < 8u; ++layer) sp_layer_buckets.head[layer] = UINT16_MAX;
+    sp_layer_buckets.count = 0;
+    if (sp_game_visit_entities(game, sp_bucket_entity, &sp_layer_buckets) != SP_GAME_OK) {
+        return SP_VIEW_GAME_ERROR;
+    }
     for (layer = 0; layer < 8 && ctx.status == SP_VIEW_OK; ++layer) {
+        uint16_t n;
         ctx.layer = layer;
-        if (sp_game_visit_entities(game, sp_emit_entity, &ctx) != SP_GAME_OK) {
-            return SP_VIEW_GAME_ERROR;
-        }
+        for (n = sp_layer_buckets.head[layer]; n != UINT16_MAX; n = sp_layer_buckets.next[n])
+            if (!sp_emit_entity(sp_layer_buckets.views[n], &ctx)) break;
     }
     if (ctx.status != SP_VIEW_OK || !sp_emit_player_dash_fx(&ctx, snapshot)) return ctx.status;
     if (ctx.status != SP_VIEW_OK || !sp_emit_low_hp_warning(&ctx, snapshot) ||
@@ -1740,4 +1896,22 @@ sp_view_status sp_game_view_build(const sp_game *game,
     if (out_commands == NULL) return SP_VIEW_INVALID_ARGUMENT;
     sp_render_list_reset(out_commands);
     return sp_game_view_emit(game, snapshot, config, sp_list_sink, out_commands);
+}
+
+sp_view_status sp_game_view_build_hud_static(const sp_view_config *config,
+                                             sp_render_list *out_commands)
+{
+    /* 静态部分不读游戏状态；全零快照只用于共用 HUD 的布局计算。 */
+    static const sp_game_snapshot unused;
+    sp_view_emit_context ctx;
+    if (config == NULL || out_commands == NULL || config->framebuffer_width == 0u)
+        return SP_VIEW_INVALID_ARGUMENT;
+    sp_render_list_reset(out_commands);
+    memset(&ctx, 0, sizeof(ctx));
+    ctx.config = config;
+    ctx.sink = sp_list_sink;
+    ctx.user = out_commands;
+    ctx.status = SP_VIEW_OK;
+    (void)sp_emit_hud_parts(&ctx, &unused, SP_HUD_STATIC);
+    return ctx.status;
 }

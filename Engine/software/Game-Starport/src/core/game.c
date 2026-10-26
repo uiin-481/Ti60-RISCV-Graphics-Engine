@@ -3,6 +3,9 @@
 
 #include <stdalign.h>
 #include <string.h>
+#ifdef SP_GRID_POSITION_CHECK
+#include <stdlib.h>
+#endif
 
 #define SP_GAME_SCHEMA_VERSION UINT32_C(1)
 #define SP_DEFAULT_RUN_TICKS (UINT32_C(5) * UINT32_C(60) * SP_GAME_TICK_HZ)
@@ -10,7 +13,23 @@
 #define SP_PLAYER_SLOT UINT16_C(0)
 #define SP_INVALID_SLOT UINT16_MAX
 #define SP_UPGRADE_COUNT UINT16_C(17)
-#define SP_GRID_CELL_COUNT (SP_GAME_GRID_COLUMNS * SP_GAME_GRID_ROWS)
+/* 固定地图沿用 32x24 网格；无限地图覆盖玩家周围的局部窗口
+ * [-512,1536)x[-384,1152)，屏幕两侧的敌人不会全挤进边缘格。 */
+#define SP_GRID_INFINITE_COLUMNS UINT32_C(64)
+#define SP_GRID_INFINITE_ROWS UINT32_C(48)
+#define SP_GRID_INFINITE_ORIGIN_X INT32_C(-512)
+#define SP_GRID_INFINITE_ORIGIN_Y INT32_C(-384)
+#define SP_GRID_CELL_COUNT (SP_GRID_INFINITE_COLUMNS * SP_GRID_INFINITE_ROWS)
+_Static_assert(SP_GAME_GRID_COLUMNS == (UINT32_C(1) << 5) &&
+               SP_GRID_INFINITE_COLUMNS == (UINT32_C(1) << 6), "grid column shift");
+_Static_assert(SP_GAME_GRID_COLUMNS * SP_GAME_GRID_ROWS <= SP_GRID_CELL_COUNT, "grid capacity");
+/* 无限地图：玩家局部坐标保持在 [384,640]x[256,512]，越界即整体平移 256px
+ * （正好 8 个网格）；离玩家 900px 外的临时实体销毁，Boss 被牵引在屏幕外附近。 */
+#define SP_INFINITE_SHIFT INT32_C(256)
+#define SP_INFINITE_BOUND INT32_C(12000)
+#define SP_INFINITE_CULL_DISTANCE INT64_C(900)
+#define SP_INFINITE_BOSS_TETHER_X INT32_C(720)
+#define SP_INFINITE_BOSS_TETHER_Y INT32_C(480)
 /* Boss patrol is world-space motion with free player camera. Near the
  * north boundary it switches to a lower lane with a rear-facing hull and
  * reverse laser/bullet vectors, then returns north after player retreats. */
@@ -158,6 +177,10 @@ struct sp_game {
     uint8_t boss_victory;
     int32_t boss_arena_x;
     int32_t boss_arena_y;
+    int64_t map_origin_x, map_origin_y; /* 局部 (0,0) 的绝对世界像素 */
+    uint16_t grid_columns, grid_rows;   /* 由地图模式决定，不属于回放状态 */
+    uint8_t grid_column_shift;          /* 列数为 2 的幂，热路径用移位代替除法 */
+    int32_t grid_origin_x, grid_origin_y;
     uint32_t volley_number;
     uint32_t last_nova_tick;
     uint16_t fire_cooldown;
@@ -179,11 +202,40 @@ struct sp_game {
     uint8_t upgrade_count;
     uint8_t upgrade_levels[SP_GAME_MAX_UPGRADES];
     sp_upgrade_option upgrade_options[SP_GAME_UPGRADE_CHOICES];
+#ifndef SP_GRID_STORAGE_ADDRESS
     uint16_t grid_heads[SP_GRID_CELL_COUNT];
     uint16_t grid_next[SP_GAME_MAX_ENTITIES];
     uint16_t grid_cell[SP_GAME_MAX_ENTITIES]; /* live membership, including blinks */
+    /* 网格成员的位置副本（x, y）。阻挡查询只读这 8 字节，不必去取 96 字节的实体槽；
+     * 网格每步移动前重建，移动经 sp_grid_insert 提交，副本因此始终等于实体位置。 */
+    sp_fixed grid_pos[SP_GAME_MAX_ENTITIES][2];
+#endif
     sp_entity_slot entities[SP_GAME_MAX_ENTITIES];
 };
+
+/* 板端定义 SP_GRID_STORAGE_ADDRESS 时，碰撞网格的四个热数组放在该固定地址
+ * （CPU 片上本地 RAM），阻挡判定不再读 DDR，也不与硬件绘制抢带宽。此时只允许
+ * 一个 sp_game 实例；每次 sp_grid_clear 都会重新初始化，地址内容不跨局保留。
+ * 主机构建仍嵌在 sp_game 内，测试照常直接访问字段。 */
+#ifdef SP_GRID_STORAGE_ADDRESS
+typedef struct {
+    uint16_t heads[SP_GRID_CELL_COUNT];
+    uint16_t next[SP_GAME_MAX_ENTITIES];
+    uint16_t cell[SP_GAME_MAX_ENTITIES];
+    sp_fixed pos[SP_GAME_MAX_ENTITIES][2];
+} sp_grid_storage;
+_Static_assert(sizeof(sp_grid_storage) <= SP_GRID_STORAGE_BYTES, "grid storage capacity");
+#define SP_GRID_FIELD(game, name) ((void)(game), ((sp_grid_storage *)(uintptr_t)(SP_GRID_STORAGE_ADDRESS))->name)
+#define SP_GRID_HEADS(game) SP_GRID_FIELD(game, heads)
+#define SP_GRID_NEXT(game) SP_GRID_FIELD(game, next)
+#define SP_GRID_CELL(game) SP_GRID_FIELD(game, cell)
+#define SP_GRID_POS(game) SP_GRID_FIELD(game, pos)
+#else
+#define SP_GRID_HEADS(game) ((game)->grid_heads)
+#define SP_GRID_NEXT(game) ((game)->grid_next)
+#define SP_GRID_CELL(game) ((game)->grid_cell)
+#define SP_GRID_POS(game) ((game)->grid_pos)
+#endif
 
 static sp_fixed sp_fixed_from_int(int32_t value)
 {
@@ -200,21 +252,25 @@ static int32_t sp_fixed_to_int(sp_fixed value)
  * retain the exact legacy 0..(size-1) rule for old deterministic replays. */
 static int32_t sp_world_min_x(const sp_game *game)
 {
+    if (game->config.infinite_map) return -SP_INFINITE_BOUND;
     return game->config.world_width > SP_GAME_LEGACY_WORLD_WIDTH ? 100 : 0;
 }
 
 static int32_t sp_world_min_y(const sp_game *game)
 {
+    if (game->config.infinite_map) return -SP_INFINITE_BOUND;
     return game->config.world_height > SP_GAME_LEGACY_WORLD_HEIGHT ? 96 : 0;
 }
 
 static int32_t sp_world_max_x(const sp_game *game)
 {
+    if (game->config.infinite_map) return SP_INFINITE_BOUND;
     return (int32_t)game->config.world_width - 1 - sp_world_min_x(game);
 }
 
 static int32_t sp_world_max_y(const sp_game *game)
 {
+    if (game->config.infinite_map) return SP_INFINITE_BOUND;
     return (int32_t)game->config.world_height - 1 - sp_world_min_y(game);
 }
 
@@ -239,13 +295,17 @@ static sp_product128 sp_multiply_wide(uint64_t a, uint64_t b)
 
 typedef struct {
     int64_t mx, my, length_squared;
+    /* 轴向排除界：dx >= x_hi 等价于 dx >= D 且 dx+mx >= D，其余三条同理。 */
+    int64_t x_hi, x_lo, y_hi, y_lo;
     sp_product128 radius_product;
 } sp_enemy_sweep;
 
 static sp_enemy_sweep sp_enemy_prepare_sweep(int64_t mx, int64_t my)
 {
     const uint64_t r2 = (uint64_t)SP_ENEMY_DIAMETER * SP_ENEMY_DIAMETER;
-    sp_enemy_sweep sweep = {mx, my, mx * mx + my * my, {0, 0}};
+    sp_enemy_sweep sweep = {mx, my, mx * mx + my * my,
+        SP_ENEMY_DIAMETER + (mx < 0 ? -mx : 0), -SP_ENEMY_DIAMETER - (mx > 0 ? mx : 0),
+        SP_ENEMY_DIAMETER + (my < 0 ? -my : 0), -SP_ENEMY_DIAMETER - (my > 0 ? my : 0), {0, 0}};
     sweep.radius_product = sp_multiply_wide(r2, (uint64_t)sweep.length_squared);
     return sweep;
 }
@@ -260,10 +320,7 @@ static bool sp_enemy_segment_blocked(int64_t dx, int64_t dy,
     sp_product128 left;
     /* A segment outside either expanded axis cannot reach the disk. Keep
      * Q16.16 comparisons exact, including tangency (which is not blocked). */
-    if ((dx >= SP_ENEMY_DIAMETER && dx + mx >= SP_ENEMY_DIAMETER) ||
-        (dx <= -SP_ENEMY_DIAMETER && dx + mx <= -SP_ENEMY_DIAMETER) ||
-        (dy >= SP_ENEMY_DIAMETER && dy + my >= SP_ENEMY_DIAMETER) ||
-        (dy <= -SP_ENEMY_DIAMETER && dy + my <= -SP_ENEMY_DIAMETER)) return false;
+    if (dx >= sweep->x_hi || dx <= sweep->x_lo || dy >= sweep->y_hi || dy <= sweep->y_lo) return false;
     projection = -(dx * mx + dy * my);
     if (projection <= 0) return dx * dx + dy * dy < r2;
     if (projection >= sweep->length_squared) {
@@ -279,46 +336,71 @@ static bool sp_enemy_segment_blocked(int64_t dx, int64_t dy,
 
 static uint32_t sp_grid_cell_for_position(const sp_game *game, sp_fixed x, sp_fixed y)
 {
-    int32_t px = sp_fixed_to_int(x), py = sp_fixed_to_int(y);
+    int32_t px = sp_fixed_to_int(x) - game->grid_origin_x;
+    int32_t py = sp_fixed_to_int(y) - game->grid_origin_y;
+    int32_t width = (int32_t)(game->grid_columns * SP_GAME_GRID_CELL_SIZE);
+    int32_t height = (int32_t)(game->grid_rows * SP_GAME_GRID_CELL_SIZE);
+    /* 固定地图的网格恰好等于世界尺寸，行为与原版一致；超出网格的位置
+     * 归入边缘格，查询同样被夹到边缘，因此不会漏判。 */
+    if (!game->config.infinite_map) {
+        width = game->config.world_width;
+        height = game->config.world_height;
+    }
     if (px < 0) px = 0;
     if (py < 0) py = 0;
-    if (px >= game->config.world_width) px = game->config.world_width - 1;
-    if (py >= game->config.world_height) py = game->config.world_height - 1;
-    return ((uint32_t)py / SP_GAME_GRID_CELL_SIZE) * SP_GAME_GRID_COLUMNS +
+    if (px >= width) px = width - 1;
+    if (py >= height) py = height - 1;
+    return (((uint32_t)py / SP_GAME_GRID_CELL_SIZE) << game->grid_column_shift) +
            (uint32_t)px / SP_GAME_GRID_CELL_SIZE;
 }
 
+/* 依据已写入的 config 选择网格尺寸，再清空全部链表。 */
 static void sp_grid_clear(sp_game *game)
 {
     uint32_t i;
-    for (i = 0; i < SP_GRID_CELL_COUNT; ++i) game->grid_heads[i] = SP_INVALID_SLOT;
+    if (game->config.infinite_map) {
+        game->grid_columns = (uint16_t)SP_GRID_INFINITE_COLUMNS;
+        game->grid_rows = (uint16_t)SP_GRID_INFINITE_ROWS;
+        game->grid_column_shift = 6u;
+        game->grid_origin_x = SP_GRID_INFINITE_ORIGIN_X;
+        game->grid_origin_y = SP_GRID_INFINITE_ORIGIN_Y;
+    } else {
+        game->grid_columns = (uint16_t)SP_GAME_GRID_COLUMNS;
+        game->grid_rows = (uint16_t)SP_GAME_GRID_ROWS;
+        game->grid_column_shift = 5u;
+        game->grid_origin_x = 0;
+        game->grid_origin_y = 0;
+    }
+    for (i = 0; i < SP_GRID_CELL_COUNT; ++i) SP_GRID_HEADS(game)[i] = SP_INVALID_SLOT;
     for (i = 0; i < SP_GAME_MAX_ENTITIES; ++i) {
-        game->grid_next[i] = SP_INVALID_SLOT;
-        game->grid_cell[i] = SP_INVALID_SLOT;
+        SP_GRID_NEXT(game)[i] = SP_INVALID_SLOT;
+        SP_GRID_CELL(game)[i] = SP_INVALID_SLOT;
     }
 }
 
 static void sp_grid_remove(sp_game *game, uint16_t index)
 {
-    uint16_t cell = game->grid_cell[index];
+    uint16_t cell = SP_GRID_CELL(game)[index];
     uint16_t *link;
     if (cell == SP_INVALID_SLOT) return;
-    link = &game->grid_heads[cell];
-    while (*link != index) link = &game->grid_next[*link];
-    *link = game->grid_next[index];
-    game->grid_cell[index] = SP_INVALID_SLOT;
-    game->grid_next[index] = SP_INVALID_SLOT;
+    link = &SP_GRID_HEADS(game)[cell];
+    while (*link != index) link = &SP_GRID_NEXT(game)[*link];
+    *link = SP_GRID_NEXT(game)[index];
+    SP_GRID_CELL(game)[index] = SP_INVALID_SLOT;
+    SP_GRID_NEXT(game)[index] = SP_INVALID_SLOT;
 }
 
 static void sp_grid_insert(sp_game *game, sp_entity_slot *enemy)
 {
     uint16_t index = enemy->view.handle.index;
     uint16_t cell = (uint16_t)sp_grid_cell_for_position(game, enemy->view.x, enemy->view.y);
-    if (game->grid_cell[index] == cell) return;
+    SP_GRID_POS(game)[index][0] = enemy->view.x;
+    SP_GRID_POS(game)[index][1] = enemy->view.y;
+    if (SP_GRID_CELL(game)[index] == cell) return;
     sp_grid_remove(game, index);
-    game->grid_next[index] = game->grid_heads[cell];
-    game->grid_heads[cell] = index;
-    game->grid_cell[index] = cell;
+    SP_GRID_NEXT(game)[index] = SP_GRID_HEADS(game)[cell];
+    SP_GRID_HEADS(game)[cell] = index;
+    SP_GRID_CELL(game)[index] = cell;
 }
 
 static void sp_grid_rebuild_enemies(sp_game *game)
@@ -326,10 +408,18 @@ static void sp_grid_rebuild_enemies(sp_game *game)
     uint32_t i;
     /* Preserve descending slot order before movement: splash damage consumes
      * that order. Relink live members instead of clearing all 2048 slots and
-     * every cell; creation, movement and destruction already own membership. */
+     * every cell; creation, movement and destruction already own membership.
+     * 先只清空成员占用的格与链接（读紧凑的 grid_cell，不沿链表逐个摘除），
+     * 再按槽号升序头插：每格链表仍为降序，与逐个摘除再插入的结果相同。 */
+    for (i = 1; i < game->entity_limit; ++i) {
+        uint16_t cell = SP_GRID_CELL(game)[i];
+        if (cell == SP_INVALID_SLOT) continue;
+        SP_GRID_HEADS(game)[cell] = SP_INVALID_SLOT;
+        SP_GRID_CELL(game)[i] = SP_INVALID_SLOT;
+        SP_GRID_NEXT(game)[i] = SP_INVALID_SLOT;
+    }
     for (i = 1; i < game->entity_limit; ++i) {
         sp_entity_slot *enemy = &game->entities[i];
-        sp_grid_remove(game, (uint16_t)i);
         if (enemy->alive && !enemy->pending_destroy && sp_is_enemy_kind(enemy->view.kind))
             sp_grid_insert(game, enemy);
     }
@@ -338,6 +428,30 @@ static void sp_grid_rebuild_enemies(sp_game *game)
 /* Query the swept bounding box, not a fixed 3x3 neighborhood. This also
  * handles longer segments without a bounded neighbor array or missed cells.
  * Nearest-blocker ties use coordinates, independent of grid chain order. */
+typedef struct {
+    uint16_t best;
+    int64_t best_distance, best_dx, best_dy;
+} sp_enemy_blocker;
+
+static inline void sp_enemy_consider(const sp_game *game, uint16_t j, sp_fixed x, sp_fixed y,
+                                     const sp_enemy_sweep *sweep, sp_enemy_blocker *b)
+{
+    int64_t dx, dy, d2;
+    /* 网格成员必然存活且未待销毁（sp_mark_destroy 先移出网格），不再读实体槽。 */
+#ifdef SP_GRID_POSITION_CHECK
+    if (!game->entities[j].alive || game->entities[j].pending_destroy ||
+        SP_GRID_POS(game)[j][0] != game->entities[j].view.x ||
+        SP_GRID_POS(game)[j][1] != game->entities[j].view.y) abort();
+#endif
+    dx = (int64_t)x - SP_GRID_POS(game)[j][0]; dy = (int64_t)y - SP_GRID_POS(game)[j][1];
+    if (!sp_enemy_segment_blocked(dx, dy, sweep)) return;
+    d2 = dx * dx + dy * dy;
+    if (d2 < b->best_distance || (d2 == b->best_distance &&
+        (dx < b->best_dx || (dx == b->best_dx && dy < b->best_dy)))) {
+        b->best = j; b->best_distance = d2; b->best_dx = dx; b->best_dy = dy;
+    }
+}
+
 static uint16_t sp_enemy_path_blocker(const sp_game *game, uint16_t self,
                                       sp_fixed x, sp_fixed y, sp_fixed mx, sp_fixed my)
 {
@@ -349,27 +463,69 @@ static uint16_t sp_enemy_path_blocker(const sp_game *game, uint16_t self,
         (x > x1 ? x : x1) + SP_ENEMY_DIAMETER,
         (y > y1 ? y : y1) + SP_ENEMY_DIAMETER);
     uint32_t row, col;
-    uint16_t best = SP_INVALID_SLOT;
     const sp_enemy_sweep sweep = sp_enemy_prepare_sweep(mx, my);
-    int64_t best_distance = INT64_MAX, best_dx = 0, best_dy = 0;
-    for (row = lo / SP_GAME_GRID_COLUMNS; row <= hi / SP_GAME_GRID_COLUMNS; ++row) {
-        for (col = lo % SP_GAME_GRID_COLUMNS; col <= hi % SP_GAME_GRID_COLUMNS; ++col) {
-            uint16_t j = game->grid_heads[row * SP_GAME_GRID_COLUMNS + col];
-            for (; j != SP_INVALID_SLOT; j = game->grid_next[j]) {
-                const sp_entity_slot *other = &game->entities[j];
-                int64_t dx, dy, d2;
-                if (j == self || !other->alive || other->pending_destroy) continue;
-                dx = (int64_t)x - other->view.x; dy = (int64_t)y - other->view.y;
-                if (!sp_enemy_segment_blocked(dx, dy, &sweep)) continue;
-                d2 = dx * dx + dy * dy;
-                if (d2 < best_distance || (d2 == best_distance &&
-                    (dx < best_dx || (dx == best_dx && dy < best_dy)))) {
-                    best = j; best_distance = d2; best_dx = dx; best_dy = dy;
-                }
+    sp_enemy_blocker b = {SP_INVALID_SLOT, INT64_MAX, 0, 0};
+    for (row = (lo >> game->grid_column_shift); row <= (hi >> game->grid_column_shift); ++row) {
+        for (col = (lo & (game->grid_columns - 1u)); col <= (hi & (game->grid_columns - 1u)); ++col) {
+            uint16_t j = SP_GRID_HEADS(game)[(row << game->grid_column_shift) + col];
+            for (; j != SP_INVALID_SLOT; j = SP_GRID_NEXT(game)[j])
+                if (j != self) sp_enemy_consider(game, j, x, y, &sweep, &b);
+        }
+    }
+    return b.best;
+}
+
+/* 一次移动里直行与两次绕行查询共用的邻居名单：收集 (x,y) 周围 reach 内各格的成员。
+ * 名单格覆盖某次查询的全部格时，名单上多出的敌人在该查询的轴向排除里必然落选
+ * （格映射逐轴单调），最近者又只按坐标决胜，结果与逐格扫描相同；不覆盖则退回原查询。 */
+#define SP_ENEMY_NEAR_MAX 48u
+typedef struct {
+    uint32_t row_lo, row_hi, col_lo, col_hi;
+    uint16_t count;
+    uint16_t index[SP_ENEMY_NEAR_MAX];
+} sp_enemy_near;
+
+static bool sp_enemy_gather_near(const sp_game *game, uint16_t self, sp_fixed x, sp_fixed y,
+                                 sp_fixed reach, sp_enemy_near *near)
+{
+    uint32_t lo = sp_grid_cell_for_position(game, x - reach, y - reach);
+    uint32_t hi = sp_grid_cell_for_position(game, x + reach, y + reach);
+    uint32_t row, col;
+    near->row_lo = lo >> game->grid_column_shift; near->row_hi = hi >> game->grid_column_shift;
+    near->col_lo = lo & (game->grid_columns - 1u); near->col_hi = hi & (game->grid_columns - 1u);
+    near->count = 0;
+    for (row = near->row_lo; row <= near->row_hi; ++row) {
+        for (col = near->col_lo; col <= near->col_hi; ++col) {
+            uint16_t j = SP_GRID_HEADS(game)[(row << game->grid_column_shift) + col];
+            for (; j != SP_INVALID_SLOT; j = SP_GRID_NEXT(game)[j]) {
+                if (j == self) continue;
+                if (near->count >= SP_ENEMY_NEAR_MAX) return false;
+                near->index[near->count++] = j;
             }
         }
     }
-    return best;
+    return true;
+}
+
+static uint16_t sp_enemy_path_blocker_near(const sp_game *game, const sp_enemy_near *near,
+                                           uint16_t self, sp_fixed x, sp_fixed y,
+                                           sp_fixed mx, sp_fixed my)
+{
+    sp_fixed x1 = x + mx, y1 = y + my;
+    uint32_t lo, hi, i;
+    sp_enemy_sweep sweep;
+    sp_enemy_blocker b = {SP_INVALID_SLOT, INT64_MAX, 0, 0};
+    if (near == NULL) return sp_enemy_path_blocker(game, self, x, y, mx, my);
+    lo = sp_grid_cell_for_position(game, (x < x1 ? x : x1) - SP_ENEMY_DIAMETER,
+                                   (y < y1 ? y : y1) - SP_ENEMY_DIAMETER);
+    hi = sp_grid_cell_for_position(game, (x > x1 ? x : x1) + SP_ENEMY_DIAMETER,
+                                   (y > y1 ? y : y1) + SP_ENEMY_DIAMETER);
+    if ((lo >> game->grid_column_shift) < near->row_lo || (hi >> game->grid_column_shift) > near->row_hi ||
+        (lo & (game->grid_columns - 1u)) < near->col_lo || (hi & (game->grid_columns - 1u)) > near->col_hi)
+        return sp_enemy_path_blocker(game, self, x, y, mx, my);
+    sweep = sp_enemy_prepare_sweep(mx, my);
+    for (i = 0; i < near->count; ++i) sp_enemy_consider(game, near->index[i], x, y, &sweep, &b);
+    return b.best;
 }
 
 static void sp_enemy_clamp_position(const sp_game *game, sp_fixed *x, sp_fixed *y)
@@ -412,9 +568,15 @@ static void sp_enemy_move(sp_game *game, sp_entity_slot *enemy, bool allow_turn)
     int64_t best_progress = INT64_MIN;
     sp_fixed best_x = x, best_y = y;
     int64_t dx, dy, ax, ay, norm, tx, ty, gx, gy;
+    sp_enemy_near near_storage;
+    const sp_enemy_near *near;
     if (!speed) return;
     sp_enemy_clamp_position(game, &u, &v);
-    blocker = sp_enemy_path_blocker(game, self, x, y, u - x, v - y);
+    /* 直行与绕行位移各轴都不超过 speed+1（见下方切向取整），名单覆盖再留 1px 余量；
+     * 夹到世界边界等超出名单的情形由 sp_enemy_path_blocker_near 退回逐格查询。 */
+    near = sp_enemy_gather_near(game, self, x, y, speed + 2 * SP_GAME_FIXED_ONE + SP_ENEMY_DIAMETER,
+                                &near_storage) ? &near_storage : NULL;
+    blocker = sp_enemy_path_blocker_near(game, near, self, x, y, u - x, v - y);
     if (blocker == SP_INVALID_SLOT) {
         sp_enemy_commit_position(game, enemy, u, v);
         return;
@@ -447,7 +609,7 @@ static void sp_enemy_move(sp_game *game, sp_entity_slot *enemy, bool allow_turn)
         direction = (int64_t)vx * my - (int64_t)vy * mx >= 0 ? 1 : -1;
         if ((!mx && !my) || dot < 0 || progress < best_progress ||
             (progress == best_progress && direction != preference)) continue;
-        if (sp_enemy_path_blocker(game, self, x, y, (sp_fixed)mx, (sp_fixed)my) != SP_INVALID_SLOT)
+        if (sp_enemy_path_blocker_near(game, near, self, x, y, (sp_fixed)mx, (sp_fixed)my) != SP_INVALID_SLOT)
             continue;
         best_progress = progress; best_x = u; best_y = v; best_side = direction;
     }
@@ -483,6 +645,12 @@ static uint32_t sp_hash_u32(uint32_t hash, uint32_t value)
 static void sp_refresh_hash(sp_game *game)
 {
     uint32_t hash = UINT32_C(2166136261);
+#ifdef SP_STATE_HASH_DISABLED
+    /* 板端不读状态哈希；每步遍历全部实体重算约占 CPU 8%，正式固件关闭（恒为 0）。 */
+    (void)hash;
+    game->state_hash = 0;
+    return;
+#endif
     uint32_t index;
     hash = sp_hash_u32(hash, (uint32_t)game->phase);
     hash = sp_hash_u32(hash, (uint32_t)game->tick);
@@ -591,6 +759,13 @@ static void sp_refresh_hash(sp_game *game)
                 }
             }
         }
+    }
+    /* 只在无限地图中计入原点，固定地图的历史哈希保持不变。 */
+    if (game->config.infinite_map) {
+        hash = sp_hash_u32(hash, (uint32_t)game->map_origin_x);
+        hash = sp_hash_u32(hash, (uint32_t)((uint64_t)game->map_origin_x >> 32));
+        hash = sp_hash_u32(hash, (uint32_t)game->map_origin_y);
+        hash = sp_hash_u32(hash, (uint32_t)((uint64_t)game->map_origin_y >> 32));
     }
     game->state_hash = hash;
 }
@@ -755,8 +930,8 @@ static void sp_begin_run(sp_game *game)
     uint16_t generation_epoch = (uint16_t)(game->generation_epoch + 1u);
     if (generation_epoch == 0) generation_epoch = 1;
     memset(game, 0, sizeof(*game));
-    sp_grid_clear(game);
     game->config = config;
+    sp_grid_clear(game);
     game->phase = SP_GAME_PHASE_RUNNING;
     game->paused_from = SP_GAME_PHASE_RUNNING;
     game->remaining_ticks = config.run_ticks;
@@ -874,23 +1049,30 @@ static void sp_spawn_enemy(sp_game *game)
     if (edge == 2) y = (int32_t)game->config.world_height - 1;
     if (edge == 3) x = 0;
     if (game->config.world_width > SP_GAME_LEGACY_WORLD_WIDTH ||
-        game->config.world_height > SP_GAME_LEGACY_WORLD_HEIGHT) {
+        game->config.world_height > SP_GAME_LEGACY_WORLD_HEIGHT || game->config.infinite_map) {
         const sp_entity_slot *player = &game->entities[SP_PLAYER_SLOT];
         int32_t px = sp_fixed_to_int(player->view.x);
         int32_t py = sp_fixed_to_int(player->view.y);
         int32_t half_w = 352; /* half of the 640px view plus 32px */
         int32_t half_h = 256; /* half of the 448px view plus 32px */
+        if (game->config.infinite_map) {
+            /* 无限地图按 960x476 宽屏视野在屏幕外一圈生成，不会凭空出现在画面内。 */
+            half_w = 512;
+            half_h = 270;
+        }
         if (edge == 0 || edge == 2) {
-            x = px + (int32_t)((random >> 11) % 705u) - half_w;
+            x = px + (int32_t)((random >> 11) % (uint32_t)(2 * half_w + 1)) - half_w;
             y = py + (edge == 0 ? -half_h : half_h);
         } else {
             x = px + (edge == 3 ? -half_w : half_w);
-            y = py + (int32_t)((random >> 11) % 513u) - half_h;
+            y = py + (int32_t)((random >> 11) % (uint32_t)(2 * half_h + 1)) - half_h;
         }
-        if (x < 0) x = 0;
-        if (y < 0) y = 0;
-        if (x >= game->config.world_width) x = (int32_t)game->config.world_width - 1;
-        if (y >= game->config.world_height) y = (int32_t)game->config.world_height - 1;
+        if (!game->config.infinite_map) {
+            if (x < 0) x = 0;
+            if (y < 0) y = 0;
+            if (x >= game->config.world_width) x = (int32_t)game->config.world_width - 1;
+            if (y >= game->config.world_height) y = (int32_t)game->config.world_height - 1;
+        }
     }
     (void)sp_spawn_enemy_at(game, kind, random, x, y);
 }
@@ -916,22 +1098,24 @@ static sp_game_status sp_debug_spawn_enemies(sp_game *game, sp_entity_kind kind,
         int32_t py = sp_fixed_to_int(game->entities[SP_PLAYER_SLOT].view.y);
         int32_t dx, dy;
         if (game->config.world_width > SP_GAME_LEGACY_WORLD_WIDTH ||
-            game->config.world_height > SP_GAME_LEGACY_WORLD_HEIGHT) {
+            game->config.world_height > SP_GAME_LEGACY_WORLD_HEIGHT || game->config.infinite_map) {
             /* In a scrolling world the console populates the visible combat
              * neighborhood instead of hiding most demo enemies far away. */
             x = px + (int32_t)((random >> 5) % 601u) - 300;
             y = py + (int32_t)((sp_rng_next(&game->gameplay_rng) >> 5) % 381u) - 190;
-            if (x < 0) x = 0;
-            if (y < 0) y = 0;
-            if (x >= game->config.world_width) x = (int32_t)game->config.world_width - 1;
-            if (y >= game->config.world_height) y = (int32_t)game->config.world_height - 1;
+            if (!game->config.infinite_map) {
+                if (x < 0) x = 0;
+                if (y < 0) y = 0;
+                if (x >= game->config.world_width) x = (int32_t)game->config.world_width - 1;
+                if (y >= game->config.world_height) y = (int32_t)game->config.world_height - 1;
+            }
         }
         dx = x - px;
         dy = y - py;
         /* Avoid placing new monsters directly on the player. */
         if (dx > -64 && dx < 64 && dy > -64 && dy < 64) {
             if (game->config.world_width > SP_GAME_LEGACY_WORLD_WIDTH ||
-                game->config.world_height > SP_GAME_LEGACY_WORLD_HEIGHT)
+                game->config.world_height > SP_GAME_LEGACY_WORLD_HEIGHT || game->config.infinite_map)
                 x = px + (x < px ? -100 : 100);
             else
                 x = x < px ? 0 : (int32_t)game->config.world_width - 1;
@@ -1106,7 +1290,9 @@ static bool sp_armored_laser_hits_player(const sp_game *game,
     int32_t ry = py - ey;
     int32_t vx = sp_armored_ray_unit[direction][0];
     int32_t vy = sp_armored_ray_unit[direction][1];
-    int32_t range = sp_armored_ray_limit(ex, ey,
+    /* 无限地图没有墙，激光总是满长度。 */
+    int32_t range = game->config.infinite_map ? SP_ARMORED_RAY_MAX_LENGTH :
+        sp_armored_ray_limit(ex, ey,
         (int32_t)game->config.world_width, (int32_t)game->config.world_height, direction);
     int64_t along_scaled = (int64_t)rx * vx + (int64_t)ry * vy;
     int64_t perp_scaled = (int64_t)rx * vy - (int64_t)ry * vx;
@@ -1256,6 +1442,91 @@ static bool sp_spawn_shockwave(sp_game *game)
     wave->lifetime = SP_BURST_LIFETIME_TICKS;
     sp_set_entity_shape(wave, SP_BURST_DIAMETER, SP_BURST_DIAMETER, 4, 7);
     return true;
+}
+
+/* 固定地图在世界边缘回收弹体；无限地图改为离开玩家周围的屏幕外范围即回收，
+ * 弹体直线飞行不会再回到视野，同时把每帧弹幕数量限制在可控范围。 */
+#define SP_INFINITE_PROJECTILE_X INT64_C(768)
+#define SP_INFINITE_PROJECTILE_Y INT64_C(528)
+static bool sp_projectile_out_of_world(const sp_game *game, const sp_entity_slot *slot)
+{
+    if (game->config.infinite_map) {
+        const sp_entity_slot *player = &game->entities[SP_PLAYER_SLOT];
+        int64_t dx = (int64_t)slot->view.x - player->view.x;
+        int64_t dy = (int64_t)slot->view.y - player->view.y;
+        return dx > SP_INFINITE_PROJECTILE_X * SP_GAME_FIXED_ONE ||
+               dx < -SP_INFINITE_PROJECTILE_X * SP_GAME_FIXED_ONE ||
+               dy > SP_INFINITE_PROJECTILE_Y * SP_GAME_FIXED_ONE ||
+               dy < -SP_INFINITE_PROJECTILE_Y * SP_GAME_FIXED_ONE;
+    }
+    return slot->view.x < 0 || slot->view.y < 0 ||
+           slot->view.x >= sp_fixed_from_int(game->config.world_width) ||
+           slot->view.y >= sp_fixed_from_int(game->config.world_height);
+}
+
+/* 不保存区块表。玩家局部坐标始终留在 256px 宽的滞回窗口内，越界时所有
+ * 存活实体一起平移 256px，世界原点反向累计，因此 Q16.16 永不溢出。
+ * 必须在玩家移动之后、敌人网格重建之前调用：重建会按新坐标重新入格。 */
+static void sp_infinite_rebase(sp_game *game)
+{
+    sp_entity_slot *player;
+    int32_t shift_x = 0, shift_y = 0, px, py;
+    sp_fixed fx, fy;
+    uint32_t i;
+    if (!game->config.infinite_map) return;
+    player = &game->entities[SP_PLAYER_SLOT];
+    px = sp_fixed_to_int(player->view.x);
+    py = sp_fixed_to_int(player->view.y);
+    if (px > 640) shift_x = SP_INFINITE_SHIFT;
+    else if (px < 384) shift_x = -SP_INFINITE_SHIFT;
+    if (py > 512) shift_y = SP_INFINITE_SHIFT;
+    else if (py < 256) shift_y = -SP_INFINITE_SHIFT;
+    if (!shift_x && !shift_y) return;
+    fx = sp_fixed_from_int(shift_x);
+    fy = sp_fixed_from_int(shift_y);
+    for (i = 0; i < game->entity_limit; ++i) {
+        sp_entity_slot *slot = &game->entities[i];
+        if (!slot->alive) continue;
+        slot->view.x -= fx;
+        slot->view.y -= fy;
+    }
+    game->dash_fx_from_x -= fx;
+    game->dash_fx_to_x -= fx;
+    game->dash_fx_from_y -= fy;
+    game->dash_fx_to_y -= fy;
+    game->boss_arena_x -= shift_x;
+    game->boss_arena_y -= shift_y;
+    game->map_origin_x += shift_x;
+    game->map_origin_y += shift_y;
+}
+
+/* 远处临时实体直接回收，限制 CPU 负载与坐标范围。Boss 不回收，而是牵引在
+ * 屏幕外附近：玩家加速甩开时它会贴着牵引框跟随，停下后很快回到战斗距离。 */
+static void sp_infinite_cull_distant(sp_game *game)
+{
+    const int64_t limit = SP_INFINITE_CULL_DISTANCE * SP_GAME_FIXED_ONE;
+    const sp_fixed tether_x = sp_fixed_from_int(SP_INFINITE_BOSS_TETHER_X);
+    const sp_fixed tether_y = sp_fixed_from_int(SP_INFINITE_BOSS_TETHER_Y);
+    sp_entity_slot *player;
+    uint32_t i;
+    if (!game->config.infinite_map) return;
+    player = &game->entities[SP_PLAYER_SLOT];
+    for (i = 1; i < game->entity_limit; ++i) {
+        sp_entity_slot *e = &game->entities[i];
+        int64_t dx, dy;
+        if (!e->alive || e->pending_destroy) continue;
+        if (e->view.kind == SP_ENTITY_BOSS) {
+            if (e->view.x > player->view.x + tether_x) e->view.x = player->view.x + tether_x;
+            if (e->view.x < player->view.x - tether_x) e->view.x = player->view.x - tether_x;
+            if (e->view.y > player->view.y + tether_y) e->view.y = player->view.y + tether_y;
+            if (e->view.y < player->view.y - tether_y) e->view.y = player->view.y - tether_y;
+            continue;
+        }
+        if (e->view.kind == SP_ENTITY_DRONE || e->view.kind == SP_ENTITY_SHIELD) continue;
+        dx = (int64_t)e->view.x - player->view.x;
+        dy = (int64_t)e->view.y - player->view.y;
+        if (dx > limit || dx < -limit || dy > limit || dy < -limit) sp_mark_destroy(game, e);
+    }
 }
 
 static void sp_update_player(sp_game *game, const sp_input *input)
@@ -1695,19 +1966,19 @@ static sp_entity_slot *sp_grid_find_target(sp_game *game,
                                            int64_t radius_squared, bool for_bolt)
 {
     uint32_t center = sp_grid_cell_for_position(game, origin->view.x, origin->view.y);
-    int32_t center_column = (int32_t)(center % SP_GAME_GRID_COLUMNS);
-    int32_t center_row = (int32_t)(center / SP_GAME_GRID_COLUMNS);
+    int32_t center_column = (int32_t)((center & (game->grid_columns - 1u)));
+    int32_t center_row = (int32_t)((center >> game->grid_column_shift));
     uint16_t best_index = SP_INVALID_SLOT;
     int32_t row_offset;
     for (row_offset = -1; row_offset <= 1; ++row_offset) {
         int32_t row = center_row + row_offset;
         int32_t column_offset;
-        if (row < 0 || row >= (int32_t)SP_GAME_GRID_ROWS) continue;
+        if (row < 0 || row >= (int32_t)game->grid_rows) continue;
         for (column_offset = -1; column_offset <= 1; ++column_offset) {
             int32_t column = center_column + column_offset;
             uint16_t enemy_index;
-            if (column < 0 || column >= (int32_t)SP_GAME_GRID_COLUMNS) continue;
-            enemy_index = game->grid_heads[(uint32_t)row * SP_GAME_GRID_COLUMNS +
+            if (column < 0 || column >= (int32_t)game->grid_columns) continue;
+            enemy_index = SP_GRID_HEADS(game)[((uint32_t)row << game->grid_column_shift) +
                                            (uint32_t)column];
             while (enemy_index != SP_INVALID_SLOT) {
                 sp_entity_slot *enemy = &game->entities[enemy_index];
@@ -1719,7 +1990,7 @@ static sp_entity_slot *sp_grid_find_target(sp_game *game,
                     sp_distance_squared_pixels(origin, enemy) <= radius_squared) {
                     best_index = enemy_index;
                 }
-                enemy_index = game->grid_next[enemy_index];
+                enemy_index = SP_GRID_NEXT(game)[enemy_index];
             }
         }
     }
@@ -1846,18 +2117,18 @@ static bool sp_bolt_has_hit(const sp_entity_slot *bolt, const sp_entity_slot *en
 static sp_entity_slot *sp_find_piercing_target(sp_game *game, const sp_entity_slot *bolt)
 {
     uint32_t center = sp_grid_cell_for_position(game, bolt->view.x, bolt->view.y);
-    int32_t cx = (int32_t)(center % SP_GAME_GRID_COLUMNS);
-    int32_t cy = (int32_t)(center / SP_GAME_GRID_COLUMNS);
+    int32_t cx = (int32_t)((center & (game->grid_columns - 1u)));
+    int32_t cy = (int32_t)((center >> game->grid_column_shift));
     uint16_t best = SP_INVALID_SLOT;
     int32_t dy, dx;
     for (dy = -1; dy <= 1; ++dy) {
         int32_t row = cy + dy;
-        if (row < 0 || row >= (int32_t)SP_GAME_GRID_ROWS) continue;
+        if (row < 0 || row >= (int32_t)game->grid_rows) continue;
         for (dx = -1; dx <= 1; ++dx) {
             int32_t col = cx + dx;
             uint16_t index;
-            if (col < 0 || col >= (int32_t)SP_GAME_GRID_COLUMNS) continue;
-            index = game->grid_heads[(uint32_t)row * SP_GAME_GRID_COLUMNS + (uint32_t)col];
+            if (col < 0 || col >= (int32_t)game->grid_columns) continue;
+            index = SP_GRID_HEADS(game)[((uint32_t)row << game->grid_column_shift) + (uint32_t)col];
             while (index != SP_INVALID_SLOT) {
                 sp_entity_slot *enemy = &game->entities[index];
                 if (enemy->alive && !enemy->pending_destroy && index < best &&
@@ -1865,7 +2136,7 @@ static sp_entity_slot *sp_find_piercing_target(sp_game *game, const sp_entity_sl
                     !sp_bolt_has_hit(bolt, enemy) &&
                     sp_distance_squared_pixels(bolt, enemy) <= INT64_C(100))
                     best = index;
-                index = game->grid_next[index];
+                index = SP_GRID_NEXT(game)[index];
             }
         }
     }
@@ -1876,8 +2147,8 @@ static void sp_blast_at(sp_game *game, const sp_entity_slot *primary,
                         uint16_t projectile_damage)
 {
     uint32_t cell = sp_grid_cell_for_position(game, primary->view.x, primary->view.y);
-    int32_t cx = (int32_t)(cell % SP_GAME_GRID_COLUMNS);
-    int32_t cy = (int32_t)(cell / SP_GAME_GRID_COLUMNS);
+    int32_t cx = (int32_t)((cell & (game->grid_columns - 1u)));
+    int32_t cy = (int32_t)((cell >> game->grid_column_shift));
     uint16_t splash = (uint16_t)((projectile_damage + 1u) / 2u);
     int32_t dy, dx;
     sp_entity_slot *effect = sp_allocate_entity(game, SP_ENTITY_EXPLOSION);
@@ -1890,15 +2161,15 @@ static void sp_blast_at(sp_game *game, const sp_entity_slot *primary,
     }
     for (dy = -2; dy <= 2; ++dy) {
         int32_t row = cy + dy;
-        if (row < 0 || row >= (int32_t)SP_GAME_GRID_ROWS) continue;
+        if (row < 0 || row >= (int32_t)game->grid_rows) continue;
         for (dx = -2; dx <= 2; ++dx) {
             int32_t col = cx + dx;
             uint16_t index;
-            if (col < 0 || col >= (int32_t)SP_GAME_GRID_COLUMNS) continue;
-            index = game->grid_heads[(uint32_t)row * SP_GAME_GRID_COLUMNS + (uint32_t)col];
+            if (col < 0 || col >= (int32_t)game->grid_columns) continue;
+            index = SP_GRID_HEADS(game)[((uint32_t)row << game->grid_column_shift) + (uint32_t)col];
             while (index != SP_INVALID_SLOT) {
                 sp_entity_slot *enemy = &game->entities[index];
-                uint16_t next = game->grid_next[index];
+                uint16_t next = SP_GRID_NEXT(game)[index];
                 if (enemy->alive && !enemy->pending_destroy &&
                     enemy->view.kind >= SP_ENTITY_CHASER &&
                     sp_is_enemy_kind(enemy->view.kind) &&
@@ -2367,9 +2638,7 @@ update_boss_projectiles:
         b->view.x += b->view.vx;
         b->view.y += b->view.vy;
         if (b->lifetime) --b->lifetime;
-        if (!b->lifetime || b->view.x < 0 || b->view.y < 0 ||
-            b->view.x >= sp_fixed_from_int(game->config.world_width) ||
-            b->view.y >= sp_fixed_from_int(game->config.world_height)) {
+        if (!b->lifetime || sp_projectile_out_of_world(game, b)) {
             sp_mark_destroy(game, b); continue;
         }
         if (sp_distance_squared_pixels(b, player) <= SP_BOSS_BULLET_HIT_RADIUS2) {
@@ -2402,9 +2671,7 @@ static void sp_update_projectiles_and_collisions(sp_game *game)
         weapon->view.x += weapon->view.vx;
         weapon->view.y += weapon->view.vy;
         if (weapon->lifetime > 0) --weapon->lifetime;
-        if (weapon->lifetime == 0 || weapon->view.x < 0 || weapon->view.y < 0 ||
-            weapon->view.x >= sp_fixed_from_int(game->config.world_width) ||
-            weapon->view.y >= sp_fixed_from_int(game->config.world_height)) {
+        if (weapon->lifetime == 0 || sp_projectile_out_of_world(game, weapon)) {
             sp_mark_destroy(game, weapon);
             continue;
         }
@@ -2737,7 +3004,8 @@ static int sp_validate_config(const sp_game_config *config)
            config->max_enemies <= SP_GAME_MAX_ENEMIES &&
            config->max_projectiles <= SP_GAME_MAX_PROJECTILES &&
            config->max_pickups <= SP_GAME_MAX_PICKUPS &&
-           config->max_effects <= SP_GAME_MAX_EFFECTS;
+           config->max_effects <= SP_GAME_MAX_EFFECTS &&
+           config->infinite_map <= 1u;
 }
 
 sp_game_status sp_game_init(void *storage, size_t storage_size,
@@ -2760,8 +3028,8 @@ sp_game_status sp_game_init(void *storage, size_t storage_size,
     if (((uintptr_t)storage % alignof(sp_game)) != 0) return SP_GAME_STORAGE_MISALIGNED;
     game = (sp_game *)storage;
     memset(game, 0, sizeof(*game));
-    sp_grid_clear(game);
     game->config = normalized;
+    sp_grid_clear(game);
     game->phase = SP_GAME_PHASE_TITLE;
     game->paused_from = SP_GAME_PHASE_RUNNING;
     game->remaining_ticks = normalized.run_ticks;
@@ -2787,8 +3055,8 @@ void sp_game_reset(sp_game *game)
     generation_epoch = (uint16_t)(game->generation_epoch + 1u);
     if (generation_epoch == 0) generation_epoch = 1;
     memset(game, 0, sizeof(*game));
-    sp_grid_clear(game);
     game->config = config;
+    sp_grid_clear(game);
     game->phase = SP_GAME_PHASE_TITLE;
     game->paused_from = SP_GAME_PHASE_RUNNING;
     game->remaining_ticks = config.run_ticks;
@@ -2874,6 +3142,8 @@ sp_game_status sp_game_update(sp_game *game, const sp_input *input)
     if (!game->boss_mode && (game->tick % sp_spawn_interval(game)) == 0)
         sp_spawn_enemy(game);
     sp_update_player(game, input);
+    sp_infinite_rebase(game);
+    sp_infinite_cull_distant(game);
     if (game->fire_cooldown > 0) --game->fire_cooldown;
     if (game->fire_cooldown == 0) {
         sp_fire_bolt(game);
@@ -3334,5 +3604,14 @@ sp_game_status sp_game_get_player_position(const sp_game *game,
     if (game->entities[SP_PLAYER_SLOT].alive == 0) return SP_GAME_CORRUPT_STATE;
     *out_x = game->entities[SP_PLAYER_SLOT].view.x;
     *out_y = game->entities[SP_PLAYER_SLOT].view.y;
+    return SP_GAME_OK;
+}
+
+sp_game_status sp_game_get_world_origin(const sp_game *game,
+                                        int64_t *out_x, int64_t *out_y)
+{
+    if (game == NULL || out_x == NULL || out_y == NULL) return SP_GAME_INVALID_ARGUMENT;
+    *out_x = game->map_origin_x;
+    *out_y = game->map_origin_y;
     return SP_GAME_OK;
 }

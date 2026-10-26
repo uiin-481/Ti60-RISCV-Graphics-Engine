@@ -65,8 +65,7 @@ def remove_background(image: Image.Image) -> Image.Image:
 
 def main() -> None:
     floor = Image.open(SOURCE / 'base_floor_512.png').convert('RGBA')
-    if floor.size != (512, 512):
-        raise SystemExit('Expected 512x512 floor source')
+    floor = floor.resize((512, 512), Image.Resampling.LANCZOS)
     floor.save(BASE / 'floor_tile_512.png', optimize=True)
 
     atlas = Image.new('RGBA', (SIZE * len(NAMES), SIZE), (0, 0, 0, 0))

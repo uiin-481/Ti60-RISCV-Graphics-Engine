@@ -1,0 +1,452 @@
+[
+  {
+    "scene": "start",
+    "sample": 0,
+    "phase": 1,
+    "enemies": 193,
+    "fps": 60.0,
+    "logic_ms": 7.276585,
+    "logic_steps": 1,
+    "view_ms": 4.50359,
+    "draw_ms": 10.931965,
+    "commands": 758,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      0,
+      0
+    ]
+  },
+  {
+    "scene": "moving_right",
+    "sample": 0,
+    "phase": 1,
+    "enemies": 240,
+    "fps": 60.0,
+    "logic_ms": 9.626305,
+    "logic_steps": 1,
+    "view_ms": 5.54032,
+    "draw_ms": 13.51819,
+    "commands": 801,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      256,
+      0
+    ]
+  },
+  {
+    "scene": "moving_right",
+    "sample": 1,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 54.0,
+    "logic_ms": 10.514195,
+    "logic_steps": 1,
+    "view_ms": 5.95701,
+    "draw_ms": 12.289055,
+    "commands": 888,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      256,
+      0
+    ]
+  },
+  {
+    "scene": "moving_right",
+    "sample": 2,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 58.0,
+    "logic_ms": 10.72919,
+    "logic_steps": 1,
+    "view_ms": 5.400675,
+    "draw_ms": 10.236795,
+    "commands": 809,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      512,
+      0
+    ]
+  },
+  {
+    "scene": "moving_right",
+    "sample": 3,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 26.0,
+    "logic_ms": 10.590655,
+    "logic_steps": 1,
+    "view_ms": 5.074445,
+    "draw_ms": 9.38949,
+    "commands": 724,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      512,
+      0
+    ]
+  },
+  {
+    "scene": "moving_right",
+    "sample": 4,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 60.0,
+    "logic_ms": 10.625405,
+    "logic_steps": 1,
+    "view_ms": 4.9735,
+    "draw_ms": 9.08509,
+    "commands": 704,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      768,
+      0
+    ]
+  },
+  {
+    "scene": "moving_right",
+    "sample": 5,
+    "phase": 1,
+    "enemies": 254,
+    "fps": 20.0,
+    "logic_ms": 8.8305,
+    "logic_steps": 1,
+    "view_ms": 4.75062,
+    "draw_ms": 8.875075,
+    "commands": 647,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      768,
+      0
+    ]
+  },
+  {
+    "scene": "moving_right",
+    "sample": 6,
+    "phase": 1,
+    "enemies": 255,
+    "fps": 58.0,
+    "logic_ms": 8.729195,
+    "logic_steps": 1,
+    "view_ms": 5.037735,
+    "draw_ms": 9.86455,
+    "commands": 707,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1024,
+      0
+    ]
+  },
+  {
+    "scene": "moving_right",
+    "sample": 7,
+    "phase": 1,
+    "enemies": 253,
+    "fps": 60.0,
+    "logic_ms": 9.250105,
+    "logic_steps": 1,
+    "view_ms": 5.00122,
+    "draw_ms": 10.07777,
+    "commands": 700,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1280,
+      0
+    ]
+  },
+  {
+    "scene": "moving_down_right",
+    "sample": 0,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 54.0,
+    "logic_ms": 8.802725,
+    "logic_steps": 1,
+    "view_ms": 5.16744,
+    "draw_ms": 11.24238,
+    "commands": 739,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1280,
+      0
+    ]
+  },
+  {
+    "scene": "moving_down_right",
+    "sample": 1,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 60.0,
+    "logic_ms": 9.8347,
+    "logic_steps": 1,
+    "view_ms": 5.4858,
+    "draw_ms": 12.19543,
+    "commands": 776,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1280,
+      256
+    ]
+  },
+  {
+    "scene": "moving_down_right",
+    "sample": 2,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 60.0,
+    "logic_ms": 9.22209,
+    "logic_steps": 1,
+    "view_ms": 5.150475,
+    "draw_ms": 11.007845,
+    "commands": 731,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1536,
+      256
+    ]
+  },
+  {
+    "scene": "moving_down_right",
+    "sample": 3,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 58.0,
+    "logic_ms": 9.54048,
+    "logic_steps": 1,
+    "view_ms": 5.12212,
+    "draw_ms": 9.98634,
+    "commands": 723,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1536,
+      512
+    ]
+  },
+  {
+    "scene": "moving_down_right",
+    "sample": 4,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 60.0,
+    "logic_ms": 8.903575,
+    "logic_steps": 1,
+    "view_ms": 4.972195,
+    "draw_ms": 9.3286,
+    "commands": 702,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1792,
+      512
+    ]
+  },
+  {
+    "scene": "moving_down_right",
+    "sample": 5,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 58.0,
+    "logic_ms": 9.230765,
+    "logic_steps": 1,
+    "view_ms": 4.98442,
+    "draw_ms": 9.127335,
+    "commands": 695,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1792,
+      512
+    ]
+  },
+  {
+    "scene": "moving_down_right",
+    "sample": 6,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 60.0,
+    "logic_ms": 9.666195,
+    "logic_steps": 1,
+    "view_ms": 4.59362,
+    "draw_ms": 7.977435,
+    "commands": 616,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      2048,
+      768
+    ]
+  },
+  {
+    "scene": "moving_down_right",
+    "sample": 7,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 60.0,
+    "logic_ms": 10.33076,
+    "logic_steps": 1,
+    "view_ms": 4.608695,
+    "draw_ms": 7.138415,
+    "commands": 618,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      2048,
+      768
+    ]
+  },
+  {
+    "scene": "moving_up_left",
+    "sample": 0,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 42.0,
+    "logic_ms": 10.21285,
+    "logic_steps": 1,
+    "view_ms": 4.96346,
+    "draw_ms": 9.126795,
+    "commands": 688,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      2048,
+      768
+    ]
+  },
+  {
+    "scene": "moving_up_left",
+    "sample": 1,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 60.0,
+    "logic_ms": 10.896305,
+    "logic_steps": 1,
+    "view_ms": 5.52142,
+    "draw_ms": 10.124055,
+    "commands": 813,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1792,
+      768
+    ]
+  },
+  {
+    "scene": "moving_up_left",
+    "sample": 2,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 44.0,
+    "logic_ms": 11.293875,
+    "logic_steps": 1,
+    "view_ms": 6.01035,
+    "draw_ms": 13.699675,
+    "commands": 878,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1792,
+      512
+    ]
+  },
+  {
+    "scene": "moving_up_left",
+    "sample": 3,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 52.0,
+    "logic_ms": 11.77803,
+    "logic_steps": 1,
+    "view_ms": 5.55745,
+    "draw_ms": 11.42343,
+    "commands": 814,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1536,
+      512
+    ]
+  },
+  {
+    "scene": "moving_up_left",
+    "sample": 4,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 22.0,
+    "logic_ms": 0.299985,
+    "logic_steps": 1,
+    "view_ms": 5.910815,
+    "draw_ms": 13.55791,
+    "commands": 849,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1536,
+      256
+    ]
+  },
+  {
+    "scene": "moving_up_left",
+    "sample": 5,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 54.0,
+    "logic_ms": 11.569035,
+    "logic_steps": 1,
+    "view_ms": 5.632675,
+    "draw_ms": 12.62618,
+    "commands": 828,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1536,
+      256
+    ]
+  },
+  {
+    "scene": "moving_up_left",
+    "sample": 6,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 22.0,
+    "logic_ms": 11.640625,
+    "logic_steps": 1,
+    "view_ms": 5.09033,
+    "draw_ms": 10.18468,
+    "commands": 720,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1280,
+      0
+    ]
+  },
+  {
+    "scene": "moving_up_left",
+    "sample": 7,
+    "phase": 1,
+    "enemies": 256,
+    "fps": 60.0,
+    "logic_ms": 11.06693,
+    "logic_steps": 1,
+    "view_ms": 4.770235,
+    "draw_ms": 8.47951,
+    "commands": 658,
+    "underflows": 0,
+    "read_errors": 0,
+    "origin": [
+      1280,
+      0
+    ]
+  }
+]

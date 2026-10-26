@@ -1,0 +1,42 @@
+[
+  {
+    "name": "static_boss3_new",
+    "legacy_catchup": false,
+    "hud_layer": true,
+    "direction": 0,
+    "frames": 719,
+    "logged_total": 1809,
+    "average_fps": 60.0,
+    "one_percent_low_fps": 60.0,
+    "p99_frame_ms": 16.667,
+    "logic_steps_per_frame": 1.0,
+    "logic_ms": 2.085,
+    "view_ms": 1.289,
+    "draw_ms": 5.657,
+    "commands": 285.2,
+    "enemies": 0.0,
+    "window_game_speed_percent": 100.0,
+    "game_speed_percent": 98.64,
+    "boss_hp": 424
+  },
+  {
+    "name": "move_right_boss3_new",
+    "legacy_catchup": false,
+    "hud_layer": true,
+    "direction": 8,
+    "frames": 718,
+    "logged_total": 2590,
+    "average_fps": 60.0,
+    "one_percent_low_fps": 60.0,
+    "p99_frame_ms": 16.667,
+    "logic_steps_per_frame": 1.0,
+    "logic_ms": 1.981,
+    "view_ms": 1.264,
+    "draw_ms": 6.569,
+    "commands": 280.3,
+    "enemies": 0.0,
+    "window_game_speed_percent": 100.0,
+    "game_speed_percent": 99.04,
+    "boss_hp": 390
+  }
+]
