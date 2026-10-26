@@ -1,0 +1,102 @@
+{
+  "monitor_detected": true,
+  "ready": true,
+  "samples": [
+    {
+      "signature": 1398030676,
+      "value": 16782463
+    },
+    {
+      "signature": 1398030676,
+      "value": 16783487
+    },
+    {
+      "signature": 1398030676,
+      "value": 16781439
+    },
+    {
+      "signature": 1398030676,
+      "value": 16779391
+    },
+    {
+      "signature": 1398030676,
+      "value": 16783487
+    },
+    {
+      "signature": 1398030676,
+      "value": 16783487
+    },
+    {
+      "signature": 1398030676,
+      "value": 16779391
+    },
+    {
+      "signature": 1398030676,
+      "value": 16777343
+    },
+    {
+      "signature": 1398030676,
+      "value": 16784511
+    },
+    {
+      "signature": 1398030676,
+      "value": 16781439
+    },
+    {
+      "signature": 1398030676,
+      "value": 16777343
+    },
+    {
+      "signature": 1398030676,
+      "value": 16782463
+    },
+    {
+      "signature": 1398030676,
+      "value": 16778367
+    },
+    {
+      "signature": 1398030676,
+      "value": 16779391
+    },
+    {
+      "signature": 1398030676,
+      "value": 16781439
+    },
+    {
+      "signature": 1398030676,
+      "value": 16783487
+    },
+    {
+      "signature": 1398030676,
+      "value": 16777343
+    },
+    {
+      "signature": 1398030676,
+      "value": 16777343
+    },
+    {
+      "signature": 1398030676,
+      "value": 16782463
+    },
+    {
+      "signature": 1398030676,
+      "value": 16782463
+    },
+    {
+      "signature": 1398030676,
+      "value": 16780415
+    },
+    {
+      "signature": 1398030676,
+      "value": 16779391
+    },
+    {
+      "signature": 1398030676,
+      "value": 16781439
+    },
+    {
+      "signature": 1398030676,
+      "value": 16780415
+    }
+  ]
+}

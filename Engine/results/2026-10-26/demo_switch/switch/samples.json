@@ -1,0 +1,79 @@
+[
+  {
+    "step": "demo_running_1",
+    "mode": "demo",
+    "submitted": 207,
+    "presented": 211,
+    "fps": 60.0,
+    "render_ms": 9.17,
+    "render_max_ms": 9.507,
+    "errors": 0,
+    "fail": 0
+  },
+  {
+    "step": "game_title",
+    "mode": "game",
+    "phase": 0,
+    "enemies": 0,
+    "fps": 60.0,
+    "presented": 97,
+    "error": 0,
+    "underflows": 0,
+    "read_errors": 0
+  },
+  {
+    "step": "game_battle_256",
+    "mode": "game",
+    "phase": 1,
+    "enemies": 213,
+    "fps": 60.0,
+    "presented": 432,
+    "error": 0,
+    "underflows": 0,
+    "read_errors": 0
+  },
+  {
+    "step": "demo_running_2",
+    "mode": "demo",
+    "submitted": 181,
+    "presented": 186,
+    "fps": 60.0,
+    "render_ms": 9.144,
+    "render_max_ms": 9.359,
+    "errors": 0,
+    "fail": 0
+  },
+  {
+    "step": "game_reenter",
+    "mode": "game",
+    "phase": 0,
+    "enemies": 0,
+    "fps": 60.0,
+    "presented": 101,
+    "error": 0,
+    "underflows": 0,
+    "read_errors": 0
+  },
+  {
+    "step": "game_reenter_battle",
+    "mode": "game",
+    "phase": 1,
+    "enemies": 6,
+    "fps": 60.0,
+    "presented": 301,
+    "error": 0,
+    "underflows": 0,
+    "read_errors": 0
+  },
+  {
+    "step": "demo_running_3",
+    "mode": "demo",
+    "submitted": 91,
+    "presented": 95,
+    "fps": 60.0,
+    "render_ms": 9.165,
+    "render_max_ms": 9.477,
+    "errors": 0,
+    "fail": 0
+  }
+]

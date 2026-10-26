@@ -1,0 +1,11 @@
+compositor PASS 184 pixels
+compositor_max PASS 184 pixels
+landscape PASS 184 pixels
+landscape_crop PASS 184 pixels
+wave PASS 184 pixels
+wave_max_area PASS 184 pixels
+galaxy PASS 184 pixels
+galaxy_transparent PASS 184 pixels
+stress PASS 184 pixels
+stress_empty PASS 184 pixels
+DEMO_BOARD_PASS 10 configurations
