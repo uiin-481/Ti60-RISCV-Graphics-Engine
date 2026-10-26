@@ -61,6 +61,14 @@ void demo_assets(engine_asset_t *a,void *pixels,uint32_t address,uint32_t hud);
 void demo_scene_assets(engine_asset_t *a,void *pixels,uint32_t address);
 void demo_instances(const demo_config_t *c,unsigned phase,engine_instance_t *v);
 unsigned demo_instance_count(const demo_config_t *c);
+/* 星系主精灵与相位无关的预计算项，16 字节，按绘制顺序排列。 */
+typedef struct {
+    uint16_t radius,angle;
+    int8_t scatter,offset_y;
+    uint8_t half,asset,alpha,arm,reserved[6];
+} demo_galaxy_sprite_t;
+void demo_galaxy_prepare(const demo_config_t *c,demo_galaxy_sprite_t *sprites);
+void demo_instances_prepared(const demo_config_t *c,unsigned phase,engine_instance_t *v,const demo_galaxy_sprite_t *sprites);
 unsigned demo_stress_stride(const demo_config_t *c);
 unsigned demo_stress_headers(const demo_config_t *c);
 unsigned demo_stress_refs(const demo_config_t *c);

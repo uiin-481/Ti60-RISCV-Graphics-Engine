@@ -7,6 +7,7 @@
 #include "frame.h"
 #include "video_link.h"
 #include "controller.h"
+#include "rect_list.h"
 
 #define ASSETS0 0x800000u
 #define ASSETS1 0x801000u
@@ -21,6 +22,21 @@
 #define REF_OFFSET 0x12000u
 #define SOURCE_LIMIT DEMO_STRESS_LIMIT
 #define LOG_ADDRESS 0xa00000u
+/* 基础场景的硬件命令表：两槽各 1 MiB（16384 条 × 64 字节），位于压力场景数据之后、
+ * Starport 纹理之前。命令写入 DDR 后整帧交给帧调度器，CPU 不再逐条写寄存器。 */
+#define WIRE0 0x5400000u
+#define WIRE_BYTES 0x100000u
+/* 星系主精灵的预计算项，位于命令槽之后，每个 16 字节。 */
+#define GALAXY_CACHE (WIRE0+2u*WIRE_BYTES)
+/* 山湖圆盘纹理按槽复制：在途帧只读本槽副本，CPU 可同时更新主纹理。 */
+#define DISC_SLOT0 0x1410000u
+#define DISC_SLOT_BYTES 0x10000u
+#define DISC_BYTES (129u*272u)
+_Static_assert(ENGINE_LAYOUT_RECT_LIST_MAX*ENGINE_LAYOUT_RECT_LIST_BYTES<=WIRE_BYTES,"rect list slot");
+_Static_assert(DEMO_STRESS_LIMIT<=WIRE0 && WIRE0+2u*WIRE_BYTES<=0x6000000u,"rect list slots");
+_Static_assert(GALAXY_CACHE+DEMO_MAX_COUNT*sizeof(demo_galaxy_sprite_t)<=0x6000000u,"galaxy cache");
+_Static_assert(DISC_BYTES<=DISC_SLOT_BYTES && DEMO_LANDSCAPE_DISC+DISC_BYTES<=DISC_SLOT0 &&
+               DISC_SLOT0+2u*DISC_SLOT_BYTES<=SOURCE_LIMIT,"disc copies");
 _Static_assert(DEMO_MAX_INSTANCES*16u<=HEADER_OFFSET,"instances");
 _Static_assert(DEMO_ASSETS*32u<=ASSETS1-ASSETS0,"asset descriptors");
 _Static_assert(DEMO_NIGHT_ADDRESS+DEMO_PICTURE_WIDTH*DEMO_PICTURE_HEIGHT*2u<=HUD0,"night artwork");
@@ -50,6 +66,10 @@ static unsigned stress_ready;
 static demo_config_t stress_config;
 static unsigned samples,warmup,repeat_start,render_max,cpu_samples;
 static uint64_t render_sum,cpu_sum,first_present,last_present;
+/* rect_list：位流支持整帧命令表；list_frames：在途基础帧来自帧调度器；
+ * basic_fallback：本配置命令数超过一帧上限，退回逐条寄存器提交。 */
+static unsigned rect_list,list_frames,basic_fallback;
+static uint32_t disc_version,disc_copy[2];
 static uint32_t last_telemetry,last_hud;
 
 static uint32_t now(void) {return clint_getTimeLow(SYSTEM_CLINT_CTRL);}
@@ -78,7 +98,9 @@ static void build_table(unsigned slot,unsigned phase) {
     engine_asset_t *assets=(engine_asset_t *)(uintptr_t)ASSETS0;
     uint32_t base=TABLES+slot*TABLE_BYTES;
     engine_instance_t *v=(engine_instance_t *)(uintptr_t)base;
-    demo_instances(&config,phase,v);
+    if(config.test==DEMO_TEST_GALAXY) {
+        demo_instances_prepared(&config,phase,v,(const demo_galaxy_sprite_t *)(uintptr_t)GALAXY_CACHE);
+    } else demo_instances(&config,phase,v);
     if(engine_build_tiles(assets,DEMO_ASSETS,v,demo_instance_count(&config),DEMO_WIDTH,DEMO_HEIGHT,
         (engine_tile_t *)(uintptr_t)(base+HEADER_OFFSET),DEMO_TILE_COUNT,
         (uint32_t *)(uintptr_t)(base+REF_OFFSET),DEMO_REF_CAPACITY,
@@ -184,6 +206,57 @@ static void basic_frame(unsigned phase) {
     basic_token[slot]=token;basic_ticks[slot]=draw_ticks;basic_address[slot]=target.address;
     slot_phase[slot]=phase;pending++;
 }
+/* 基础场景整帧命令表：与 basic_frame 生成相同的有序命令，写入本槽 DDR 命令表后一次提交。
+ * 每槽使用自己的 HUD 与圆盘副本，在途帧读取的素材在回收前不被改写。 */
+static void basic_list(unsigned phase) {
+    if(pending==2 || !(reg(f.base,8)&1u)) return;
+    unsigned slot=submitted&1u;
+    uint32_t start=now();hud_update(slot);
+    engine_asset_t *a=(engine_asset_t *)(uintptr_t)(slot?ASSETS1:ASSETS0);
+    engine_surface_t sources[DEMO_SOURCE_COUNT];
+    demo_sources(sources,a,PICTURE0,PICTURE1,DEMO_LANDSCAPE_BASE_NIGHT,slot?HUD1:HUD0);
+    if(config.test==DEMO_TEST_LANDSCAPE) {
+        uint32_t prepare=now();
+        if(demo_landscape_update(&config,phase)) disc_version++;
+        uint32_t copy=DISC_SLOT0+slot*DISC_SLOT_BYTES;
+        if(disc_copy[slot]!=disc_version) {
+            const volatile uint32_t *from=(const volatile uint32_t *)(uintptr_t)sources[DEMO_SOURCE_DISC].address;
+            volatile uint32_t *to=(volatile uint32_t *)(uintptr_t)copy;
+            for(unsigned i=0;i<DISC_BYTES/4u;i++) to[i]=from[i];
+            disc_copy[slot]=disc_version;
+        }
+        sources[DEMO_SOURCE_DISC].address=copy;
+        metrics.prepare_us=us((uint32_t)(now()-prepare),hz);
+    }
+    engine_rect_command_t *wire=(engine_rect_command_t *)(uintptr_t)(WIRE0+slot*WIRE_BYTES);
+    demo_rect_t commands[8];
+    unsigned n=0;
+    for(unsigned first=0;;) {
+        unsigned count=demo_test_commands(&config,phase,first,commands,8);
+        if(!count) break;
+        if(n+count>ENGINE_LAYOUT_RECT_LIST_MAX) {basic_fallback=1;return;}
+        for(unsigned i=0;i<count;i++) {
+            const demo_rect_t *c=&commands[i];
+            engine_rect_command_t r={0};
+            r.op=c->op;r.flags=c->key;
+            if(c->source) {
+                engine_surface_t view=demo_source_view(c,sources);
+                r.source=view.address;r.source_stride=view.stride;
+                r.source_width=view.width;r.source_height=view.height;
+            }
+            r.destination_x=c->x;r.destination_y=c->y;r.width=c->width;r.height=c->height;
+            r.color=c->color;r.key=DEMO_KEY;r.alpha=c->alpha;
+            wire[n++]=r;
+        }
+        first+=count;
+    }
+    if(!n) fail(28);
+    publish();
+    if(frame_submit_rects(f,WIRE0+slot*WIRE_BYTES,n,DEMO_WIDTH,DEMO_HEIGHT,DEMO_WIDTH*2u,
+                          (submitted+1u)&0x7fffffffu,&slots[slot])) fail(29);
+    slot_phase[slot]=phase;submitted++;pending++;list_frames=1;
+    cpu_sum+=us((uint32_t)(now()-start),hz);cpu_samples++;
+}
 void demo_prepare(void) {
     if(assets_ready) return;
     hz=reg(p.base,PLATFORM_REG_CLOCK_HZ);display_hz=reg(d.base,DISPLAY_REG_CLOCK_HZ);
@@ -208,6 +281,7 @@ void demo_run(void) {
     samples=warmup=render_max=cpu_samples=0;render_sum=cpu_sum=first_present=last_present=0;
     epoch=1;hud_epoch[0]=hud_epoch[1]=0;last_telemetry=last_hud=0;
     stress_ready=0;
+    list_frames=basic_fallback=0;disc_copy[0]=disc_copy[1]=~disc_version;
     hud_dirty[0]=hud_dirty[1]=1;
     metrics=(demo_metrics_t){0};hud_metrics=(demo_metrics_t){0};
     status[0]=0x424c5431u;
@@ -219,13 +293,14 @@ void demo_run(void) {
     config=requested=controller.demo;config_revision=controller.demo_revision;
     hud_update(0);hud_update(1);publish();
     if(display_set_height(d,DEMO_HEIGHT)) fail(4);
+    rect_list=(reg(e.base,ENGINE_REG_CAPS)&ENGINE_CAP_RECT_LIST)!=0;
     if(engine_set_source_window(e,ASSETS0,SOURCE_LIMIT)||engine_cache_configure(e,1,1,1)||
        engine_cache_policy(e,0,0,64)||platform_schedule(p,3,4,2,256)||frame_init(f)) fail(6);
     change=1;unsigned pause_draw=0;
     for(;;) {
         if(pending) {
             unsigned slot=retired&1u;
-            if(config.mode) {
+            if(config.mode || list_frames) {
                 frame_result_t result;int done=frame_reclaim(f,&slots[slot],&result);
                 if(done<0 || (done&&result.error)) fail(7);
                 if(done) {pending--;record(result.presented_time,result.render_ticks,hz,result.address,slot_phase[slot]);}
@@ -244,8 +319,14 @@ void demo_run(void) {
         }
         if(change && !pending) {
             config=requested;change=0;
+            basic_fallback=0;
             hud_dirty[0]=hud_dirty[1]=1;
             reset_metrics();bench_done=0;hud_begin_epoch();pause_draw=config.paused;bench[4]=bench_sequence;
+            if(config.test==DEMO_TEST_GALAXY) {
+                uint32_t start=now();
+                demo_galaxy_prepare(&config,(demo_galaxy_sprite_t *)(uintptr_t)GALAXY_CACHE);
+                publish();metrics.prepare_us=us((uint32_t)(now()-start),hz);
+            }
             if(config.test==DEMO_TEST_STRESS && (!stress_ready || config.count!=stress_config.count ||
                 config.size!=stress_config.size || config.alpha!=stress_config.alpha ||
                 config.concentrated!=stress_config.concentrated)) {
@@ -288,6 +369,13 @@ void demo_run(void) {
             if(ok) fail(9);
             slot_phase[slot]=phase;submitted++;pending++;pause_draw=0;
             cpu_sum+=us((uint32_t)(now()-start),hz);cpu_samples++;
-        } else {basic_frame(phase);pause_draw=0;}
+        } else if(rect_list && !basic_fallback) {
+            unsigned before=submitted;basic_list(phase);
+            if(submitted!=before) pause_draw=0;
+        } else {
+            /* 退回寄存器提交前，先回收全部命令表帧，两种呈现方式不同时在途。 */
+            if(pending && list_frames) continue;
+            list_frames=0;basic_frame(phase);pause_draw=0;
+        }
     }
 }

@@ -59,23 +59,47 @@ static uint16_t shade(uint16_t color,unsigned factor) {
     return (uint16_t)((((color>>11)*factor/65535u)<<11)|
         ((((color>>5)&63u)*factor/65535u)<<5)|((color&31u)*factor/65535u));
 }
+/* 同一色块的三条命令共用位置与颜色，网格列数和间距只随配置变化。
+ * 按配置和色块缓存中间结果，输出与逐条重算完全一致。 */
+static struct {
+    unsigned valid,count,width,height,columns,rows,dx,dy;
+    unsigned tile,phase,color,pulse,h;
+    int x,y;
+    uint16_t fill;
+} wave_cache;
 static int wave(const demo_config_t *c,unsigned phase,unsigned index,demo_rect_t *out) {
     if(index<c->count*3u) {
-        unsigned j=index/3u,part=index%3u,columns=1;
-        while(columns*columns*7u<c->count*8u) columns++;
-        unsigned rows=c->count?(c->count+columns-1u)/columns:1u,col=j%columns,row=j/columns;
-        unsigned dx=columns>1u?least(c->width+10u,(DEMO_WIDTH-168u-c->width)/(columns-1u)):0;
-        unsigned dy=rows>1u?least(c->height+8u,(DEMO_HEIGHT-DEMO_HUD_HEIGHT-216u-c->height)/(rows-1u)):0;
-        int x=(int)(DEMO_WIDTH-(columns-1u)*dx-c->width)/2+(int)(col*dx)+demo_sine(row*49u-phase)*8/32767;
-        int y=(int)(DEMO_HEIGHT+DEMO_HUD_HEIGHT-(rows-1u)*dy-c->height)/2+(int)(row*dy)+demo_sine(col*47u+row*28u-phase)*28/32767;
-        unsigned pulse=(unsigned)(demo_sine(col*55u+row*70u-phase)+32767);
-        unsigned h=(c->height*(3u*65534u+2u*pulse)+5u*65534u/2u)/(5u*65534u);
-        int u=(columns>1u?(int)(col*65535u/(columns-1u)):32767)+demo_sine(row*49u-phase)*24/100;
-        if(u<0) u=0;
-        if(u>65535) u=65535;
-        uint16_t color=u<34078?demo_mix(RGB(0xae789a),c->color,(unsigned)u*255u/34078u):
-            demo_mix(RGB(0x5b9d9e),RGB(0xae789a),(unsigned)(u-34078)*255u/(65535u-34078u));
-        color=shade(color,42598u+pulse*22937u/65534u);
+        unsigned j=index/3u,part=index%3u;
+        if(!wave_cache.valid || wave_cache.count!=c->count || wave_cache.width!=c->width ||
+           wave_cache.height!=c->height) {
+            unsigned columns=1;
+            while(columns*columns*7u<c->count*8u) columns++;
+            unsigned rows=c->count?(c->count+columns-1u)/columns:1u;
+            wave_cache.columns=columns;wave_cache.rows=rows;
+            wave_cache.dx=columns>1u?least(c->width+10u,(DEMO_WIDTH-168u-c->width)/(columns-1u)):0;
+            wave_cache.dy=rows>1u?least(c->height+8u,(DEMO_HEIGHT-DEMO_HUD_HEIGHT-216u-c->height)/(rows-1u)):0;
+            wave_cache.count=c->count;wave_cache.width=c->width;wave_cache.height=c->height;
+            wave_cache.valid=1;wave_cache.tile=~0u;
+        }
+        if(wave_cache.tile!=j || wave_cache.phase!=phase || wave_cache.color!=c->color) {
+            unsigned columns=wave_cache.columns,rows=wave_cache.rows,dx=wave_cache.dx,dy=wave_cache.dy;
+            unsigned col=j%columns,row=j/columns;
+            int x=(int)(DEMO_WIDTH-(columns-1u)*dx-c->width)/2+(int)(col*dx)+demo_sine(row*49u-phase)*8/32767;
+            int y=(int)(DEMO_HEIGHT+DEMO_HUD_HEIGHT-(rows-1u)*dy-c->height)/2+(int)(row*dy)+demo_sine(col*47u+row*28u-phase)*28/32767;
+            unsigned pulse=(unsigned)(demo_sine(col*55u+row*70u-phase)+32767);
+            unsigned h=(c->height*(3u*65534u+2u*pulse)+5u*65534u/2u)/(5u*65534u);
+            int u=(columns>1u?(int)(col*65535u/(columns-1u)):32767)+demo_sine(row*49u-phase)*24/100;
+            if(u<0) u=0;
+            if(u>65535) u=65535;
+            uint16_t color=u<34078?demo_mix(RGB(0xae789a),c->color,(unsigned)u*255u/34078u):
+                demo_mix(RGB(0x5b9d9e),RGB(0xae789a),(unsigned)(u-34078)*255u/(65535u-34078u));
+            wave_cache.fill=shade(color,42598u+pulse*22937u/65534u);
+            wave_cache.x=x;wave_cache.y=y;wave_cache.pulse=pulse;wave_cache.h=h;
+            wave_cache.tile=j;wave_cache.phase=phase;wave_cache.color=c->color;
+        }
+        int x=wave_cache.x,y=wave_cache.y;
+        unsigned pulse=wave_cache.pulse,h=wave_cache.h;
+        uint16_t color=wave_cache.fill;
         *out=(demo_rect_t){ENGINE_OP_FILL,0,x+(part==0?4:0),y+(part==0?6:0),c->width,part==2?2u:h,
             part==0?demo_mix(RGB(0x09151e),DEMO_BACKGROUND,191):part==2?demo_mix(RGB(0xd9e3d5),color,31u+pulse*41u/65534u):color,
             255,0,0,0};
