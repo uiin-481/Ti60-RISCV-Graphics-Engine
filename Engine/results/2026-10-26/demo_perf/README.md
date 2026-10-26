@@ -43,5 +43,14 @@ DDR 带宽只用了不到 10%，GPU 大部分时间在等单个读请求返回�
 - 两版新固件的 Demo 五场景 10 组像素检查均通过（`pixels_list/`、`pixels_v2/`）。
 - 最终固件的 Demo/游戏来回切换短测（含 256 敌人战斗中切换）7 步全部通过（`../demo_switch/switch_v2/`）。
 - 最终源码重新编译后与实测固件逐字节相同。
-- 测后用 JTAG 重新配置正式位流，从 Flash 启动：资源来源 FLASH，标题 60 FPS，错误 0（`probe_flash_boot.json`）。**Flash 中仍是旧固件，新固件尚未写入。**
+- 测后用 JTAG 重新配置正式位流，从 Flash 启动：资源来源 FLASH，标题 60 FPS，错误 0（`probe_flash_boot.json`）。
 - 纯 CPU 板未重新构建或上板；共用代码的输出已用主机比对确认不变。
+
+## 写入 Flash
+
+`flash/`：`package_flash.py` 打包后由 `program_starport_flash.py` 写入。先完整备份 8 MiB（仅本地）；位流与资源包和原 Flash 内容相同，未重写。固件（0x380000，137,066 B）写入并整段读回一致。之后用正式位流重新配置 FPGA，从 Flash 启动：
+
+- JTAG 读出 DDR 中运行的 `.text` 段（0x1064 起 126,744 B），与新 ELF 逐字节一致（`flash/ddr_text.bin` 对 `elf_text.bin`，仅本地）。
+- 资源来源 FLASH，3,196,650 字节；标题画面 60 FPS，错误、下溢和读错误均为 0（`flash/probe_after_flash.json`）。
+
+物理断电冷启动尚未测试。

@@ -1,0 +1,8 @@
+bridge
+backup
+unchanged_0: full Flash backup already matches
+program_1
+readback_1
+unchanged_2: full Flash backup already matches
+boot
+STARPORT_FLASH_PROGRAM_AND_READBACK_PASS
