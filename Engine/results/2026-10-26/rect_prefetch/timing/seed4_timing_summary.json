@@ -1,0 +1,349 @@
+{
+  "setup": [
+    {
+      "launch": "jtag_tck",
+      "capture": "jtag_tck",
+      "constraint_ns": 166.667,
+      "slack_ns": 159.244
+    },
+    {
+      "launch": "jtag_tck",
+      "capture": "cpu_clk",
+      "constraint_ns": 0.001,
+      "slack_ns": 2.497
+    },
+    {
+      "launch": "jtag_tck",
+      "capture": "jtag_tck",
+      "constraint_ns": 83.334,
+      "slack_ns": 79.006
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 10.0,
+      "slack_ns": 4.192
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 5.0,
+      "slack_ns": 4.534
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.805
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "sdram_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 1.082
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.486
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.449
+    },
+    {
+      "launch": "core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 5.0,
+      "slack_ns": 4.506
+    },
+    {
+      "launch": "core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 5.0,
+      "slack_ns": 0.121
+    },
+    {
+      "launch": "core_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 1.0,
+      "slack_ns": 3.519
+    },
+    {
+      "launch": "core_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 0.002,
+      "slack_ns": 3.196
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "jtag_tck",
+      "constraint_ns": 0.001,
+      "slack_ns": 3.243
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "core_clk",
+      "constraint_ns": 1.0,
+      "slack_ns": 3.502
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 4.0,
+      "slack_ns": 0.112
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.122
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.362
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.904
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 1.869
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.546
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "sdram_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.448
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.825
+    },
+    {
+      "launch": "rx_cal_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.07
+    },
+    {
+      "launch": "rx_cal_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.262
+    },
+    {
+      "launch": "tx_cal_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 2.078
+    },
+    {
+      "launch": "tx_cal_clk",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 2.5,
+      "slack_ns": 0.46
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.002,
+      "slack_ns": 1.042
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 6.734,
+      "slack_ns": 1.177
+    }
+  ],
+  "hold": [
+    {
+      "launch": "jtag_tck",
+      "capture": "jtag_tck",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.071
+    },
+    {
+      "launch": "jtag_tck",
+      "capture": "cpu_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.701
+    },
+    {
+      "launch": "jtag_tck",
+      "capture": "jtag_tck",
+      "constraint_ns": -83.333,
+      "slack_ns": 82.132
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.026
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.111
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.123
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "sdram_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.078
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.13
+    },
+    {
+      "launch": "ddr_core_clk",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.164
+    },
+    {
+      "launch": "core_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.081
+    },
+    {
+      "launch": "core_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.026
+    },
+    {
+      "launch": "core_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.109
+    },
+    {
+      "launch": "core_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.039
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.118
+    },
+    {
+      "launch": "cpu_clk",
+      "capture": "cpu_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.027
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.069
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.072
+    },
+    {
+      "launch": "tx_cal_clk_90edge",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.705
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.164
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "tx_cal_clk_90edge",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.628
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "sdram_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.049
+    },
+    {
+      "launch": "sdram_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.498
+    },
+    {
+      "launch": "rx_cal_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.062
+    },
+    {
+      "launch": "rx_cal_clk",
+      "capture": "rx_cal_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.027
+    },
+    {
+      "launch": "tx_cal_clk",
+      "capture": "ddr_core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.074
+    },
+    {
+      "launch": "tx_cal_clk",
+      "capture": "tx_cal_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.071
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "core_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.165
+    },
+    {
+      "launch": "pixel_clk",
+      "capture": "pixel_clk",
+      "constraint_ns": 0.0,
+      "slack_ns": 0.09
+    }
+  ],
+  "passed": true
+}

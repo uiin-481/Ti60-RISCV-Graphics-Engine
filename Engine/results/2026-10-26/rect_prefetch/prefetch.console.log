@@ -1,0 +1,12 @@
+{"scene": "compositor", "count": 32, "fps": 60.0, "draw_ms": 9.086, "draw_max_ms": 9.3, "cpu_ms": 0.787, "prepare_ms": 0.0, "repeats": 0, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "compositor", "count": 48, "fps": 60.0, "draw_ms": 12.42, "draw_max_ms": 12.68, "cpu_ms": 1.162, "prepare_ms": 0.0, "repeats": 0, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "compositor", "count": 64, "fps": 60.0, "draw_ms": 15.732, "draw_max_ms": 16.077, "cpu_ms": 1.57, "prepare_ms": 0.0, "repeats": 0, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "compositor", "count": 128, "fps": 33.9, "draw_ms": 29.546, "draw_max_ms": 30.08, "cpu_ms": 3.385, "prepare_ms": 0.0, "repeats": 37, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "landscape", "count": 32, "fps": 60.0, "draw_ms": 14.212, "draw_max_ms": 14.344, "cpu_ms": 1.772, "prepare_ms": 0.774, "repeats": 0, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "wave", "count": 224, "fps": 60.0, "draw_ms": 5.946, "draw_max_ms": 5.973, "cpu_ms": 1.928, "prepare_ms": 0.0, "repeats": 0, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "wave", "count": 768, "fps": 60.0, "draw_ms": 12.32, "draw_max_ms": 12.859, "cpu_ms": 6.677, "prepare_ms": 0.0, "repeats": 0, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "wave", "count": 1024, "fps": 60.0, "draw_ms": 16.039, "draw_max_ms": 16.61, "cpu_ms": 10.81, "prepare_ms": 0.0, "repeats": 0, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "wave", "count": 1536, "fps": 39.7, "draw_ms": 22.154, "draw_max_ms": 23.087, "cpu_ms": 16.069, "prepare_ms": 0.0, "repeats": 24, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "galaxy", "count": 4096, "fps": 60.0, "draw_ms": 10.759, "draw_max_ms": 10.907, "cpu_ms": 9.068, "prepare_ms": 8.949, "repeats": 0, "samples": 48, "errors": 0, "polled_during_run": 0}
+{"scene": "stress", "count": 16384, "fps": 25.8, "draw_ms": 38.566, "draw_max_ms": 39.363, "cpu_ms": 4.815, "prepare_ms": 3.174, "repeats": 64, "samples": 48, "errors": 0, "polled_during_run": 0}
+DEMO_BENCH_DONE 11

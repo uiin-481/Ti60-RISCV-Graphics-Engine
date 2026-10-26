@@ -1,0 +1,29 @@
+{
+  "submitted": 1826,
+  "presented": 1826,
+  "tick": 0,
+  "phase": 0,
+  "enemies": 0,
+  "logic_ms": 0.011205,
+  "logic_steps": 1,
+  "view_ms": 0.7945,
+  "commands": 244,
+  "draw_ms": 4.903395,
+  "submit_ms": 0.00237,
+  "present_wait_ms": 5.04536,
+  "buffer_wait_ms": 0.0,
+  "pending": 0,
+  "capture": 0,
+  "underflows": 0,
+  "read_errors": 0,
+  "error": 0,
+  "hp": 0,
+  "boss_hp": 0,
+  "framebuffer": "0x600000",
+  "present_fps": 60.0,
+  "total_steps": 1826,
+  "dropped_steps": 0,
+  "game_speed_percent": 100.0
+}
+1c 0x0 0x780 0x841 0x0 0x723 0x723 0x0
+STARPORT_PROBE_PASS

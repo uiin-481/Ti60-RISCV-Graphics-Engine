@@ -1,0 +1,15 @@
+[
+  {
+    "scene": "landscape",
+    "count": 32,
+    "fps": 60.0,
+    "draw_ms": 10.602,
+    "draw_max_ms": 14.294,
+    "cpu_ms": 1.188,
+    "prepare_ms": 0.01,
+    "repeats": 0,
+    "samples": 48,
+    "errors": 0,
+    "polled_during_run": 0
+  }
+]

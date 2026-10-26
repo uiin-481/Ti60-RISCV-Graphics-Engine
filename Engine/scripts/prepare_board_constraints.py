@@ -3,12 +3,13 @@
 Run after map. Never disable whole clock domains: handshake payloads have
 bounded delay, synchronizer first-stage D pins alone receive false paths.
 """
-import hashlib,json,re
+import hashlib,json,os,re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from board_clock import core_frequency, cpu_frequency
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'build/board'
+# 测试工程副本可用环境变量指定自己的map输出目录与SDC，默认仍为正式工程。
+OUT=Path(os.environ.get('BOARD_BUILD_DIR',ROOT/'build/board'))
 
 def main():
     software_board=(ROOT/'board/board.json').exists()
@@ -251,7 +252,7 @@ def main():
               'set_output_delay -clock core_clk -min 0.000 [get_ports {uart_tx}]',
               '# DDR reset is a static initialization control, asserted for 3ms, not cycle sampled.',
               'set_false_path -to [get_ports {ddr_reset_n}]']
-    target=ROOT/('board/board_timing.sdc' if software_board else 'board/ti60f225/board_timing.sdc')
+    target=Path(os.environ.get('BOARD_TIMING_SDC',ROOT/('board/board_timing.sdc' if software_board else 'board/ti60f225/board_timing.sdc')))
     target.write_text('\n'.join(lines)+'\n',encoding='utf-8')
     result=dict(status='MAPPED_ENDPOINTS_CHECKED_PENDING_STA',rules=evidence,unused_interface_template_lines=omitted,
         source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [template,netlist,target,Path(__file__)]},

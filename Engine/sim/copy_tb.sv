@@ -66,6 +66,30 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
     reg [1:0] list_read_error=0;
     reg list_bad_id=0;
     integer list_reads=0;
+    // 只对该表项地址注入读错误；0表示整个表区。
+    integer list_error_address=0;
+    integer prefetch_used=0, prefetch_copy_overlap=0;
+    localparam PF_COMMANDS=8;
+    always @(posedge clk) if(rst_n) begin
+        if(engine.u_rect.state==engine.u_rect.WAIT_RECT && engine.u_rect.pf_ready &&
+           engine.u_rect.rect_over_now && !engine.u_rect.pf_ar && !engine.u_rect.pf_data) prefetch_used++;
+        if((engine.u_rect.pf_ar || engine.u_rect.pf_data) && engine.u_rect.rectangles.is_copy &&
+           engine.u_rect.rectangles.state==engine.u_rect.rectangles.RUN) prefetch_copy_overlap++;
+    end
+    task store_cmd(input integer slot,input [31:0] op,flags,src,sx,sy,dx,dy,w,h,color,key,alpha);
+        reg [31:0] words [0:15];
+        begin
+            words='{op,flags,src,64,32,16,sx,sy,dx,dy,w,h,color,key,alpha,0};
+            for(integer field=0;field<16;field++) store_list_word(slot*16+field,words[field]);
+        end
+    endtask
+    task set_target(input [31:0] base);
+        begin
+            values[8]=base;values[9]=base+32'h400;
+            apb_write(`ENGINE_REG_WINDOW_BASE,base);apb_write(`ENGINE_REG_WINDOW_LIMIT,base+32'h400);
+            apb_write(`ENGINE_REG_DST,base);
+        end
+    endtask
     task store_list_word(input integer word_index,input [31:0] data);
         for(integer byte_index=0;byte_index<4;byte_index++)
             ram.memory[LIST_BASE+word_index*4+byte_index]=data[byte_index*8+:8];
@@ -205,7 +229,9 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
             inject_rresp=0; inject_bad_rid=0;
         end
         if(RECT_LIST_MODE && m_araddr>=LIST_BASE && m_araddr<LIST_BASE+1024) begin
-            inject_rresp=list_read_error;inject_bad_rid=list_bad_id;
+            if(list_error_address==0 || m_araddr==list_error_address) begin
+                inject_rresp=list_read_error;inject_bad_rid=list_bad_id;
+            end else begin inject_rresp=0;inject_bad_rid=0; end
         end
     end
 
@@ -320,6 +346,44 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
             list_read_error=2;run_list(LIST_BASE,1,3);list_read_error=0;
             list_bad_id=1;run_list(LIST_BASE,1,3);list_bad_id=0;
             if(ram.writes!=old_writes) $fatal(1,"Invalid list changed target");
+            // 预取：复制、色键、透明（含色键）、裁剪与零面积命令连续执行，
+            // 下一条表项读与复制读并行；结果须与逐条单命令列表逐字节一致。
+            values[0]=`ENGINE_OP_ALPHA;values[21]=128;values[10]=32'h4000;values[11]=32'h4400;
+            for(integer pixel=0;pixel<512;pixel++) begin
+                value=pixel%3==0 ? 32'hf81f : (pixel*40503+12345)&32'hffff;
+                ram.memory[32'h4000+pixel*2]=value[7:0];ram.memory[32'h4001+pixel*2]=value[15:8];
+            end
+            for(integer a=0;a<1024;a++) begin ram.memory[32'h9000+a]=(a*13+5)%241;ram.memory[32'ha000+a]=(a*13+5)%241; end
+            apb_write(`ENGINE_REG_SRC_WINDOW_BASE,32'h4000);apb_write(`ENGINE_REG_SRC_WINDOW_LIMIT,32'h4400);
+            apb_write(`ENGINE_REG_DST_STRIDE,64);
+            apb_write(`ENGINE_REG_DST_SURFACE_WIDTH,32);apb_write(`ENGINE_REG_DST_SURFACE_HEIGHT,16);
+            store_cmd(0,`ENGINE_OP_FILL,0,0,0,0,2,1,20,6,16'h1234,0,255);
+            store_cmd(1,`ENGINE_OP_COPY,0,32'h4000,0,0,4,3,24,8,0,0,255);
+            store_cmd(2,`ENGINE_OP_KEY,0,32'h4000,3,2,32'hfffffffb,6,20,9,0,16'hf81f,255);
+            store_cmd(3,`ENGINE_OP_ALPHA,0,32'h4000,1,1,10,4,18,10,0,0,100);
+            store_cmd(4,`ENGINE_OP_ALPHA,1,32'h4000,0,4,16,0,20,12,0,16'hf81f,200);
+            store_cmd(5,`ENGINE_OP_FILL,0,0,0,0,3,3,0,4,16'h5555,0,255);
+            store_cmd(6,`ENGINE_OP_COPY,0,32'h4000,8,0,0,12,32,6,0,0,255);
+            store_cmd(7,`ENGINE_OP_FILL,0,0,0,0,28,14,2,2,16'habcd,0,255);
+            set_target(32'h9000);run_list(LIST_BASE,PF_COMMANDS,0);
+            set_target(32'ha000);for(integer c=0;c<PF_COMMANDS;c++) run_list(LIST_BASE+c*64,1,0);
+            for(integer a=0;a<1024;a++) if(ram.peek(32'h9000+a)!==ram.peek(32'ha000+a))
+                $fatal(1,"Prefetched list differs from single commands at byte %0d",a);
+            if(prefetch_used<PF_COMMANDS-2 || prefetch_copy_overlap==0)
+                $fatal(1,"Prefetch not exercised used=%0d overlap=%0d",prefetch_used,prefetch_copy_overlap);
+            // 预取表项读错误：前一条照常完成，批次报AXI错误且读通道排空。
+            set_target(32'h9000);
+            list_error_address=LIST_BASE+128;list_read_error=2;run_list(LIST_BASE+64,3,3);
+            list_read_error=0;list_error_address=0;
+            // 首条执行出错时预取仍在途：先收完预取数据，再报告首条错误。
+            store_cmd(8,`ENGINE_OP_COPY,0,32'h8000,0,0,0,0,8,8,0,0,255);
+            store_cmd(9,`ENGINE_OP_FILL,0,0,0,0,0,0,8,8,16'h7777,0,255);
+            old_writes=ram.writes;run_list(LIST_BASE+512,2,2);
+            if(ram.writes!=old_writes) $fatal(1,"Command after failed rect executed");
+            // 预取到非法表项：前一条已完成，批次报描述符错误。
+            store_cmd(8,`ENGINE_OP_COPY,0,32'h4000,0,0,0,0,8,8,0,0,255);
+            store_list_word(9*16+15,1);run_list(LIST_BASE+512,2,5);
+            $display("RECT_LIST_PREFETCH used=%0d copy_overlap_cycles=%0d",prefetch_used,prefetch_copy_overlap);
         end
         if(max_copy_burst!=16 || !merged_copy_bursts || copy_bursts>=copy_writes) $fatal(1,"write merging was not exercised");
         if(!write_stall_checks) $fatal(1,"Write backpressure was not exercised");

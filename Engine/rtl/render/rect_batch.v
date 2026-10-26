@@ -2,6 +2,7 @@
 `include "engine_regs.vh"
 
 // 整帧读取矩形列表；复用原矩形执行器，完成最后一个写响应后才交接。
+// 矩形执行器锁存命令后，表项寄存器即空闲：执行期间预取下一条，隐藏表项读延迟。
 module rect_batch (
     input wire clk, rst_n, cmd_valid, output wire cmd_ready,
     input wire [31:0] cmd_op, cmd_src, cmd_dst, cmd_width, cmd_height,
@@ -39,10 +40,18 @@ module rect_batch (
     reg [511:0] descriptor;
     reg [31:0] target, target_stride, target_width, target_height;
     reg [31:0] target_base, target_limit, source_base, source_limit;
+    // 预取：地址请求中、数据接收中、下一条已就绪；矩形已完成但预取未结束时暂存结果。
+    reg pf_ar, pf_data, pf_ready, rect_over;
+    reg [31:0] rect_status;
     wire batch=state!=IDLE;
-    wire fetching=state==READ_ADDRESS || state==READ_DATA;
+    wire fetch_ar=state==READ_ADDRESS || pf_ar;
+    // 首条读取时执行器空闲，全部读数据归表项；执行期间仲裁器按序返回并保留原ID，
+    // 表项读ID为4、复制读ID为0，只需比较第2位分流，完整ID仍在下方检查。
+    wire fetch_r=state==READ_DATA || (pf_data && m_axi_rid[2]);
     wire rect_done, rect_ready;
     wire [31:0] rect_result;
+    wire rect_over_now=rect_done || rect_over;
+    wire [31:0] rect_status_now=rect_done ? rect_result : rect_status;
     wire [3:0] r_arid;
     wire [27:0] r_araddr;
     wire [7:0] r_arlen;
@@ -52,22 +61,37 @@ module rect_batch (
     assign cmd_ready=state==IDLE && rect_ready;
     assign done=state==FINISH || (state==IDLE && rect_done);
     assign result=batch ? batch_result : rect_result;
-    assign m_axi_arid=fetching ? 4'd4 : r_arid;
-    assign m_axi_araddr=fetching ? list_address[27:0] : r_araddr;
-    assign m_axi_arlen=fetching ? 8'd3 : r_arlen;
-    assign m_axi_arsize=fetching ? 3'd4 : r_arsize;
-    assign m_axi_arburst=fetching ? 2'b01 : r_arburst;
-    assign m_axi_arvalid=fetching ? state==READ_ADDRESS : r_arvalid;
-    assign m_axi_rready=fetching ? state==READ_DATA : r_rready;
+    assign m_axi_arid=fetch_ar ? 4'd4 : r_arid;
+    assign m_axi_araddr=fetch_ar ? list_address[27:0] : r_araddr;
+    assign m_axi_arlen=fetch_ar ? 8'd3 : r_arlen;
+    assign m_axi_arsize=fetch_ar ? 3'd4 : r_arsize;
+    assign m_axi_arburst=fetch_ar ? 2'b01 : r_arburst;
+    assign m_axi_arvalid=fetch_ar ? 1'b1 : r_arvalid;
+    assign m_axi_rready=fetch_r ? 1'b1 : r_rready;
 
     // 四拍只覆盖一个64字节表项，不跨4KiB边界；错误响应也必须排空。
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
             state<=IDLE;list_address<=0;remaining<=0;list_end<=0;batch_result<=0;
             beat<=0;read_bad<=0;descriptor<=0;
+            pf_ar<=0;pf_data<=0;pf_ready<=0;rect_over<=0;rect_status<=0;
             target<=0;target_stride<=0;target_width<=0;target_height<=0;
             target_base<=0;target_limit<=0;source_base<=0;source_limit<=0;
-        end else case(state)
+        end else begin
+            // 表项读数据：首条与预取共用；预取在矩形执行期间与复制读并行。
+            if(fetch_r && m_axi_rvalid) begin
+                case(beat)
+                    0:descriptor[0+:128]<=m_axi_rdata;
+                    1:descriptor[128+:128]<=m_axi_rdata;
+                    2:descriptor[256+:128]<=m_axi_rdata;
+                    3:descriptor[384+:128]<=m_axi_rdata;
+                endcase
+                if(m_axi_rid!=4 || m_axi_rresp!=0 || m_axi_rlast!=(beat==3)) read_bad<=1;
+                if(!m_axi_rlast && beat!=3) beat<=beat+1'b1;
+                if(m_axi_rlast && pf_data) begin pf_data<=0;pf_ready<=1;end
+            end
+            if(pf_ar && m_axi_arready) begin pf_ar<=0;pf_data<=1;end
+            case(state)
             IDLE: if(cmd_valid && rect_ready && cmd_op==`ENGINE_OP_RECT_LIST) begin
                 list_address<=cmd_src;remaining<=cmd_width;
                 list_end<={1'b0,cmd_src}+({17'b0,cmd_width[15:0]}<<6);
@@ -75,7 +99,7 @@ module rect_batch (
                 target_width<=cmd_dst_surface_width;target_height<=cmd_dst_surface_height;
                 target_base<=window_base;target_limit<=window_limit;
                 source_base<=src_window_base;source_limit<=src_window_limit;
-                batch_result<=0;state<=CHECK_LIST;
+                batch_result<=0;pf_ready<=0;rect_over<=0;state<=CHECK_LIST;
             end
             CHECK_LIST: begin
                 if(list_address[5:0]!=0 || remaining==0 || remaining>`ENGINE_LAYOUT_RECT_LIST_MAX ||
@@ -85,17 +109,7 @@ module rect_batch (
                 end else state<=READ_ADDRESS;
             end
             READ_ADDRESS: if(m_axi_arready) begin beat<=0;read_bad<=0;state<=READ_DATA;end
-            READ_DATA: if(m_axi_rvalid) begin
-                case(beat)
-                    0:descriptor[0+:128]<=m_axi_rdata;
-                    1:descriptor[128+:128]<=m_axi_rdata;
-                    2:descriptor[256+:128]<=m_axi_rdata;
-                    3:descriptor[384+:128]<=m_axi_rdata;
-                endcase
-                if(m_axi_rid!=4 || m_axi_rresp!=0 || m_axi_rlast!=(beat==3)) read_bad<=1;
-                if(m_axi_rlast) state<=CHECK_COMMAND;
-                else if(beat!=3) beat<=beat+1'b1;
-            end
+            READ_DATA: if(m_axi_rvalid && m_axi_rlast) state<=CHECK_COMMAND;
             CHECK_COMMAND: begin
                 if(read_bad) begin batch_result<=`ENGINE_RESULT_AXI_ERROR;state<=FINISH;end
                 else if(descriptor[0+:32]<1 || descriptor[0+:32]>4 ||
@@ -107,14 +121,25 @@ module rect_batch (
                 end else state<=ISSUE;
             end
             ISSUE: if(rect_ready) state<=WAIT_RECT;
-            WAIT_RECT: if(rect_done) begin
-                if(rect_result!=0) begin batch_result<=rect_result;state<=FINISH;end
-                else if(remaining==1) state<=FINISH;
-                else begin remaining<=remaining-1'b1;list_address<=list_address+64;state<=READ_ADDRESS;end
+            WAIT_RECT: begin
+                if(rect_done) begin rect_over<=1;rect_status<=rect_result;end
+                // 执行器未在发读请求时才接管地址通道，避免撤回已拉高的ARVALID。
+                if(!rect_over_now && remaining!=1 && !pf_ar && !pf_data && !pf_ready && !r_arvalid) begin
+                    pf_ar<=1;beat<=0;read_bad<=0;list_address<=list_address+64;
+                end
+                // 在途预取必须收完，读数据不会遗留给下一个批次或场景。
+                if(rect_over_now && !pf_ar && !pf_data) begin
+                    rect_over<=0;pf_ready<=0;
+                    if(rect_status_now!=0) begin batch_result<=rect_status_now;state<=FINISH;end
+                    else if(remaining==1) state<=FINISH;
+                    else if(pf_ready) begin remaining<=remaining-1'b1;state<=CHECK_COMMAND;end
+                    else begin remaining<=remaining-1'b1;list_address<=list_address+64;state<=READ_ADDRESS;end
+                end
             end
             FINISH: state<=IDLE;
             default:state<=IDLE;
-        endcase
+            endcase
+        end
     end
 
     rect_engine rectangles (
@@ -159,11 +184,11 @@ module rect_batch (
         .m_axi_arsize(r_arsize),
         .m_axi_arburst(r_arburst),
         .m_axi_arvalid(r_arvalid),
-        .m_axi_arready(m_axi_arready && !fetching),
+        .m_axi_arready(m_axi_arready && !fetch_ar),
         .m_axi_rdata(m_axi_rdata),
         .m_axi_rid(m_axi_rid),
         .m_axi_rresp(m_axi_rresp),
-        .m_axi_rvalid(m_axi_rvalid && !fetching),
+        .m_axi_rvalid(m_axi_rvalid && !fetch_r),
         .m_axi_rlast(m_axi_rlast),
         .m_axi_rready(r_rready),
         .m_axi_awid(m_axi_awid),
