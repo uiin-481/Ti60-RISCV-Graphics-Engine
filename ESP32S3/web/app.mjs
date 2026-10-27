@@ -1,5 +1,5 @@
 import {encodePopulation} from './protocols/game.mjs';
-import {defaults, sceneDefaults, encode, parseTelemetry} from './protocols/demo.mjs';
+import {defaults, sceneDefaults, countLimits, encode, parseTelemetry} from './protocols/demo.mjs';
 import {encodeMode} from './protocols/mode.mjs';
 import {syncGlassSelections, updateControllerGlass, trackGlassSurface} from './glass.mjs';
 import {syncGlassSelects} from './select.mjs';
@@ -179,7 +179,7 @@ function telemetry(line) {
   $('actual').textContent='已应用：'+applied+(s.paused?' · 已暂停':'');
   $('fps').textContent=(s.fps10/10).toFixed(1);$('draw').textContent=(s.drawUs/1000).toFixed(2);
   $('max').textContent=(s.maxUs/1000).toFixed(2);$('cpu').textContent=(s.cpuUs/1000).toFixed(3);
-  $('prep').textContent=(s.prepUs/1000).toFixed(0);$('errors').textContent=`${s.repeats} / ${s.errors}`;
+  $('prep').textContent=(s.prepUs/1000).toFixed(2);$('errors').textContent=`${s.repeats} / ${s.errors}`;
   $('request').textContent=`开发板已接收 ${s.accepted} 条设置。`;
 }
 function demoConfig() {
@@ -204,7 +204,7 @@ function sceneControls() {
   $('height-label').textContent=object+'高度（像素）';
   $('alpha-label').textContent=['窗口内叠层透明度','昼夜变化幅度','色带透明度','精灵透明度','粒子透明度'][scene];
   $('alpha-caption').textContent=scene===1?'0 保持日景 / 255 完整昼夜交替':scene>=3?'0 隐藏 / 255 最高亮度':'0 透明 / 255 不透明';
-  $('count').max=$('countSlider').max=scene===4?'32768':'4096';
+  $('count').max=$('countSlider').max=String(countLimits[scene]);
   document.querySelector('#count-controls .count-label span').textContent='0–'+$('count').max;
   $('size-label').textContent=scene===4?'粒子尺寸':'最大精灵尺寸';
   $('concentrated').options[0].textContent=scene===4?'铺满画面':'展开星河';

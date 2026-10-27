@@ -68,7 +68,7 @@
           <label class="scene-option"><input type="radio" name="scene" value="1" form="settings"><img src="assets/landscape.webp" alt="昼夜山湖画面预览" width="80" height="64"><span><strong>昼夜山湖</strong><small>风景交融与前景剪影</small></span></label>
           <label class="scene-option"><input type="radio" name="scene" value="2" form="settings"><img src="assets/wave.webp" alt="色彩律动画面预览" width="80" height="64"><span><strong>色彩律动</strong><small>几何波浪与透明色带</small></span></label>
           <label class="scene-option"><input type="radio" name="scene" value="3" form="settings"><img src="assets/galaxy.webp" alt="星河精灵画面预览" width="80" height="64"><span><strong>星河精灵</strong><small>曲线流动与大量对象</small></span></label>
-          <label class="scene-option"><input type="radio" name="scene" value="4" form="settings"><img src="assets/stress.webp" alt="粒子压力画面预览" width="80" height="64"><span><strong>粒子压力</strong><small>万级粒子与低提交开销</small></span></label>
+          <label class="scene-option"><input type="radio" name="scene" value="4" form="settings"><img src="assets/stress.webp" alt="粒子压力画面预览" width="80" height="64"><span><strong>粒子压力</strong><small>大量粒子与低提交开销</small></span></label>
         </fieldset>
         <p class="scene-help">选择场景会填入推荐参数。<br>点击“应用设置”后发送到开发板。</p>
       </aside>
@@ -77,11 +77,11 @@
         <p id="scene-hint" class="scene-description">窗口会独立移动，并叠加图片和透明图层。</p>
 <div class="parameter-grid">
             <div id="count-controls">
-            <div class="count-label"><label id="count-label" for="count">窗口数量</label><span>0–4096</span></div>
-            <input id="count" type="number" inputmode="numeric" min="0" max="4096" step="1" value="32" required>
-            <input id="countSlider" aria-label="窗口数量滑杆" type="range" min="0" max="4096" step="1" value="32">
+            <div class="count-label"><label id="count-label" for="count">窗口数量</label><span>0–128</span></div>
+            <input id="count" type="number" inputmode="numeric" min="0" max="128" step="1" value="32" required>
+            <input id="countSlider" aria-label="窗口数量滑杆" type="range" min="0" max="128" step="1" value="32">
             </div>
-            <div id="window-settings"><label for="layers">每个窗口的透明叠层</label><select id="layers"><option value="0">0 层</option><option value="1" selected>1 层</option><option value="2">2 层</option><option value="3">3 层</option></select><div class="actions"><button class="button secondary" type="button" data-windows="16">16 窗口</button><button class="button secondary" type="button" data-windows="32">32 窗口</button><button class="button secondary" type="button" data-windows="64">64 窗口</button></div></div>
+            <div id="window-settings"><label for="layers">每个窗口的透明叠层</label><select id="layers"><option value="0">0 层</option><option value="1" selected>1 层</option><option value="2">2 层</option><option value="3">3 层</option></select><div class="actions"><button class="button secondary" type="button" data-windows="16">16 窗口</button><button class="button secondary" type="button" data-windows="32">32 窗口</button><button class="button secondary" type="button" data-windows="48">48 窗口</button></div></div>
             <div id="particle-settings">
             <div class="pair"><div><label id="size-label" for="size">最大精灵尺寸</label><select id="size"><option value="0">6 × 6</option><option value="1" selected>10 × 10</option><option value="2">16 × 16</option><option value="3">24 × 24</option></select></div><div><label for="concentrated">分布</label><select id="concentrated"><option value="0">展开星河</option><option value="1">集中星核</option></select></div></div>
             </div>
@@ -107,7 +107,7 @@
           <div><dt>重复显示 / 错误</dt><dd><strong id="errors">—</strong><span>帧 / 次</span></dd></div>
         </dl>
         <div class="applied-settings"><h3>板端状态</h3><p id="actual">连接后显示开发板数据</p></div>
-        <details class="metric-note"><summary>数据说明</summary><p class="hint">FPS 统计每秒显示的新画面。绘制耗时包含本帧绘制工作；CPU 提交包含面板更新和队列等待。连接两块板时，纯 CPU 的帧率显示在 HDMI 右侧。</p></details>
+        <details class="metric-note"><summary>数据说明</summary><p class="hint">FPS 为最近至多 120 个呈现帧的平均新画面速率，重复显示自本次设置生效起累计。绘制耗时包含本帧绘制工作；CPU 提交包含面板更新和队列等待。连接两块板时，纯 CPU 的帧率显示在 HDMI 右侧。</p></details>
         <details class="shortcut-guide"><summary>手柄快捷操作</summary><p><kbd>LB / RB</kbd> 窗口数 ±8；精灵或色块数 ±64；压力粒子 ±1024 <span>·</span> <kbd>← / →</kbd> 叠层数 / 最大精灵尺寸</p><p><kbd>↑</kbd> 下一场景 <span>·</span> <kbd>↓</kbd> 精灵 / 粒子分布 <span>·</span> <kbd>Menu</kbd> 暂停 <span>·</span> <kbd>View</kbd> 默认</p></details>
       </section>
     </section>

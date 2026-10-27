@@ -26,9 +26,9 @@ inline Demo sceneDefaults(unsigned scene) {
     Demo d;
     d.test = scene;
     if (scene == 1) { d.width = 768; d.height = 640; d.alpha = 255; }
-    if (scene == 2) { d.count = 224; d.width = 40; d.height = 40; d.color = 0xdc72; d.alpha = 31; }
-    if (scene == 3) { d.mode = 1; d.count = 768; d.size = 3; d.alpha = 255; }
-    if (scene == 4) { d.mode = 1; d.count = 16384; d.size = 2; d.alpha = 96; }
+    if (scene == 2) { d.count = 768; d.width = 40; d.height = 40; d.color = 0xdc72; d.alpha = 31; }
+    if (scene == 3) { d.mode = 1; d.count = 4096; d.size = 3; d.alpha = 255; }
+    if (scene == 4) { d.mode = 1; d.count = 4096; d.size = 2; d.alpha = 96; }
     return d;
 }
 inline bool validDemo(const Demo &d) {
@@ -215,7 +215,9 @@ private:
         if (edge & (1 << 8)) { demo = Demo{}; send_(demoPacket(demo, true)); return; }
         if (demo.test != 1) {
             const unsigned step = demo.test == 0 ? 8 : demo.test == 4 ? 1024 : 64;
-            const unsigned maximum = demo.test == 4 ? 32768 : 4096;
+            // 与网页 countLimits 一致：低于固件容量，保证演示仍可流畅。
+            static const unsigned limits[] = {128, 4096, 2048, 4096, 16384};
+            const unsigned maximum = limits[demo.test];
             if (edge & (1 << 4)) demo.count = demo.count < step ? 0 : demo.count - step;
             if (edge & (1 << 5)) demo.count = demo.count > maximum - step ? maximum : demo.count + step;
         }
