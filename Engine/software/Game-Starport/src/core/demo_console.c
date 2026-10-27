@@ -141,7 +141,7 @@ static bool sp_console_help(const sp_game *game, const char *topic, char *out, s
     else if (strcmp(topic, "5") == 0 || strcmp(topic, "evolve") == 0 || strcmp(topic, "evolution") == 0)
         message = "HELP 5/5: evolve list; evolve pierce|blast|hunt|rail|armor|cluster|plasma|lance|nova; evolve preset NAME (auto prerequisites); evolve reset. Route conflicts require reset.";
     else if (strcmp(topic, "boss") == 0)
-        message = "BOSS: boss spawn (immediate), boss mode on/off (early encounter at 3:30 elapsed), boss phase 1/2/3, boss kill, boss status. SHIFT / Y: forward dash. 3 Touhou phases.";
+        message = "BOSS: boss spawn (immediate), boss mode on/off (early encounter at 3:30 elapsed), boss phase 1/2/3/4 (4 = last stand), boss kill, boss status. SHIFT / Y: forward dash. 3 phases + last stand.";
     else if (strcmp(topic, "keys") == 0)
         message = "KEYS: TAB/F1/Ctrl+Shift+C toggle; ENTER run; BACKSPACE edit; UP/DOWN recall commands; ESC close. Commands use lowercase; help works at title; game edits after ENTER.";
     if (!message) return false;
@@ -191,10 +191,11 @@ bool sp_demo_console_execute(sp_game *game, const char *line,
             sp_game_snapshot snap;
             if (sp_game_get_snapshot(game, &snap) != SP_GAME_OK) return false;
             (void)sp_console_format(output, capacity,
-                           "AEGIS-OMEGA: mode=%s phase=%u hp=%u/%u bullets=%u weak=%u victory=%u. help boss",
+                           "AEGIS-OMEGA: mode=%s phase=%u hp=%u/%u bullets=%u attack=%u shield=%u armor=%u victory=%u. help boss",
                            snap.boss_mode ? "ON" : "OFF", (unsigned)snap.boss_phase,
                            (unsigned)snap.boss_hp,(unsigned)snap.boss_max_hp,
-                           (unsigned)snap.boss_bullet_count,(unsigned)snap.boss_weakpoint,
+                           (unsigned)snap.boss_bullet_count,(unsigned)snap.boss_attack,
+                           (unsigned)snap.boss_shielded,(unsigned)snap.boss_armor_q8,
                            (unsigned)snap.boss_victory);
             return true;
         }
@@ -206,7 +207,7 @@ bool sp_demo_console_execute(sp_game *game, const char *line,
                  (strcmp(word3,"on") == 0 || strcmp(word3,"off") == 0))
             result = sp_game_debug_boss_mode(game, strcmp(word3,"on") == 0);
         else if (count == 3 && strcmp(word2,"phase") == 0 &&
-                 word3[0] >= '1' && word3[0] <= '3' && word3[1] == '\0')
+                 word3[0] >= '1' && word3[0] <= '4' && word3[1] == '\0')
             result = sp_game_debug_boss_phase(game,(uint8_t)(word3[0]-'0'));
         (void)sp_console_format(output, capacity, result == SP_GAME_OK ?
                        "Boss command OK: %s %s. Use boss status." :

@@ -50,7 +50,7 @@ ASSETS = [
     ("blast_explosion", "sp_fx_blast_explosion", 576, 96),
     ("plasma", "sp_fx_plasma_field", 384, 64),
     ("boss", "sp_boss_aegis_actions", 768, 1152),
-    ("boss_bullets", "sp_boss_bullets", 144, 24),
+    ("boss_bullets", "sp_boss_bullets", 288, 72),
     ("boss_laser", "sp_boss_laser_fx", 256, 288),
     ("boss_cinematics", "sp_boss_cinematics", 768, 288),
     ("dash", "sp_player_dash_fx", 384, 256),

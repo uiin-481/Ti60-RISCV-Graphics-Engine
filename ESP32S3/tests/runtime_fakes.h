@@ -40,6 +40,7 @@ public:
     String &operator+=(char c) { push_back(c); return *this; }
     String &operator+=(unsigned n) { append(std::to_string(n)); return *this; }
     bool startsWith(const char *prefix) const { return rfind(prefix, 0) == 0; }
+    int indexOf(const char *text) const { const auto at = find(text); return at == npos ? -1 : int(at); }
     void trim() {
         const auto first = find_first_not_of(" \t\r\n");
         if (first == npos) { clear(); return; }

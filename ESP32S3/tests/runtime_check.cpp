@@ -85,5 +85,22 @@ int main() {
         std::lock_guard<std::mutex> lock(networkGate); releaseWrite = true;
     }
     networkWake.notify_all(); network.get();
-    std::cout << "PASS actual runtime: HTTP 200/304/update/portal, AP startup, blocked network input/release/haptics\n";
+    deliverOutbox(); // 一次最多取出整个队列，腾出回传空间。
+    assert(!outbox.full());
+    {
+        // 开发板复位：0 字节等杂散字节与开机行连在一起；ESP32 释放输入并按当前模式重新同步。
+        ControlLock lock;
+        fpga.tx.clear();
+        fpga.rx.push_back('\0'); fpga.rx.push_back(char(0xff));
+        fpga.inject("CONTROLLER_READY DEMO=0 GAME=1\r\n");
+        testNow = 700; controlStep();
+        assert(control.confirmed == -1 && control.mode == 1 && control.held == 0);
+        bool modeSent = false;
+        for (const auto &packet : fpga.tx) modeSent |= packet.size() == 5 && packet[1] == 0x57 && packet[2] == 1;
+        assert(modeSent);
+        assert(stateJson().indexOf("\"modeTimedOut\":false") >= 0);
+        fpga.inject("APP 1\n"); testNow = 710; controlStep();
+        assert(control.confirmed == 1);
+    }
+    std::cout << "PASS actual runtime: HTTP 200/304/update/portal, AP startup, blocked network input/release/haptics, board restart resync\n";
 }

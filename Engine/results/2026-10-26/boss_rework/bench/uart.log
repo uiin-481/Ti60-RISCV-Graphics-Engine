@@ -1,0 +1,18 @@
+HAP 0
+BLT 32 18 0 0 0 0 0 0 0 0 8470656 7342079
+APP 0
+BLT 32 18 600 9315 12928 1352 0 2 0 0 8470656 7342079
+STARPORT_READY 960x540 RECT_LIST=1 A=START B=BACK X=BURST Y=DASH MENU=PAUSE VIEW=RESTART
+APP 1
+HAP 1
+SP 53001 OK Ghost + invincibility: ON
+SP 53002 OK Boss command OK: spawn . Use boss status.
+SP 53003 OK AEGIS-OMEGA: mode=ON phase=1 hp=3350/3400 bullets=13 attack=11 shield=0 armor=320 victory=0. help boss
+SP 53004 OK Boss command OK: phase 2. Use boss status.
+SP 53005 OK AEGIS-OMEGA: mode=ON phase=2 hp=2571/3400 bullets=291 attack=5 shield=0 armor=256 victory=0. help boss
+SP 53006 OK Boss command OK: phase 3. Use boss status.
+SP 53007 OK AEGIS-OMEGA: mode=ON phase=3 hp=1559/3400 bullets=282 attack=8 shield=0 armor=256 victory=0. help boss
+SP 53008 OK Boss command OK: phase 4. Use boss status.
+SP 53009 OK AEGIS-OMEGA: mode=ON phase=4 hp=585/3400 bullets=321 attack=10 shield=0 armor=256 victory=0. help boss
+SP 53010 OK Boss command OK: kill . Use boss status.
+HAP 32

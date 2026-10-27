@@ -25,8 +25,8 @@ export function mountGameConsole(root, send) {
         <p class="hint">路线冲突时，先选择“重置进化路线”。</p>
       </section>
       <section><h3>Boss 控制</h3>
-        <form data-action="boss" class="command-row">${field('value','Boss 操作',[['spawn','立即召唤'],['phase 1','第一阶段'],['phase 2','第二阶段'],['phase 3','第三阶段'],['kill','击败 Boss'],['mode on','开启提前登场'],['mode off','关闭提前登场'],['status','查询 Boss 状态']])}<button type="submit" class="button glass">执行</button></form>
-        <p class="hint">阶段切换需要已有 Boss。提前登场为生存 3 分 30 秒；正常终局为五分钟。</p>
+        <form data-action="boss" class="command-row">${field('value','Boss 操作',[['spawn','立即召唤'],['phase 1','第一阶段'],['phase 2','第二阶段'],['phase 3','第三阶段'],['phase 4','最终段'],['kill','击败 Boss'],['mode on','开启提前登场'],['mode off','关闭提前登场'],['status','查询 Boss 状态']])}<button type="submit" class="button glass">执行</button></form>
+        <p class="hint">阶段切换需要已有 Boss，最终段带 15 秒过载倒计时。提前登场为生存 3 分 30 秒；正常终局为五分钟。</p>
         <form data-action="query" class="command-row">${field('value','查询与帮助',[['status','游戏状态'],['weapons','武器状态'],['upgrades','属性数值'],['evolutions','当前进化'],['help 1','指令概览'],['help 2','敌人与演示帮助'],['help 3','武器帮助'],['help 4','升级帮助'],['help 5','进化帮助'],['help boss','Boss 帮助']])}<button type="submit" class="button glass">查询</button></form>
       </section>
     </div>

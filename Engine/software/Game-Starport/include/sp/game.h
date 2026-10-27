@@ -181,6 +181,49 @@ enum {
 #define SP_SPRITE_STEALTH_CLOAK_OUT UINT16_C(16)
 #define SP_SPRITE_PLASMA_FIELD UINT16_C(17)
 #define SP_SPRITE_BLAST_EXPLOSION UINT16_C(18)
+/* Boss 弹幕被消除时原地变成的火花（取 Boss 激光特效图集的爆散帧）。 */
+#define SP_SPRITE_BOSS_SPARK UINT16_C(19)
+
+/* Boss 弹的外观：sprite_id 低 3 位为色板，SP_BOSS_LOOK_LARGE 为 48px 大玉。
+ * 色板 0 橙红、1 蓝、2 紫、3 绿、4 金、5 青白；同色板大小玉判定半径不同。 */
+#define SP_BOSS_LOOK_PALETTES 6u
+#define SP_BOSS_LOOK_LARGE UINT16_C(8)
+
+/* Boss 四段血量：第一至三段与最终段（LAST STAND），总和为最大血量。
+ * 按主机模拟的输出区间取值：强力流派每段都会碰到"招式未放完"的护盾，
+ * 中等流派约 65 秒、最弱流派靠破甲约 2 分钟击破。HUD 血条刻度画在阶段线上。 */
+#define SP_BOSS_HP_STAGE1 800u
+#define SP_BOSS_HP_STAGE2 1000u
+#define SP_BOSS_HP_STAGE3 1000u
+#define SP_BOSS_HP_LAST 600u
+#define SP_BOSS_HP_FLOOR4 SP_BOSS_HP_LAST
+#define SP_BOSS_HP_FLOOR3 (SP_BOSS_HP_FLOOR4 + SP_BOSS_HP_STAGE3)
+#define SP_BOSS_HP_FLOOR2 (SP_BOSS_HP_FLOOR3 + SP_BOSS_HP_STAGE2)
+#define SP_BOSS_HP_MAX (SP_BOSS_HP_FLOOR2 + SP_BOSS_HP_STAGE1)
+
+/* AEGIS-OMEGA 的招式编号，快照 boss_attack 使用；0 表示入场、转场或死亡。 */
+typedef enum sp_boss_attack_id {
+    SP_BOSS_ATTACK_NONE = 0,
+    SP_BOSS_ATTACK_LOCKDOWN,   /* 一阶段：交替扇形幕 + 精确三连瞄准弹 */
+    SP_BOSS_ATTACK_SNIPER,     /* 一阶段：环形弹减速停住，再依次瞄准玩家 */
+    SP_BOSS_ATTACK_RAY,        /* 一阶段：追踪对准后锁定的单束激光 */
+    SP_BOSS_ATTACK_HELIX,      /* 二阶段：反向旋转、逐渐弯曲的双螺旋弹流 */
+    SP_BOSS_ATTACK_PULSE,      /* 二阶段：加速环，缺口落在玩家左右两侧 */
+    SP_BOSS_ATTACK_TWIN_RAY,   /* 二阶段：夹住玩家的两束激光 + 走廊瞄准弹 */
+    SP_BOSS_ATTACK_CROSS,      /* 三阶段：十字激光 + 留安全楔的密环 */
+    SP_BOSS_ATTACK_BLOOM,      /* 三阶段：五瓣弯曲花形弹 + 重型大玉 */
+    SP_BOSS_ATTACK_METEOR,     /* 三阶段：侧炮抛射弧线弹 + 加速环 */
+    SP_BOSS_ATTACK_LAST_STAND, /* 最终段：三臂螺旋，限时后核心过载自爆 */
+    SP_BOSS_ATTACK_CORE        /* 招式间的核心暴露窗口，受到伤害提高 */
+} sp_boss_attack_id;
+
+/* 快照 boss_laser_mode：0 无、1 单束竖直、2 双束竖直、3 十字。 */
+enum {
+    SP_BOSS_LASER_NONE = 0,
+    SP_BOSS_LASER_SINGLE,
+    SP_BOSS_LASER_TWIN,
+    SP_BOSS_LASER_CROSS
+};
 
 typedef struct sp_entity_view {
     sp_entity_handle handle;
@@ -270,14 +313,26 @@ typedef struct sp_game_snapshot {
     uint8_t evolution_stage;      /* 0 normal, 1 base, 2 branch, 3 ultimate */
     uint8_t evolution_branch;     /* 0 none, 1 rail, 2 armor, 3 cluster, 4 plasma */
     uint8_t boss_mode;           /* opt-in mode; normal survival stays untouched */
-    uint8_t boss_phase;          /* 0 none, 1 defense, 2 spiral, 3 judgment */
+    uint8_t boss_phase;          /* 0 none, 1 defense, 2 spiral, 3 judgment, 4 last stand */
     uint8_t boss_victory;        /* boss defeat triggers mission clear */
     uint8_t boss_weakpoint;      /* vulnerable during post-pattern recovery */
     uint16_t boss_hp, boss_max_hp;
     int32_t boss_arena_x, boss_arena_y; /* legacy diagnostics; never locks camera */
     uint16_t boss_bullet_count;
-    uint8_t boss_attack;         /* 1 fan, 2 spiral, 3 ring, 4 laser tell, 5 laser */
-    uint8_t boss_transition_ticks; /* 72..0, zero means normal attack phase */
+    uint8_t boss_attack;         /* sp_boss_attack_id; 0 during entry/transition/death */
+    uint8_t boss_transition_ticks; /* 转场剩余步数，0 表示正常出招 */
+    uint8_t boss_entry_ticks;    /* 入场演出剩余步数 */
+    uint8_t boss_shielded;       /* 本阶段招式未放完时血量停在阶段线，护盾吸收伤害 */
+    uint16_t boss_armor_q8;      /* 破甲倍率，256 = 1.0；阶段拖得越久越高 */
+    uint16_t boss_attack_ticks;  /* 当前招式已进行步数 */
+    uint16_t boss_attack_length; /* 当前招式总步数 */
+    uint16_t boss_death_ticks;   /* 死亡演出剩余步数，0 表示未在死亡演出中 */
+    uint16_t boss_overload_ticks;/* 最终段自爆倒计时 */
+    uint8_t boss_laser_mode;     /* SP_BOSS_LASER_* */
+    uint8_t boss_laser_state;    /* 1 预警，2 发射 */
+    int16_t boss_laser_dx[2];    /* 激光相对 Boss 中心的水平偏移（双束用两个） */
+    uint32_t boss_cancel_events; /* 消弹次数（转场、死亡），供画面震动与闪光 */
+    uint32_t boss_shield_hits;   /* 护盾吸收命中次数，供画面闪光 */
 } sp_game_snapshot;
 
 /* Configuration and caller-owned storage.  The returned alignment is a byte
@@ -380,7 +435,8 @@ sp_game_status sp_game_debug_evolve(sp_game *game, sp_upgrade_id upgrade,
                                     bool preset, uint8_t *out_unlocked);
 sp_game_status sp_game_debug_evolve_reset(sp_game *game);
 /* Optional Touhou-style boss encounter, enabled from the debug console.
- * Existing survival behavior is unchanged unless boss mode is enabled. */
+ * Existing survival behavior is unchanged unless boss mode is enabled.
+ * boss phase 1..3 跳到该阶段开头（转场演出照常），4 直接进入最终段。 */
 sp_game_status sp_game_debug_boss_mode(sp_game *game, bool enabled);
 sp_game_status sp_game_debug_boss_spawn(sp_game *game);
 sp_game_status sp_game_debug_boss_phase(sp_game *game, uint8_t phase);

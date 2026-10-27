@@ -1,9 +1,9 @@
 `timescale 1ns/1ps
 `default_nettype none
 `include "engine_regs.vh"
-module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_READ_ERROR=0);
-    longint command_started,alpha_cycles=0;
-    integer alpha_cases=0;
+module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_READ_ERROR=0, PERF_MODEL=0);
+    longint command_started,alpha_cycles=0,copy_cycles=0;
+    integer alpha_cases=0,copy_cases=0;
     localparam READ_PORTS=2;
     reg clk=0, rst_n=0;
     always #5 clk=~clk;
@@ -20,6 +20,9 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
     defparam ram.READ_STEP_BYTES=16;
     defparam ram.CONTINUOUS_READ=CONTINUOUS_READ;
     defparam ram.LATE_READ_ERROR=LATE_READ_ERROR;
+    // 性能模型：读首拍40周期、写响应30周期，仅用于比较访存重叠，不代表实板DDR时序。
+    defparam ram.READ_LATENCY=PERF_MODEL ? 40 : 0;
+    defparam ram.WRITE_LATENCY=PERF_MODEL ? 30 : 0;
     wire [27:0] engine_read_addr;
     wire [3:0] engine_read_id;
     assign araddr[1]={4'b0,engine_read_addr};
@@ -122,11 +125,11 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
             do apb_read(`ENGINE_REG_COMPLETED,value);while(value!=token);
             apb_read(`ENGINE_REG_RESULT,value);
             if(value!=error_code) $fatal(1,"List validation result got=%0d expected=%0d",value,error_code);
-            if(ram.writing || ram.reading || m_bvalid || m_rvalid) $fatal(1,"List completion before final response");
+            if(ram.writing || ram.reading || ram.b_count || m_bvalid || m_rvalid) $fatal(1,"List completion before final response");
         end
     endtask
     reg done=0;
-    integer background_run=0, max_background_run=0;
+    integer background_run=0, max_background_run=0, overlap_read_write=0, overlap_read_response=0;
     string filename;
     reg hold_aw=0, hold_w=0, hold_ar=0;
     reg [39:0] saved_aw;
@@ -140,9 +143,20 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
                 background_run++;
                 if(background_run>max_background_run) max_background_run=background_run;
             end else background_run=0;
-            if (engine.u_rect.rectangles.u_c.state==engine.u_rect.rectangles.u_c.SCAN &&
-                (engine.u_rect.rectangles.u_c.mix_read_valid || engine.u_rect.rectangles.u_c.mix_valid0 || engine.u_rect.rectangles.u_c.mix_valid1))
-                $fatal(1,"混合流水尚未排空就扫描写出");
+            if (engine.u_rect.rectangles.u_c.handoff &&
+                (engine.u_rect.rectangles.u_c.mix_read_valid || engine.u_rect.rectangles.u_c.mix_valid0 || engine.u_rect.rectangles.u_c.mix_valid1 ||
+                 engine.u_rect.rectangles.u_c.source_valid || engine.u_rect.rectangles.u_c.bank_write_valid))
+                $fatal(1,"装载流水尚未排空就交给写出");
+            if (engine.u_rect.rectangles.u_c.wstate!=engine.u_rect.rectangles.u_c.W_IDLE &&
+                engine.u_rect.rectangles.u_c.w_half==engine.u_rect.rectangles.u_c.half)
+                $fatal(1,"写出与装载占用同一半工作区");
+            // 覆盖统计：装载等待或接收读数据期间，写出正在发突发；或仍有写响应在途。
+            if (engine.u_rect.rectangles.u_c.state inside {engine.u_rect.rectangles.u_c.AR, engine.u_rect.rectangles.u_c.READ,
+                 engine.u_rect.rectangles.u_c.DST_AR, engine.u_rect.rectangles.u_c.DST_READ}) begin
+                if (engine.u_rect.rectangles.u_c.wstate inside {engine.u_rect.rectangles.u_c.W_AW, engine.u_rect.rectangles.u_c.W_WRITE})
+                    overlap_read_write++;
+                if (engine.u_rect.rectangles.u_c.outstanding!=0) overlap_read_response++;
+            end
             if (hold_aw && (!awvalid[1] || {awaddr[1],awlen[1]}!==saved_aw)) $fatal(1,"加速器AW停顿不稳定");
             if (hold_ar && (!arvalid[1] || {araddr[1],arlen[1],arsize[1]}!==saved_ar)) $fatal(1,"加速器AR停顿不稳定");
             if (hold_w && (!wvalid[1] || {wdata[1],wstrb[1],wlast[1]}!==saved_w)) $fatal(1,"加速器W停顿不稳定");
@@ -289,12 +303,16 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
             value=~token;
             while (value!=token) apb_read(`ENGINE_REG_COMPLETED,value);
             if(values[0]==4 && values[23]==0) begin alpha_cycles+=($time-command_started)/10;alpha_cases++; end
+            if(values[0]!=1 && values[23]==0) begin copy_cycles+=($time-command_started)/10;copy_cases++; end
             apb_read(`ENGINE_REG_RESULT,value);
             if (value!==(RECT_LIST_MODE && values[23]==1 ? 5 : values[23])) $fatal(1,"结果错误 case=%0d got=%0d expected=%0d",case_index,value,values[23]);
             if (values[24] && (ram.reads-old_reads!=list_reads || ram.writes!=old_writes)) $fatal(1,"空/非法命令产生总线访问");
             if (values[23]==3) begin
                 if (ram.reads-old_reads!=source_reads+background_reads+list_reads) $fatal(1,"错误后未排空已发读取");
-                if (ram.writes-old_writes!=(values[32]==32'hffffffff ? (values[25]!=0 || values[27]!=0) : values[32])) $fatal(1,"错误后的写入次数不正确");
+                if (values[32]==32'hfffffffe) begin
+                    // 多组写响应错误：至少写完首组16拍，至多全部38拍，且出错后不再发新组。
+                    if (ram.writes-old_writes<16 || ram.writes-old_writes>=38) $fatal(1,"多组写错误后的写入拍数=%0d",ram.writes-old_writes);
+                end else if (ram.writes-old_writes!=(values[32]==32'hffffffff ? (values[25]!=0 || values[27]!=0) : values[32])) $fatal(1,"错误后的写入次数不正确");
             end
             if (values[30]!=32'hffffffff && source_reads!=values[30]) $fatal(1,"源读取量错误 case=%0d",case_index);
             // The 20-pixel fault vectors include a partial final word. Its
@@ -302,10 +320,10 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
             if(values[1]==32'h1000 && values[3]==20 && values[4]==1 && values[30]==3 && source_bursts!=1)
                 $fatal(1,"Partial source tail was not merged case=%0d",case_index);
             if (values[31]!=32'hffffffff && background_reads!=values[31]) $fatal(1,"不必要或遗漏的背景读 case=%0d got=%0d expected=%0d",case_index,background_reads,values[31]);
-            if (values[32]!=32'hffffffff && ram.writes-old_writes!=values[32]) $fatal(1,"写拍数错误 case=%0d",case_index);
-            if (ram.writing || ram.reading || m_bvalid || m_rvalid) $fatal(1,"过早报告命令完成");
+            if (values[32]<32'hfffffffe && ram.writes-old_writes!=values[32]) $fatal(1,"写拍数错误 case=%0d",case_index);
+            if (ram.writing || ram.reading || ram.b_count || m_bvalid || m_rvalid) $fatal(1,"过早报告命令完成");
             for (integer a=0;a<65536;a++)
-                if (ram.peek(a)!==expected[a]) $fatal(1,"内存错误 case=%0d addr=%x got=%x expected=%x",case_index,a,ram.peek(a),expected[a]);
+                if (values[32]!=32'hfffffffe && ram.peek(a)!==expected[a]) $fatal(1,"内存错误 case=%0d addr=%x got=%x expected=%x",case_index,a,ram.peek(a),expected[a]);
             total_reads+=ram.reads-old_reads; total_writes+=ram.writes-old_writes;
             total_source_bursts+=source_bursts;
             if(values[0]!=1) begin copy_writes+=ram.writes-old_writes; copy_bursts+=ram.write_bursts-old_bursts; end
@@ -383,14 +401,32 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
             // 预取到非法表项：前一条已完成，批次报描述符错误。
             store_cmd(8,`ENGINE_OP_COPY,0,32'h4000,0,0,0,0,8,8,0,0,255);
             store_list_word(9*16+15,1);run_list(LIST_BASE+512,2,5);
+            // 填充后立即复制刚填充的区域，须读到新像素。
+            store_list_word(9*16+15,0);
+            apb_write(`ENGINE_REG_SRC_WINDOW_BASE,32'h9000);apb_write(`ENGINE_REG_SRC_WINDOW_LIMIT,32'h9400);
+            set_target(32'h9000);
+            for(integer c=0;c<4;c++) store_cmd(10+c,`ENGINE_OP_FILL,0,0,0,0,c*4,c,4,2,16'h1357+c,0,255);
+            store_cmd(14,`ENGINE_OP_COPY,0,32'h9000,0,0,16,8,16,5,0,0,255);
+            run_list(LIST_BASE+640,5,0);
+            for(integer y=0;y<5;y++) for(integer x=0;x<16;x++) begin
+                value=y==x/4 && y<4 ? 16'h1357+x/4 : {ram.peek(32'h9001+y*64+x*2),ram.peek(32'h9000+y*64+x*2)};
+                if({ram.peek(32'h9001+(y+8)*64+(x+16)*2),ram.peek(32'h9000+(y+8)*64+(x+16)*2)}!==value[15:0])
+                    $fatal(1,"Copy after posted fill read stale pixels x=%0d y=%0d",x,y);
+            end
+            // 批次内填充写响应出错：后续命令停止，批次报AXI错误。
+            inject_bresp=2;run_list(LIST_BASE+640,4,3);inject_bresp=0;
+            run_list(LIST_BASE+640,1,0);
             $display("RECT_LIST_PREFETCH used=%0d copy_overlap_cycles=%0d",prefetch_used,prefetch_copy_overlap);
         end
         if(max_copy_burst!=16 || !merged_copy_bursts || copy_bursts>=copy_writes) $fatal(1,"write merging was not exercised");
         if(!write_stall_checks) $fatal(1,"Write backpressure was not exercised");
         if(CONTINUOUS_READ && max_background_run<16) $fatal(1,"未覆盖完整16拍连续背景接收");
+        if(!overlap_read_write || !overlap_read_response)
+            $fatal(1,"读写重叠未覆盖 read_write=%0d read_response=%0d",overlap_read_write,overlap_read_response);
+        $display("COPY_OVERLAP read_with_write_cycles=%0d read_with_pending_b_cycles=%0d",overlap_read_write,overlap_read_response);
         $display("COPY_BACKGROUND_PIPELINE continuous=%0d late_error=%0d max_run=%0d",CONTINUOUS_READ,LATE_READ_ERROR,max_background_run);
         $display("COPY_PASS rect_list=%0d cases=%0d read_beats=%0d write_beats=%0d copy_write_beats=%0d copy_write_bursts=%0d max_copy_burst=%0d stall_checks=%0d",RECT_LIST_MODE,count,total_reads,total_writes,copy_writes,copy_bursts,max_copy_burst,write_stall_checks);
-        $display("COPY_PERF alpha_cases=%0d alpha_command_cycles=%0d",alpha_cases,alpha_cycles);
+        $display("COPY_PERF perf_model=%0d alpha_cases=%0d alpha_command_cycles=%0d copy_cases=%0d copy_command_cycles=%0d",PERF_MODEL,alpha_cases,alpha_cycles,copy_cases,copy_cycles);
         $display("COPY_SOURCE_REQUESTS bursts=%0d",total_source_bursts);
         done=1; $finish;
     end

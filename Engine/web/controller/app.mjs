@@ -8,6 +8,7 @@ import {mountInput} from './input.mjs';
 import {GamepadFeedback, parseFeedback} from './haptics.mjs';
 
 const $=id=>document.getElementById(id);
+const appName=name=>name==='demo'?'基础 Demo':'像素游戏';
 const sceneValue=()=>Number(document.querySelector('input[name="scene"]:checked').value);
 const mapper=new GamepadInput();
 const haptics=new GamepadFeedback(error=>notice('手柄震动发送失败：'+error.message,true));
@@ -17,6 +18,14 @@ let connecting=false, closing=false, changing=false, active='demo';
 let selected='', selectedIdentity='', knownPads='', lastPad=null;
 let shoulders=0, demoMask=0, paused=0, sent=0, sentBytes=0;
 let confirmedMode=null;
+// 模式包在板端可重复接收：同一模式不会重开游戏，只会再回复一次 APP。
+const MODE_RETRY_MS=1000;
+const MODE_ATTEMPTS=5;
+const RECONNECT_DELAYS=Object.freeze([500,1000,2000,4000,8000]);
+const PORT_STORAGE='ti60-controller-port';
+// 线路噪声（如开发板重新配置时的断开电平）只让本次读取失效，串口仍可继续读取。
+const recoverableReadErrors=new Set(['BreakError','FramingError','ParityError','BufferOverrunError']);
+let modeWait=null, knownPort=null, autoReconnect=false, deviceLost=false, reconnectTimer=null, reconnectAttempt=0;
 const gameConsole=mountGameConsole($('starport-console'),bytes=>sender.enqueue(bytes));
 const input=mountInput({decorate:trackGlassSurface,send:sendGame,onChange:source=>{$('send-label').textContent=source?source+'控制中':'连接即用';}});
 
@@ -66,8 +75,8 @@ function sendGame(held,events=0) {
   return sender && !sender.failed?sender.send(held,events):Promise.resolve();
 }
 function writeError(error) {
-  input.release();resetInput();status();
-  notice(`串口发送失败：${error.message}。请重新连接串口。`,true);
+  input.release();resetInput();
+  queueMicrotask(()=>closeConnection(`串口发送失败（${error.message}），`,true));
 }
 async function stopControl(message,releaseAll=false) {
   haptics.stop();
@@ -76,8 +85,10 @@ async function stopControl(message,releaseAll=false) {
   if(releaseAll&&active==='game')await sendGame(0).catch(()=>{});
 }
 async function switchPanel(next) {
-  if(next===active || changing || closing || connecting) return;
-  changing=true;status();
+  if(changing || closing || connecting) return;
+  // 再次点击当前页签：开发板尚未确认此模式时重新同步。
+  if(next===active && (confirmedMode===active || !sender || sender.failed)) return;
+  changing=true;clearModeWait();status();
   try {
     await stopControl(undefined,active==='game');
     if(sender) await sender.tail;
@@ -88,12 +99,41 @@ async function switchPanel(next) {
     notice('切换指令发送失败：'+error.message,true);
   } finally { changing=false;status();if(active==='game')$('game-panel').focus({preventScroll:true}); }
 }
-async function selectApplication() {
-  confirmedMode=null;status();
-  notice('正在切换'+(active==='demo'?'基础 Demo':'像素游戏')+'…');
+async function selectApplication(message='正在切换'+appName(active)+'…') {
+  clearModeWait();confirmedMode=null;status();
+  notice(message);
   await sender.enqueue(encodeMode(active));
+  waitForMode();
   if(active==='demo') await sendDemo();
   else await sendGame(0);
+}
+function clearModeWait() {
+  if(modeWait) clearTimeout(modeWait.timer);
+  modeWait=null;
+}
+// 收到对应 APP 前定时重发模式包；放弃后仍接受迟到的确认。
+function waitForMode() {
+  const wait={target:active,attempts:1,timer:0};modeWait=wait;
+  const retry=()=>{
+    if(modeWait!==wait) return;
+    if(!sender || sender.failed || closing || confirmedMode===wait.target) { modeWait=null;return; }
+    if(wait.attempts>=MODE_ATTEMPTS) {
+      modeWait=null;
+      notice('未收到开发板应答。请确认开发板已上电、所选串口连接的是开发板；收到应答后会自动恢复。',true);
+      return;
+    }
+    wait.attempts++;
+    sender.enqueue(encodeMode(wait.target)).catch(()=>{});
+    wait.timer=setTimeout(retry,MODE_RETRY_MS);
+  };
+  wait.timer=setTimeout(retry,MODE_RETRY_MS);
+}
+// 开发板重新启动后回到默认的游戏模式，按网页当前页签重新下发模式与 Demo 设置。
+async function resynchronize() {
+  if(!sender || sender.failed || closing) return;
+  await stopControl();
+  try { await selectApplication('检测到开发板重新启动，正在恢复'+appName(active)+'…'); }
+  catch { /* writeError 已统一提示并处理重连。 */ }
 }
 for(const name of ['demo','game']) $('tab-'+name).addEventListener('click',()=>switchPanel(name));
 $('tab-demo').parentElement.addEventListener('keydown',async event=>{
@@ -110,10 +150,15 @@ function telemetry(line) {
     return;
   }
   if(gameConsole.onLine(line)) return;
+  // 重新配置时线路上的杂散字节可能落在同一行，不按行首匹配。
+  if(line.includes('CONTROLLER_READY')) { resynchronize();return; }
   if(/^APP [01]$/.test(line)) {
     confirmedMode=Number(line.slice(4))===MODE.demo?'demo':'game';
-    if(confirmedMode!==active) stopControl('开发板模式已改变，输入已释放。');
-    if(confirmedMode===active) notice('开发板已切换到'+(active==='demo'?'基础 Demo。':'Starport，键盘、手柄可直接操作。'));
+    if(confirmedMode!==active) stopControl(modeWait?undefined:'开发板模式已改变，输入已释放。点击当前页签可重新同步。');
+    if(confirmedMode===active) {
+      clearModeWait();reconnectAttempt=0;
+      notice('开发板已切换到'+(active==='demo'?'基础 Demo。':'Starport，键盘、手柄可直接操作。'));
+    }
     status();return;
   }
   if(line.startsWith('BITBLT_ERROR') || line.startsWith('STARPORT_ERROR') || line.startsWith('CONTROLLER_ERROR')) {
@@ -136,29 +181,38 @@ function telemetry(line) {
   $('errors').textContent=`${s.repeats} / ${s.errors}`;
   $('request').textContent=`开发板已接收 ${s.accepted} 条设置。`;
 }
-async function readLoop(currentReader,currentPort) {
-  const decoder=new TextDecoder();let buffer='';
+async function readLoop(currentPort) {
+  const decoder=new TextDecoder();let buffer='',reason='串口读取已停止，';
   try {
-    while(true) {
-      const {value,done}=await currentReader.read();if(done) break;
-      buffer+=decoder.decode(value,{stream:true});
-      let end;
-      while((end=buffer.indexOf('\n'))>=0) {
-        telemetry(buffer.slice(0,end).trim());buffer=buffer.slice(end+1);
+    while(port===currentPort && !closing && currentPort.readable) {
+      const currentReader=currentPort.readable.getReader();reader=currentReader;
+      try {
+        while(true) {
+          const {value,done}=await currentReader.read();if(done) return;
+          buffer+=decoder.decode(value,{stream:true});
+          let end;
+          while((end=buffer.indexOf('\n'))>=0) {
+            telemetry(buffer.slice(0,end).trim());buffer=buffer.slice(end+1);
+          }
+          if(buffer.length>4096) buffer='';
+        }
+      } catch(error) {
+        if(closing || !recoverableReadErrors.has(error?.name)) throw error;
+        buffer='';
+      } finally {
+        currentReader.releaseLock();
+        if(reader===currentReader) reader=null;
       }
-      if(buffer.length>4096) buffer='';
     }
   } catch(error) {
-    if(!closing) notice('串口读取中断：'+error.message,true);
+    reason=`串口读取中断（${error.message}），`;
   } finally {
-    currentReader.releaseLock();
-    if(reader===currentReader) reader=null;
-    if(!closing && port===currentPort) queueMicrotask(()=>closeConnection('串口读取已停止，请重新连接。',true));
+    if(!closing && port===currentPort) queueMicrotask(()=>closeConnection(reason,true));
   }
 }
 async function closeConnection(message='串口已断开。',failed=false) {
   if(closing) return;
-  closing=true;changing=true;
+  closing=true;changing=true;clearModeWait();
   if(failed && sender) sender.failed=true;
   status();
   try {
@@ -170,35 +224,103 @@ async function closeConnection(message='串口已断开。',failed=false) {
   } finally {
     sender=null;reader=null;readTask=null;port=null;confirmedMode=null;closing=false;changing=false;
     $('port-label').textContent=failed?'设备已断开':'开发板串口尚未连接';
-    notice(message,failed);status();
+    if(failed) recoverConnection(message);else notice(message);
+    status();
   }
 }
-$('connect').addEventListener('click',async()=>{
+// 意外断开后按退避间隔重开上次的串口；USB 拔出时改为等待重新插入。
+function recoverConnection(reason) {
+  clearTimeout(reconnectTimer);reconnectTimer=null;
+  if(!autoReconnect || !knownPort) { notice(reason+'请重新连接串口。',true);return; }
+  if(deviceLost) { notice(reason+'重新插入后会自动连接。',true);return; }
+  if(reconnectAttempt>=RECONNECT_DELAYS.length) { notice(reason+'自动重连未成功，请检查连线后点击“连接串口”。',true);return; }
+  const delay=RECONNECT_DELAYS[reconnectAttempt++];
+  notice(`${reason}${delay/1000} 秒后自动重连…`,true);
+  reconnectTimer=setTimeout(async()=>{
+    reconnectTimer=null;
+    const candidate=await grantedPort(knownPort);
+    if(candidate) openPort(candidate,true);
+    else recoverConnection('未找到上次使用的串口，');
+  },delay);
+}
+function portKey(candidate) {
+  const info=candidate.getInfo();
+  return info.usbVendorId===undefined?'':info.usbVendorId+':'+(info.usbProductId??0);
+}
+function savedPortKey() {
+  try { return localStorage.getItem(PORT_STORAGE) || ''; } catch { return ''; }
+}
+function rememberPort(candidate) {
+  try { const key=portKey(candidate);if(key) localStorage.setItem(PORT_STORAGE,key);else localStorage.removeItem(PORT_STORAGE); } catch {}
+}
+// 只自动打开能唯一确定的已授权串口；同型号多个通道（如 FT4232H）交给手动选择。
+async function grantedPort(preferred=null) {
+  const ports=await navigator.serial.getPorts().catch(()=>[]);
+  if(preferred && ports.includes(preferred)) return preferred;
+  const key=savedPortKey(),matches=key?ports.filter(candidate=>portKey(candidate)===key):ports;
+  return matches.length===1?matches[0]:null;
+}
+async function portConnected(target) {
+  if(!autoReconnect || port || connecting || closing) return;
+  if(target!==knownPort && portKey(target)!==savedPortKey()) return;
+  deviceLost=false;reconnectAttempt=0;
+  const candidate=await grantedPort(knownPort);
+  if(candidate) await openPort(candidate,true);
+  else notice('检测到串口重新接入，请点击“连接串口”选择开发板串口。');
+}
+function portDisconnected(target) {
+  if(target!==port && target!==knownPort) return;
+  deviceLost=true;clearTimeout(reconnectTimer);reconnectTimer=null;
+  if(target===port) closeConnection('USB 串口已断开，',true);
+  else if(autoReconnect && !connecting) notice('USB 串口已断开，重新插入后会自动连接。',true);
+}
+async function restorePort() {
+  if(!navigator.serial || !window.isSecureContext) return;
+  autoReconnect=!!savedPortKey();
+  const candidate=await grantedPort();
+  if(!candidate) return;
+  knownPort=candidate;autoReconnect=true;
+  await openPort(candidate,true);
+}
+async function openPort(candidate,automatic=false) {
   if(port || connecting || closing) return;
-  connecting=true;status();let candidate;
+  connecting=true;clearTimeout(reconnectTimer);reconnectTimer=null;status();
+  if(automatic) notice('正在自动连接开发板串口…');
   try {
-    candidate=await navigator.serial.requestPort();
     await candidate.open({baudRate:115200,dataBits:8,stopBits:1,parity:'none',flowControl:'none'});
-    port=candidate;
+    port=candidate;knownPort=candidate;autoReconnect=true;deviceLost=false;rememberPort(candidate);
     sender=new PacketWriter(port.writable.getWriter(),bytes=>{
       sent++;sentBytes+=bytes.length;
       $('sent-count').textContent=sent.toLocaleString();$('sent-bytes').textContent=sentBytes.toLocaleString();
       $('last-packet').textContent=Array.from(bytes,b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ');
     },writeError);
-    reader=port.readable.getReader();readTask=readLoop(reader,port);
+    readTask=readLoop(port);
     const info=port.getInfo();
     $('port-label').textContent=info.usbVendorId===undefined?'串口已连接':
       `USB ${info.usbVendorId.toString(16).padStart(4,'0')}:${(info.usbProductId??0).toString(16).padStart(4,'0')}`;
     await selectApplication();
   } catch(error) {
-    if(port) await closeConnection('连接失败：'+error.message,true);
+    if(port) await closeConnection(`连接失败（${error.message}），`,true);
     else {
-      if(candidate) await candidate.close().catch(()=>{});
-      notice(error.name==='NotFoundError'?'已取消选择串口。':'连接失败：'+error.message,error.name!=='NotFoundError');
+      await candidate.close().catch(()=>{});
+      if(automatic) recoverConnection(`自动连接失败（${error.message}），`);
+      else notice('连接失败：'+error.message,true);
     }
   } finally { connecting=false;status(); }
+}
+$('connect').addEventListener('click',async()=>{
+  if(port || connecting || closing) return;
+  clearTimeout(reconnectTimer);reconnectTimer=null;
+  connecting=true;status();let candidate;
+  try { candidate=await navigator.serial.requestPort(); }
+  catch(error) { notice(error.name==='NotFoundError'?'已取消选择串口。':'连接失败：'+error.message,error.name!=='NotFoundError'); }
+  finally { connecting=false;status(); }
+  if(candidate) { reconnectAttempt=0;await openPort(candidate); }
 });
-$('disconnect').addEventListener('click',()=>closeConnection());
+$('disconnect').addEventListener('click',()=>{
+  autoReconnect=false;clearTimeout(reconnectTimer);reconnectTimer=null;
+  closeConnection();
+});
 $('release').addEventListener('click',()=>stopControl('输入已松开，再次操作即可继续。',true));
 document.addEventListener('stop-game-input',()=>stopControl(undefined,true));
 $('gamepads').addEventListener('change',()=>{ input.resetPad();resetInput();selected=$('gamepads').value;selectedIdentity=''; });
@@ -208,9 +330,10 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden) stopControl();
 });
 window.addEventListener('pagehide',()=>stopControl());
-if(navigator.serial) navigator.serial.addEventListener('disconnect',event=>{
-  if(event.target===port) closeConnection('USB 串口已断开，请重新连接。',true);
-});
+if(navigator.serial) {
+  navigator.serial.addEventListener('disconnect',event=>portDisconnected(event.target));
+  navigator.serial.addEventListener('connect',event=>portConnected(event.target));
+}
 
 function demoConfig() {
   const scene=sceneValue(),rgb=parseInt($('color').value.slice(1),16);
@@ -387,6 +510,7 @@ function frame() {
 if(!window.isSecureContext) notice('请通过启动脚本提供的本机地址打开控制台。',true);
 else if(!navigator.serial) notice('当前浏览器未提供 Web Serial，请使用电脑上的 Chrome 或 Edge。',true);
 createNumberSteppers();showDemo(defaults);status();requestAnimationFrame(frame);
+restorePort();
 document.addEventListener('input',updateRangeAppearance);
 const padSettings=document.querySelector('.pad-settings');
 function fitPadSettings() {

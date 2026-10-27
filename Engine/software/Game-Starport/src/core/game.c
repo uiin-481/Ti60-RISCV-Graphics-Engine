@@ -45,17 +45,36 @@ _Static_assert(SP_GAME_GRID_COLUMNS * SP_GAME_GRID_ROWS <= SP_GRID_CELL_COUNT, "
 #define SP_BOSS_REAR_OFFSET_Y 140
 #define SP_BOSS_NORTH_ENTER_Y 218
 #define SP_BOSS_NORTH_EXIT_Y 278
-#define SP_BOSS_PHASE_INTRO_TICKS UINT16_C(72)
 #define SP_BOSS_CHASE_SPEED_X 3
 #define SP_BOSS_CHASE_SPEED_Y 3
-#define SP_BOSS_DEATH_TICKS UINT16_C(48)
 #define SP_BOSS_ENTRY_TICKS UINT8_C(96)
 #define SP_BOSS_TURN_TICKS UINT8_C(32)
 #define SP_BOSS_BULLET_HIT_RADIUS2 INT64_C(25)
 #define SP_BOSS_BULLET_GRAZE_RADIUS2 INT64_C(196)
-#define SP_BOSS_LASER_GRAZE_HALF_WIDTH 22
-#define SP_BOSS_LASER_GRAZE_HALF_WIDTH_WIDE 34
+#define SP_BOSS_LARGE_HIT_RADIUS2 INT64_C(144)
+#define SP_BOSS_LARGE_GRAZE_RADIUS2 INT64_C(484)
+#define SP_BOSS_LASER_HIT_HALF_WIDTH 7
+#define SP_BOSS_LASER_GRAZE_HALF_WIDTH 24
 #define SP_BOSS_LASER_GRAZE_COOLDOWN UINT8_C(6)
+/* 战斗节奏：三阶段 + 最终段。每个阶段的招式至少完整放一轮才允许掉到下一条
+ * 阶段线（未放完时护盾把血量停在线上）；阶段拖过预期时长后破甲倍率逐步上升，
+ * 弱构筑也能在两分钟左右结束。最终段限时，超时核心过载自爆。 */
+#define SP_BOSS_MAX_HP ((uint16_t)SP_BOSS_HP_MAX)
+#define SP_BOSS_FLOOR_2 SP_BOSS_HP_FLOOR2
+#define SP_BOSS_FLOOR_3 SP_BOSS_HP_FLOOR3
+#define SP_BOSS_FLOOR_4 SP_BOSS_HP_FLOOR4
+#define SP_BOSS_BULLET_LIMIT UINT16_C(360)
+#define SP_BOSS_BULLET_LIFETIME UINT16_C(300)
+#define SP_BOSS_TRANSITION_TICKS UINT16_C(120)
+#define SP_BOSS_DEATH_TICKS UINT16_C(180)
+#define SP_BOSS_DEATH_COLLAPSE_TICKS UINT16_C(48) /* 最后 48 步播放原有解体动画 */
+#define SP_BOSS_LAST_STAND_TICKS UINT16_C(900)
+#define SP_BOSS_WEAK_Q8 UINT32_C(384)      /* 核心暴露 x1.5 */
+#define SP_BOSS_ARMOR_STEP_Q8 UINT16_C(64) /* 每 3 秒 +0.25 */
+#define SP_BOSS_ARMOR_STEP_TICKS UINT32_C(180)
+#define SP_BOSS_ARMOR_MAX_Q8 UINT16_C(1024) /* 最高 4 倍 */
+#define SP_BOSS_CANCEL_SCORE 5u
+#define SP_BOSS_KILL_SCORE 5000u
 
 typedef struct sp_entity_slot {
     sp_entity_view view;
@@ -71,8 +90,25 @@ typedef struct sp_entity_slot {
     uint8_t pending_destroy;
     uint8_t bolt_mode;           /* latched at fire time */
     uint8_t piercing_hit_count;
-    uint16_t piercing_indices[6];
-    uint16_t piercing_generations[6];
+    /* 穿刺记录只属于玩家子弹；Boss 弹复用这 24 字节保存运动参数，槽大小不变。 */
+    union {
+        struct {
+            uint16_t piercing_indices[6];
+            uint16_t piercing_generations[6];
+        };
+        struct {
+            uint16_t angle;      /* 65536 为一圈，0 向右、16384 向下 */
+            int16_t turn;        /* 每步转角，同单位 */
+            uint16_t turn_ticks; /* 剩余转向步数，0 表示一直转 */
+            uint16_t speed;      /* Q8 像素/步 */
+            int16_t accel;       /* 每步速度增量，Q8 */
+            uint16_t speed_limit;/* 加速时为上限，减速时为下限 */
+            uint16_t hold;       /* 减速停住后的停留步数，结束时重新瞄准玩家 */
+            uint16_t aim_speed;  /* 重新瞄准后的速度，Q8 */
+            uint8_t motion;      /* SP_BULLET_* 位 */
+            uint8_t aim_look;    /* 重新瞄准后换成的外观 */
+        } bullet;
+    };
     uint8_t piercing_capacity;
     uint8_t evolution_branch;
     uint8_t boss_entry_ticks;
@@ -177,6 +213,24 @@ struct sp_game {
     uint8_t boss_victory;
     int32_t boss_arena_x;
     int32_t boss_arena_y;
+    /* Boss 战进度。只有一个 Boss，脚本状态放在这里而不占实体槽。 */
+    uint8_t boss_stage;           /* 1..3 阶段，4 最终段 */
+    uint8_t boss_script_index;    /* 阶段招式表中的位置 */
+    uint8_t boss_attack;          /* sp_boss_attack_id */
+    uint8_t boss_rotation_done;   /* 本阶段招式已完整放过一轮 */
+    uint8_t boss_shielded;
+    uint8_t boss_laser_mode, boss_laser_state;
+    int16_t boss_laser_dx[2];
+    uint16_t boss_attack_tick, boss_attack_length;
+    uint16_t boss_transition;     /* 转场剩余步数 */
+    uint16_t boss_death_ticks;
+    uint16_t boss_overload_ticks;
+    uint16_t boss_armor_q8;
+    uint32_t boss_stage_ticks;    /* 本阶段出招时间，用于破甲 */
+    uint32_t boss_cancel_events;
+    uint32_t boss_shield_hits;
+    uint16_t boss_bullets_alive;  /* 派生计数：分配时累加、每步更新后重算 */
+    uint16_t boss_alloc_hint;     /* 同一步内连续分配从这里继续找空槽 */
     int64_t map_origin_x, map_origin_y; /* 局部 (0,0) 的绝对世界像素 */
     uint16_t grid_columns, grid_rows;   /* 由地图模式决定，不属于回放状态 */
     uint8_t grid_column_shift;          /* 列数为 2 的幂，热路径用移位代替除法 */
@@ -690,6 +744,17 @@ static void sp_refresh_hash(sp_game *game)
         hash = sp_hash_u32(hash, game->laser_graze_cooldown);
         hash = sp_hash_u32(hash, (uint32_t)game->boss_arena_x);
         hash = sp_hash_u32(hash, (uint32_t)game->boss_arena_y);
+        hash = sp_hash_u32(hash, game->boss_stage | (uint32_t)game->boss_script_index << 8 |
+                                 (uint32_t)game->boss_attack << 16 |
+                                 (uint32_t)game->boss_rotation_done << 24);
+        hash = sp_hash_u32(hash, game->boss_attack_tick | (uint32_t)game->boss_transition << 16);
+        hash = sp_hash_u32(hash, game->boss_death_ticks | (uint32_t)game->boss_overload_ticks << 16);
+        hash = sp_hash_u32(hash, game->boss_armor_q8 | (uint32_t)game->boss_shielded << 16 |
+                                 (uint32_t)game->boss_laser_mode << 20 |
+                                 (uint32_t)game->boss_laser_state << 24);
+        hash = sp_hash_u32(hash, (uint16_t)game->boss_laser_dx[0] |
+                                 (uint32_t)(uint16_t)game->boss_laser_dx[1] << 16);
+        hash = sp_hash_u32(hash, game->boss_stage_ticks);
     }
     hash = sp_hash_u32(hash, game->player_level);
     hash = sp_hash_u32(hash, game->fire_cooldown);
@@ -745,6 +810,13 @@ static void sp_refresh_hash(sp_game *game)
                 hash = sp_hash_u32(hash, slot->boss_turn_from_rear);
                 hash = sp_hash_u32(hash, slot->bolt_mode);
             }
+            if (slot->view.kind == SP_ENTITY_BOSS_BULLET && slot->bullet.motion != 0u) {
+                hash = sp_hash_u32(hash, slot->bullet.angle | (uint32_t)slot->bullet.speed << 16);
+                hash = sp_hash_u32(hash, (uint16_t)slot->bullet.turn |
+                                         (uint32_t)(uint16_t)slot->bullet.accel << 16);
+                hash = sp_hash_u32(hash, slot->bullet.hold | (uint32_t)slot->bullet.turn_ticks << 16);
+                hash = sp_hash_u32(hash, slot->bullet.motion);
+            }
             if (slot->view.kind == SP_ENTITY_BOLT && slot->bolt_mode != SP_BOLT_NORMAL) {
                 uint32_t hit;
                 hash = sp_hash_u32(hash, slot->bolt_mode);
@@ -789,7 +861,7 @@ static uint16_t sp_kind_limit(const sp_game *game, sp_entity_kind kind)
     case SP_ENTITY_SHIELD:
         return game->config.max_effects;
     case SP_ENTITY_BOSS: return 1u;
-    case SP_ENTITY_BOSS_BULLET: return 220u;
+    case SP_ENTITY_BOSS_BULLET: return SP_BOSS_BULLET_LIMIT;
     default:
         return UINT16_MAX;
     }
@@ -828,13 +900,12 @@ static uint16_t sp_count_group(const sp_game *game, sp_entity_kind kind)
     return count;
 }
 
-static sp_entity_slot *sp_allocate_entity(sp_game *game, sp_entity_kind kind)
+/* 从 start 起找第一个空槽。槽只在 sp_flush_destroyed 中置空，所以同一步内
+ * start 之前的槽不会重新变空，连续分配可以从上次找到的位置继续。 */
+static sp_entity_slot *sp_claim_slot(sp_game *game, sp_entity_kind kind, uint32_t start)
 {
     uint32_t index;
-    if (sp_count_group(game, kind) >= sp_kind_limit(game, kind)) {
-        return NULL;
-    }
-    for (index = 1; index < SP_GAME_MAX_ENTITIES; ++index) {
+    for (index = start; index < SP_GAME_MAX_ENTITIES; ++index) {
         sp_entity_slot *slot = &game->entities[index];
         if (slot->alive == 0) {
             uint16_t generation = slot->generation;
@@ -852,6 +923,14 @@ static sp_entity_slot *sp_allocate_entity(sp_game *game, sp_entity_kind kind)
         }
     }
     return NULL;
+}
+
+static sp_entity_slot *sp_allocate_entity(sp_game *game, sp_entity_kind kind)
+{
+    if (sp_count_group(game, kind) >= sp_kind_limit(game, kind)) {
+        return NULL;
+    }
+    return sp_claim_slot(game, kind, 1u);
 }
 
 static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
@@ -1802,27 +1881,6 @@ static void sp_award_graze(sp_game *game)
     game->graze_flash = 10u;
 }
 
-static bool sp_boss_laser_grazes_player(const sp_entity_slot *boss,
-                                        const sp_entity_slot *player, bool wide)
-{
-    int32_t bx = sp_fixed_to_int(boss->view.x);
-    int32_t by = sp_fixed_to_int(boss->view.y);
-    int32_t px = sp_fixed_to_int(player->view.x);
-    int32_t py = sp_fixed_to_int(player->view.y);
-    int32_t dx = px - bx;
-    int32_t dy = py - by;
-    int32_t abs_dx = dx >= 0 ? dx : -dx;
-    int32_t abs_dy = dy >= 0 ? dy : -dy;
-    int32_t hit_half = wide ? 8 : 2;
-    int32_t graze_half = wide ? SP_BOSS_LASER_GRAZE_HALF_WIDTH_WIDE :
-                                SP_BOSS_LASER_GRAZE_HALF_WIDTH;
-    if (abs_dx <= graze_half && abs_dx > hit_half &&
-        (boss->bolt_mode ? py < by : py > by)) return true;
-    if ((boss->view.reserved & UINT16_C(0x007f)) == 3u &&
-        abs_dy <= graze_half && abs_dy > hit_half) return true;
-    return false;
-}
-
 static void sp_spawn_pickup(sp_game *game, const sp_entity_slot *enemy)
 {
     sp_entity_slot *pickup = sp_allocate_entity(game, SP_ENTITY_XP_ORB);
@@ -1894,50 +1952,103 @@ static void sp_spawn_score_popup(sp_game *game, const sp_entity_slot *enemy)
                         SP_SPRITE_KILL_30 : SP_SPRITE_KILL_10);
 }
 
-static void sp_boss_begin_defeat(sp_game *game, sp_entity_slot *boss)
+/* 消弹：场上所有 Boss 弹原地变成火花并计分，不分配新槽（一次最多 360 发，
+ * 逐个分配会在同一步里反复全表扫描）。火花归入特效，由 sp_update_effects 回收。 */
+static void sp_boss_cancel_bullets(sp_game *game)
 {
     uint32_t i;
+    for (i = 1u; i < game->entity_limit; ++i) {
+        sp_entity_slot *b = &game->entities[i];
+        if (!b->alive || b->pending_destroy || b->view.kind != SP_ENTITY_BOSS_BULLET) continue;
+        b->view.kind = SP_ENTITY_EXPLOSION;
+        b->view.vx = 0;
+        b->view.vy = -SP_GAME_FIXED_ONE / 2; /* 火花缓缓上飘 */
+        b->view.alpha = UINT8_MAX;
+        b->view.animation_frame = 0u;
+        b->spawn_tick = (uint32_t)game->tick;
+        b->lifetime = 16u;
+        b->damage = 0u;
+        memset(&b->bullet, 0, sizeof(b->bullet));
+        sp_set_entity_shape(b, 32u, 32u, 6u, SP_SPRITE_BOSS_SPARK);
+        game->score += SP_BOSS_CANCEL_SCORE;
+    }
+    game->boss_bullets_alive = 0u;
+    game->boss_laser_mode = SP_BOSS_LASER_NONE;
+    game->boss_laser_state = 0u;
+    ++game->boss_cancel_events;
+}
+
+static void sp_boss_begin_defeat(sp_game *game, sp_entity_slot *boss)
+{
     boss->view.hp = 0u;
     boss->view.flags |= SP_ENTITY_DYING;
+    boss->view.flags &= ~(uint32_t)SP_ENTITY_HIT_FLASH;
     boss->view.sprite_id = 0u;
     boss->view.animation_frame = 0u;
-    boss->lifetime = SP_BOSS_DEATH_TICKS;
+    boss->hit_flash = 0u;
     boss->boss_entry_ticks = 0u;
     boss->boss_turn_ticks = 0u;
     game->boss_victory = 1u;
-    game->score += 5000u;
-    /* Clear live bullets: death is a presentation sequence, not an attack. */
-    for (i = 1u; i < game->entity_limit; ++i) {
-        if (game->entities[i].alive &&
-            game->entities[i].view.kind == SP_ENTITY_BOSS_BULLET)
-            sp_mark_destroy(game, &game->entities[i]);
+    game->boss_death_ticks = SP_BOSS_DEATH_TICKS;
+    game->boss_attack = SP_BOSS_ATTACK_NONE;
+    game->boss_transition = 0u;
+    game->boss_shielded = 0u;
+    /* 最终段剩余时间折算奖励：越早击破分越高；超时自爆没有这部分。 */
+    game->score += SP_BOSS_KILL_SCORE + (uint32_t)game->boss_overload_ticks * 5u;
+    game->boss_overload_ticks = 0u;
+    /* Death is a presentation sequence, not an attack. */
+    sp_boss_cancel_bullets(game);
+}
+
+/* Boss 受伤：入场、转身、转场和死亡演出期间无敌；核心暴露 x1.5、破甲倍率
+ * 叠乘；本阶段招式未放完时血量停在阶段线上，护盾吸收多余伤害。 */
+static void sp_damage_boss(sp_game *game, sp_entity_slot *boss, uint16_t damage)
+{
+    uint32_t mult = game->boss_armor_q8;
+    uint32_t actual;
+    uint16_t floor;
+    if (boss->boss_entry_ticks != 0u || boss->boss_turn_ticks != 0u ||
+        game->boss_transition != 0u || (boss->view.flags & SP_ENTITY_DYING) != 0u)
+        return;
+    if (game->boss_attack == SP_BOSS_ATTACK_CORE)
+        mult = mult * SP_BOSS_WEAK_Q8 / 256u;
+    actual = ((uint32_t)damage * mult + 128u) >> 8;
+    if (actual == 0u) actual = 1u;
+    /* 血量最低只到本阶段的阶段线，转场由 sp_update_boss 在下一步发起，
+     * 因此一发高伤害不会越过最终段直接击毁。 */
+    floor = game->boss_stage == 1u ? (uint16_t)SP_BOSS_FLOOR_2 :
+            game->boss_stage == 2u ? (uint16_t)SP_BOSS_FLOOR_3 :
+            game->boss_stage == 3u ? (uint16_t)SP_BOSS_FLOOR_4 : 0u;
+    if (floor != 0u && (uint32_t)boss->view.hp <= (uint32_t)floor + actual) {
+        if (boss->view.hp > floor) boss->view.hp = floor;
+        if (!game->boss_rotation_done) {
+            /* 阶段线护盾：命中照样有反馈，但血量不再下降。 */
+            game->boss_shielded = 1u;
+            ++game->boss_shield_hits;
+        }
+        return;
     }
+    if (actual >= boss->view.hp) {
+        sp_boss_begin_defeat(game, boss);
+        return;
+    }
+    boss->view.hp = (uint16_t)(boss->view.hp - actual);
+    boss->hit_flash = 5u;
+    boss->view.flags |= SP_ENTITY_HIT_FLASH;
 }
 
 static void sp_damage_enemy(sp_game *game, sp_entity_slot *enemy,
                             uint16_t damage)
 {
-    /* The cinematic is protected: do not generate fake hit flashes or
-     * Windows hit-stop from projectiles touching the incoming/turning hull. */
-    if (enemy->view.kind == SP_ENTITY_BOSS &&
-        (enemy->boss_entry_ticks != 0u || enemy->boss_turn_ticks != 0u)) return;
+    /* Boss 命中不计入 enemy_hit_events：弹幕战中持续命中会让顿帧每 14 步
+     * 冻结 2 步，弹幕随之卡顿、打乱躲避节奏。Boss 自己的受击闪白照常。 */
+    if (enemy->view.kind == SP_ENTITY_BOSS) {
+        sp_damage_boss(game, enemy, damage);
+        return;
+    }
     /* A monotonic event sequence permits the Win32 adapter to add a tiny
      * visual hit pause without changing deterministic core time or replay. */
     ++game->enemy_hit_events;
-    if (enemy->view.kind == SP_ENTITY_BOSS) {
-        uint32_t actual = damage;
-        uint32_t age = (uint32_t)game->tick - enemy->spawn_tick;
-        if (age % 400u >= 245u) actual = (actual * 7u + 4u) / 5u;
-        if ((enemy->view.flags & SP_ENTITY_DYING) != 0u) return;
-        if (actual >= enemy->view.hp) {
-            sp_boss_begin_defeat(game, enemy);
-        } else {
-            enemy->view.hp = (uint16_t)(enemy->view.hp - actual);
-            enemy->hit_flash = 5u;
-            enemy->view.flags |= SP_ENTITY_HIT_FLASH;
-        }
-        return;
-    }
     if ((enemy->view.flags & SP_ENTITY_SHIELDED) != 0) {
         damage = (uint16_t)((damage + 3u) / 4u);
     }
@@ -2222,11 +2333,307 @@ static void sp_spawn_plasma(sp_game *game, const sp_entity_slot *center, uint16_
     sp_set_entity_shape(field, 64, 64, 6, SP_SPRITE_PLASMA_FIELD);
 }
 
-/* V7T AEGIS-Omega: bounded, deterministic Touhou-style boss patterns.
- * All angles are prequantized to 32 fixed-point directions. Each attack
- * travels predictably; there is no frame-rate-dependent or random aim. */
-static const int16_t sp_boss_ux[32] = {1024,1004,946,851,724,569,392,200,0,-200,-392,-569,-724,-851,-946,-1004,-1024,-1004,-946,-851,-724,-569,-392,-200,0,200,392,569,724,851,946,1004};
-static const int16_t sp_boss_uy[32] = {0,200,392,569,724,851,946,1004,1024,1004,946,851,724,569,392,200,0,-200,-392,-569,-724,-851,-946,-1004,-1024,-1004,-946,-851,-724,-569,-392,-200};
+/* AEGIS-OMEGA：确定性的东方风格弹幕 Boss。
+ * 角度用 256 份一圈的整数（弹体内部细分到 65536 份），0 向右、64 向下；
+ * 速度为 Q8 像素/步。全部是整数运算，PC 与 RISC-V 逐步一致。 */
+static const int16_t sp_sin256[256] = {
+    0,402,804,1205,1606,2006,2404,2801,3196,3590,3981,4370,4756,5139,5520,5897,
+    6270,6639,7005,7366,7723,8076,8423,8765,9102,9434,9760,10080,10394,10702,11003,11297,
+    11585,11866,12140,12406,12665,12916,13160,13395,13623,13842,14053,14256,14449,14635,14811,14978,
+    15137,15286,15426,15557,15679,15791,15893,15986,16069,16143,16207,16261,16305,16340,16364,16379,
+    16384,16379,16364,16340,16305,16261,16207,16143,16069,15986,15893,15791,15679,15557,15426,15286,
+    15137,14978,14811,14635,14449,14256,14053,13842,13623,13395,13160,12916,12665,12406,12140,11866,
+    11585,11297,11003,10702,10394,10080,9760,9434,9102,8765,8423,8076,7723,7366,7005,6639,
+    6270,5897,5520,5139,4756,4370,3981,3590,3196,2801,2404,2006,1606,1205,804,402,
+    0,-402,-804,-1205,-1606,-2006,-2404,-2801,-3196,-3590,-3981,-4370,-4756,-5139,-5520,-5897,
+    -6270,-6639,-7005,-7366,-7723,-8076,-8423,-8765,-9102,-9434,-9760,-10080,-10394,-10702,-11003,-11297,
+    -11585,-11866,-12140,-12406,-12665,-12916,-13160,-13395,-13623,-13842,-14053,-14256,-14449,-14635,-14811,-14978,
+    -15137,-15286,-15426,-15557,-15679,-15791,-15893,-15986,-16069,-16143,-16207,-16261,-16305,-16340,-16364,-16379,
+    -16384,-16379,-16364,-16340,-16305,-16261,-16207,-16143,-16069,-15986,-15893,-15791,-15679,-15557,-15426,-15286,
+    -15137,-14978,-14811,-14635,-14449,-14256,-14053,-13842,-13623,-13395,-13160,-12916,-12665,-12406,-12140,-11866,
+    -11585,-11297,-11003,-10702,-10394,-10080,-9760,-9434,-9102,-8765,-8423,-8076,-7723,-7366,-7005,-6639,
+    -6270,-5897,-5520,-5139,-4756,-4370,-3981,-3590,-3196,-2801,-2404,-2006,-1606,-1205,-804,-402,
+};
+
+/* 弹体运动标志 */
+#define SP_BULLET_STEER 1u /* 每步按角度与速度重算速度向量（转向、加减速） */
+#define SP_BULLET_HOLD 2u  /* 减速到下限后停留 hold 步，再重新瞄准玩家 */
+
+/* 三门炮口相对 Boss 中心的偏移（正面朝下；背面朝向时 y 取反）。 */
+enum { SP_BOSS_MUZZLE_CENTER = 0, SP_BOSS_MUZZLE_LEFT, SP_BOSS_MUZZLE_RIGHT };
+static const int8_t sp_boss_muzzle_x[3] = {0, -30, 30};
+static const int8_t sp_boss_muzzle_y[3] = {28, 4, 4};
+
+/* 每个阶段的招式表，最后一项是核心暴露窗口。 */
+static const uint8_t sp_boss_script[3][4] = {
+    {SP_BOSS_ATTACK_LOCKDOWN, SP_BOSS_ATTACK_SNIPER, SP_BOSS_ATTACK_RAY, SP_BOSS_ATTACK_CORE},
+    {SP_BOSS_ATTACK_HELIX, SP_BOSS_ATTACK_PULSE, SP_BOSS_ATTACK_TWIN_RAY, SP_BOSS_ATTACK_CORE},
+    {SP_BOSS_ATTACK_CROSS, SP_BOSS_ATTACK_BLOOM, SP_BOSS_ATTACK_METEOR, SP_BOSS_ATTACK_CORE}
+};
+static const uint16_t sp_boss_attack_ticks[SP_BOSS_ATTACK_CORE + 1] = {
+    0u, 210u, 190u, 140u, 240u, 200u, 160u, 170u, 240u, 230u, SP_BOSS_LAST_STAND_TICKS, 0u
+};
+static const uint16_t sp_boss_core_ticks[3] = {120u, 100u, 90u};
+/* 各阶段预期时长，超过后破甲倍率开始上升。 */
+static const uint32_t sp_boss_expected_ticks[3] = {1080u, 1200u, 1320u};
+
+enum { SP_BOSS_MOVE_PATROL = 0, SP_BOSS_MOVE_TRACK, SP_BOSS_MOVE_HOLD, SP_BOSS_MOVE_HOVER };
+
+static bool sp_boss_rear(const sp_entity_slot *boss)
+{
+    return boss->bolt_mode == 1u;
+}
+
+/* 编排角度按朝向换算：背面朝向时上下镜像。 */
+static uint32_t sp_boss_face(const sp_entity_slot *boss, uint32_t angle8)
+{
+    return sp_boss_rear(boss) ? (256u - (angle8 & 255u)) & 255u : angle8 & 255u;
+}
+
+static int16_t sp_boss_face_turn(const sp_entity_slot *boss, int16_t turn)
+{
+    return sp_boss_rear(boss) ? (int16_t)-turn : turn;
+}
+
+static uint16_t sp_boss_floor(uint8_t stage)
+{
+    return stage == 1u ? (uint16_t)SP_BOSS_FLOOR_2 :
+           stage == 2u ? (uint16_t)SP_BOSS_FLOOR_3 :
+           stage == 3u ? (uint16_t)SP_BOSS_FLOOR_4 : 0u;
+}
+
+static void sp_boss_muzzle(const sp_entity_slot *boss, uint32_t muzzle,
+                           sp_fixed *out_x, sp_fixed *out_y)
+{
+    int32_t oy = sp_boss_muzzle_y[muzzle];
+    *out_x = boss->view.x + sp_fixed_from_int(sp_boss_muzzle_x[muzzle]);
+    *out_y = boss->view.y + sp_fixed_from_int(sp_boss_rear(boss) ? -oy : oy);
+}
+
+/* 从 (x, y) 指向玩家的方向（256 份一圈）。逐个比较点积，不用除法和反三角；
+ * 256 个方向的误差不超过 0.7 度，200px 外偏差不到 3 像素，小于 5px 判定半径。 */
+static uint32_t sp_boss_aim8(sp_fixed from_x, sp_fixed from_y, const sp_entity_slot *player)
+{
+    int32_t dx = sp_fixed_to_int(player->view.x - from_x);
+    int32_t dy = sp_fixed_to_int(player->view.y - from_y);
+    int32_t best = INT32_MIN;
+    uint32_t i, angle = 64u;
+    if (dx > 4096) dx = 4096; else if (dx < -4096) dx = -4096;
+    if (dy > 4096) dy = 4096; else if (dy < -4096) dy = -4096;
+    if (dx == 0 && dy == 0) return angle;
+    for (i = 0u; i < 256u; ++i) {
+        int32_t dot = dx * sp_sin256[(i + 64u) & 255u] + dy * sp_sin256[i];
+        if (dot > best) {best = dot; angle = i;}
+    }
+    return angle;
+}
+
+static void sp_boss_bullet_velocity(sp_entity_slot *b)
+{
+    uint32_t a = (uint32_t)(b->bullet.angle >> 8);
+    /* Q14 x Q8 = Q22，除以 64 得 Q16；用除法而不依赖负数右移。 */
+    b->view.vx = (sp_fixed)((int32_t)sp_sin256[(a + 64u) & 255u] * (int32_t)b->bullet.speed / 64);
+    b->view.vy = (sp_fixed)((int32_t)sp_sin256[a] * (int32_t)b->bullet.speed / 64);
+}
+
+/* Boss 弹专用分配：数量用派生计数判断，空槽从本步上次的位置继续找，
+ * 一圈 40 发不再各自全表扫描两遍。 */
+static sp_entity_slot *sp_boss_alloc_bullet(sp_game *game)
+{
+    sp_entity_slot *b;
+    if (game->boss_bullets_alive >= SP_BOSS_BULLET_LIMIT) return NULL;
+    b = sp_claim_slot(game, SP_ENTITY_BOSS_BULLET, game->boss_alloc_hint);
+    if (!b) {
+        game->boss_alloc_hint = (uint16_t)SP_GAME_MAX_ENTITIES;
+        return NULL;
+    }
+    game->boss_alloc_hint = (uint16_t)(b->view.handle.index + 1u);
+    ++game->boss_bullets_alive;
+    return b;
+}
+
+/* 在 (x, y) 以真实方向 angle8 发射。look 见 SP_BOSS_LOOK_*。 */
+static sp_entity_slot *sp_boss_emit(sp_game *game, sp_fixed x, sp_fixed y,
+                                    uint32_t angle8, uint16_t speed_q8, uint16_t look)
+{
+    sp_entity_slot *b = sp_boss_alloc_bullet(game);
+    bool large = (look & SP_BOSS_LOOK_LARGE) != 0u;
+    if (!b) return NULL;
+    b->view.x = x;
+    b->view.y = y;
+    b->bullet.angle = (uint16_t)((angle8 & 255u) << 8);
+    b->bullet.speed = speed_q8;
+    sp_boss_bullet_velocity(b);
+    b->view.alpha = 255u;
+    b->damage = large ? 14u : game->boss_stage <= 1u ? 7u : game->boss_stage == 2u ? 8u : 9u;
+    b->lifetime = SP_BOSS_BULLET_LIFETIME;
+    sp_set_entity_shape(b, large ? 16u : 6u, large ? 16u : 6u, 4u, look);
+    return b;
+}
+
+static sp_entity_slot *sp_boss_shoot(sp_game *game, const sp_entity_slot *boss, uint32_t muzzle,
+                                     uint32_t angle8, uint16_t speed_q8, uint16_t look)
+{
+    sp_fixed x, y;
+    sp_boss_muzzle(boss, muzzle, &x, &y);
+    return sp_boss_emit(game, x, y, angle8, speed_q8, look);
+}
+
+/* 从炮口精确瞄准玩家当前位置（不追踪），count 发以 step8 张开。 */
+static void sp_boss_fire_aimed(sp_game *game, const sp_entity_slot *boss,
+                               const sp_entity_slot *player, uint32_t muzzle,
+                               uint32_t count, uint32_t step8, uint16_t speed_q8, uint16_t look)
+{
+    sp_fixed x, y;
+    uint32_t aim, i;
+    sp_boss_muzzle(boss, muzzle, &x, &y);
+    aim = sp_boss_aim8(x, y, player) + 256u - (count - 1u) * step8 / 2u;
+    for (i = 0u; i < count; ++i)
+        (void)sp_boss_emit(game, x, y, aim + i * step8, speed_q8, look);
+}
+
+/* 环形弹沿自身方向外推 r 像素再出现：几十发同点生成时暗色描边叠成一团，
+ * 外推后一出膛就是环形。 */
+static void sp_boss_push_out(sp_entity_slot *b, int32_t r)
+{
+    uint32_t a = (uint32_t)(b->bullet.angle >> 8);
+    b->view.x += (sp_fixed)((int32_t)sp_sin256[(a + 64u) & 255u] * r * 4);
+    b->view.y += (sp_fixed)((int32_t)sp_sin256[a] * r * 4);
+}
+
+/* 从炮口放一圈，可选加速：speed 起步，每步加 accel 直到 limit。 */
+static void sp_boss_fire_ring(sp_game *game, const sp_entity_slot *boss, uint32_t count,
+                              uint32_t offset8, uint16_t speed_q8, int16_t accel,
+                              uint16_t limit_q8, uint16_t look)
+{
+    uint32_t i;
+    for (i = 0u; i < count; ++i) {
+        sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
+                                          offset8 + i * 256u / count, speed_q8, look);
+        if (!b) return;
+        sp_boss_push_out(b, 16);
+        if (accel != 0) {
+            b->bullet.motion = SP_BULLET_STEER;
+            b->bullet.accel = accel;
+            b->bullet.speed_limit = limit_q8;
+        }
+    }
+}
+
+static void sp_boss_steer_bullet(sp_entity_slot *b, const sp_entity_slot *player)
+{
+    if ((b->bullet.motion & SP_BULLET_HOLD) != 0u) {
+        if (b->bullet.speed > b->bullet.speed_limit) {
+            int32_t s = (int32_t)b->bullet.speed + b->bullet.accel;
+            b->bullet.speed = (uint16_t)(s > (int32_t)b->bullet.speed_limit ? s : b->bullet.speed_limit);
+        } else if (b->bullet.hold != 0u) {
+            --b->bullet.hold;
+        } else {
+            /* 停留结束：对准玩家此刻位置直线射出，换成提示色。 */
+            b->bullet.angle = (uint16_t)(sp_boss_aim8(b->view.x, b->view.y, player) << 8);
+            b->bullet.speed = b->bullet.aim_speed;
+            b->bullet.turn = 0;
+            b->bullet.accel = 0;
+            b->bullet.motion = 0u;
+            b->view.sprite_id = b->bullet.aim_look;
+        }
+    } else {
+        if (b->bullet.turn != 0) {
+            b->bullet.angle = (uint16_t)(b->bullet.angle + (uint16_t)b->bullet.turn);
+            if (b->bullet.turn_ticks != 0u && --b->bullet.turn_ticks == 0u) b->bullet.turn = 0;
+        }
+        if (b->bullet.accel != 0) {
+            int32_t s = (int32_t)b->bullet.speed + b->bullet.accel;
+            int32_t limit = (int32_t)b->bullet.speed_limit;
+            if (b->bullet.accel > 0 ? s >= limit : s <= limit) {
+                s = limit;
+                b->bullet.accel = 0;
+            }
+            b->bullet.speed = (uint16_t)s;
+        }
+        /* 转向和加速都结束后改回直线弹，之后不再重算速度。 */
+        if (b->bullet.turn == 0 && b->bullet.accel == 0) b->bullet.motion = 0u;
+    }
+    sp_boss_bullet_velocity(b);
+}
+
+static sp_entity_slot *sp_find_boss(sp_game *game)
+{
+    uint32_t i;
+    for (i = 1u; i < game->entity_limit; ++i) {
+        sp_entity_slot *b = &game->entities[i];
+        if (b->alive && !b->pending_destroy && b->view.kind == SP_ENTITY_BOSS) return b;
+    }
+    return NULL;
+}
+
+static void sp_boss_set_laser(sp_game *game, uint8_t mode, uint8_t state,
+                              int16_t dx0, int16_t dx1)
+{
+    game->boss_laser_mode = mode;
+    game->boss_laser_state = state;
+    game->boss_laser_dx[0] = dx0;
+    game->boss_laser_dx[1] = dx1;
+}
+
+static void sp_boss_start_attack(sp_game *game, uint8_t attack)
+{
+    game->boss_attack = attack;
+    game->boss_attack_tick = 0u;
+    game->boss_attack_length = attack == SP_BOSS_ATTACK_CORE ?
+        sp_boss_core_ticks[game->boss_stage - 1u] : sp_boss_attack_ticks[attack];
+    sp_boss_set_laser(game, SP_BOSS_LASER_NONE, 0u, 0, 0);
+}
+
+static void sp_boss_next_attack(sp_game *game)
+{
+    uint8_t index;
+    if (game->boss_stage >= 4u) {
+        sp_boss_start_attack(game, SP_BOSS_ATTACK_LAST_STAND);
+        return;
+    }
+    /* 第三个招式放完即算完整一轮；核心窗口只是喘息，不计入。 */
+    if (game->boss_script_index == 2u) game->boss_rotation_done = 1u;
+    index = (uint8_t)((game->boss_script_index + 1u) & 3u);
+    game->boss_script_index = index;
+    sp_boss_start_attack(game, sp_boss_script[game->boss_stage - 1u][index]);
+}
+
+/* 进入新阶段：消弹计分、Boss 无敌并展示阶段标题，结束后从该阶段第一招开始。 */
+static void sp_boss_begin_transition(sp_game *game, sp_entity_slot *boss, uint8_t stage)
+{
+    sp_boss_cancel_bullets(game);
+    game->boss_stage = stage;
+    game->boss_script_index = 0u;
+    game->boss_rotation_done = 0u;
+    game->boss_shielded = 0u;
+    game->boss_attack = SP_BOSS_ATTACK_NONE;
+    game->boss_attack_tick = 0u;
+    game->boss_attack_length = 0u;
+    game->boss_stage_ticks = 0u;
+    game->boss_armor_q8 = 256u;
+    game->boss_transition = stage >= 4u ? 90u : SP_BOSS_TRANSITION_TICKS;
+    game->boss_overload_ticks = stage >= 4u ? SP_BOSS_LAST_STAND_TICKS : 0u;
+    boss->hit_flash = 0u;
+    boss->view.flags &= ~(uint32_t)SP_ENTITY_HIT_FLASH;
+}
+
+static void sp_boss_reset_state(sp_game *game)
+{
+    game->boss_stage = 0u;
+    game->boss_script_index = 0u;
+    game->boss_attack = SP_BOSS_ATTACK_NONE;
+    game->boss_rotation_done = 0u;
+    game->boss_shielded = 0u;
+    sp_boss_set_laser(game, SP_BOSS_LASER_NONE, 0u, 0, 0);
+    game->boss_attack_tick = 0u;
+    game->boss_attack_length = 0u;
+    game->boss_transition = 0u;
+    game->boss_death_ticks = 0u;
+    game->boss_overload_ticks = 0u;
+    game->boss_armor_q8 = 256u;
+    game->boss_stage_ticks = 0u;
+}
 
 sp_game_status sp_game_debug_boss_spawn(sp_game *game)
 {
@@ -2259,10 +2666,8 @@ sp_game_status sp_game_debug_boss_spawn(sp_game *game)
     if (x < sp_world_min_x(game) + 48) x = sp_world_min_x(game) + 48;
     if (x > sp_world_max_x(game) - 48) x = sp_world_max_x(game) - 48;
     /* If spawned with the player against the north wall, begin behind them. */
-    if (sp_fixed_to_int(player->view.y) <= sp_world_min_y(game) + SP_BOSS_NORTH_ENTER_Y) {
-        boss->bolt_mode = 1u; /* Boss-only: rear view / shoots north. */
+    if (sp_fixed_to_int(player->view.y) <= sp_world_min_y(game) + SP_BOSS_NORTH_ENTER_Y)
         y = sp_fixed_to_int(player->view.y) + SP_BOSS_REAR_OFFSET_Y;
-    }
     if (y < sp_world_min_y(game) + 48) y = sp_world_min_y(game) + 48;
     if (y > sp_world_max_y(game) - 48) y = sp_world_max_y(game) - 48;
     /* These fields are kept for backward-compatible snapshot layouts only;
@@ -2286,12 +2691,14 @@ sp_game_status sp_game_debug_boss_spawn(sp_game *game)
     boss->boss_entry_ticks = SP_BOSS_ENTRY_TICKS;
     boss->view.reserved = (uint16_t)(1u | (boss->bolt_mode ? 0x80u : 0u) | (7u << 8));
     boss->view.alpha = 255u;
-    boss->view.hp = 1600u;
-    boss->view.max_hp = 1600u;
+    boss->view.hp = SP_BOSS_MAX_HP;
+    boss->view.max_hp = SP_BOSS_MAX_HP;
     boss->damage = 12u;
     sp_set_entity_shape(boss, 96u, 96u, 3u, 0u);
     boss->view.animation_frame = 0u;
-    boss->evolution_branch = 1u; /* Boss-only: last entered phase */
+    sp_boss_reset_state(game);
+    game->boss_stage = 1u;
+    game->boss_bullets_alive = 0u;
     /* No survivor mobs may remain during the isolated finale. */
     game->demo_active = 0u;
     /* Boss mode is opt-in: no normal enemy spawns obscure attack warnings. */
@@ -2314,6 +2721,8 @@ sp_game_status sp_game_debug_boss_mode(sp_game *game, bool enabled)
                                 slot->view.kind == SP_ENTITY_BOSS_BULLET))
                 sp_mark_destroy(game, slot);
         }
+        sp_boss_reset_state(game);
+        game->boss_bullets_alive = 0u;
     }
     sp_refresh_hash(game);
     return SP_GAME_OK;
@@ -2321,103 +2730,441 @@ sp_game_status sp_game_debug_boss_mode(sp_game *game, bool enabled)
 
 sp_game_status sp_game_debug_boss_phase(sp_game *game, uint8_t phase)
 {
-    uint32_t i;
-    if (!game || phase < 1u || phase > 3u) return SP_GAME_INVALID_ARGUMENT;
+    sp_entity_slot *b;
+    if (!game || phase < 1u || phase > 4u) return SP_GAME_INVALID_ARGUMENT;
     if (game->phase != SP_GAME_PHASE_RUNNING && game->phase != SP_GAME_PHASE_PAUSED)
         return SP_GAME_WRONG_PHASE;
-    for (i = 1u; i < game->entity_limit; ++i) {
-        sp_entity_slot *b = &game->entities[i];
-        if (!b->alive || b->pending_destroy || b->view.kind != SP_ENTITY_BOSS ||
-            (b->view.flags & SP_ENTITY_DYING) != 0u) continue;
-        b->view.hp = phase == 1u ? 1600u : phase == 2u ? 1000u : 460u;
-        b->spawn_tick = (uint32_t)game->tick;
-        sp_refresh_hash(game);
-        return SP_GAME_OK;
-    }
-    return SP_GAME_INVALID_HANDLE;
+    b = sp_find_boss(game);
+    if (!b || (b->view.flags & SP_ENTITY_DYING) != 0u) return SP_GAME_INVALID_HANDLE;
+    b->view.hp = phase == 1u ? SP_BOSS_MAX_HP : phase == 2u ? (uint16_t)SP_BOSS_FLOOR_2 :
+                 phase == 3u ? (uint16_t)SP_BOSS_FLOOR_3 : (uint16_t)SP_BOSS_FLOOR_4;
+    b->boss_entry_ticks = 0u;
+    b->boss_turn_ticks = 0u;
+    sp_boss_begin_transition(game, b, phase);
+    sp_refresh_hash(game);
+    return SP_GAME_OK;
 }
 
 sp_game_status sp_game_debug_boss_kill(sp_game *game)
 {
-    uint32_t i;
+    sp_entity_slot *b;
     if (!game) return SP_GAME_INVALID_ARGUMENT;
-    for (i = 1u; i < game->entity_limit; ++i) {
-        sp_entity_slot *b = &game->entities[i];
-        if (!b->alive || b->pending_destroy || b->view.kind != SP_ENTITY_BOSS ||
-            (b->view.flags & SP_ENTITY_DYING) != 0u) continue;
-        sp_boss_begin_defeat(game, b);
-        sp_refresh_hash(game);
-        return SP_GAME_OK;
+    b = sp_find_boss(game);
+    if (!b || (b->view.flags & SP_ENTITY_DYING) != 0u) return SP_GAME_INVALID_HANDLE;
+    sp_boss_begin_defeat(game, b);
+    sp_refresh_hash(game);
+    return SP_GAME_OK;
+}
+
+/* 激光束上迸出的火花弹：沿光束随机位置向两侧（横束向上下）缓慢散开。 */
+static void sp_boss_beam_sparks(sp_game *game, const sp_entity_slot *boss, int16_t dx,
+                                bool horizontal)
+{
+    uint32_t r = sp_rng_next(&game->gameplay_rng);
+    int32_t along = 40 + (int32_t)(r % 360u);
+    sp_fixed x = boss->view.x, y = boss->view.y;
+    if (horizontal) {
+        x += sp_fixed_from_int((r & 0x400u) != 0u ? along : -along);
+        (void)sp_boss_emit(game, x, y, 64u, 448u, 5u);
+        (void)sp_boss_emit(game, x, y, 192u, 448u, 5u);
+    } else {
+        x += sp_fixed_from_int(dx);
+        y += sp_fixed_from_int(sp_boss_rear(boss) ? -along : along);
+        (void)sp_boss_emit(game, x, y, 0u, 448u, 5u);
+        (void)sp_boss_emit(game, x, y, 128u, 448u, 5u);
     }
-    return SP_GAME_INVALID_HANDLE;
 }
 
-static void sp_boss_fire(sp_game *game, const sp_entity_slot *boss,
-                         uint8_t angle, uint8_t speed, uint8_t palette)
+/* 执行当前招式的第 t 步，返回本步移动方式。各招式的数值见文档
+ * docs/starport_boss.md；所有随机都取自 gameplay_rng，回放可复现。 */
+static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
+                                   const sp_entity_slot *player, uint32_t t)
 {
-    sp_entity_slot *b = sp_allocate_entity(game, SP_ENTITY_BOSS_BULLET);
-    if (!b) return;
-    /* Reflect authored southward patterns toward the north when the Boss is
-     * behind the player; the hit test and sprite use the same facing bit. */
-    uint8_t bearing = boss->bolt_mode == 1u ? (uint8_t)((32u - angle) & 31u) : (uint8_t)(angle & 31u);
-    b->view.x = boss->view.x + (palette == 0u ?
-        sp_fixed_from_int((angle & 31u) < 8u ? 28 : -28) : 0);
-    b->view.y = boss->view.y + sp_fixed_from_int(boss->bolt_mode == 1u ? -27 : 27);
-    b->view.vx = (sp_fixed)(((int64_t)sp_boss_ux[bearing] * speed * SP_GAME_FIXED_ONE) / 1024);
-    b->view.vy = (sp_fixed)(((int64_t)sp_boss_uy[bearing] * speed * SP_GAME_FIXED_ONE) / 1024);
-    b->view.alpha = 255u;
-    b->damage = palette == 0u ? 7u : 9u;
-    b->lifetime = 200u;
-    sp_set_entity_shape(b, 6u, 6u, 4u, palette);
-}
-
-/* Fixed-point aimed accent: one dart periodically tracks the player's LAST
- * position. It is not homing; movement after launch is a reliable dodge. */
-static void sp_boss_fire_aimed(sp_game *game, const sp_entity_slot *boss,
-                               const sp_entity_slot *player)
-{
-    int32_t dx = sp_fixed_to_int(player->view.x - boss->view.x);
-    int32_t dy = sp_fixed_to_int(player->view.y - boss->view.y);
-    int64_t best = INT64_MIN;
-    uint8_t bearing = 8u;
     uint32_t i;
-    if (dx == 0 && dy == 0) return;
-    for (i = 0u; i < 32u; ++i) {
-        int64_t dot = (int64_t)dx * sp_boss_ux[i] + (int64_t)dy * sp_boss_uy[i];
-        if (dot > best) {best = dot; bearing = (uint8_t)i;}
+    switch (game->boss_attack) {
+    case SP_BOSS_ATTACK_LOCKDOWN:
+        /* 左右侧炮交替 9 发扇形幕，隔两轮错开半格；中炮精确三连瞄准。 */
+        if (t < 180u && t % 18u == 0u) {
+            uint32_t k = t / 18u;
+            uint32_t muzzle = (k & 1u) ? SP_BOSS_MUZZLE_RIGHT : SP_BOSS_MUZZLE_LEFT;
+            uint32_t skew = (k & 2u) ? 5u : 0u;
+            for (i = 0u; i < 9u; ++i)
+                (void)sp_boss_shoot(game, boss, muzzle,
+                                    sp_boss_face(boss, 20u + i * 11u + skew), 576u, 0u);
+        }
+        if (t < 200u && t % 45u == 20u)
+            sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 3u, 7u, 768u, 4u);
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_SNIPER:
+        /* 16 发环形弹减速停住，依次（每发晚 2 步）转为对准玩家的青色直线弹。 */
+        if (t == 0u || t == 60u || t == 120u) {
+            uint32_t ring = t / 60u;
+            for (i = 0u; i < 16u; ++i) {
+                sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
+                                                  ring * 8u + i * 16u, 896u, 1u);
+                if (!b) break;
+                b->bullet.motion = SP_BULLET_STEER | SP_BULLET_HOLD;
+                b->bullet.accel = -24;
+                b->bullet.speed_limit = 0u;
+                b->bullet.hold = (uint16_t)(18u + i * 2u);
+                b->bullet.aim_speed = 832u;
+                b->bullet.aim_look = 5u;
+            }
+        }
+        if (t < 170u && t % 40u == 30u)
+            sp_boss_fire_aimed(game, boss, player, ((t / 40u) & 1u) ? SP_BOSS_MUZZLE_LEFT :
+                               SP_BOSS_MUZZLE_RIGHT, 1u, 0u, 640u, 0u);
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_RAY:
+        /* 前 48 步追踪玩家横坐标，锁定后预警 36 步、照射 24 步。 */
+        if (t < 48u) return SP_BOSS_MOVE_TRACK;
+        if (t == 48u) sp_boss_set_laser(game, SP_BOSS_LASER_SINGLE, 1u, 0, 0);
+        if (t < 84u) return SP_BOSS_MOVE_HOLD;
+        if (t < 108u) {
+            game->boss_laser_state = 2u;
+            if (t % 4u == 0u) sp_boss_beam_sparks(game, boss, 0, false);
+            return SP_BOSS_MOVE_HOLD;
+        }
+        if (t == 108u) sp_boss_set_laser(game, SP_BOSS_LASER_NONE, 0u, 0, 0);
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_HELIX:
+        /* 四条弹流两两反向旋转，弹体出膛后再缓慢弯曲，形成星系状双螺旋。 */
+        if (t < 220u && t % 4u == 0u) {
+            uint32_t theta = (t / 4u) * 5u;
+            static const uint32_t base[4] = {0u, 128u, 0u, 128u};
+            for (i = 0u; i < 4u; ++i) {
+                bool cw = i < 2u;
+                uint32_t a = cw ? theta + base[i] : base[i] + 256u - (theta & 255u);
+                sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
+                                                  sp_boss_face(boss, a), 512u, cw ? 1u : 2u);
+                if (!b) break;
+                b->bullet.motion = SP_BULLET_STEER;
+                b->bullet.turn = sp_boss_face_turn(boss, cw ? 48 : -48);
+                b->bullet.turn_ticks = 120u;
+            }
+        }
+        if (t % 50u == 25u)
+            sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u, 768u, 4u);
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_PULSE:
+        /* 40 发加速环，缺口交替开在玩家左右两侧约 25 度，必须横移进缺口。 */
+        if (t < 180u && t % 30u == 0u) {
+            uint32_t k = t / 30u, aim, gap;
+            sp_fixed x, y;
+            sp_boss_muzzle(boss, SP_BOSS_MUZZLE_CENTER, &x, &y);
+            aim = sp_boss_aim8(x, y, player);
+            gap = (aim + ((k & 1u) ? 18u : 238u)) & 255u;
+            for (i = 0u; i < 40u; ++i) {
+                uint32_t a = (i * 256u / 40u + ((k & 1u) ? 3u : 0u)) & 255u;
+                uint32_t d = (a - gap) & 255u;
+                sp_entity_slot *b;
+                if (d > 128u) d = 256u - d;
+                if (d <= 10u) continue;
+                b = sp_boss_emit(game, x, y, a, 256u, (k & 1u) ? 5u : 1u);
+                if (!b) break;
+                sp_boss_push_out(b, 16);
+                b->bullet.motion = SP_BULLET_STEER;
+                b->bullet.accel = 6;
+                b->bullet.speed_limit = 896u;
+            }
+        }
+        if (t == 75u || t == 165u)
+            sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u, 512u,
+                               (uint16_t)(1u | SP_BOSS_LOOK_LARGE));
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_TWIN_RAY:
+        /* 两束激光夹在 Boss 左右 64px，中炮沿走廊连续瞄准。 */
+        if (t < 40u) return SP_BOSS_MOVE_TRACK;
+        if (t == 40u) sp_boss_set_laser(game, SP_BOSS_LASER_TWIN, 1u, -64, 64);
+        if (t < 106u) {
+            if (t >= 70u) game->boss_laser_state = 2u;
+            if (t >= 50u && t % 6u == 0u)
+                sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u,
+                                   t >= 70u ? 896u : 704u, 4u);
+            return SP_BOSS_MOVE_HOLD;
+        }
+        if (t == 106u) sp_boss_set_laser(game, SP_BOSS_LASER_NONE, 0u, 0, 0);
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_CROSS:
+        /* 十字激光预警期间放两圈留安全楔的密环，安全楔正对 Boss 下方，
+         * 而竖直光束恰好穿过楔子中线，逼玩家在环里横移。 */
+        if (t < 40u) return SP_BOSS_MOVE_TRACK;
+        if (t == 40u) sp_boss_set_laser(game, SP_BOSS_LASER_CROSS, 1u, 0, 0);
+        if (t == 44u || t == 64u) {
+            for (i = 0u; i < 32u; ++i) {
+                if ((i >= 5u && i <= 11u) || (i >= 21u && i <= 25u)) continue;
+                (void)sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
+                                    sp_boss_face(boss, i * 8u + (t == 64u ? 4u : 0u)),
+                                    (i & 1u) ? 768u : 512u, (uint16_t)(1u + (i & 1u)));
+            }
+        }
+        if (t < 80u) return SP_BOSS_MOVE_HOLD;
+        if (t < 110u) {
+            game->boss_laser_state = 2u;
+            if (t % 5u == 0u) {
+                sp_boss_beam_sparks(game, boss, 0, false);
+                sp_boss_beam_sparks(game, boss, 0, true);
+            }
+            return SP_BOSS_MOVE_HOLD;
+        }
+        if (t == 110u) sp_boss_set_laser(game, SP_BOSS_LASER_NONE, 0u, 0, 0);
+        if (t == 125u) sp_boss_fire_ring(game, boss, 24u, 5u, 128u, 5, 832u, 2u);
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_BLOOM:
+        /* 五瓣花：每 4 步五发，奇偶轮反向弯曲，颜色每 6 轮换一次；
+         * 每秒一颗瞄准玩家的橙色大玉。 */
+        if (t < 208u && t % 4u == 0u) {
+            uint32_t v = t / 4u;
+            uint32_t phi = v * 7u;
+            uint32_t hue = (v / 6u) % 3u;
+            uint16_t look = (uint16_t)(hue == 0u ? 1u : hue == 1u ? 2u : 5u);
+            for (i = 0u; i < 5u; ++i) {
+                sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
+                                                  sp_boss_face(boss, phi + i * 256u / 5u),
+                                                  448u, look);
+                if (!b) break;
+                b->bullet.motion = SP_BULLET_STEER;
+                b->bullet.turn = sp_boss_face_turn(boss, (v & 1u) ? 96 : -96);
+                b->bullet.turn_ticks = 70u;
+                b->lifetime = 240u;
+            }
+        }
+        if (t % 60u == 30u)
+            sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u, 576u,
+                               (uint16_t)(0u | SP_BOSS_LOOK_LARGE));
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_METEOR:
+        /* 侧炮向斜上方抛射，弹体边飞边转向并加速落下；中炮放加速环和瞄准弹。 */
+        if (t < 200u && t % 10u == 0u) {
+            uint32_t r = sp_rng_next(&game->gameplay_rng);
+            sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_LEFT,
+                                              sp_boss_face(boss, 160u - (r & 15u)), 640u,
+                                              (r & 0x10u) ? 0u : 4u);
+            if (b) {
+                b->bullet.motion = SP_BULLET_STEER;
+                b->bullet.turn = sp_boss_face_turn(boss, -360);
+                b->bullet.turn_ticks = 64u;
+                b->bullet.accel = 3;
+                b->bullet.speed_limit = 896u;
+            }
+            b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_RIGHT,
+                              sp_boss_face(boss, 224u + ((r >> 8) & 15u)), 640u,
+                              (r & 0x20u) ? 0u : 4u);
+            if (b) {
+                b->bullet.motion = SP_BULLET_STEER;
+                b->bullet.turn = sp_boss_face_turn(boss, 360);
+                b->bullet.turn_ticks = 64u;
+                b->bullet.accel = 3;
+                b->bullet.speed_limit = 896u;
+            }
+        }
+        if (t == 30u || t == 90u || t == 150u)
+            sp_boss_fire_ring(game, boss, 24u, (t / 60u) * 5u, 128u, 5, 832u, 2u);
+        if (t < 210u && t % 40u == 20u)
+            sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u, 768u, 4u);
+        return SP_BOSS_MOVE_PATROL;
+    case SP_BOSS_ATTACK_LAST_STAND:
+        /* 三臂螺旋越转越快，每 50 步一颗金色大玉加一圈慢环。核心全程暴露。 */
+        if (t % 3u == 0u) {
+            uint32_t v = t / 3u;
+            uint32_t theta = v * 3u + v * v / 160u;
+            for (i = 0u; i < 3u; ++i) {
+                sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
+                                                  theta + i * 85u, 576u,
+                                                  (uint16_t)(i == 0u ? 1u : i == 1u ? 2u : 0u));
+                if (!b) break;
+                b->bullet.motion = SP_BULLET_STEER;
+                b->bullet.turn = (v & 1u) ? 32 : -32;
+                b->bullet.turn_ticks = 90u;
+                b->lifetime = 200u;
+            }
+        }
+        if (t % 50u == 25u) {
+            sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u, 640u,
+                               (uint16_t)(4u | SP_BOSS_LOOK_LARGE));
+            sp_boss_fire_ring(game, boss, 20u, t & 15u, 384u, 0, 0u, 5u);
+        }
+        return SP_BOSS_MOVE_HOVER;
+    default:
+        return SP_BOSS_MOVE_PATROL;
     }
-    /* sp_boss_fire() reflects logical directions in rear mode. */
-    sp_boss_fire(game, boss, boss->bolt_mode == 1u ?
-                 (uint8_t)((32u - bearing) & 31u) : bearing, 3u, 0u);
+}
+
+/* 巡航：在玩家上方（背面朝向时下方）按正弦左右巡航并平滑追随；
+ * TRACK 快速对准玩家横坐标，HOLD 原地不动，HOVER 缓慢悬停在玩家正上方。 */
+static void sp_boss_move(sp_game *game, sp_entity_slot *boss, const sp_entity_slot *player,
+                         uint32_t mode)
+{
+    int32_t target_x, target_y, current_x, current_y, diff_x, diff_y, cap;
+    if (mode == SP_BOSS_MOVE_HOLD) return;
+    target_x = sp_fixed_to_int(player->view.x);
+    if (mode == SP_BOSS_MOVE_PATROL) {
+        uint32_t phase8 = (uint32_t)(boss->behavior_timer % SP_BOSS_PATROL_PERIOD_TICKS) *
+                          256u / SP_BOSS_PATROL_PERIOD_TICKS;
+        ++boss->behavior_timer;
+        target_x += (int32_t)sp_sin256[(phase8 + 64u) & 255u] * SP_BOSS_PATROL_RADIUS / 16384;
+    }
+    target_y = sp_fixed_to_int(player->view.y) +
+        (sp_boss_rear(boss) ? SP_BOSS_REAR_OFFSET_Y : -SP_BOSS_FORWARD_OFFSET_Y);
+    if (target_x < sp_world_min_x(game) + 48) target_x = sp_world_min_x(game) + 48;
+    if (target_x > sp_world_max_x(game) - 48) target_x = sp_world_max_x(game) - 48;
+    if (target_y < sp_world_min_y(game) + 48) target_y = sp_world_min_y(game) + 48;
+    if (target_y > sp_world_max_y(game) - 48) target_y = sp_world_max_y(game) - 48;
+    current_x = sp_fixed_to_int(boss->view.x);
+    current_y = sp_fixed_to_int(boss->view.y);
+    diff_x = (target_x - current_x) / (mode == SP_BOSS_MOVE_TRACK ? 3 : 6);
+    diff_y = (target_y - current_y) / 6;
+    if (diff_x == 0) diff_x = (target_x > current_x) - (target_x < current_x);
+    if (diff_y == 0) diff_y = (target_y > current_y) - (target_y < current_y);
+    cap = mode == SP_BOSS_MOVE_TRACK ? 5 : mode == SP_BOSS_MOVE_HOVER ? 2 : SP_BOSS_CHASE_SPEED_X;
+    if (diff_x > cap) diff_x = cap;
+    if (diff_x < -cap) diff_x = -cap;
+    if (diff_y > SP_BOSS_CHASE_SPEED_Y) diff_y = SP_BOSS_CHASE_SPEED_Y;
+    if (diff_y < -SP_BOSS_CHASE_SPEED_Y) diff_y = -SP_BOSS_CHASE_SPEED_Y;
+    boss->view.x += sp_fixed_from_int(diff_x);
+    boss->view.y += sp_fixed_from_int(diff_y);
+}
+
+/* 激光判定：光束从 Boss 向前方（背面朝向时向后方）延伸；十字另有一道横束。
+ * 判定半宽 7px，比画面上最亮的内芯略窄；外侧 24px 内计擦弹。 */
+static void sp_boss_laser_contact(sp_game *game, const sp_entity_slot *boss,
+                                  const sp_entity_slot *player)
+{
+    int32_t bx = sp_fixed_to_int(boss->view.x), by = sp_fixed_to_int(boss->view.y);
+    int32_t px = sp_fixed_to_int(player->view.x), py = sp_fixed_to_int(player->view.y);
+    uint16_t damage = game->boss_stage <= 1u ? 14u : game->boss_stage == 2u ? 16u : 18u;
+    bool ahead = sp_boss_rear(boss) ? py < by : py > by;
+    bool hit = false, graze = false;
+    uint32_t beams = game->boss_laser_mode == SP_BOSS_LASER_TWIN ? 2u : 1u, i;
+    if (game->boss_laser_state != 2u) return;
+    for (i = 0u; i < beams && ahead; ++i) {
+        int32_t d = px - (bx + game->boss_laser_dx[i]);
+        if (d < 0) d = -d;
+        if (d <= SP_BOSS_LASER_HIT_HALF_WIDTH) hit = true;
+        else if (d <= SP_BOSS_LASER_GRAZE_HALF_WIDTH) graze = true;
+    }
+    if (game->boss_laser_mode == SP_BOSS_LASER_CROSS) {
+        int32_t d = py - by;
+        if (d < 0) d = -d;
+        if (d <= SP_BOSS_LASER_HIT_HALF_WIDTH) hit = true;
+        else if (d <= SP_BOSS_LASER_GRAZE_HALF_WIDTH) graze = true;
+    }
+    if (hit) {
+        sp_hurt_player(game, boss, damage, 0);
+    } else if (graze && game->player_invincible == 0u && game->laser_graze_cooldown == 0u) {
+        sp_award_graze(game);
+        game->laser_graze_cooldown = SP_BOSS_LASER_GRAZE_COOLDOWN;
+    }
+}
+
+/* 死亡演出 3 秒：前 2.2 秒船体闪烁、连环爆炸，随后一次大爆炸（画面白闪），
+ * 最后 48 步播放原有的解体动画，然后进入结算。 */
+static void sp_boss_update_death(sp_game *game, sp_entity_slot *boss)
+{
+    uint32_t left = game->boss_death_ticks;
+    uint32_t elapsed = SP_BOSS_DEATH_TICKS - left;
+    uint16_t base = (uint16_t)((boss->view.reserved & UINT16_C(0x00ff)));
+    if (left > SP_BOSS_DEATH_COLLAPSE_TICKS) {
+        boss->view.reserved = (uint16_t)(base | (4u << 8));
+        boss->view.animation_frame = (uint16_t)((elapsed / 3u) % 3u);
+        if (elapsed % 5u == 0u) {
+            uint32_t r = sp_rng_next(&game->visual_rng);
+            sp_entity_slot *fx = sp_allocate_entity(game, SP_ENTITY_EXPLOSION);
+            if (fx) {
+                bool big = (elapsed / 5u) % 3u == 0u;
+                fx->view.x = boss->view.x + sp_fixed_from_int((int32_t)(r % 72u) - 36);
+                fx->view.y = boss->view.y + sp_fixed_from_int((int32_t)((r >> 8) % 64u) - 32);
+                fx->view.alpha = UINT8_MAX;
+                fx->lifetime = big ? 12u : 14u;
+                if (big) sp_set_entity_shape(fx, 96u, 96u, 6u, SP_SPRITE_BLAST_EXPLOSION);
+                else sp_set_entity_shape(fx, 32u, 32u, 6u, 9u);
+            }
+        }
+        if (left == SP_BOSS_DEATH_COLLAPSE_TICKS + 1u) {
+            /* 终爆：中心一朵大爆炸加四周四朵，画面同步白闪。 */
+            static const int8_t ox[5] = {0, -40, 40, -24, 24};
+            static const int8_t oy[5] = {0, -20, -20, 30, 30};
+            for (uint32_t i = 0u; i < 5u; ++i) {
+                sp_entity_slot *fx = sp_allocate_entity(game, SP_ENTITY_EXPLOSION);
+                if (!fx) break;
+                fx->view.x = boss->view.x + sp_fixed_from_int(ox[i]);
+                fx->view.y = boss->view.y + sp_fixed_from_int(oy[i]);
+                fx->view.alpha = UINT8_MAX;
+                fx->lifetime = 12u;
+                sp_set_entity_shape(fx, 96u, 96u, 6u, SP_SPRITE_BLAST_EXPLOSION);
+            }
+            ++game->boss_cancel_events;
+        }
+    } else {
+        boss->view.reserved = (uint16_t)(base | (5u << 8));
+        boss->view.animation_frame = (uint16_t)((SP_BOSS_DEATH_COLLAPSE_TICKS - left) / 6u);
+        if (boss->view.animation_frame > 7u) boss->view.animation_frame = 7u;
+    }
+    if (--game->boss_death_ticks == 0u) {
+        sp_mark_destroy(game, boss);
+        game->phase = SP_GAME_PHASE_SETTLEMENT;
+    }
+}
+
+/* 船体动作行：0 待机、1 蓄力、2 开火、3 核心暴露、4 受击、5 解体；
+ * sprite_id：0 常态、1 激光预警、2 激光照射、3 核心暴露、4 转场冲击。 */
+static void sp_boss_pose(sp_game *game, sp_entity_slot *boss, uint32_t age)
+{
+    uint32_t t = game->boss_attack_tick;
+    uint8_t state;
+    uint16_t frame;
+    uint8_t stage = game->boss_stage > 3u ? 3u : game->boss_stage;
+    if (game->boss_transition != 0u) {
+        state = 3u;
+        frame = (uint16_t)((age / 4u) % 6u);
+        boss->view.sprite_id = 4u;
+    } else if (game->boss_attack == SP_BOSS_ATTACK_CORE ||
+               game->boss_attack == SP_BOSS_ATTACK_LAST_STAND) {
+        state = 3u;
+        frame = (uint16_t)((t / 10u) % 6u);
+        boss->view.sprite_id = 3u;
+    } else if (game->boss_laser_state == 1u ||
+               ((game->boss_attack == SP_BOSS_ATTACK_RAY ||
+                 game->boss_attack == SP_BOSS_ATTACK_TWIN_RAY ||
+                 game->boss_attack == SP_BOSS_ATTACK_CROSS) && game->boss_laser_mode == 0u &&
+                t < 48u)) {
+        state = 1u;
+        frame = (uint16_t)((age / 4u) % 6u);
+        boss->view.sprite_id = game->boss_laser_state == 1u ? 1u : 0u;
+    } else if (game->boss_laser_state == 2u) {
+        state = 2u;
+        frame = (uint16_t)((age / 5u) % 4u);
+        boss->view.sprite_id = 2u;
+    } else if (boss->hit_flash > 0u) {
+        /* 受击行只替换待机姿态：持续射击时蓄力、开火与核心动作仍然可见。 */
+        state = 4u;
+        frame = (uint16_t)((5u - boss->hit_flash) % 3u);
+        boss->view.sprite_id = 0u;
+    } else {
+        state = 0u;
+        frame = (uint16_t)((age / 7u) % 4u);
+        boss->view.sprite_id = 0u;
+    }
+    boss->behavior_state = state;
+    boss->view.animation_frame = frame;
+    boss->view.reserved = (uint16_t)(stage | (sp_boss_rear(boss) ? 0x80u : 0u) |
+                                     ((uint16_t)state << 8));
 }
 
 static void sp_update_boss(sp_game *game)
 {
-    uint32_t i, j;
-    sp_entity_slot *boss = NULL;
+    uint32_t i, alive = 0u;
     sp_entity_slot *player = &game->entities[SP_PLAYER_SLOT];
-    uint32_t age, cycle, stage;
-    int32_t bx, by, px, py;
-    for (i = 1u; i < game->entity_limit; ++i) {
-        sp_entity_slot *b = &game->entities[i];
-        if (b->alive && !b->pending_destroy && b->view.kind == SP_ENTITY_BOSS) {
-            boss = b; break;
-        }
-    }
+    sp_entity_slot *boss;
+    /* 普通生存阶段没有 Boss 也没有 Boss 弹，整段跳过（含两次全表遍历）。 */
+    if (!game->boss_mode && game->boss_bullets_alive == 0u) return;
+    game->boss_alloc_hint = 1u;
+    boss = sp_find_boss(game);
     if (boss) {
-        age = (uint32_t)game->tick - boss->spawn_tick;
-        cycle = age % 400u;
+        uint32_t age = (uint32_t)game->tick - boss->spawn_tick;
         if ((boss->view.flags & SP_ENTITY_DYING) != 0u) {
-            uint32_t elapsed = SP_BOSS_DEATH_TICKS - boss->lifetime;
-            boss->view.reserved = (uint16_t)(boss->view.reserved & 0x00FFu) | UINT16_C(0x0500);
-            boss->view.animation_frame = (uint16_t)(elapsed / 6u);
-            if (boss->view.animation_frame > 7u) boss->view.animation_frame = 7u;
-            if (boss->lifetime > 0u) --boss->lifetime;
-            if (boss->lifetime == 0u) {
-                sp_mark_destroy(game, boss);
-                game->phase = SP_GAME_PHASE_SETTLEMENT;
-            }
-            return;
+            sp_boss_update_death(game, boss);
+            goto update_boss_projectiles;
         }
         if (boss->boss_entry_ticks != 0u) {
             int32_t player_y = sp_fixed_to_int(player->view.y);
@@ -2442,213 +3189,131 @@ static void sp_update_boss(sp_game *game)
             boss->view.sprite_id = 0u;
             --boss->boss_entry_ticks;
             if (boss->boss_entry_ticks == 0u) {
-                /* Pattern clock begins only after the fly-in is finished. */
-                boss->spawn_tick = (uint32_t)game->tick + 1u;
                 boss->view.animation_frame = 7u;
+                sp_boss_start_attack(game, sp_boss_script[0][0]);
             }
             goto update_boss_projectiles;
         }
-        stage = (uint32_t)boss->view.hp * 100u / boss->view.max_hp;
-        stage = stage > 70u ? 1u : stage > 35u ? 2u : 3u;
-        if (boss->evolution_branch != (uint8_t)stage) {
-            /* One transition per stage: explicit visual tell and a short
-             * safe interval. Discard old bullets rather than stacking two
-             * phase patterns during a slow camera-follow movement. */
-            for (j = 1u; j < game->entity_limit; ++j) {
-                sp_entity_slot *old = &game->entities[j];
-                if (old->alive && old->view.kind == SP_ENTITY_BOSS_BULLET)
-                    sp_mark_destroy(game, old);
-            }
-            boss->evolution_branch = (uint8_t)stage;
-            boss->cooldown = SP_BOSS_PHASE_INTRO_TICKS;
-            boss->spawn_tick = (uint32_t)game->tick;
-            cycle = 0u;
+        if (boss->hit_flash > 0u) --boss->hit_flash;
+        if (!boss->hit_flash) boss->view.flags &= ~(uint32_t)SP_ENTITY_HIT_FLASH;
+        /* 本阶段招式放完且血量已到阶段线：转入下一阶段。 */
+        if (game->boss_transition == 0u && game->boss_stage < 4u && game->boss_rotation_done &&
+            boss->view.hp <= sp_boss_floor(game->boss_stage))
+            sp_boss_begin_transition(game, boss, (uint8_t)(game->boss_stage + 1u));
+        if (game->boss_transition != 0u) {
+            sp_boss_move(game, boss, player, SP_BOSS_MOVE_HOVER);
+            sp_boss_pose(game, boss, age);
+            if (--game->boss_transition == 0u)
+                sp_boss_start_attack(game, game->boss_stage >= 4u ? SP_BOSS_ATTACK_LAST_STAND :
+                                     sp_boss_script[game->boss_stage - 1u][0]);
+            goto update_boss_projectiles;
         }
-        if (boss->cooldown > 0u) --boss->cooldown;
-        {
-            /* Deterministic sinusoidal horizontal patrol with a capped,
-             * smoothed pursuit of the player's WORLD position. The view can
-             * scroll freely and no player-position constraints are applied.
-             * Freeze while laser is warning/firing to preserve telegraphs. */
-            uint32_t phase_q16, idx, frac;
-            int32_t v0, v1, sine_q16;
-            int32_t target_x, target_y, current_x, current_y, diff_x, diff_y;
-            uint32_t motion_age;
-            if (cycle < 200u || cycle >= 245u) ++boss->behavior_timer;
-            motion_age = (uint32_t)boss->behavior_timer;
-            phase_q16 = (uint32_t)(((uint64_t)(motion_age % SP_BOSS_PATROL_PERIOD_TICKS)
-                * 32u * SP_GAME_FIXED_ONE) / SP_BOSS_PATROL_PERIOD_TICKS);
-            idx = (phase_q16 / SP_GAME_FIXED_ONE) & 31u;
-            frac = phase_q16 % SP_GAME_FIXED_ONE;
-            v0 = sp_boss_uy[idx];
-            v1 = sp_boss_uy[(idx + 1u) & 31u];
-            sine_q16 = v0 * SP_GAME_FIXED_ONE + (v1 - v0) * (int32_t)frac;
-            /* Hysteretic north-wall reroute. Player and camera NEVER clamp:
-             * switch the Boss's own flight lane instead. Keep facing fixed
-             * throughout the warning + beam window to prevent mismatched hits. */
-            if ((cycle < 200u || cycle >= 245u) && boss->cooldown == 0u) {
-                int32_t player_y = sp_fixed_to_int(player->view.y);
-                uint8_t previous_facing = boss->bolt_mode;
-                if (boss->bolt_mode == 0u &&
-                    player_y <= sp_world_min_y(game) + SP_BOSS_NORTH_ENTER_Y)
-                    boss->bolt_mode = 1u;
-                else if (boss->bolt_mode == 1u &&
-                         player_y >= sp_world_min_y(game) + SP_BOSS_NORTH_EXIT_Y)
-                    boss->bolt_mode = 0u;
-                if (previous_facing != boss->bolt_mode) {
-                    boss->boss_turn_from_rear = previous_facing;
-                    boss->boss_turn_ticks = SP_BOSS_TURN_TICKS;
-                }
-            }
-            target_x = sp_fixed_to_int(player->view.x) +
-                (int32_t)(((int64_t)sine_q16 * SP_BOSS_PATROL_RADIUS) /
-                          (1024 * SP_GAME_FIXED_ONE));
-            target_y = sp_fixed_to_int(player->view.y) +
-                (boss->bolt_mode == 1u ? SP_BOSS_REAR_OFFSET_Y : -SP_BOSS_FORWARD_OFFSET_Y);
-            if (target_x < sp_world_min_x(game) + 48) target_x = sp_world_min_x(game) + 48;
-            if (target_x > sp_world_max_x(game) - 48) target_x = sp_world_max_x(game) - 48;
-            if (target_y < sp_world_min_y(game) + 48) target_y = sp_world_min_y(game) + 48;
-            if (target_y > sp_world_max_y(game) - 48) target_y = sp_world_max_y(game) - 48;
-            if ((cycle < 200u || cycle >= 245u) && boss->cooldown == 0u) {
-                current_x = sp_fixed_to_int(boss->view.x);
-                current_y = sp_fixed_to_int(boss->view.y);
-                diff_x = (target_x - current_x) / 6;
-                diff_y = (target_y - current_y) / 6;
-                if (diff_x == 0) diff_x = (target_x > current_x) - (target_x < current_x);
-                if (diff_y == 0) diff_y = (target_y > current_y) - (target_y < current_y);
-                if (diff_x > SP_BOSS_CHASE_SPEED_X) diff_x = SP_BOSS_CHASE_SPEED_X;
-                if (diff_x < -SP_BOSS_CHASE_SPEED_X) diff_x = -SP_BOSS_CHASE_SPEED_X;
-                if (diff_y > SP_BOSS_CHASE_SPEED_Y) diff_y = SP_BOSS_CHASE_SPEED_Y;
-                if (diff_y < -SP_BOSS_CHASE_SPEED_Y) diff_y = -SP_BOSS_CHASE_SPEED_Y;
-                boss->view.x += sp_fixed_from_int(diff_x);
-                boss->view.y += sp_fixed_from_int(diff_y);
+        /* 固定地图：玩家贴近北墙时 Boss 绕到玩家下方并转身。光束预警和照射
+         * 期间朝向固定，避免判定与画面不一致；无限地图没有北墙，不会触发。 */
+        if (game->boss_laser_state == 0u && boss->boss_turn_ticks == 0u) {
+            int32_t player_y = sp_fixed_to_int(player->view.y);
+            uint8_t previous_facing = boss->bolt_mode;
+            if (boss->bolt_mode == 0u &&
+                player_y <= sp_world_min_y(game) + SP_BOSS_NORTH_ENTER_Y)
+                boss->bolt_mode = 1u;
+            else if (boss->bolt_mode == 1u &&
+                     player_y >= sp_world_min_y(game) + SP_BOSS_NORTH_EXIT_Y)
+                boss->bolt_mode = 0u;
+            if (previous_facing != boss->bolt_mode) {
+                boss->boss_turn_from_rear = previous_facing;
+                boss->boss_turn_ticks = SP_BOSS_TURN_TICKS;
             }
         }
-        /* A true 8-frame rotational bridge. No shooting or telegraphs may
-         * start while the hull is turning; existing bullets still advance. */
         if (boss->boss_turn_ticks != 0u) {
+            /* 8 帧转身动画期间不出招，招式时钟暂停，已有弹体照常飞行。 */
             uint32_t elapsed = (uint32_t)(SP_BOSS_TURN_TICKS - boss->boss_turn_ticks);
+            sp_boss_move(game, boss, player, SP_BOSS_MOVE_PATROL);
             boss->view.animation_frame = (uint16_t)(elapsed / 4u);
-            boss->view.reserved = (uint16_t)(stage | (boss->bolt_mode ? 0x80u : 0u) |
+            boss->view.reserved = (uint16_t)((game->boss_stage > 3u ? 3u : game->boss_stage) |
+                (boss->bolt_mode ? 0x80u : 0u) |
                 (boss->boss_turn_from_rear ? 0x40u : 0u) | (6u << 8));
             boss->view.sprite_id = 0u;
             --boss->boss_turn_ticks;
-            /* The phase clock pauses during the turn: no instant laser with
-             * a truncated warning when the new facing becomes active. */
-            ++boss->spawn_tick;
             goto update_boss_projectiles;
         }
-        /* Sprite action: 0 idle, 1 charge, 2 fire, 3 exposed core, 4 hit, 5 death.
-         * During phase transitions reuse the existing exposed-core art, plus
-         * a separate procedural concentric ring effect; no PNGs are changed. */
-        if (boss->cooldown > 0u) {
-            boss->behavior_state = 3u;
-            boss->view.animation_frame = (uint16_t)(((SP_BOSS_PHASE_INTRO_TICKS -
-                boss->cooldown) / 4u) % 6u);
-        } else if (boss->hit_flash > 0u) {
-            boss->view.animation_frame = (uint16_t)((5u - boss->hit_flash) % 3u);
-            boss->behavior_state = 4u;
-        } else if (cycle >= 200u && cycle < 224u) {
-            boss->behavior_state = 1u;
-            boss->view.animation_frame = (uint16_t)(((cycle - 200u) * 6u) / 24u);
-        } else if (cycle >= 224u && cycle < 245u) {
-            boss->behavior_state = 2u;
-            boss->view.animation_frame = (uint16_t)(((cycle - 224u) / 5u) % 4u);
-        } else if (cycle >= 245u) {
-            boss->behavior_state = 3u;
-            boss->view.animation_frame = (uint16_t)(((cycle - 245u) / 10u) % 6u);
-        } else {
-            boss->behavior_state = 0u;
-            boss->view.animation_frame = (uint16_t)((age / 7u) % 4u);
+        sp_boss_move(game, boss, player,
+                     sp_boss_run_attack(game, boss, player, game->boss_attack_tick));
+        sp_boss_laser_contact(game, boss, player);
+        sp_boss_pose(game, boss, age);
+        {
+            int32_t bx = sp_fixed_to_int(boss->view.x), by = sp_fixed_to_int(boss->view.y);
+            int32_t px = sp_fixed_to_int(player->view.x), py = sp_fixed_to_int(player->view.y);
+            if ((px - bx <= 29 && bx - px <= 29) && (py - by <= 27 && by - py <= 27))
+                sp_hurt_player(game, boss, 12u, 5);
         }
-        /* Low-byte bit 7 carries rear-facing direction to the renderer. */
-        boss->view.reserved = (uint16_t)(stage | (boss->bolt_mode ? 0x80u : 0u) |
-                                         ((uint16_t)boss->behavior_state << 8));
-        if (boss->hit_flash > 0u) --boss->hit_flash;
-        if (!boss->hit_flash) boss->view.flags &= ~(uint32_t)SP_ENTITY_HIT_FLASH;
-        /* V7X fan opener: denser orange-red curtains, but still leaves broad lanes.
-         * Seven angles, fired faster, with alternating offset volleys. */
-        if (boss->cooldown == 0u && cycle < 96u && cycle % 15u == 0u) {
-            static const uint8_t fan_a[] = {2u, 4u, 6u, 8u, 10u, 12u, 14u};
-            static const uint8_t fan_b[] = {3u, 5u, 7u, 9u, 11u, 13u};
-            const uint8_t *fan = ((cycle / 15u) & 1u) == 0u ? fan_a : fan_b;
-            uint32_t fan_count = ((cycle / 15u) & 1u) == 0u ?
-                (uint32_t)(sizeof(fan_a) / sizeof(fan_a[0])) :
-                (uint32_t)(sizeof(fan_b) / sizeof(fan_b[0]));
-            for (j = 0u; j < fan_count; ++j)
-                sp_boss_fire(game, boss, fan[j], 3u, 0u);
+        if (++game->boss_attack_tick >= game->boss_attack_length) sp_boss_next_attack(game);
+        if (game->boss_stage < 4u) {
+            uint32_t expected = sp_boss_expected_ticks[game->boss_stage - 1u];
+            ++game->boss_stage_ticks;
+            if (game->boss_stage_ticks > expected &&
+                (game->boss_stage_ticks - expected) % SP_BOSS_ARMOR_STEP_TICKS == 0u &&
+                game->boss_armor_q8 < SP_BOSS_ARMOR_MAX_Q8)
+                game->boss_armor_q8 = (uint16_t)(game->boss_armor_q8 + SP_BOSS_ARMOR_STEP_Q8);
+        } else if (game->boss_overload_ticks != 0u && --game->boss_overload_ticks == 0u) {
+            /* 最终段超时：核心过载自爆，同样算作击破，但没有时间奖励。 */
+            sp_boss_begin_defeat(game, boss);
         }
-        /* One directed dart every 30 ticks: no homing and still dodgeable.
-         * This prevents every fixed-angle fan from missing a player who
-         * deliberately approaches the map wall on an off-axis lane. */
-        if (boss->cooldown == 0u && cycle < 96u && cycle % 30u == 0u)
-            sp_boss_fire_aimed(game, boss, player);
-        /* Denser dual spirals for phase two and beyond: faster cadence plus
-         * two intertwined streams per side, using blue and violet bullets. */
-        if (boss->cooldown == 0u && stage >= 2u && cycle >= 96u && cycle < 176u && cycle % 5u == 0u) {
-            uint8_t phi = (uint8_t)((cycle / 5u * 2u) % 32u);
-            uint8_t mirror = (uint8_t)((16u - phi) & 31u);
-            sp_boss_fire(game, boss, phi, 2u, 1u);
-            sp_boss_fire(game, boss, (uint8_t)((phi + 2u) & 31u), 2u, 1u);
-            sp_boss_fire(game, boss, mirror, 2u, 2u);
-            sp_boss_fire(game, boss, (uint8_t)((mirror + 30u) & 31u), 2u, 2u);
-        }
-        /* Third stage: much denser rings. Keep two safe wedges so the player
-         * can route through the curtain instead of eating an unfair wall. */
-        if (boss->cooldown == 0u && stage == 3u && (cycle == 178u || cycle == 198u)) {
-            for (j = 0u; j < 32u; ++j) {
-                if ((j >= 5u && j <= 9u) || (j >= 21u && j <= 25u)) continue;
-                sp_boss_fire(game, boss, (uint8_t)j, (uint8_t)(j & 1u ? 3u : 2u),
-                             (uint8_t)(1u + (j & 1u)));
-            }
-        }
-        /* Strongly telegraphed fixed-lane laser. Warning 200..223,
-         * live beam 224..240; never changes aim after warning starts. */
-        boss->view.sprite_id = boss->cooldown != 0u ? 4u :
-                               cycle >= 200u && cycle < 224u ? 1u :
-                               cycle >= 224u && cycle < 241u ? 2u :
-                               cycle >= 245u ? 3u : 0u;
-        bx = sp_fixed_to_int(boss->view.x);
-        by = sp_fixed_to_int(boss->view.y);
-        px = sp_fixed_to_int(player->view.x);
-        py = sp_fixed_to_int(player->view.y);
-        if (boss->cooldown == 0u && cycle >= 224u && cycle < 241u &&
-            (px - bx <= 8 && bx - px <= 8) &&
-            (boss->bolt_mode ? py < by : py > by))
-            sp_hurt_player(game, boss, stage == 3u ? 18u : 14u, 0);
-        if (boss->cooldown == 0u && stage == 3u && cycle >= 224u && cycle < 241u &&
-            py - by <= 8 && by - py <= 8)
-            sp_hurt_player(game, boss, 18u, 0);
-        if (boss->cooldown == 0u && cycle >= 224u && cycle < 241u &&
-            game->player_invincible == 0u && game->laser_graze_cooldown == 0u &&
-            sp_boss_laser_grazes_player(boss, player, stage == 3u)) {
-            sp_award_graze(game);
-            game->laser_graze_cooldown = SP_BOSS_LASER_GRAZE_COOLDOWN;
-        }
-        if ((px - bx <= 29 && bx - px <= 29) &&
-            (py - by <= 27 && by - py <= 27))
-            sp_hurt_player(game, boss, 12u, 5);
     }
 update_boss_projectiles:
-    /* Enemy bullets: deterministic 60 Hz and strict 220 projectile bound.
-     * Boss bullets hit a tiny center, preserving room for skillful dodging. */
+    /* Boss 弹每步推进；判定只取弹心：小玉 5px、大玉 12px，留出擦弹空间。 */
     for (i = 1u; i < game->entity_limit; ++i) {
         sp_entity_slot *b = &game->entities[i];
+        bool large;
+        int64_t distance;
         if (!b->alive || b->pending_destroy || b->view.kind != SP_ENTITY_BOSS_BULLET) continue;
+        if (b->bullet.motion != 0u) sp_boss_steer_bullet(b, player);
         b->view.x += b->view.vx;
         b->view.y += b->view.vy;
         if (b->lifetime) --b->lifetime;
         if (!b->lifetime || sp_projectile_out_of_world(game, b)) {
-            sp_mark_destroy(game, b); continue;
+            sp_mark_destroy(game, b);
+            continue;
         }
-        if (sp_distance_squared_pixels(b, player) <= SP_BOSS_BULLET_HIT_RADIUS2) {
+        large = (b->view.sprite_id & SP_BOSS_LOOK_LARGE) != 0u;
+        distance = sp_distance_squared_pixels(b, player);
+        if (distance <= (large ? SP_BOSS_LARGE_HIT_RADIUS2 : SP_BOSS_BULLET_HIT_RADIUS2)) {
             sp_hurt_player(game, b, b->damage, 0);
             sp_mark_destroy(game, b);
-        } else if (b->behavior_state == 0u && game->player_invincible == 0u &&
-                   sp_distance_squared_pixels(b, player) <= SP_BOSS_BULLET_GRAZE_RADIUS2) {
+            continue;
+        }
+        if (b->behavior_state == 0u && game->player_invincible == 0u &&
+            distance <= (large ? SP_BOSS_LARGE_GRAZE_RADIUS2 : SP_BOSS_BULLET_GRAZE_RADIUS2)) {
             b->behavior_state = 1u;
             sp_award_graze(game);
         }
+        ++alive;
+    }
+    game->boss_bullets_alive = (uint16_t)alive;
+}
+
+/* 爆破弹打中 Boss。溅射、集束、等离子和新星原本只经普通敌人网格结算，
+ * 打 Boss 时全部落空，实测同等级下爆破路线击破 Boss 要比穿刺慢 3～9 倍。
+ * 这里按同样的伤害公式结算到 Boss 身上，并补上爆炸画面。 */
+static void sp_blast_boss(sp_game *game, sp_entity_slot *boss, const sp_entity_slot *bolt)
+{
+    sp_entity_slot *effect = sp_allocate_entity(game, SP_ENTITY_EXPLOSION);
+    if (effect != NULL) {
+        effect->view.x = bolt->view.x;
+        effect->view.y = bolt->view.y;
+        effect->view.alpha = UINT8_MAX;
+        effect->lifetime = 12;
+        sp_set_entity_shape(effect, 96, 96, 6, SP_SPRITE_BLAST_EXPLOSION);
+    }
+    sp_damage_enemy(game, boss, (uint16_t)((bolt->damage + 1u) / 2u));
+    if (bolt->evolution_branch == 3u)
+        sp_damage_enemy(game, boss, (uint16_t)(bolt->damage / 2u + 1u));
+    if (bolt->evolution_branch == 4u)
+        sp_spawn_plasma(game, boss, (uint16_t)(bolt->damage / 2u + 1u));
+    if (game->upgrade_levels[SP_UPGRADE_NOVA_CHAIN - 1u] &&
+        (game->last_nova_tick == 0u || game->tick - game->last_nova_tick >= 45u)) {
+        game->last_nova_tick = (uint32_t)(game->tick ? game->tick : 1u);
+        sp_damage_enemy(game, boss, (uint16_t)(bolt->damage / 2u + 1u));
+        sp_spawn_explosion(game, boss);
     }
 }
 
@@ -2684,6 +3349,7 @@ static void sp_update_projectiles_and_collisions(sp_game *game)
                     (boss->view.flags & SP_ENTITY_DYING) != 0u) continue;
                 if (sp_distance_squared_pixels(weapon, boss) <= INT64_C(900)) {
                     sp_damage_enemy(game, boss, weapon->damage);
+                    if (weapon->bolt_mode == SP_BOLT_BLAST) sp_blast_boss(game, boss, weapon);
                     if (weapon->bolt_mode != SP_BOLT_PIERCE || weapon->piercing_hit_count >= 1u)
                         sp_mark_destroy(game, weapon);
                     else {
@@ -2948,11 +3614,23 @@ static void sp_update_effects(sp_game *game)
             if (slot->view.sprite_id == SP_SPRITE_PLASMA_FIELD &&
                 slot->lifetime > 0u && slot->lifetime % 15u == 0u) {
                 sp_blast_secondary(game, slot, slot->damage, INT64_C(1024), 8u);
+                if (game->boss_mode) {
+                    /* Boss 不在敌人网格里，等离子场单独判定 48px 内的 Boss。 */
+                    sp_entity_slot *boss = sp_find_boss(game);
+                    if (boss && sp_distance_squared_pixels(slot, boss) <= INT64_C(2304))
+                        sp_damage_enemy(game, boss, slot->damage);
+                }
             }
             if (slot->lifetime > 0) --slot->lifetime;
             if (slot->view.sprite_id == SP_SPRITE_KILL_10 ||
                 slot->view.sprite_id == SP_SPRITE_KILL_30) {
                 slot->view.animation_frame = (uint16_t)(36u - slot->lifetime);
+            } else if (slot->view.sprite_id == SP_SPRITE_BOSS_SPARK) {
+                /* 消弹火花：8 帧爆散，边播边上飘。 */
+                slot->view.x += slot->view.vx;
+                slot->view.y += slot->view.vy;
+                slot->view.animation_frame = (uint16_t)((16u - slot->lifetime) / 2u);
+                if (slot->view.animation_frame > 7u) slot->view.animation_frame = 7u;
             } else if (slot->view.sprite_id == SP_SPRITE_PLASMA_FIELD) {
                 slot->view.animation_frame = (uint16_t)(((60u - slot->lifetime) / 5u) % 6u);
             } else {
@@ -3262,6 +3940,8 @@ sp_game_status sp_game_get_snapshot(const sp_game *game,
     out_snapshot->evolution_branch = game->evolution_branch;
     out_snapshot->boss_mode = game->boss_mode;
     out_snapshot->boss_victory = game->boss_victory;
+    out_snapshot->boss_cancel_events = game->boss_cancel_events;
+    out_snapshot->boss_shield_hits = game->boss_shield_hits;
     for (index = 0; index < game->entity_limit; ++index) {
         const sp_entity_slot *b = &game->entities[index];
         if (!b->alive || b->pending_destroy) continue;
@@ -3275,23 +3955,30 @@ sp_game_status sp_game_get_snapshot(const sp_game *game,
         if (b->view.kind == SP_ENTITY_EXPLOSION || b->view.kind == SP_ENTITY_SHIELD)
             ++out_snapshot->active_effects;
         if (b->view.kind == SP_ENTITY_BOSS) {
-            uint32_t age = (uint32_t)game->tick - b->spawn_tick;
-            uint32_t local = age % 400u;
-            uint32_t percentage = (uint32_t)b->view.hp * 100u / b->view.max_hp;
-            out_snapshot->boss_phase = percentage > 70u ? 1u : percentage > 35u ? 2u : 3u;
+            out_snapshot->boss_phase = game->boss_stage;
             out_snapshot->boss_arena_x = game->boss_arena_x;
             out_snapshot->boss_arena_y = game->boss_arena_y;
             out_snapshot->boss_hp = b->view.hp;
             out_snapshot->boss_max_hp = b->view.max_hp;
-            out_snapshot->boss_transition_ticks = (uint8_t)b->cooldown;
-            /* Entry/turn keep their cinematic action through its last frame,
-             * after the countdown reaches zero. Match the displayed hull;
-             * its pattern clock does not describe an active attack then. */
-            if ((b->view.flags & SP_ENTITY_DYING) == 0u && b->cooldown == 0u &&
+            out_snapshot->boss_transition_ticks = (uint8_t)game->boss_transition;
+            out_snapshot->boss_entry_ticks = b->boss_entry_ticks;
+            out_snapshot->boss_shielded = game->boss_shielded;
+            out_snapshot->boss_armor_q8 = game->boss_armor_q8;
+            out_snapshot->boss_death_ticks = game->boss_death_ticks;
+            out_snapshot->boss_overload_ticks = game->boss_overload_ticks;
+            /* 入场、转身、转场和死亡演出期间没有招式；画面与船体动作一致。 */
+            /* 转身最后一步计时已归零但船体仍停在转身帧（动作行 6/7），按演出处理。 */
+            if ((b->view.flags & SP_ENTITY_DYING) == 0u && game->boss_transition == 0u &&
+                b->boss_entry_ticks == 0u && b->boss_turn_ticks == 0u &&
                 (b->view.reserved >> 8) < 6u) {
-                out_snapshot->boss_weakpoint = local >= 245u;
-                out_snapshot->boss_attack = local < 90u ? 1u : local < 160u ? 2u :
-                    local < 200u ? 3u : local < 224u ? 4u : local < 245u ? 5u : 0u;
+                out_snapshot->boss_attack = game->boss_attack;
+                out_snapshot->boss_attack_ticks = game->boss_attack_tick;
+                out_snapshot->boss_attack_length = game->boss_attack_length;
+                out_snapshot->boss_weakpoint = game->boss_attack == SP_BOSS_ATTACK_CORE;
+                out_snapshot->boss_laser_mode = game->boss_laser_mode;
+                out_snapshot->boss_laser_state = game->boss_laser_state;
+                out_snapshot->boss_laser_dx[0] = game->boss_laser_dx[0];
+                out_snapshot->boss_laser_dx[1] = game->boss_laser_dx[1];
             }
         } else if (b->view.kind == SP_ENTITY_BOSS_BULLET) {
             ++out_snapshot->boss_bullet_count;

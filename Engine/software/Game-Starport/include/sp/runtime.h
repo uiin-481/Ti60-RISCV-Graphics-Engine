@@ -18,6 +18,8 @@ typedef struct sp_runtime {
     sp_game_phase previous_phase;
     uint32_t last_kill_events;
     unsigned kill_kick_frames;
+    uint32_t last_boss_cancel_events; /* 上一步的 Boss 消弹计数（转场、终爆） */
+    unsigned boss_shake_frames;       /* 消弹后的强震剩余帧 */
     int64_t map_origin_x, map_origin_y; /* 上一步的世界原点，用于同步平移摄像机 */
     /* 1：snapshot 与游戏状态一致，绘制直接复用（每次快照要遍历全部实体槽）。
      * 在 sp_runtime_step 之外修改游戏（控制台、调试命令）的调用方须清零。 */

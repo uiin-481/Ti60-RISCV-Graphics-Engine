@@ -71,7 +71,61 @@ static void commandRouting() {
     assert(router.submit(c, 0, a.bytes, a.size, 7000) == Result::Invalid);
     std::cout << "PASS multi_client_commands=pass reply_ownership=pass disconnect_slot_reuse=pass late_reply_isolation=pass timeout_wrap=pass\n";
 }
+static unsigned modePackets(size_t from, unsigned mode) {
+    unsigned count = 0;
+    for (size_t i = from; i < sent.size(); ++i)
+        if (sent[i].size == 5 && sent[i].data[1] == 0x57 && sent[i].data[2] == mode) ++count;
+    return count;
+}
+static void modeRecovery() {
+    using C = ti60::Control;
+    fpga_reset(); sent.clear();
+    ti60::Control c(receive);
+    c.selectMode(1);
+    assert(modePackets(0, 1) == 1);
+    // 首次 tick 开始计时；每满 1 秒只重发模式包，用尽后标记超时且不再发送。
+    uint32_t now = 0xfffffc00u; // 跨越 32 位计时回绕
+    c.tick(now);
+    for (unsigned i = 1; i < C::kModeAttempts; ++i) {
+        c.tick(now + C::kModeRetryMs * i - 1); assert(modePackets(0, 1) == i);
+        c.tick(now + C::kModeRetryMs * i); assert(modePackets(0, 1) == i + 1);
+    }
+    assert(!c.modeTimedOut);
+    c.tick(now + C::kModeRetryMs * C::kModeAttempts); assert(c.modeTimedOut);
+    const auto quiet = sent.size();
+    for (unsigned i = 1; i <= 10; ++i) c.tick(now + C::kModeRetryMs * (C::kModeAttempts + i));
+    assert(sent.size() == quiet && modePackets(0, 1) == C::kModeAttempts);
+    for (size_t i = 0; i < sent.size(); ++i) assert(sent[i].data[1] == 0x57 || i == 1); // 只有首轮带松开包
+    // 迟到的确认仍被接受并清除超时。
+    c.confirmed = 1; c.tick(now + 20000); assert(!c.modeTimedOut);
+
+    // 确认后不再重发；新的请求重新开始计数。
+    sent.clear(); c.selectMode(0); c.tick(100); c.confirmed = 0;
+    for (uint32_t t = 100; t < 10000; t += 250) c.tick(t);
+    assert(modePackets(0, 0) == 1);
+    // Demo 设置隐含切换到 Demo，同样等待确认。
+    c.selectMode(1); c.confirmed = 1; c.tick(10000); sent.clear();
+    const auto demo = ti60::demoPacket(ti60::Demo{});
+    assert(c.accept(demo.data, demo.size)); c.tick(10000); c.tick(11000);
+    assert(c.mode == 0 && modePackets(0, 0) == 1);
+
+    // 开发板复位：开机进入游戏、战局清空；ESP32 按当前选择重新下发并等待确认。
+    c.selectMode(1); c.confirmed = 1; c.tick(12000);
+    const auto population = ti60::smallPacket(0x56, 256);
+    assert(c.accept(population.data, population.size) && fpga.population == 256);
+    c.held = 8; sent.clear(); fpga_reset();
+    c.boardRestarted();
+    assert(c.confirmed == -1 && c.population == 0 && c.held == 0 && fpga.mode == 1 && fpga.held == 0);
+    assert(modePackets(0, 1) == 1);
+    c.selectMode(0); c.confirmed = 0; c.tick(13000);
+    c.demo = ti60::sceneDefaults(2); sent.clear(); fpga_reset();
+    c.boardRestarted();
+    assert(fpga.mode == 0 && fpga.count == c.demo.count && fpga.test == 2 && c.confirmed == -1);
+    c.tick(14000); c.tick(15000); assert(modePackets(0, 0) == 2);
+    std::cout << "PASS mode_resend=" << C::kModeAttempts << " timeout_flag=pass late_confirm=pass board_restart=pass\n";
+}
 int main() {
+    modeRecovery();
     fpga_reset();
     ti60::Control c(receive);
     for (const auto &fixture : demoFixtures) {

@@ -9,7 +9,13 @@ import {mountInput} from './input.mjs';
 const $=id=>document.getElementById(id);
 const sceneValue=()=>Number(document.querySelector('input[name="scene"]:checked').value);
 const demoFields=['count','size','concentrated','speed','width','height','alpha','picture','key_enable'];
+const appName=name=>name==='demo'?'基础 Demo':'像素游戏';
+// ESP32 每 100 ms 推送一次状态；长时间没有任何消息说明连接已静默失效。
+const SILENT_MS=3000;
+const CONNECT_TIMEOUT_MS=5000;
+const RETRY_MS=2000;
 let socket=null,state=null,retry=null,reconnect=true,active='demo',paused=0,demoSignature='';
+let lastMessageAt=0,connectStartedAt=0,previousTimedOut=false;
 let backgroundsReady=false;
 const loadedBackgrounds=new Set();
 function loadActiveBackground() {
@@ -74,11 +80,13 @@ function send(bytes) {
 function command(command,value) { return send(JSON.stringify({command,value})); }
 function connect() {
   if(socket?.readyState===WebSocket.OPEN||socket?.readyState===WebSocket.CONNECTING) return;
-  clearTimeout(retry);reconnect=true;state=null;previousConfirmed=-1;queuePad(emptyPad());
+  clearTimeout(retry);retry=null;reconnect=true;state=null;previousConfirmed=-1;previousTimedOut=false;queuePad(emptyPad());
   const current=socket=new WebSocket(`ws://${location.hostname}:81/`);
-  current.addEventListener('open',()=>notice('已连接 ESP32，等待 FPGA 返回数据。'));
+  connectStartedAt=lastMessageAt=performance.now();
+  current.addEventListener('open',()=>{lastMessageAt=performance.now();notice('已连接 ESP32，等待 FPGA 返回数据。');});
   current.addEventListener('message',event=>{
     if(socket!==current) return;
+    lastMessageAt=performance.now();
     let message;
     try { message=JSON.parse(event.data); } catch { notice('ESP32 返回的数据格式无效。',true);return; }
     if(message.type==='telemetry') telemetry(message.line);
@@ -97,24 +105,53 @@ function connect() {
       text('sent-count',message.packets.toLocaleString());
       text('sent-bytes',message.bytes.toLocaleString());text('last-packet',message.lastPacket||'—');
       if(previousConfirmed!==message.confirmed && message.confirmed===message.mode)
-        notice('FPGA 已确认'+(active==='demo'?'基础 Demo':'像素游戏')+'模式。');
-      previousConfirmed=message.confirmed;status();
+        notice('FPGA 已确认'+appName(active)+'模式。');
+      else if(message.modeTimedOut && !previousTimedOut)
+        notice('未收到开发板应答。请确认开发板已上电、ESP32 与开发板 UART 接线正确；收到应答后会自动恢复。',true);
+      previousConfirmed=message.confirmed;previousTimedOut=!!message.modeTimedOut;status();
       if(oldMode!==active&&active==='game')$('game-panel').focus({preventScroll:true});
     }
   });
   current.addEventListener('close',()=>{
     if(socket!==current) return;
-    input.release();socket=null;state=null;queuePad(emptyPad());
-    notice(reconnect?'网页连接已断开，正在重新连接 ESP32。蓝牙手柄独立运行。':'网页已断开，蓝牙手柄独立运行。',true);
-    if(reconnect) retry=setTimeout(connect,2000);
+    dropSocket(reconnect?'网页连接已断开，正在重新连接 ESP32。蓝牙手柄独立运行。':'网页已断开，蓝牙手柄独立运行。');
   });
   current.addEventListener('error',()=>notice('网页无法连接 ESP32，请检查热点连接。',true));
   status();
 }
+// 放弃当前连接；旧连接之后的关闭事件不再影响新连接。
+function dropSocket(message,delay=RETRY_MS) {
+  const current=socket;socket=null;state=null;
+  input.release();queuePad(emptyPad());
+  try { current?.close(); } catch {}
+  notice(message,true);
+  clearTimeout(retry);retry=null;
+  if(reconnect) retry=setTimeout(connect,delay);
+}
+// 手机锁屏、切到后台或 Wi-Fi 漫游后，连接可能既不报错也不关闭。
+setInterval(()=>{
+  if(!socket || document.hidden) return;
+  const now=performance.now();
+  if(socket.readyState===WebSocket.CONNECTING && now-connectStartedAt>CONNECT_TIMEOUT_MS)
+    dropSocket('连接 ESP32 超时，正在重试。请确认已连接 Ti60-Controller 热点。');
+  else if(socket.readyState===WebSocket.OPEN && now-lastMessageAt>SILENT_MS)
+    dropSocket('ESP32 无响应，正在重新连接。蓝牙手柄独立运行。',0);
+},1000);
+// 回到前台或网络恢复时立即重连，不必等待重试计时。
+function resume() {
+  if(!reconnect || document.hidden) return;
+  if(!socket) connect();
+  else if(socket.readyState===WebSocket.OPEN && performance.now()-lastMessageAt>SILENT_MS) dropSocket('ESP32 无响应，正在重新连接。蓝牙手柄独立运行。',0);
+}
+document.addEventListener('visibilitychange',resume);
+window.addEventListener('pageshow',resume);
+window.addEventListener('online',resume);
 $('connect').addEventListener('click',connect);
-$('disconnect').addEventListener('click',()=>{reconnect=false;clearTimeout(retry);socket?.close();});
+$('disconnect').addEventListener('click',()=>{reconnect=false;clearTimeout(retry);retry=null;socket?.close();});
 for(const name of ['demo','game']) $('tab-'+name).addEventListener('click',()=>{
-  if(name!==active){input.release();send(encodeMode(name));}if(name==='game')$('game-panel').focus({preventScroll:true});
+  // 再次点击当前页签：FPGA 尚未确认此模式时重新同步。
+  if(name!==active || (state && state.confirmed!==state.mode)){input.release();send(encodeMode(name));}
+  if(name==='game')$('game-panel').focus({preventScroll:true});
 });
 $('tab-demo').parentElement.addEventListener('keydown',event=>{
   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
@@ -130,6 +167,7 @@ $('deadzone').addEventListener('change',()=>command('deadzone',Number($('deadzon
 
 function telemetry(line) {
   if(gameConsole.onLine(line)) return;
+  if(line.includes('CONTROLLER_READY')) { notice('检测到开发板重新启动，ESP32 正在恢复'+appName(active)+'…');return; }
   if(/^(?:BITBLT|STARPORT|CONTROLLER)_ERROR/.test(line)) { notice('板端报告错误：'+line,true);return; }
   const s=parseTelemetry(line);if(!s) return;
   let applied;

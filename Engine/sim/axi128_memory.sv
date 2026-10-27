@@ -1,9 +1,12 @@
 `timescale 1ns/1ps
 `default_nettype none
 
-// 单AXI从端行为内存。稀疏字节数组支持测试256MiB窗口顶端，不模拟DDR时序。
+// 单AXI从端行为内存。稀疏字节数组支持测试256MiB窗口顶端，默认不模拟DDR时序。
+// READ_LATENCY/WRITE_LATENCY非零时为性能模型：读突发首拍延迟固定周期；
+// 写末拍后经固定周期回B，期间可接收后续写（最多8项在途），用于评估访存重叠。
 module axi128_memory #(parameter LOAD_PROGRAM = 0, parameter READ_STEP_BYTES = 0,
-    parameter CONTINUOUS_READ = 0, parameter LATE_READ_ERROR = 0) (
+    parameter CONTINUOUS_READ = 0, parameter LATE_READ_ERROR = 0,
+    parameter READ_LATENCY = 0, parameter WRITE_LATENCY = 0) (
     input wire clk, rst_n,
     input wire awvalid, output wire awready,
     input wire [27:0] awaddr, input wire [3:0] awid,
@@ -43,13 +46,24 @@ module axi128_memory #(parameter LOAD_PROGRAM = 0, parameter READ_STEP_BYTES = 0
     reg [3:0] saved_rid;
     integer writes = 0, reads = 0, write_bursts = 0, read_bursts = 0;
     reg [31:0] random_state = 32'h7a63f591;
-    assign awready = rst_n && !writing && !bvalid && response_delay == 0 && random_state[0] && !pause_aw;
+    // 性能模型的写响应队列与读首拍等待。
+    longint cycle = 0;
+    longint b_due [0:7];
+    reg [3:0] b_queue_id [0:7];
+    reg [1:0] b_queue_resp [0:7];
+    reg [3:0] pending_bid;
+    reg [1:0] pending_bresp;
+    integer b_head = 0, b_tail = 0, b_count = 0, read_wait = 0;
+    wire b_room = WRITE_LATENCY ? b_count < 8 : !bvalid && response_delay == 0;
+    assign awready = rst_n && !writing && b_room && random_state[0] && !pause_aw;
     assign wready = rst_n && writing && random_state[2] && !pause_w;
     assign arready = rst_n && !reading && !rvalid && random_state[4] && !pause_ar;
 
     always @(posedge clk) begin
         random_state <= {random_state[30:0], random_state[31] ^ random_state[21] ^ random_state[1] ^ random_state[0]};
+        cycle <= cycle + 1;
         if (!rst_n) begin
+            b_head = 0; b_tail = 0; b_count = 0; read_wait <= 0;
             writing <= 0; reading <= 0; bvalid <= 0; rvalid <= 0; rlast <= 0;
             bid <= 0; bresp <= 0; rid <= 0; rresp <= 0; rdata <= 0;
             write_address <= 0; write_left <= 0; write_step <= 0; response_delay <= 0;
@@ -62,7 +76,11 @@ module axi128_memory #(parameter LOAD_PROGRAM = 0, parameter READ_STEP_BYTES = 0
                     $fatal(1, "DDR收到非法AW addr=%x", awaddr);
                 writing <= 1; write_address <= awaddr;
                 write_left <= int'(awlen) + 1; write_step <= 1 << awsize;
-                bid <= inject_bad_bid ? 4'hf : awid; bresp <= inject_bresp;
+                if (WRITE_LATENCY) begin
+                    pending_bid <= inject_bad_bid ? 4'hf : awid; pending_bresp <= inject_bresp;
+                end else begin
+                    bid <= inject_bad_bid ? 4'hf : awid; bresp <= inject_bresp;
+                end
                 write_bursts <= write_bursts + 1;
             end
             if (wvalid && wready) begin
@@ -78,13 +96,25 @@ module axi128_memory #(parameter LOAD_PROGRAM = 0, parameter READ_STEP_BYTES = 0
                 writes <= writes + 1;
                 write_address <= (write_address & ~(write_step - 1)) + write_step;
                 write_left <= write_left - 1;
-                if (write_left == 1) begin writing <= 0; response_delay <= 3; end
+                if (write_left == 1) begin
+                    writing <= 0;
+                    if (WRITE_LATENCY) begin
+                        b_due[b_tail] = cycle + WRITE_LATENCY; b_queue_id[b_tail] = pending_bid;
+                        b_queue_resp[b_tail] = pending_bresp; b_tail = (b_tail + 1) % 8; b_count = b_count + 1;
+                    end else response_delay <= 3;
+                end
             end
             if (response_delay > 0) begin
                 response_delay <= response_delay - 1;
                 if (response_delay == 1) bvalid <= 1;
             end
-            if (bvalid && bready) bvalid <= 0;
+            if (WRITE_LATENCY) begin
+                if (bvalid && bready) begin
+                    bvalid <= 0; b_head = (b_head + 1) % 8; b_count = b_count - 1;
+                end else if (!bvalid && b_count > 0 && cycle >= b_due[b_head]) begin
+                    bvalid <= 1; bid <= b_queue_id[b_head]; bresp <= b_queue_resp[b_head];
+                end
+            end else if (bvalid && bready) bvalid <= 0;
             if (arvalid && arready) begin
                 if (arid != 0 || arburst != 1 || arsize > 4 || arlock ||
                     (araddr & (4095 & ~((1 << arsize) - 1))) + ((int'(arlen) + 1) << arsize) > 4096)
@@ -95,8 +125,10 @@ module axi128_memory #(parameter LOAD_PROGRAM = 0, parameter READ_STEP_BYTES = 0
                 rid <= inject_bad_rid ? 4'hf : arid;
                 rresp <= inject_rresp; read_bursts <= read_bursts + 1;
                 saved_rid <= inject_bad_rid ? 4'hf : arid; saved_rresp <= inject_rresp;
+                read_wait <= READ_LATENCY;
             end
-            if (reading && !rvalid && (CONTINUOUS_READ || random_state[5]) && !pause_r) begin
+            if (read_wait > 0) read_wait <= read_wait - 1;
+            if (reading && !rvalid && read_wait == 0 && (CONTINUOUS_READ || random_state[5]) && !pause_r) begin
                 for (integer lane = 0; lane < 16; lane++)
                     rdata[lane*8 +: 8] <= peek((read_address & ~15) + lane);
                 rvalid <= 1; rlast <= (read_left == 1);

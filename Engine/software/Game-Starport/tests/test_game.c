@@ -187,11 +187,15 @@ static int test_invalid_inputs_and_settlement(void)
     CHECK(sp_game_get_snapshot(game, &snapshot) == SP_GAME_OK);
     /* V7Z: timeout launches the endgame boss, not instant settlement. */
     CHECK(snapshot.phase == SP_GAME_PHASE_RUNNING);
-    CHECK(snapshot.boss_mode == 1u && snapshot.boss_hp == 1600u);
+    CHECK(snapshot.boss_mode == 1u && snapshot.boss_hp == SP_BOSS_HP_MAX);
     CHECK(snapshot.active_enemies == 0u);
     CHECK(sp_game_debug_boss_kill(game) == SP_GAME_OK);
-    for (unsigned i = 0; i < 48u; ++i)
+    /* 死亡演出 180 步（连环爆炸、终爆、解体）结束后才结算。 */
+    for (unsigned i = 0; i < 179u; ++i)
         CHECK(sp_game_update(game, &input) == SP_GAME_OK);
+    CHECK(sp_game_get_snapshot(game, &snapshot) == SP_GAME_OK);
+    CHECK(snapshot.phase == SP_GAME_PHASE_RUNNING && snapshot.boss_death_ticks == 1u);
+    CHECK(sp_game_update(game, &input) == SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game, &snapshot) == SP_GAME_OK);
     CHECK(snapshot.phase == SP_GAME_PHASE_SETTLEMENT);
     input.pressed = SP_INPUT_RESTART;

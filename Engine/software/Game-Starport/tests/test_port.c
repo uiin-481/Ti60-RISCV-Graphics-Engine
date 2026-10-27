@@ -98,7 +98,7 @@ int main(int argc,char **argv)
     for (tick=0;tick<240;++tick) { step(SP_INPUT_MOVE_UP,0); CHECK(sp_runtime_render(&runtime,&list)==0); }
     frame("boss_phase3");
     CHECK(sp_game_debug_boss_kill(runtime.game)==SP_GAME_OK);
-    for (tick=0;tick<48;++tick) step(0,0);
+    for (tick=0;tick<180;++tick) step(0,0);
     frame("victory");
     CHECK(runtime.snapshot.phase==SP_GAME_PHASE_SETTLEMENT && runtime.snapshot.boss_victory);
     step(0,SP_INPUT_RESTART); frame("restart");

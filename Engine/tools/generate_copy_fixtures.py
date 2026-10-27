@@ -112,6 +112,9 @@ def main():
     wide=dict(SRC=0x6000,DST=0x9000,WIDTH=300,HEIGHT=1,SRC_STRIDE=608,DST_STRIDE=608,
         SRC_SURFACE_WIDTH=300,SRC_SURFACE_HEIGHT=1,DST_SURFACE_WIDTH=300,DST_SURFACE_HEIGHT=1,
         SRC_WINDOW_BASE=0x6000,SRC_WINDOW_LIMIT=0x6260,WINDOW_BASE=0x9000,WINDOW_LIMIT=0x9260)
+    # 写响应不再逐组等待：首组响应出错时后续组可能已发出，写拍数介于首组与全部之间（-2表示该范围）。
+    # 放在固定位置检查的“多组连续写合并”之前，不改变其倒数序号。
+    add("多组写响应错误",result=3,injection=(2,0,0,0),traffic=(-1,-1,-2),**wide)
     add("多组连续写合并",traffic=(38,0,38),**wide)
     add("整拍透明孔洞分隔突发",OP=3,KEY=0xf81f,**wide)
     add("孔洞与全局混合写合并",OP=4,KEY=0xf81f,ALPHA=91,FLAGS=1,**wide)

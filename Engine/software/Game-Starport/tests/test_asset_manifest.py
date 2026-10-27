@@ -51,7 +51,7 @@ def main():
     # Boss FX sheets must match the fixed source rectangles used by the C renderer.
     bullets = Image.open(ROOT / 'assets/boss/boss_bullets.png').convert('RGBA')
     lasers = Image.open(ROOT / 'assets/boss/boss_laser_fx.png').convert('RGBA')
-    assert bullets.size == (144, 24), bullets.size
+    assert bullets.size == (288, 72), bullets.size
     assert lasers.size == (256, 288), lasers.size
     dash = Image.open(ROOT / 'assets/player/player_dash_fx_64.png').convert('RGBA')
     assert dash.size == (384, 256), dash.size
@@ -60,7 +60,8 @@ def main():
     assert set(lasers.getchannel('A').getdata()).issubset({0, 255})
     bullet_header = (ROOT / 'platform/pc/boss_bullets.h').read_text(encoding='ascii')
     assert '#define SP_BOSS_BULLET_FRAME_SIZE 24u' in bullet_header
-    assert '#define SP_BOSS_BULLET_VARIANTS 3u' in bullet_header
+    assert '#define SP_BOSS_BULLET_VARIANTS 6u' in bullet_header
+    assert '#define SP_BOSS_BULLET_LARGE_SIZE 48u' in bullet_header
     assert '#define SP_BOSS_BULLET_FRAMES 2u' in bullet_header
 
     # A touched but unchanged asset must remain valid (mtime-independent).

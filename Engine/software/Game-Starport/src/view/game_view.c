@@ -53,6 +53,7 @@ typedef struct sp_view_emit_context {
     bool run_animation;
     sp_view_status status;
     uint16_t map_width, map_height; /* full map bounds, not camera viewport */
+    const sp_game_snapshot *snapshot; /* Boss 激光、护盾等需要的全局状态 */
 } sp_view_emit_context;
 
 static bool sp_emit(sp_view_emit_context *ctx, const sp_render_command *command)
@@ -337,135 +338,189 @@ static bool sp_emit_armored_ray(sp_view_emit_context *ctx, int32_t cx, int32_t c
     return true;
 }
 
+/* Boss 激光：判定半宽 7px，中层 14px 光带与判定严格一致，外层辉光只作装饰。
+ * 预警期画出同宽的暗色危险带、两条边线和闪烁中线，玩家能精确看清躲避范围。
+ * 特效图集 32px 一格：第 0 行光点，第 2 行竖向光束，第 3/8 行前/后端爆闪，
+ * 第 5 行横向光束，第 6/7 行横向两端。 */
 #define SP_BOSS_LASER_FX_TILE 32u
+#define SP_BOSS_LASER_STEP 20
+#define SP_BOSS_LASER_HALF 7
+
+static bool sp_boss_fx_ready(const sp_view_emit_context *ctx)
+{
+    uint32_t fx = ctx->config->assets.boss_laser_fx_asset;
+    return fx != 0u && fx != UINT32_MAX;
+}
 
 static bool sp_emit_boss_laser_vertical(sp_view_emit_context *ctx, int32_t cx,
                                         int32_t origin_y,
                                         int32_t top, int32_t bottom,
-                                        bool warning, bool wide, bool rear)
+                                        bool warning, bool rear)
 {
     int32_t length = bottom - top;
-    uint32_t pulse = (uint32_t)(ctx->tick % 3u);
-    uint32_t outer = (uint32_t)(wide ? 16 + pulse : 8 + pulse);
-    uint32_t mid = wide ? 10u : 5u;
-    uint32_t core = wide ? 4u : 2u;
     uint32_t fx = ctx->config->assets.boss_laser_fx_asset;
-    int32_t near_y = rear ? bottom : top;
+    uint32_t base = ctx->run_animation ? (uint32_t)((ctx->tick / 2u) % 8u) : 0u;
     int32_t far_y = rear ? top : bottom;
-    int32_t flare_y;
     if (length <= 0) return true;
     if (warning) {
-        uint32_t warn = wide ? 8u : 4u;
-        if (!sp_emit_fill(ctx, cx - (int32_t)(warn / 2u), top, warn,
-                          (uint32_t)length, UINT16_C(0x2806)) ||
-            !sp_emit_fill(ctx, cx - 1, top, 2u, (uint32_t)length, UINT16_C(0xA73F)))
+        uint16_t blink = ((ctx->tick / 3u) & 1u) != 0u ? SP_COLOR_WHITE : UINT16_C(0xA73F);
+        if (!sp_emit_fill(ctx, cx - SP_BOSS_LASER_HALF, top, SP_BOSS_LASER_HALF * 2u,
+                          (uint32_t)length, UINT16_C(0x2006)) ||
+            !sp_emit_fill(ctx, cx - SP_BOSS_LASER_HALF, top, 1u, (uint32_t)length, UINT16_C(0x780F)) ||
+            !sp_emit_fill(ctx, cx + SP_BOSS_LASER_HALF - 1, top, 1u, (uint32_t)length, UINT16_C(0x780F)) ||
+            !sp_emit_fill(ctx, cx - 1, top, 2u, (uint32_t)length, blink))
             return false;
-        if (fx != 0u && fx != UINT32_MAX) {
-            uint32_t frame = ctx->run_animation ? (uint32_t)((ctx->tick / 2u) % 8u) : 0u;
-            if (!sp_emit_key_region(ctx, fx, (int32_t)(frame * SP_BOSS_LASER_FX_TILE), 0,
-                                    cx - 16, origin_y - 16, 32u, 32u)) return false;
-            if (!sp_emit_key_region(ctx, fx, (int32_t)(((frame + 3u) % 8u) * SP_BOSS_LASER_FX_TILE), 0,
-                                    cx - 16, far_y - 16, 32u, 32u)) return false;
-        } else if (!sp_emit_fill(ctx, cx - (wide ? 8 : 6), far_y - 6,
-                                 wide ? 16u : 12u, 4u, UINT16_C(0xFC88))) {
-            return false;
+        if (sp_boss_fx_ready(ctx)) {
+            return sp_emit_key_region(ctx, fx, (int32_t)(base * SP_BOSS_LASER_FX_TILE), 0,
+                                      cx - 16, origin_y - 16, 32u, 32u) &&
+                   sp_emit_key_region(ctx, fx, (int32_t)(((base + 3u) % 8u) * SP_BOSS_LASER_FX_TILE), 0,
+                                      cx - 16, far_y - (rear ? 0 : 32), 32u, 32u);
         }
         return true;
     }
-    flare_y = top + (int32_t)((ctx->tick * 7u) % (uint32_t)(length > 12 ? length - 12 : 1));
-    if (!sp_emit_fill(ctx, cx - (int32_t)(outer / 2u), top, outer,
-                      (uint32_t)length, UINT16_C(0x108A)) ||
-        !sp_emit_fill(ctx, cx - (int32_t)(mid / 2u), top, mid,
-                      (uint32_t)length, UINT16_C(0x54DF)) ||
-        !sp_emit_fill(ctx, cx - (int32_t)(core / 2u), top, core,
-                      (uint32_t)length, SP_COLOR_WHITE))
-        return false;
-    if (fx != 0u && fx != UINT32_MAX) {
-        int32_t step = wide ? 20 : 24;
-        uint32_t row = wide ? 2u : 1u;
-        uint32_t base = ctx->run_animation ? (uint32_t)((ctx->tick / 2u) % 8u) : 0u;
-        int32_t y;
-        for (y = top + step / 2; y < bottom - step / 2; y += step) {
-            uint32_t frame = (base + (uint32_t)((y - top) / step)) % 8u;
-            if (!sp_emit_key_region(ctx, fx, (int32_t)(frame * SP_BOSS_LASER_FX_TILE),
-                                    (int32_t)(row * SP_BOSS_LASER_FX_TILE),
-                                    cx - 16, y - 16, 32u, 32u)) return false;
+    {
+        uint32_t pulse = ctx->run_animation ? (uint32_t)(ctx->tick % 3u) : 0u;
+        uint32_t outer = SP_BOSS_LASER_HALF * 2u + 8u + pulse * 2u;
+        int32_t flare_y = top + (int32_t)((ctx->tick * 9u) % (uint32_t)(length > 24 ? length - 24 : 1)) + 12;
+        if (!sp_emit_fill(ctx, cx - (int32_t)(outer / 2u), top, outer, (uint32_t)length, UINT16_C(0x108A)) ||
+            !sp_emit_fill(ctx, cx - SP_BOSS_LASER_HALF, top, SP_BOSS_LASER_HALF * 2u,
+                          (uint32_t)length, UINT16_C(0x54DF)) ||
+            !sp_emit_fill(ctx, cx - 3, top, 6u, (uint32_t)length, SP_COLOR_WHITE))
+            return false;
+        if (sp_boss_fx_ready(ctx)) {
+            int32_t y;
+            for (y = top + SP_BOSS_LASER_STEP / 2; y < bottom - SP_BOSS_LASER_STEP / 2; y += SP_BOSS_LASER_STEP) {
+                uint32_t frame = (base + (uint32_t)((y - top) / SP_BOSS_LASER_STEP)) % 8u;
+                if (!sp_emit_key_region(ctx, fx, (int32_t)(frame * SP_BOSS_LASER_FX_TILE),
+                                        (int32_t)(2u * SP_BOSS_LASER_FX_TILE),
+                                        cx - 16, y - 16, 32u, 32u)) return false;
+            }
+            return sp_emit_key_region(ctx, fx, (int32_t)(base * SP_BOSS_LASER_FX_TILE), 0,
+                                      cx - 16, origin_y - 16, 32u, 32u) &&
+                   sp_emit_key_region(ctx, fx, (int32_t)(((base + 4u) % 8u) * SP_BOSS_LASER_FX_TILE),
+                                      (int32_t)((rear ? 8u : 3u) * SP_BOSS_LASER_FX_TILE),
+                                      cx - 16, far_y - (rear ? 0 : 32), 32u, 32u) &&
+                   sp_emit_key_region(ctx, fx, (int32_t)(((base + 2u) % 8u) * SP_BOSS_LASER_FX_TILE),
+                                      (int32_t)((rear ? 8u : 3u) * SP_BOSS_LASER_FX_TILE),
+                                      cx - 16, flare_y - 16, 32u, 32u);
         }
-        if (!sp_emit_key_region(ctx, fx, (int32_t)(base * SP_BOSS_LASER_FX_TILE),
-                                0,
-                                cx - 16, near_y - 16, 32u, 32u)) return false;
-        if (!sp_emit_key_region(ctx, fx, (int32_t)(((base + 4u) % 8u) * SP_BOSS_LASER_FX_TILE),
-                                (rear ? 8 : 3) * SP_BOSS_LASER_FX_TILE,
-                                cx - 16, far_y - 16, 32u, 32u)) return false;
-        if (!sp_emit_key_region(ctx, fx, (int32_t)(((base + 2u) % 8u) * SP_BOSS_LASER_FX_TILE),
-                                (rear ? 8 : 3) * SP_BOSS_LASER_FX_TILE,
-                                cx - 16, flare_y - 16, 32u, 32u)) return false;
-    } else {
-        if (!sp_emit_fill(ctx, cx - (wide ? 9 : 6), flare_y,
-                          wide ? 18u : 12u, 6u, UINT16_C(0x55FF)) ||
-            !sp_emit_fill(ctx, cx - (wide ? 10 : 7), far_y - 8,
-                          wide ? 20u : 14u, 6u, UINT16_C(0xD6BF))) return false;
+        return sp_emit_fill(ctx, cx - 10, flare_y - 3, 20u, 6u, UINT16_C(0x55FF));
+    }
+}
+
+static bool sp_emit_boss_laser_horizontal(sp_view_emit_context *ctx, int32_t origin_x,
+                                          int32_t cy, int32_t left, int32_t right,
+                                          bool warning)
+{
+    int32_t length = right - left;
+    uint32_t fx = ctx->config->assets.boss_laser_fx_asset;
+    uint32_t base = ctx->run_animation ? (uint32_t)((ctx->tick / 2u) % 8u) : 0u;
+    if (length <= 0) return true;
+    if (warning) {
+        uint16_t blink = ((ctx->tick / 3u) & 1u) != 0u ? SP_COLOR_WHITE : UINT16_C(0xA73F);
+        return sp_emit_fill(ctx, left, cy - SP_BOSS_LASER_HALF, (uint32_t)length,
+                            SP_BOSS_LASER_HALF * 2u, UINT16_C(0x2006)) &&
+               sp_emit_fill(ctx, left, cy - SP_BOSS_LASER_HALF, (uint32_t)length, 1u, UINT16_C(0x780F)) &&
+               sp_emit_fill(ctx, left, cy + SP_BOSS_LASER_HALF - 1, (uint32_t)length, 1u, UINT16_C(0x780F)) &&
+               sp_emit_fill(ctx, left, cy - 1, (uint32_t)length, 2u, blink) &&
+               (!sp_boss_fx_ready(ctx) ||
+                (sp_emit_key_region(ctx, fx, (int32_t)(base * SP_BOSS_LASER_FX_TILE), 0,
+                                    left, cy - 16, 32u, 32u) &&
+                 sp_emit_key_region(ctx, fx, (int32_t)(((base + 3u) % 8u) * SP_BOSS_LASER_FX_TILE), 0,
+                                    right - 32, cy - 16, 32u, 32u)));
+    }
+    {
+        uint32_t pulse = ctx->run_animation ? (uint32_t)(ctx->tick % 3u) : 0u;
+        uint32_t outer = SP_BOSS_LASER_HALF * 2u + 8u + pulse * 2u;
+        int32_t flare_x = left + (int32_t)((ctx->tick * 9u) % (uint32_t)(length > 24 ? length - 24 : 1)) + 12;
+        if (!sp_emit_fill(ctx, left, cy - (int32_t)(outer / 2u), (uint32_t)length, outer, UINT16_C(0x108A)) ||
+            !sp_emit_fill(ctx, left, cy - SP_BOSS_LASER_HALF, (uint32_t)length,
+                          SP_BOSS_LASER_HALF * 2u, UINT16_C(0x54DF)) ||
+            !sp_emit_fill(ctx, left, cy - 3, (uint32_t)length, 6u, SP_COLOR_WHITE))
+            return false;
+        if (sp_boss_fx_ready(ctx)) {
+            int32_t x;
+            for (x = left + SP_BOSS_LASER_STEP / 2; x < right - SP_BOSS_LASER_STEP / 2; x += SP_BOSS_LASER_STEP) {
+                uint32_t frame = (base + (uint32_t)((x - left) / SP_BOSS_LASER_STEP)) % 8u;
+                if (!sp_emit_key_region(ctx, fx, (int32_t)(frame * SP_BOSS_LASER_FX_TILE),
+                                        (int32_t)(5u * SP_BOSS_LASER_FX_TILE),
+                                        x - 16, cy - 16, 32u, 32u)) return false;
+            }
+            return sp_emit_key_region(ctx, fx, (int32_t)(base * SP_BOSS_LASER_FX_TILE),
+                                      (int32_t)(7u * SP_BOSS_LASER_FX_TILE), left, cy - 16, 32u, 32u) &&
+                   sp_emit_key_region(ctx, fx, (int32_t)(base * SP_BOSS_LASER_FX_TILE),
+                                      (int32_t)(6u * SP_BOSS_LASER_FX_TILE), right - 32, cy - 16, 32u, 32u) &&
+                   sp_emit_key_region(ctx, fx, (int32_t)(((base + 2u) % 8u) * SP_BOSS_LASER_FX_TILE),
+                                      (int32_t)((flare_x < origin_x ? 7u : 6u) * SP_BOSS_LASER_FX_TILE),
+                                      flare_x - 16, cy - 16, 32u, 32u);
+        }
+        return sp_emit_fill(ctx, flare_x - 3, cy - 10, 6u, 20u, UINT16_C(0x55FF));
+    }
+}
+
+/* 激光几何完全取自快照（模式、照射状态、每束相对 Boss 的水平偏移），
+ * 与核心 sp_boss_laser_contact 的判定同源：竖束只朝 Boss 正面延伸，
+ * 十字模式另有一条贯穿全场、过 Boss 中心的横束。 */
+static bool sp_emit_boss_lasers(sp_view_emit_context *ctx, const sp_entity_view *view,
+                                int32_t cx, int32_t cy)
+{
+    const sp_game_snapshot *s = ctx->snapshot;
+    int32_t view_top = (int32_t)ctx->config->hud_height;
+    int32_t view_bottom = view_top + (int32_t)ctx->config->world_height;
+    bool rear = (view->reserved & UINT16_C(0x0080)) != 0u;
+    bool warning;
+    int32_t origin_y = cy + (rear ? -6 : 6);
+    int32_t top, bottom;
+    uint32_t beams, i;
+    if (s == NULL || s->boss_laser_state == 0u || s->boss_laser_mode == SP_BOSS_LASER_NONE)
+        return true;
+    warning = s->boss_laser_state == 1u;
+    beams = s->boss_laser_mode == SP_BOSS_LASER_TWIN ? 2u : 1u;
+    top = rear ? view_top : (origin_y > view_top ? origin_y : view_top);
+    bottom = rear ? (origin_y < view_bottom ? origin_y : view_bottom) : view_bottom;
+    for (i = 0u; i < beams; ++i) {
+        int32_t x = cx + s->boss_laser_dx[i];
+        if (x < -16 || x >= (int32_t)ctx->config->world_width + 16 || top >= bottom) continue;
+        if (!sp_emit_boss_laser_vertical(ctx, x, origin_y, top, bottom, warning, rear)) return false;
+    }
+    if (s->boss_laser_mode == SP_BOSS_LASER_CROSS &&
+        cy >= view_top - SP_BOSS_LASER_HALF && cy < view_bottom + SP_BOSS_LASER_HALF) {
+        if (!sp_emit_boss_laser_horizontal(ctx, cx, cy, 0, (int32_t)ctx->config->world_width, warning))
+            return false;
     }
     return true;
 }
 
-static bool sp_emit_boss_laser_horizontal(sp_view_emit_context *ctx, int32_t origin_x,
-                                          int32_t cy,
-                                          int32_t left, int32_t right,
-                                          bool warning, bool wide)
+static bool sp_emit_hollow_square(sp_view_emit_context *ctx, int32_t cx, int32_t cy,
+                                  int32_t radius, int32_t thickness, uint16_t color)
 {
-    int32_t length = right - left;
-    uint32_t pulse = (uint32_t)(ctx->tick % 3u);
-    uint32_t outer = (uint32_t)(wide ? 16 + pulse : 8 + pulse);
-    uint32_t mid = wide ? 10u : 5u;
-    uint32_t core = wide ? 4u : 2u;
-    uint32_t fx = ctx->config->assets.boss_laser_fx_asset;
-    int32_t flare_x;
-    if (length <= 0) return true;
-    if (warning) {
-        uint32_t warn = wide ? 8u : 4u;
-        if (!sp_emit_fill(ctx, left, cy - (int32_t)(warn / 2u),
-                          (uint32_t)length, warn, UINT16_C(0x2806)) ||
-            !sp_emit_fill(ctx, left, cy - 1, (uint32_t)length, 2u, UINT16_C(0xA73F)))
-            return false;
-        if (fx != 0u && fx != UINT32_MAX) {
-            uint32_t frame = ctx->run_animation ? (uint32_t)((ctx->tick / 2u) % 8u) : 0u;
-            if (!sp_emit_key_region(ctx, fx, (int32_t)(frame * SP_BOSS_LASER_FX_TILE), 0,
-                                    origin_x - 16, cy - 16, 32u, 32u)) return false;
-        }
-        return true;
-    }
-    flare_x = left + (int32_t)((ctx->tick * 7u) % (uint32_t)(length > 12 ? length - 12 : 1));
-    if (!sp_emit_fill(ctx, left, cy - (int32_t)(outer / 2u),
-                      (uint32_t)length, outer, UINT16_C(0x108A)) ||
-        !sp_emit_fill(ctx, left, cy - (int32_t)(mid / 2u),
-                      (uint32_t)length, mid, UINT16_C(0x54DF)) ||
-        !sp_emit_fill(ctx, left, cy - (int32_t)(core / 2u),
-                      (uint32_t)length, core, SP_COLOR_WHITE))
-        return false;
-    if (fx != 0u && fx != UINT32_MAX) {
-        int32_t step = wide ? 20 : 24;
-        uint32_t row = wide ? 5u : 4u;
-        uint32_t base = ctx->run_animation ? (uint32_t)((ctx->tick / 2u) % 8u) : 0u;
-        int32_t x;
-        for (x = left + step / 2; x < right - step / 2; x += step) {
-            uint32_t frame = (base + (uint32_t)((x - left) / step)) % 8u;
-            if (!sp_emit_key_region(ctx, fx, (int32_t)(frame * SP_BOSS_LASER_FX_TILE),
-                                    (int32_t)(row * SP_BOSS_LASER_FX_TILE),
-                                    x - 16, cy - 16, 32u, 32u)) return false;
-        }
-        if (!sp_emit_key_region(ctx, fx, (int32_t)(base * SP_BOSS_LASER_FX_TILE),
-                                7 * SP_BOSS_LASER_FX_TILE,
-                                left, cy - 16, 32u, 32u)) return false;
-        if (!sp_emit_key_region(ctx, fx, (int32_t)(base * SP_BOSS_LASER_FX_TILE),
-                                6 * SP_BOSS_LASER_FX_TILE,
-                                right - 32, cy - 16, 32u, 32u)) return false;
-        if (!sp_emit_key_region(ctx, fx, (int32_t)(((base + 2u) % 8u) * SP_BOSS_LASER_FX_TILE),
-                                (flare_x < origin_x ? 7 : 6) * SP_BOSS_LASER_FX_TILE,
-                                flare_x - 16, cy - 16, 32u, 32u)) return false;
-    } else if (!sp_emit_fill(ctx, flare_x, cy - (wide ? 9 : 6),
-                             6u, wide ? 18u : 12u, UINT16_C(0x55FF))) {
-        return false;
+    uint32_t side = (uint32_t)(radius * 2), t = (uint32_t)thickness;
+    return sp_emit_fill(ctx, cx - radius, cy - radius, side, t, color) &&
+           sp_emit_fill(ctx, cx - radius, cy + radius - thickness, side, t, color) &&
+           sp_emit_fill(ctx, cx - radius, cy - radius, t, side, color) &&
+           sp_emit_fill(ctx, cx + radius - thickness, cy - radius, t, side, color);
+}
+
+/* 阶段线护盾：8 枚护盾节点绕 Boss 旋转（半径 58px，16 个方位的 Q8 单位圆表），
+ * 节点之间每隔一个点亮，护盾吸收命中时整体换成白色闪一下。 */
+static bool sp_emit_boss_shield(sp_view_emit_context *ctx, int32_t cx, int32_t cy)
+{
+    static const int16_t unit[16][2] = {
+        {256, 0}, {237, 98}, {181, 181}, {98, 237}, {0, 256}, {-98, 237}, {-181, 181}, {-237, 98},
+        {-256, 0}, {-237, -98}, {-181, -181}, {-98, -237}, {0, -256}, {98, -237}, {181, -181}, {237, -98}
+    };
+    uint32_t spin = ctx->run_animation ? (uint32_t)((ctx->tick / 3u) % 16u) : 0u;
+    bool flash = ctx->snapshot != NULL && (ctx->snapshot->boss_shield_hits & 1u) != 0u &&
+                 ((ctx->tick / 2u) & 1u) != 0u;
+    uint16_t outer = flash ? SP_COLOR_WHITE : UINT16_C(0x07FF);
+    uint32_t k;
+    for (k = 0u; k < 8u; ++k) {
+        uint32_t i = (spin + k * 2u) % 16u;
+        int32_t x = cx + unit[i][0] * 58 / 256;
+        int32_t y = cy + unit[i][1] * 58 / 256;
+        if (!sp_emit_fill(ctx, x - 4, y - 4, 8u, 8u, UINT16_C(0x0410)) ||
+            !sp_emit_fill(ctx, x - 3, y - 3, 6u, 6u, outer) ||
+            !sp_emit_fill(ctx, x - 1, y - 1, 2u, 2u, SP_COLOR_WHITE)) return false;
     }
     return true;
 }
@@ -506,59 +561,46 @@ static bool sp_emit_entity(const sp_entity_view *view, void *user)
                ctx->config->world_shake_x;
     center_y = view->y / SP_GAME_FIXED_ONE - ctx->config->camera_y +
                ctx->config->hud_height + ctx->config->world_shake_y;
-    /* V8D: 24x24 circular energy spheres, two pulse frames per palette.
-     * Fall back to the old flat dots only when the embedded asset is unavailable. */
+    /* Boss 弹：sprite_id 低 3 位选 6 色板之一，SP_BOSS_LOOK_LARGE 选 48px 大玉。
+     * 图集第 0 行为 6 色板 x 2 帧 24px 小玉，y=24 起为 6 色板 48px 大玉。
+     * 贴图缺失时退回纯色方点。 */
     if (view->kind == SP_ENTITY_BOSS_BULLET) {
+        static const uint16_t fallback[SP_BOSS_LOOK_PALETTES] = {
+            UINT16_C(0xFBE4), UINT16_C(0x5DFF), UINT16_C(0xB8BF),
+            UINT16_C(0x47E8), UINT16_C(0xFEA0), UINT16_C(0xBFFF)
+        };
         uint32_t bullet_asset = ctx->config->assets.boss_bullet_asset;
-        uint32_t variant = (uint32_t)(view->sprite_id % 3u);
+        uint32_t palette = (uint32_t)(view->sprite_id & 7u);
+        bool large = (view->sprite_id & SP_BOSS_LOOK_LARGE) != 0u;
+        int32_t half = large ? 24 : 12;
         uint32_t frame = ctx->run_animation ? (uint32_t)((ctx->tick / 5u + (uint32_t)view->handle.index) & 1u) : 0u;
-        int32_t dst_x = center_x - 12;
-        int32_t dst_y = center_y - 12;
-        if (center_x < -12 || center_x >= (int32_t)ctx->config->world_width + 12 ||
-            center_y < (int32_t)ctx->config->hud_height - 12 ||
-            center_y >= (int32_t)(ctx->config->world_height + ctx->config->hud_height) + 12)
+        if (palette >= SP_BOSS_LOOK_PALETTES) palette = 0u;
+        if (center_x < -half || center_x >= (int32_t)ctx->config->world_width + half ||
+            center_y < (int32_t)ctx->config->hud_height - half ||
+            center_y >= (int32_t)(ctx->config->world_height + ctx->config->hud_height) + half)
             return true;
         if (bullet_asset != 0u && bullet_asset != UINT32_MAX) {
             sp_render_command bullet;
             memset(&bullet, 0, sizeof(bullet));
             bullet.op = SP_RENDER_KEY;
             bullet.src_asset_id = bullet_asset;
-            bullet.src_x = (int32_t)((variant * 2u + frame) * 24u);
-            bullet.src_y = 0;
-            bullet.dst_x = dst_x;
-            bullet.dst_y = dst_y;
-            bullet.width = 24u;
-            bullet.height = 24u;
+            bullet.src_x = large ? (int32_t)(palette * 48u) : (int32_t)((palette * 2u + frame) * 24u);
+            bullet.src_y = large ? 24 : 0;
+            bullet.dst_x = center_x - half;
+            bullet.dst_y = center_y - half;
+            bullet.width = (uint32_t)(half * 2);
+            bullet.height = (uint32_t)(half * 2);
             bullet.color_key = ctx->config->assets.color_key;
             return sp_emit(ctx, &bullet);
         }
-        {
-            uint16_t outer = view->sprite_id == 0u ? UINT16_C(0xFBE4) :
-                             view->sprite_id == 1u ? UINT16_C(0x5DFF) : UINT16_C(0xB8BF);
-            return sp_emit_fill(ctx, center_x - 3, center_y - 3, 7u, 7u, outer) &&
-                   sp_emit_fill(ctx, center_x - 1, center_y - 1, 3u, 3u, SP_COLOR_WHITE);
-        }
+        return sp_emit_fill(ctx, center_x - half / 4 - 1, center_y - half / 4 - 1,
+                            (uint32_t)(half / 2 + 1), (uint32_t)(half / 2 + 1), fallback[palette]) &&
+               sp_emit_fill(ctx, center_x - 1, center_y - 1, 3u, 3u, SP_COLOR_WHITE);
     }
     if (asset == UINT32_MAX) return true;
-    if (view->kind == SP_ENTITY_BOSS && (view->sprite_id == 1u || view->sprite_id == 2u)) {
-        int32_t bottom = (int32_t)ctx->config->hud_height + (int32_t)ctx->config->world_height;
-        int32_t viewport_top = (int32_t)ctx->config->hud_height;
-        bool rear = (view->reserved & UINT16_C(0x0080)) != 0u;
-        bool warning = view->sprite_id == 1u;
-        bool wide = (view->reserved & UINT16_C(0x007f)) == 3u;
-        int32_t top = rear ? viewport_top : (center_y < viewport_top ? viewport_top : center_y);
-        int32_t stop_y = rear ? (center_y > bottom ? bottom : center_y) : bottom;
-        if (center_x >= 0 && center_x < (int32_t)ctx->config->world_width && top < stop_y) {
-            if (!sp_emit_boss_laser_vertical(ctx, center_x, center_y, top, stop_y, warning, wide, rear))
-                return false;
-        }
-        if (wide && center_y >= (int32_t)ctx->config->hud_height &&
-            center_y < (int32_t)(ctx->config->hud_height + ctx->config->world_height)) {
-            if (!sp_emit_boss_laser_horizontal(ctx, center_x, center_y, 0,
-                                               (int32_t)ctx->config->world_width,
-                                               warning, true)) return false;
-        }
-    }
+    /* 光束先于船体绘制，看起来从炮口下方射出；Boss 本体始终可见。 */
+    if (view->kind == SP_ENTITY_BOSS && (view->flags & SP_ENTITY_DYING) == 0u &&
+        !sp_emit_boss_lasers(ctx, view, center_x, center_y)) return false;
     /* Avoid spending draw commands on entities completely outside the view.
      * Include enough margin for the 320x320 burst and trailing score text. */
     /* Long-armored rays can reach the visible viewport from beyond 180px. */
@@ -661,6 +703,14 @@ static bool sp_emit_entity(const sp_entity_view *view, void *user)
                 command.src_asset_id = ctx->config->assets.boss_cinematic_asset;
                 command.src_y = (int32_t)(row * 96u);
             }
+        }
+        /* 死亡演出的连环爆炸阶段船体抖动，解体阶段停止抖动。 */
+        if ((view->flags & SP_ENTITY_DYING) != 0u && (view->reserved >> 8) == 4u &&
+            ctx->run_animation) {
+            static const int8_t jitter_x[4] = {2, -2, 1, -1};
+            static const int8_t jitter_y[4] = {-1, 1, 1, -1};
+            command.dst_x += jitter_x[ctx->tick & 3u];
+            command.dst_y += jitter_y[(ctx->tick >> 1) & 3u];
         }
     }
     /* Silver-haired operative: 6 action bands x 4 facing directions.
@@ -810,6 +860,14 @@ static bool sp_emit_entity(const sp_entity_view *view, void *user)
         command.dst_y = center_y - (int32_t)side / 2;
         command.src_x = (int32_t)((view->animation_frame %
             6u) * side);
+        if (view->sprite_id == SP_SPRITE_BOSS_SPARK) {
+            /* 消弹火花：激光特效图集第 3 行 8 帧由大到小的闪光。 */
+            if (!sp_boss_fx_ready(ctx))
+                return sp_emit_fill(ctx, center_x - 2, center_y - 2, 4u, 4u, UINT16_C(0xFFE0));
+            command.src_asset_id = ctx->config->assets.boss_laser_fx_asset;
+            command.src_x = (int32_t)((view->animation_frame % 8u) * SP_BOSS_LASER_FX_TILE);
+            command.src_y = (int32_t)(3u * SP_BOSS_LASER_FX_TILE);
+        }
     }
     command.color_key = ctx->config->assets.color_key;
     command.alpha = (view->flags & SP_ENTITY_DYING) != 0 ? 96 :
@@ -824,6 +882,17 @@ static bool sp_emit_entity(const sp_entity_view *view, void *user)
             uint8_t blink = ((ctx->tick / 10u) & 1u) != 0 ? 168u : 224u;
             if (command.alpha > blink) command.alpha = blink;
         }
+    }
+    if (view->kind == SP_ENTITY_BOSS) {
+        /* Boss 持续受击时不再整体半透明（原 88 会让船体在弹幕战里一直发虚），
+         * 改为轻微闪烁；死亡演出先明暗闪动，解体时淡出。 */
+        if ((view->flags & SP_ENTITY_DYING) != 0u)
+            command.alpha = (view->reserved >> 8) == 5u ? 144u :
+                            ((ctx->tick / 3u) & 1u) != 0u ? UINT8_MAX : 168u;
+        else if ((view->flags & SP_ENTITY_HIT_FLASH) != 0u)
+            command.alpha = ((ctx->tick / 2u) & 1u) != 0u ? UINT8_MAX : 208u;
+        else
+            command.alpha = UINT8_MAX;
     }
     if (command.alpha < UINT8_MAX) {
         /* Low-HP blinking can turn a previously opaque KEY sprite into
@@ -850,15 +919,24 @@ static bool sp_emit_entity(const sp_entity_view *view, void *user)
             int32_t radius = 25 + (int32_t)((ctx->tick / 3u) % 14u);
             uint16_t c = ((ctx->tick / 4u) & 1u) != 0u ?
                 UINT16_C(0x5DFF) : UINT16_C(0xB9BF);
-            if (!sp_emit_fill(ctx, center_x-radius, center_y-radius,
-                              (uint32_t)(radius*2), 2u, c) ||
-                !sp_emit_fill(ctx, center_x-radius, center_y+radius-2,
-                              (uint32_t)(radius*2), 2u, c) ||
-                !sp_emit_fill(ctx, center_x-radius, center_y-radius,
-                              2u, (uint32_t)(radius*2), c) ||
-                !sp_emit_fill(ctx, center_x+radius-2, center_y-radius,
-                              2u, (uint32_t)(radius*2), c)) return false;
+            if (!sp_emit_hollow_square(ctx, center_x, center_y, radius, 2, c)) return false;
         }
+        if (ctx->snapshot != NULL && ctx->snapshot->boss_phase == 4u &&
+            ctx->snapshot->boss_transition_ticks == 0u) {
+            /* 最终段：红色脉冲框向外扩散，提示核心过载。 */
+            int32_t radius = 50 + (int32_t)((ctx->tick / 2u) % 12u);
+            uint16_t c = ((ctx->tick / 5u) & 1u) != 0u ? SP_COLOR_RED : UINT16_C(0xFBE4);
+            if (!sp_emit_hollow_square(ctx, center_x, center_y, radius, 2, c)) return false;
+        }
+        if (ctx->snapshot != NULL && ctx->snapshot->boss_shielded) {
+            if (!sp_emit_boss_shield(ctx, center_x, center_y)) return false;
+        }
+    }
+    if (view->kind == SP_ENTITY_PLAYER && ctx->snapshot != NULL &&
+        ctx->snapshot->boss_max_hp != 0u && (view->flags & SP_ENTITY_DYING) == 0u) {
+        /* 弹幕战显示判定点，大小与 Boss 小弹 5px 判定半径相当。 */
+        if (!sp_emit_fill(ctx, center_x - 3, center_y - 3, 6u, 6u, SP_COLOR_RED) ||
+            !sp_emit_fill(ctx, center_x - 2, center_y - 2, 4u, 4u, SP_COLOR_WHITE)) return false;
     }
     if ((view->flags & SP_ENTITY_SHIELDED) != 0) {
         return sp_emit_fx_frame(ctx, ctx->config->assets.armored_shield_fx_asset,
@@ -1258,10 +1336,11 @@ static bool sp_emit_hud_parts(sp_view_emit_context *ctx, const sp_game_snapshot 
             char time_text[24], level_text[24];
             if (fixed && !sp_emit_nine_patch(ctx, ctx->config->assets.ui_components_asset,
                                              &module, 648, 3, 304u, 58u)) return false;
-            if (live) {
+            /* Boss 战时右侧模块由 sp_emit_boss_panel 整块接管。 */
+            if (live && snapshot->boss_max_hp == 0u) {
                 sp_format_numbers(time_text, sizeof(time_text), "%02u:%02u", (unsigned)(seconds/60u), (unsigned)(seconds%60u));
                 sp_format_numbers(level_text, sizeof(level_text), "LEVEL %u", (unsigned)snapshot->player_level);
-                if (!sp_emit_text(ctx, 665, 13, snapshot->boss_max_hp ? "FINAL BOSS" : "SURVIVE", SP_COLOR_CYAN, 1) ||
+                if (!sp_emit_text(ctx, 665, 13, "SURVIVE", SP_COLOR_CYAN, 1) ||
                     !sp_emit_text(ctx, 800, 12, time_text, SP_COLOR_WHITE, 2) ||
                     !sp_emit_text(ctx, 665, 38, level_text, SP_COLOR_WHITE, 1)) return false;
             }
@@ -1789,6 +1868,178 @@ static bool sp_emit_debug(sp_view_emit_context *ctx)
                         d->underflow_frames || d->read_errors ? SP_COLOR_RED : SP_COLOR_GREEN);
 }
 
+static const char *sp_boss_spell_name(uint8_t attack)
+{
+    switch (attack) {
+    case SP_BOSS_ATTACK_LOCKDOWN: return "RED LOCKDOWN";
+    case SP_BOSS_ATTACK_SNIPER: return "STASIS SNIPE";
+    case SP_BOSS_ATTACK_RAY: return "AEGIS RAY";
+    case SP_BOSS_ATTACK_HELIX: return "DUAL HELIX";
+    case SP_BOSS_ATTACK_PULSE: return "PULSE RING";
+    case SP_BOSS_ATTACK_TWIN_RAY: return "TWIN RAIL";
+    case SP_BOSS_ATTACK_CROSS: return "CROSS JUDGMENT";
+    case SP_BOSS_ATTACK_BLOOM: return "STAR BLOOM";
+    case SP_BOSS_ATTACK_METEOR: return "METEOR RAIN";
+    case SP_BOSS_ATTACK_LAST_STAND: return "OMEGA OVERLOAD";
+    case SP_BOSS_ATTACK_CORE: return "CORE EXPOSED";
+    default: return "";
+    }
+}
+
+/* Boss 面板占用 HUD 右侧模块的内框（288x42），盖住生存模式的计时与操作提示，
+ * 不遮挡战斗区。血条上的三条刻度画在三条阶段线上，已越过的变暗；
+ * 血条下方细条是当前招式进度；第三行左侧招式名，右侧是护盾、破甲或倒计时。 */
+static bool sp_emit_boss_panel(sp_view_emit_context *ctx, const sp_game_snapshot *s)
+{
+    static const uint16_t marks[3] = {SP_BOSS_HP_FLOOR2, SP_BOSS_HP_FLOOR3, SP_BOSS_HP_FLOOR4};
+    const int32_t x = 656, y = 11;
+    const uint32_t bar_w = 280u;
+    uint32_t hp_w = s->boss_max_hp == 0u ? 0u : (uint32_t)s->boss_hp * bar_w / s->boss_max_hp;
+    bool blink = ((ctx->tick / 6u) & 1u) != 0u;
+    const char *tag = s->boss_phase >= 4u ? "LAST STAND" :
+                      s->boss_phase == 3u ? "PHASE 3/3" :
+                      s->boss_phase == 2u ? "PHASE 2/3" : "PHASE 1/3";
+    uint16_t hp_color = s->boss_phase >= 4u ? (blink ? UINT16_C(0xF800) : UINT16_C(0xFBE4)) :
+                        s->boss_phase == 3u ? UINT16_C(0xE8A4) :
+                        s->boss_phase == 2u ? UINT16_C(0xB33F) : UINT16_C(0xFCA4);
+    const char *spell;
+    char info[24];
+    uint16_t info_color = UINT16_C(0xfd68);
+    uint32_t i;
+    if (hp_w > bar_w) hp_w = bar_w;
+    info[0] = '\0';
+    /* 多盖 5px：静态层的操作提示文字压在模块下边框上方。 */
+    if (!sp_emit_fill(ctx, x, y, 288u, 47u, UINT16_C(0x08E5)) ||
+        !sp_emit_text(ctx, x + 4, y + 2, "AEGIS-OMEGA", UINT16_C(0xfca4), 1u) ||
+        !sp_emit_text(ctx, x + 284 - (int32_t)strlen(tag) * 6, y + 2, tag,
+                      s->boss_phase >= 4u ? SP_COLOR_RED : UINT16_C(0x7dff), 1u)) return false;
+    /* 血条外框：护盾期间换成闪烁的青色框。 */
+    if (!sp_emit_fill(ctx, x + 2, y + 12, bar_w + 4u, 11u,
+                      s->boss_shielded && blink ? UINT16_C(0x07FF) : UINT16_C(0x18C3)) ||
+        !sp_emit_fill(ctx, x + 3, y + 13, bar_w + 2u, 9u, SP_COLOR_BLACK)) return false;
+    if (hp_w > 0u &&
+        (!sp_emit_fill(ctx, x + 4, y + 14, hp_w, 7u, hp_color) ||
+         !sp_emit_fill(ctx, x + 4, y + 14, hp_w, 1u, SP_COLOR_WHITE))) return false;
+    for (i = 0u; i < 3u; ++i) {
+        int32_t mx = x + 4 + (int32_t)(s->boss_max_hp == 0u ? 0u : bar_w * marks[i] / s->boss_max_hp);
+        bool passed = s->boss_phase > i + 1u;
+        if (!sp_emit_fill(ctx, mx - 1, y + 11, 2u, 13u,
+                          passed ? UINT16_C(0x4208) : UINT16_C(0xFFE0))) return false;
+    }
+    if (s->boss_attack_length != 0u) {
+        uint32_t done = s->boss_attack_ticks >= s->boss_attack_length ? bar_w :
+                        (uint32_t)s->boss_attack_ticks * bar_w / s->boss_attack_length;
+        if (!sp_emit_fill(ctx, x + 4, y + 25, bar_w, 2u, UINT16_C(0x2104)) ||
+            (done > 0u && !sp_emit_fill(ctx, x + 4, y + 25, done, 2u, UINT16_C(0x8E7F)))) return false;
+    }
+    if (s->boss_death_ticks != 0u) spell = "SYSTEM FAILURE";
+    else if (s->boss_entry_ticks != 0u) spell = "APPROACHING";
+    else if (s->boss_transition_ticks != 0u) spell = "PHASE SHIFT";
+    else spell = sp_boss_spell_name(s->boss_attack);
+    if (!sp_emit_text(ctx, x + 4, y + 31, spell,
+                      s->boss_attack == SP_BOSS_ATTACK_CORE ? UINT16_C(0x65ff) : UINT16_C(0xb6fe), 1u))
+        return false;
+    if (s->boss_death_ticks != 0u) {
+        /* 死亡演出不再显示附加信息。 */
+    } else if (s->boss_phase >= 4u && s->boss_overload_ticks != 0u) {
+        uint32_t tenths = (uint32_t)s->boss_overload_ticks / 6u;
+        sp_format_numbers(info, sizeof(info), "OVERLOAD %u.%u", (unsigned)(tenths / 10u),
+                          (unsigned)(tenths % 10u));
+        info_color = blink ? SP_COLOR_RED : UINT16_C(0xfbe4);
+    } else if (s->boss_shielded) {
+        if (blink) sp_format_numbers(info, sizeof(info), "SHIELD");
+        info_color = UINT16_C(0x07ff);
+    } else if (s->boss_armor_q8 > 256u) {
+        sp_format_numbers(info, sizeof(info), "BREAK +%u%%",
+                          (unsigned)(((uint32_t)s->boss_armor_q8 - 256u) * 100u / 256u));
+    } else if (s->boss_attack == SP_BOSS_ATTACK_CORE) {
+        sp_format_numbers(info, sizeof(info), "DMG +50%%");
+        info_color = UINT16_C(0x65ff);
+    }
+    if (info[0] != '\0' &&
+        !sp_emit_text(ctx, x + 284 - (int32_t)strlen(info) * 6, y + 31, info, info_color, 1u))
+        return false;
+    return true;
+}
+
+/* 战斗区中部横幅：从中心向两侧展开的暗色底带加上下光边，标题 3 倍字。 */
+static bool sp_emit_boss_banner(sp_view_emit_context *ctx, uint32_t age, uint32_t left,
+                                const char *title, uint16_t title_color,
+                                const char *subtitle, uint16_t glow)
+{
+    int32_t center = (int32_t)ctx->config->world_width / 2;
+    int32_t y = (int32_t)ctx->config->hud_height + 150;
+    uint32_t open = age < left ? age : left;
+    uint32_t width = open * 80u;
+    if (width > ctx->config->world_width) width = ctx->config->world_width;
+    if (width < 8u) return true;
+    if (!sp_emit_fill(ctx, center - (int32_t)(width / 2u), y, width, 54u, UINT16_C(0x0843)) ||
+        !sp_emit_fill(ctx, center - (int32_t)(width / 2u), y, width, 2u, glow) ||
+        !sp_emit_fill(ctx, center - (int32_t)(width / 2u), y + 52, width, 2u, glow)) return false;
+    if (open < 6u) return true;
+    return sp_emit_centered_text(ctx, center, y + 9, title, title_color, 3u) &&
+           sp_emit_centered_text(ctx, center, y + 38, subtitle, UINT16_C(0xc6db), 1u);
+}
+
+/* 入场 WARNING：上下两条滚动警示条，中间红色大字闪烁。 */
+static bool sp_emit_boss_warning(sp_view_emit_context *ctx, uint32_t age)
+{
+    int32_t y = (int32_t)ctx->config->hud_height + 140;
+    int32_t w = (int32_t)ctx->config->world_width;
+    int32_t center = w / 2;
+    int32_t offset = (int32_t)((ctx->tick * 2u) % 48u);
+    int32_t bx;
+    if (age < 4u) return true;
+    if (!sp_emit_fill(ctx, 0, y, (uint32_t)w, 10u, UINT16_C(0x2104)) ||
+        !sp_emit_fill(ctx, 0, y + 64, (uint32_t)w, 10u, UINT16_C(0x2104)) ||
+        !sp_emit_fill(ctx, center - 130, y + 14, 260u, 46u, UINT16_C(0x0843))) return false;
+    for (bx = offset - 48; bx < w; bx += 48) {
+        int32_t x0 = bx < 0 ? 0 : bx;
+        int32_t x1 = bx + 24 > w ? w : bx + 24;
+        int32_t r0 = w - x1, r1 = w - x0;   /* 下条反向滚动 */
+        if (x1 <= x0) continue;
+        if (!sp_emit_fill(ctx, x0, y + 2, (uint32_t)(x1 - x0), 6u, UINT16_C(0xFFE0)) ||
+            !sp_emit_fill(ctx, r0, y + 66, (uint32_t)(r1 - r0), 6u, UINT16_C(0xFFE0))) return false;
+    }
+    return sp_emit_centered_text(ctx, center, y + 17, "WARNING",
+                                 ((ctx->tick / 8u) & 1u) != 0u ? SP_COLOR_RED : UINT16_C(0xfbe4), 4u) &&
+           sp_emit_centered_text(ctx, center, y + 49, "AEGIS-OMEGA APPROACHING", UINT16_C(0xc6db), 1u);
+}
+
+/* Boss 战全部覆盖层：死亡终爆白闪、入场警告、转场横幅、击破横幅、HUD 面板。 */
+static bool sp_emit_boss_overlays(sp_view_emit_context *ctx, const sp_game_snapshot *s)
+{
+    bool running = s->phase == SP_GAME_PHASE_RUNNING;
+    if (s->boss_max_hp == 0u) return true;
+    if (running && s->boss_death_ticks != 0u) {
+        uint32_t left = s->boss_death_ticks;
+        if (left == 48u || left == 47u) {
+            if (!sp_emit_fill(ctx, 0, (int32_t)ctx->config->hud_height, ctx->config->world_width,
+                              ctx->config->world_height, SP_COLOR_WHITE)) return false;
+        } else if (left < 44u &&
+                   !sp_emit_boss_banner(ctx, 44u - left, left, "TARGET DESTROYED", UINT16_C(0xffe0),
+                                        "AEGIS-OMEGA  //  SIGNAL LOST", UINT16_C(0xFFE0))) {
+            return false;
+        }
+    } else if (running && s->boss_entry_ticks != 0u) {
+        if (!sp_emit_boss_warning(ctx, 96u - (s->boss_entry_ticks > 96u ? 96u : s->boss_entry_ticks)))
+            return false;
+    } else if (running && s->boss_transition_ticks != 0u) {
+        uint32_t total = s->boss_phase >= 4u ? 90u : 120u;
+        uint32_t left = s->boss_transition_ticks > total ? total : s->boss_transition_ticks;
+        bool last = s->boss_phase >= 4u;
+        const char *title = last ? "LAST STAND" : s->boss_phase == 3u ? "PHASE 03" : "PHASE 02";
+        const char *subtitle = last ? "CORE OVERLOAD  //  DESTROY IT IN 15 SECONDS" :
+                               s->boss_phase == 3u ? "AEGIS-OMEGA  //  JUDGMENT PROTOCOL" :
+                                                     "AEGIS-OMEGA  //  SPIRAL ARRAY";
+        uint16_t color = last ? (((ctx->tick / 6u) & 1u) != 0u ? SP_COLOR_RED : SP_COLOR_WHITE) :
+                         s->boss_phase == 3u ? UINT16_C(0xfca4) : UINT16_C(0x7dff);
+        uint16_t glow = last ? UINT16_C(0xF800) : s->boss_phase == 3u ? UINT16_C(0xFC88) : UINT16_C(0x6CFF);
+        if (!sp_emit_boss_banner(ctx, total - left, left, title, color, subtitle, glow)) return false;
+    }
+    return sp_emit_boss_panel(ctx, s);
+}
+
 sp_view_status sp_game_view_emit(const sp_game *game,
                                  const sp_game_snapshot *snapshot,
                                  const sp_view_config *config,
@@ -1811,6 +2062,7 @@ sp_view_status sp_game_view_emit(const sp_game *game,
     if (sp_game_get_world_size(game, &ctx.map_width, &ctx.map_height) != SP_GAME_OK)
         return SP_VIEW_GAME_ERROR;
     ctx.run_animation = (snapshot->phase == SP_GAME_PHASE_RUNNING);
+    ctx.snapshot = snapshot;
     ctx.status = SP_VIEW_OK;
     if (snapshot->phase == SP_GAME_PHASE_TITLE) {
         sp_emit_title(&ctx);
@@ -1836,40 +2088,7 @@ sp_view_status sp_game_view_emit(const sp_game *game,
         !sp_emit_damage_splatter(&ctx, snapshot)) return ctx.status;
     /* Draw HUD last so large attack sprites cannot cover HP/XP bars. */
     if (ctx.status != SP_VIEW_OK || !sp_emit_hud(&ctx, snapshot)) return ctx.status;
-    if (snapshot->boss_max_hp != 0u) {
-        uint32_t span = (uint32_t)snapshot->boss_hp * 112u / snapshot->boss_max_hp;
-        const char *phase = snapshot->boss_phase == 1u ? "DEFENSE" :
-                            snapshot->boss_phase == 2u ? "SPIRAL" : "OMEGA";
-        /* The boss now occupies the TOP of the arena, so its compact health
-         * panel is parked at the far-left edge instead of covering the core. */
-        if (!sp_emit_fill(&ctx, 8, 68, 134u, 34u, UINT16_C(0x0843)) ||
-            !sp_emit_text(&ctx, 13, 71, "AEGIS-OMEGA", SP_COLOR_WHITE, 1u) ||
-            !sp_emit_text(&ctx, 94, 71, phase, UINT16_C(0x7DFF), 1u) ||
-            !sp_emit_fill(&ctx, 17, 86, 112u, 5u, UINT16_C(0x39A7)) ||
-            !sp_emit_fill(&ctx, 17, 86, span, 5u, UINT16_C(0xFCA4))) return ctx.status;
-        if (snapshot->boss_weakpoint) {
-            if (!sp_emit_text(&ctx, 17, 94, "CORE x1.4", UINT16_C(0x65FF), 1u)) return ctx.status;
-        } else {
-            const char *spell = snapshot->boss_attack == 1u ? "RED LOCKDOWN" :
-                                snapshot->boss_attack == 2u ? "DUAL HELIX" :
-                                snapshot->boss_attack == 3u ? "PULSE RING" :
-                                snapshot->boss_attack >= 4u ? "OMEGA JUDGMENT" : "";
-            if (!sp_emit_text(&ctx, 17, 94, spell, UINT16_C(0xB6FE), 1u)) return ctx.status;
-        }
-    }
-    if (snapshot->boss_transition_ticks > 0u &&
-        snapshot->phase == SP_GAME_PHASE_RUNNING) {
-        const char *title = snapshot->boss_phase == 2u ?
-            "PHASE 02  //  DUAL HELIX" : "PHASE 03  //  OMEGA JUDGMENT";
-        uint16_t glow = snapshot->boss_phase == 2u ?
-            UINT16_C(0x6CFF) : UINT16_C(0xFC88);
-        /* 256x26 stage callout is brief and lives between the Boss and
-         * player, not above the Boss or over the original top HUD. */
-        if (!sp_emit_fill(&ctx, 352, 170, 256u, 27u, UINT16_C(0x0843)) ||
-            !sp_emit_fill(&ctx, 352, 170, 256u, 2u, glow) ||
-            !sp_emit_fill(&ctx, 352, 195, 256u, 1u, glow) ||
-            !sp_emit_text(&ctx, 369, 179, title, SP_COLOR_WHITE, 1u)) return ctx.status;
-    }
+    if (!sp_emit_boss_overlays(&ctx, snapshot)) return ctx.status;
     if (snapshot->phase == SP_GAME_PHASE_UPGRADE) sp_emit_upgrade(&ctx, game, snapshot);
     if (snapshot->phase == SP_GAME_PHASE_PAUSED) {
         sp_emit_fill(&ctx, 330, 210, 300, 120, SP_COLOR_PANEL);

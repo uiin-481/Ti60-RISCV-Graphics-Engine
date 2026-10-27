@@ -54,7 +54,7 @@ ti60::CommandRouter commands;
 String stateJson() {
     JsonDocument doc;
     doc["type"] = "state";
-    doc["mode"] = control.mode; doc["confirmed"] = control.confirmed;
+    doc["mode"] = control.mode; doc["confirmed"] = control.confirmed; doc["modeTimedOut"] = control.modeTimedOut;
     doc["inputOwner"] = control.inputOwner; doc["deadzone"] = control.deadzone;
     doc["population"] = control.population;
     doc["packets"] = packetsSent; doc["bytes"] = bytesSent; doc["lastPacket"] = lastPacket;
@@ -176,11 +176,14 @@ void onWebSocket(uint8_t client, WStype_t type, uint8_t *payload, size_t length)
 void receiveUart() {
     unsigned budget = 512;
     while (budget-- && !outbox.full() && fpga.available()) {
-        const char ch = char(fpga.read());
+        const uint8_t byte = uint8_t(fpga.read());
+        const char ch = char(byte);
         if (ch == '\n') {
             if (!uartLineOverflow && uartLine.length()) {
                 uartLine.trim(); lastUartAt = millis();
                 if (uartLine == "APP 0" || uartLine == "APP 1") control.confirmed = uartLine[4] - '0';
+                // 开机行之前可能夹带重新配置时的杂散字节，按行内包含匹配；该行仍转发给网页。
+                if (uartLine.indexOf("CONTROLLER_READY") >= 0) control.boardRestarted();
                 if (uartLine.startsWith("BLT ")) lastTelemetry = uartLine;
                 if (uartLine.startsWith("HAP ")) {
                     uint8_t events;
@@ -196,7 +199,8 @@ void receiveUart() {
                 }
             }
             uartLine = ""; uartLineOverflow = false;
-        } else if (ch != '\r' && !uartLineOverflow) {
+        } else if (byte >= 0x20 && byte <= 0x7e && !uartLineOverflow) {
+            // 板端只输出可打印 ASCII；丢弃断开电平产生的 0 字节等噪声，避免截断后续匹配。
             if (uartLine.length() < 1024) uartLine += ch;
             else { uartLine = ""; uartLineOverflow = true; }
         }

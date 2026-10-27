@@ -39,8 +39,8 @@ static int test_beam(int vertical,int rear,int warning) {
     size_t i; int body=0, flare=0, warn=0, flip=0;
     count=0;
     if(vertical) CK(sp_emit_boss_laser_vertical(&ctx,320,260,
-                            rear?64:260,rear?260:480,warning,true,rear!=0));
-    else CK(sp_emit_boss_laser_horizontal(&ctx,320,260,0,640,warning,true));
+                            rear?64:260,rear?260:480,warning,rear!=0));
+    else CK(sp_emit_boss_laser_horizontal(&ctx,320,260,0,640,warning));
     CK(check_sources()==0);
     for(i=0;i<count;i++) {
         const sp_render_command *c=&cmds[i];
@@ -79,8 +79,8 @@ static int draw_ppm(const char *path) {
     CK(sp_render_list_init(&commands,cmds,1024u)==SP_RENDER_OK);
     count=0;
     CK(sp_emit_fill(&ctx,0,64,640,416,UINT16_C(0x0863)));
-    CK(sp_emit_boss_laser_horizontal(&ctx,320,240,0,640,false,true));
-    CK(sp_emit_boss_laser_vertical(&ctx,440,260,260,480,false,true,false));
+    CK(sp_emit_boss_laser_horizontal(&ctx,320,240,0,640,false));
+    CK(sp_emit_boss_laser_vertical(&ctx,440,260,260,480,false,false));
     {
         sp_game_snapshot dash;
         memset(&dash,0,sizeof(dash));

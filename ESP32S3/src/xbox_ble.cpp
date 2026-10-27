@@ -122,7 +122,8 @@ void task(void *) {
     auto *scan = NimBLEDevice::getScan();
     scan->setScanCallbacks(&scanCallbacks, false);
     scan->setActiveScan(true);
-    scan->setInterval(100); scan->setWindow(40);
+    // 未连手柄时扫描持续进行，与 Wi-Fi 共用射频；占空比从 40% 降到 15%，减少网页输入延迟尖峰。
+    scan->setInterval(200); scan->setWindow(30);
     // Keep the default results lifetime. With maxResults=0, stop() frees the
     // advertised device inside onResult(), before NimBLE finishes using it.
     // start(..., false, ...) clears the previous scan's results on the next pass.

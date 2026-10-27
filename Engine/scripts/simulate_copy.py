@@ -16,10 +16,11 @@ def main():
     parser.add_argument("--rect-list", action="store_true")
     parser.add_argument("--continuous-read", action="store_true", help="连续供数并检查背景流水满速接收")
     parser.add_argument("--late-read-error", action="store_true", help="长读突发在末拍报错，检查在途混合结果的隔离")
+    parser.add_argument("--perf", action="store_true", help="内存模型加入固定读延迟与流水写响应，输出访存重叠周期数")
     args = parser.parse_args()
     output = ROOT / ("build/rect_list_simulation" if args.rect_list else "build/copy_simulation")
-    if args.continuous_read or args.late_read_error:
-        output=output.with_name(output.name+('_stream' if args.continuous_read else '')+('_late_error' if args.late_read_error else ''))
+    if args.continuous_read or args.late_read_error or args.perf:
+        output=output.with_name(output.name+('_stream' if args.continuous_read else '')+('_late_error' if args.late_read_error else '')+('_perf' if args.perf else ''))
     output.mkdir(parents=True, exist_ok=True)
     (output / "summary.json").write_text('{"status":"RUNNING"}', encoding="utf-8")
     subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools/generate_copy_fixtures.py")], check=True)
@@ -49,7 +50,7 @@ def main():
     log_parts=[]
     tests=[] if args.skip_math else [('blend_rgb565_tb','blend_math','')]
     tests.append(('copy_tb','copy',f'+CASES={case_count}'+(' -gRECT_LIST_MODE=1' if args.rect_list else '')+
-                  (' -gCONTINUOUS_READ=1' if args.continuous_read else '')+(' -gLATE_READ_ERROR=1' if args.late_read_error else '')))
+                  (' -gCONTINUOUS_READ=1' if args.continuous_read else '')+(' -gLATE_READ_ERROR=1' if args.late_read_error else '')+(' -gPERF_MODEL=1' if args.perf else '')))
     for top,name,parameters in tests:
         (output / (name+'.do')).write_text(
             "onerror {quit -code 1 -force}\n"
@@ -68,8 +69,9 @@ def main():
     if not waveform.is_file() or not waveform.stat().st_size:
         raise RuntimeError("未生成复制/裁剪波形")
     result = next(line.strip() for line in log.splitlines() if "COPY_PASS " in line)
+    perf = next((line.strip("# ").strip() for line in log.splitlines() if "COPY_PERF " in line), "")
     (output / "summary.json").write_text(json.dumps({
-        "status": "PASS", "result": result, "blend_arithmetic_cases": 0 if args.skip_math else 1048576, "source_sha256": hashes,
+        "status": "PASS", "result": result, "perf": perf, "blend_arithmetic_cases": 0 if args.skip_math else 1048576, "source_sha256": hashes,
         "waveform_sha256": hashlib.sha256(waveform.read_bytes()).hexdigest(),
         "scope": "CPU端空闲、Engine经共享AXI访问行为内存；未验证物理DDR或显示带宽"
     }, ensure_ascii=False, indent=2), encoding="utf-8")

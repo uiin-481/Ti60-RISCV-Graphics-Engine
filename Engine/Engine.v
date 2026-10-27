@@ -367,10 +367,15 @@ module Engine (
     wire [3:0] r_pixel_ra, s_pixel_ra;
     wire [7:0] r_pixel_we, s_pixel_we;
     wire [31:0] r_pixel_wa, s_pixel_wa;
-    wire [127:0] r_pixel_wd, s_pixel_wd, pixel_rd;
+    wire [127:0] r_pixel_wd, s_pixel_wd, pixel_rd, pixel_rd_b;
+    wire r_pixel_half, r_pixel_re_b;
+    wire [3:0] r_pixel_ra_b;
     // Ownership is latched at launch and changes only between commands.
+    // 场景引擎只用端口A的第0半；端口B仅供复制核心写出。
     pixel_workspace pixels (
-        .clk(clk), .read_enable(scene ? s_pixel_re : r_pixel_re),
+        .clk(clk), .half(!scene && r_pixel_half),
+        .read_enable_b(!scene && r_pixel_re_b), .read_address_b(r_pixel_ra_b), .read_data_b(pixel_rd_b),
+        .read_enable(scene ? s_pixel_re : r_pixel_re),
         .read_address(scene ? s_pixel_ra : r_pixel_ra),
         .write_enable(scene ? s_pixel_we : r_pixel_we),
         .write_address(scene ? s_pixel_wa : r_pixel_wa),
@@ -382,7 +387,9 @@ module Engine (
         .cmd_ready(),
         .done(rect_done),
         .result(rect_result),
+        .pixel_half(r_pixel_half),
         .pixel_read_enable(r_pixel_re), .pixel_read_address(r_pixel_ra),
+        .pixel_read_enable_b(r_pixel_re_b), .pixel_read_address_b(r_pixel_ra_b), .pixel_read_data_b(pixel_rd_b),
         .pixel_write_enable(r_pixel_we), .pixel_write_address(r_pixel_wa),
         .pixel_write_data(r_pixel_wd), .pixel_read_data(pixel_rd),
         .cmd_op(q_op),

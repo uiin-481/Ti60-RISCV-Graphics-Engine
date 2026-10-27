@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {GamepadInput, KEY, PacketWriter} from '../protocols/game.mjs';
 import {defaults, encode} from '../protocols/demo.mjs';
+import {encodeMode} from '../protocols/mode.mjs';
 import {GamepadFeedback, parseFeedback} from '../haptics.mjs';
 
 const source=readFileSync(new URL('../app.mjs',import.meta.url),'utf8');
@@ -15,9 +16,23 @@ function applicationFunction(name) {
   assert.ok(declaration,`Application function ${name} is present`);
   return declaration[1];
 }
+function applicationConstant(name) {
+  const declaration=new RegExp('^const '+name+'=.*$','m').exec(source);
+  assert.ok(declaration,`Application constant ${name} is present`);
+  return declaration[0];
+}
+// 计时器只在测试主动推进时触发，重发次数可以精确断言。
+function fakeTimers() {
+  const pending=new Map();let next=0;
+  return {pending,
+    setTimeout:(callback,delay)=>{pending.set(++next,{callback,delay});return next;},
+    clearTimeout:id=>{pending.delete(id);},
+    runNext() {const [id,timer]=pending.entries().next().value;pending.delete(id);return timer.callback();}};
+}
+const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
 function harness(active='game') {
-  const writes=[],notices=[];
+  const writes=[],notices=[],timers=fakeTimers();
   const pad={index:0,id:'Test pad',mapping:'standard',connected:true,axes:[0,0],
     buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
   function element() {
@@ -44,15 +59,22 @@ function harness(active='game') {
     notice:(message,error)=>notices.push({message,error}),parseTelemetry:()=>null,
     navigator:{serial:{},getGamepads:()=>[pad]},document,window:{...element(),isSecureContext:true},
     matchMedia:()=>({matches:false,addEventListener(){}}),setInterval(){},
+    setTimeout:timers.setTimeout,clearTimeout:timers.clearTimeout,queueMicrotask,TextDecoder,
     $:get,renderPad:()=>{},requestAnimationFrame:()=>{},syncGlassSelections(){},syncGlassSelects(){},
-    sender:{failed:false,send:async(held,events=0)=>{writes.push({held,events});}},
-    demoPad:()=>writes.push({demo:true}),
+    sender:{failed:false,send:async(held,events=0)=>{writes.push({held,events});},
+      enqueue:async bytes=>{writes.push({bytes:[...bytes]});}},
+    demoPad:()=>writes.push({demo:true}),encodeMode,
+    modeWait:null,knownPort:null,autoReconnect:false,deviceLost:false,reconnectTimer:null,reconnectAttempt:0,
   });
   vm.runInContext(inputSource.replace(/^export /gm,'')+'\n'+
-    ['status','padMask','resetInput','sendGame','stopControl','telemetry','frame'].map(applicationFunction).join('\n')+
+    ['appName','MODE_RETRY_MS','MODE_ATTEMPTS','RECONNECT_DELAYS','PORT_STORAGE','recoverableReadErrors']
+      .map(applicationConstant).join('\n')+'\n'+
+    ['status','padMask','resetInput','sendGame','stopControl','telemetry','frame','selectApplication',
+      'clearModeWait','waitForMode','resynchronize','recoverConnection'].map(applicationFunction).join('\n')+
     '\ninput=mountInput({send:sendGame});status();',context);
-  return {context,writes,notices,pad,actions,key:(type,code)=>document.dispatch(type,{code,target:get('game-panel')})};
+  return {context,writes,notices,timers,pad,actions,key:(type,code)=>document.dispatch(type,{code,target:get('game-panel')})};
 }
+const modePacket=name=>({bytes:[...encodeMode(name)]});
 
 test('a different APP confirmation releases held input and blocks keyboard, touch and gamepad',()=>{
   const {context,writes,pad,actions,key}=harness();
@@ -156,3 +178,146 @@ test('disconnect stops new Demo submissions while completing serial cleanup',asy
   assert.equal(portClosed,true);
   assert.equal(context.sender,null);
 });
+
+test('a missing APP confirmation resends only the mode packet, then still accepts a late reply',async()=>{
+  const {context,writes,notices,timers}=harness();
+  context.confirmedMode=null;
+  await vm.runInContext('selectApplication()',context);
+  assert.deepEqual(writes,[modePacket('game'),{held:0,events:0}]);
+  writes.length=0;
+  while(timers.pending.size) timers.runNext();
+  const resends=vm.runInContext('MODE_ATTEMPTS',context)-1;
+  assert.ok(resends>=2);
+  assert.deepEqual(writes,Array.from({length:resends},()=>modePacket('game')));
+  assert.equal(context.modeWait,null);
+  assert.match(notices.at(-1).message,/未收到开发板应答/);
+  assert.equal(notices.at(-1).error,true);
+  vm.runInContext("telemetry('APP 1')",context);
+  assert.equal(context.confirmedMode,'game');
+  assert.match(notices.at(-1).message,/已切换到Starport/);
+});
+
+test('a matching APP confirmation stops the mode resend',async()=>{
+  const {context,writes,timers}=harness('demo');
+  Object.assign(context,{confirmedMode:null,demoConfig:()=>({...defaults}),encode});
+  vm.runInContext(applicationFunction('sendDemo'),context);
+  await vm.runInContext('selectApplication()',context);
+  assert.deepEqual(writes,[modePacket('demo'),{bytes:[...encode(defaults)]}]);
+  assert.equal(timers.pending.size,1);
+  vm.runInContext("telemetry('APP 0')",context);
+  assert.equal(timers.pending.size,0);
+  assert.equal(context.modeWait,null);
+  assert.equal(writes.length,2);
+});
+
+test('CONTROLLER_READY after a board reset restores the selected application',async()=>{
+  for(const active of ['game','demo']) {
+    const {context,writes,notices,key}=harness(active);
+    Object.assign(context,{demoConfig:()=>({...defaults}),encode});
+    vm.runInContext(applicationFunction('sendDemo'),context);
+    if(active==='game') { key('keydown','KeyD');writes.length=0; }
+    // 重新配置时线路上的杂散字节可能与开机行连在一起。
+    vm.runInContext("telemetry('\\u0000\\ufffdCONTROLLER_READY DEMO=0 GAME=1')",context);
+    await settle();
+    assert.equal(context.confirmedMode,null,'input waits for the new confirmation');
+    assert.equal(context.input.state.owner,'');
+    assert.match(notices.at(-1).message,/检测到开发板重新启动/);
+    assert.deepEqual(writes,active==='game'?
+      [{held:0,events:0},modePacket('game'),{held:0,events:0}]:
+      [modePacket('demo'),{bytes:[...encode(defaults)]}]);
+    vm.runInContext(`telemetry('APP ${active==='demo'?0:1}')`,context);
+    assert.equal(context.confirmedMode,active);
+  }
+});
+
+test('line noise keeps the serial connection while a lost device closes it',async()=>{
+  const encoder=new TextEncoder();
+  function serialPort(reads) {
+    const port={readers:0,get readable() {
+      return {getReader:()=>{const read=reads[port.readers++];return {read,releaseLock(){}};}};
+    }};
+    return port;
+  }
+  const fail=name=>async()=>{throw Object.assign(new Error(name),{name});};
+  let delivered=false;
+  const lines=async()=>delivered?{done:true}:(delivered=true,{value:encoder.encode('APP 1\n'),done:false});
+  for(const [reads,readers,message] of [
+    [[fail('BreakError'),lines],2,'串口读取已停止，'],
+    [[fail('NetworkError'),lines],1,'串口读取中断（NetworkError），']]) {
+    const {context}=harness(),closes=[];
+    const port=serialPort(reads);
+    Object.assign(context,{port,confirmedMode:null,reader:null,closeConnection:(text,failed)=>closes.push({text,failed})});
+    vm.runInContext(applicationFunction('readLoop'),context);
+    delivered=false;
+    await vm.runInContext('readLoop(port)',context);
+    await settle();
+    assert.equal(port.readers,readers);
+    assert.equal(context.confirmedMode,readers===2?'game':null);
+    assert.deepEqual(closes,[{text:message,failed:true}]);
+  }
+});
+
+test('an unexpected close retries the remembered port with backoff; USB loss waits for re-plug',async()=>{
+  const {context,notices,timers}=harness();
+  const remembered={},opened=[];
+  Object.assign(context,{port:null,autoReconnect:true,knownPort:remembered,
+    grantedPort:async()=>remembered,openPort:(candidate,automatic)=>{opened.push({candidate,automatic});}});
+  const delays=[];
+  for(let i=0;i<5;i++) {
+    vm.runInContext("recoverConnection('串口读取已停止，')",context);
+    delays.push([...timers.pending.values()][0].delay);
+    assert.equal(timers.pending.size,1,'only one reconnect is ever scheduled');
+  }
+  assert.deepEqual(delays,[500,1000,2000,4000,8000]);
+  assert.equal(notices.at(-1).message,'串口读取已停止，8 秒后自动重连…');
+  await timers.runNext();
+  assert.deepEqual(opened,[{candidate:remembered,automatic:true}]);
+  vm.runInContext("recoverConnection('串口读取已停止，')",context);
+  assert.match(notices.at(-1).message,/自动重连未成功/);
+  assert.equal(timers.pending.size,0);
+  Object.assign(context,{reconnectAttempt:0,deviceLost:true});
+  vm.runInContext("recoverConnection('USB 串口已断开，')",context);
+  assert.equal(notices.at(-1).message,'USB 串口已断开，重新插入后会自动连接。');
+  assert.equal(timers.pending.size,0);
+  context.autoReconnect=false;
+  vm.runInContext("recoverConnection('USB 串口已断开，')",context);
+  assert.equal(notices.at(-1).message,'USB 串口已断开，请重新连接串口。');
+});
+
+test('only an unambiguous granted port is reopened, including after it is plugged back in',async()=>{
+  const {context,notices}=harness();
+  vm.runInContext(['portKey','savedPortKey','grantedPort','portConnected','portDisconnected'].map(applicationFunction).join('\n'),context);
+  const serial=(vendor,product)=>({getInfo:()=>({usbVendorId:vendor,usbProductId:product})});
+  const adapter=serial(0x1a86,0x7523),channelA=serial(0x0403,0x6011),channelB=serial(0x0403,0x6011);
+  let stored='',ports=[adapter,channelA,channelB];const opened=[];
+  Object.assign(context,{port:null,localStorage:{getItem:()=>stored},
+    openPort:async candidate=>{opened.push(candidate);}});
+  context.navigator.serial.getPorts=async()=>ports;
+  const granted=expression=>vm.runInContext(expression,context);
+  assert.equal(await granted('grantedPort()'),null,'several ports and no remembered device');
+  stored=portKey(adapter);
+  assert.equal(await granted('grantedPort()'),adapter);
+  stored=portKey(channelA);
+  assert.equal(await granted('grantedPort()'),null,'two channels of one adapter cannot be told apart');
+  context.knownPort=channelB;
+  assert.equal(await granted('grantedPort(knownPort)'),channelB);
+
+  // 拔出后插回：系统给出新的对象，按记住的型号唯一匹配后自动打开。
+  Object.assign(context,{knownPort:adapter,autoReconnect:true,reconnectAttempt:3});
+  stored=portKey(adapter);
+  vm.runInContext('portDisconnected(knownPort)',context);
+  assert.equal(context.deviceLost,true);
+  assert.match(notices.at(-1).message,/重新插入后会自动连接/);
+  const replugged=serial(0x1a86,0x7523);ports=[replugged,channelA,channelB];
+  context.plugged=channelA;await granted('portConnected(plugged)');
+  assert.deepEqual(opened,[],'an unrelated device does not take over');
+  context.plugged=replugged;await granted('portConnected(plugged)');
+  assert.deepEqual(opened,[replugged]);
+  assert.equal(context.deviceLost,false);
+  assert.equal(context.reconnectAttempt,0);
+});
+
+function portKey(port) {
+  const info=port.getInfo();
+  return info.usbVendorId+':'+info.usbProductId;
+}

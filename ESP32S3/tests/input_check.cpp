@@ -17,5 +17,12 @@ int main(){
  c.webInput(3,2,0,true,0xfffffff0u);c.tick(450);assert(c.held==0);
  assert(!c.webInput(3,16,0,true,500));assert(!c.webInput(3,1,1,true,500));
  c.webInput(3,1,256,true,600);c.disconnect(3);assert(c.held==0);
- std::cout<<"PASS BLE/web takeover, stale refresh, multi-client release, timeout/wrap, automatic resume\n";
+ // 网络抖动超时后，同一网页仍按住方向的刷新恢复控制；其他网页、松开状态和明确停止后不恢复。
+ c.webInput(1,8,0,true,1000);c.tick(1450);assert(c.inputOwner==-2&&c.held==0);
+ c.webInput(2,4,0,false,1460);assert(c.inputOwner==-2);c.webInput(1,0,0,false,1460);assert(c.inputOwner==-2);
+ c.webInput(1,8,0,false,1500);assert(c.inputOwner==1&&c.held==8&&sent.back()==8);
+ c.tick(1950);c.stop();c.webInput(1,8,0,false,2000);assert(c.inputOwner==-2);
+ c.webInput(1,8,0,true,2100);c.tick(2550);pad.x=1;c.sample(pad);assert(c.inputOwner==-1);c.webInput(1,8,0,false,2560);assert(c.inputOwner==-1);
+ c.stop();c.webInput(1,8,0,true,2600);c.tick(3050);c.disconnect(1);c.webInput(1,8,0,false,3060);assert(c.inputOwner==-2);
+ std::cout<<"PASS BLE/web takeover, stale refresh, multi-client release, timeout/wrap, automatic resume, lapse recovery\n";
 }

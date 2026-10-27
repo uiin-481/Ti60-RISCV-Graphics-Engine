@@ -1,0 +1,93 @@
+[
+  {
+    "scene": "compositor",
+    "count": 64,
+    "fps": 60.0,
+    "draw_ms": 15.731,
+    "draw_max_ms": 15.927,
+    "cpu_ms": 1.56,
+    "prepare_ms": 0.0,
+    "repeats": 0,
+    "samples": 48,
+    "errors": 0,
+    "polled_during_run": 0
+  },
+  {
+    "scene": "compositor",
+    "count": 128,
+    "fps": 33.9,
+    "draw_ms": 29.549,
+    "draw_max_ms": 30.132,
+    "cpu_ms": 3.419,
+    "prepare_ms": 0.0,
+    "repeats": 37,
+    "samples": 48,
+    "errors": 0,
+    "polled_during_run": 0
+  },
+  {
+    "scene": "landscape",
+    "count": 32,
+    "fps": 60.0,
+    "draw_ms": 14.276,
+    "draw_max_ms": 14.339,
+    "cpu_ms": 1.126,
+    "prepare_ms": 0.01,
+    "repeats": 0,
+    "samples": 48,
+    "errors": 0,
+    "polled_during_run": 0
+  },
+  {
+    "scene": "wave",
+    "count": 1024,
+    "fps": 60.0,
+    "draw_ms": 15.824,
+    "draw_max_ms": 16.402,
+    "cpu_ms": 10.72,
+    "prepare_ms": 0.0,
+    "repeats": 0,
+    "samples": 48,
+    "errors": 0,
+    "polled_during_run": 0
+  },
+  {
+    "scene": "wave",
+    "count": 1536,
+    "fps": 39.7,
+    "draw_ms": 21.913,
+    "draw_max_ms": 22.812,
+    "cpu_ms": 15.991,
+    "prepare_ms": 0.0,
+    "repeats": 24,
+    "samples": 48,
+    "errors": 0,
+    "polled_during_run": 0
+  },
+  {
+    "scene": "galaxy",
+    "count": 4096,
+    "fps": 60.0,
+    "draw_ms": 10.779,
+    "draw_max_ms": 10.945,
+    "cpu_ms": 9.124,
+    "prepare_ms": 9.04,
+    "repeats": 0,
+    "samples": 48,
+    "errors": 0,
+    "polled_during_run": 0
+  },
+  {
+    "scene": "stress",
+    "count": 16384,
+    "fps": 25.8,
+    "draw_ms": 38.466,
+    "draw_max_ms": 39.14,
+    "cpu_ms": 5.371,
+    "prepare_ms": 3.059,
+    "repeats": 63,
+    "samples": 48,
+    "errors": 0,
+    "polled_during_run": 0
+  }
+]

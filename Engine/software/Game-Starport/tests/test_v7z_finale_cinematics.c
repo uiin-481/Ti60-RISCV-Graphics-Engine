@@ -57,7 +57,7 @@ int main(void){
         CHECK(sa.state_hash==sb.state_hash);
     }
     CHECK(sa.remaining_ticks==0u && sa.phase==SP_GAME_PHASE_RUNNING);
-    CHECK(sa.boss_mode==1u && sa.boss_hp==1600u);
+    CHECK(sa.boss_mode==1u && sa.boss_hp==SP_BOSS_HP_MAX);
     /* The HUD must describe the same safe cinematic as the live boss:
        entering/turning hulls do not attack or expose a damage multiplier. */
     CHECK(sa.boss_attack==0u && sa.boss_weakpoint==0u);
@@ -97,7 +97,7 @@ int main(void){
     CHECK(turns>=8u && frames>0u);
     CHECK(sp_game_debug_boss_kill(a)==SP_GAME_OK);
     in.held=0u;
-    for(t=0;t<48u;++t)CHECK(sp_game_update(a,&in)==SP_GAME_OK);
+    for(t=0;t<180u;++t)CHECK(sp_game_update(a,&in)==SP_GAME_OK); /* 3 秒死亡演出 */
     CHECK(sp_game_get_snapshot(a,&sa)==SP_GAME_OK);
     CHECK(sa.boss_victory==1u && sa.phase==SP_GAME_PHASE_SETTLEMENT);
     puts("V7Z timed finale, no adds, eight-frame intro/turn, RGB565 view, determinism, victory: PASS");

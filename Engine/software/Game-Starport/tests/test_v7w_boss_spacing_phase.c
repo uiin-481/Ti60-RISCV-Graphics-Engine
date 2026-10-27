@@ -16,8 +16,9 @@ typedef struct phase_probe {
 } phase_probe;
 static bool visit_render(const sp_render_command *cmd, void *context) {
     phase_probe *p=(phase_probe*)context;
-    if (cmd->op==SP_RENDER_FILL && cmd->dst_x==352 && cmd->dst_y==170 &&
-        cmd->width==256u && cmd->height==27u) ++p->stage_callout;
+    /* 转场横幅：战斗区 y=hud+150 处 54px 高的底带，从中心向两侧展开。 */
+    if (cmd->op==SP_RENDER_FILL && cmd->dst_y==64+150 && cmd->height==54u &&
+        cmd->dst_x+(int32_t)cmd->width/2==320) ++p->stage_callout;
     if (cmd->op==SP_RENDER_FILL && cmd->width>=50u && cmd->width<=80u && cmd->height==2u)
         ++p->phase_rings;
     if ((cmd->op==SP_RENDER_KEY || cmd->op==SP_RENDER_ALPHA) &&
@@ -72,7 +73,7 @@ int main(void) {
     CHECK(sp_game_update(game,&input)==SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game,&snap)==SP_GAME_OK);
     CHECK(snap.boss_phase==2u);
-    CHECK(snap.boss_transition_ticks==71u);
+    CHECK(snap.boss_transition_ticks==119u);
     CHECK(snap.boss_bullet_count==0u); /* no overlap from phase 1 */
     CHECK(snap.boss_attack==0u && snap.boss_weakpoint==0u);
     memset(&boss,0,sizeof(boss));
@@ -88,13 +89,13 @@ int main(void) {
     memset(&probe,0,sizeof(probe));
     CHECK(sp_game_view_emit(game,&snap,&view,visit_render,&probe)==SP_VIEW_OK);
     CHECK(probe.stage_callout==1u && probe.phase_rings>=2u && probe.core_frames==1u);
-    for (tick=0u;tick<71u;++tick) CHECK(sp_game_update(game,&input)==SP_GAME_OK);
+    for (tick=0u;tick<119u;++tick) CHECK(sp_game_update(game,&input)==SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game,&snap)==SP_GAME_OK);
     CHECK(snap.boss_transition_ticks==0u);
     CHECK(sp_game_debug_boss_phase(game,3u)==SP_GAME_OK);
     CHECK(sp_game_update(game,&input)==SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game,&snap)==SP_GAME_OK);
-    CHECK(snap.boss_phase==3u && snap.boss_transition_ticks==71u);
+    CHECK(snap.boss_phase==3u && snap.boss_transition_ticks==119u);
     /* The existing follow camera remains driven solely by the player. */
     for(tick=0u;tick<200u;++tick) {
         input=(sp_input){0};input.held=SP_INPUT_MOVE_LEFT|SP_INPUT_MOVE_UP;

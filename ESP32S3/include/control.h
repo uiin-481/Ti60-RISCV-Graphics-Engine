@@ -84,11 +84,16 @@ inline int axis(float value, int previous, float threshold) {
 class Control {
 public:
     using Send = void (*)(const Packet &);
+    // 模式包在板端可重复接收：同一模式不会重开游戏，只会再回复一次 APP。
+    static constexpr uint32_t kModeRetryMs = 1000;
+    static constexpr unsigned kModeAttempts = 5;
     explicit Control(Send send) : send_(send) {}
     Demo demo;
     Pad pad;
     unsigned mode = 0, population = 0, deadzone = 25;
     int confirmed = -1;
+    // 重发用尽仍未确认；之后收到对应 APP 时清除。
+    bool modeTimedOut = false;
     // -2: idle, -1: BLE, otherwise the WebSocket client currently controlling.
     int inputOwner = -2;
     unsigned held = 0;
@@ -100,20 +105,36 @@ public:
         send_(smallPacket(0x57, mode));
         if (mode == 0) send_(demoPacket(demo));
         else send_(smallPacket(0x55, 0));
+        waitForMode();
     }
-    void stop() { release(); inputOwner = -2; }
-    void disconnect(unsigned client) { if (inputOwner == int(client)) stop(); }
+    // 开发板重新启动后回到默认游戏模式并清空战局，按当前选择重新下发。
+    void boardRestarted() { population = 0; selectMode(mode); }
+    void stop() { release(); inputOwner = -2; lapsed_ = -2; }
+    void disconnect(unsigned client) { if (lapsed_ == int(client)) lapsed_ = -2; if (inputOwner == int(client)) stop(); }
     bool webInput(unsigned client, unsigned value, unsigned events, bool takeover, uint32_t now) {
         if (mode != 1 || confirmed != 1 || (value & ~15u) || (events & ~0x3f0u)) return false;
         if ((value & 3) == 3) value &= ~3u;
         if ((value & 12) == 12) value &= ~12u;
         if (takeover && (value || events)) { if (inputOwner != int(client)) release(); inputOwner = int(client); }
+        // 网络抖动导致 450 ms 超时释放后，同一网页仍按住方向时由刷新恢复控制；
+        // 其他来源接管或明确停止后 lapsed_ 已清除，旧刷新仍不能抢回控制。
+        if (inputOwner == -2 && lapsed_ == int(client) && value) inputOwner = int(client);
         if (inputOwner != int(client)) return true; // A stale heartbeat cannot retake control.
+        lapsed_ = -2;
         webAt_ = now; held = value; send_(smallPacket(0x55, value | events));
         return true;
     }
     void tick(uint32_t now) {
-        if (inputOwner >= 0 && uint32_t(now-webAt_) >= 450) stop();
+        if (confirmed == int(mode)) { modeAttempts_ = 0; modeTimedOut = false; }
+        else if (modeAttempts_) {
+            // 请求后的第一次 tick 开始计时，此后每秒重发一次模式包。
+            if (!modeArmed_) { modeArmed_ = true; modeAt_ = now; }
+            else if (uint32_t(now-modeAt_) >= kModeRetryMs) {
+                if (modeAttempts_ >= kModeAttempts) { modeAttempts_ = 0; modeTimedOut = true; }
+                else { ++modeAttempts_; modeAt_ = now; send_(smallPacket(0x57, mode)); }
+            }
+        }
+        if (inputOwner >= 0 && uint32_t(now-webAt_) >= 450) { const int lapsed = inputOwner; stop(); lapsed_ = lapsed; }
         if (mode == 1 && confirmed == 1 && held && uint32_t(now-refreshAt_) >= 100) {
             refreshAt_ = now; send_(smallPacket(0x55, held));
         }
@@ -143,7 +164,7 @@ public:
             if (data[1] == 0x72 && !decodeDemo(data, next)) return false;
             if (data[1] == 0x73) for (unsigned i = 2; i < 11; ++i) if (data[i]) return false;
             demo = next;
-            if (mode != 0) { stop(); mode = 0; population = 0; confirmed = -1; resetInput(); }
+            if (mode != 0) { stop(); mode = 0; population = 0; confirmed = -1; resetInput(); waitForMode(); }
             send_(demoPacket(demo, data[1] == 0x73)); return true;
         }
         return false;
@@ -174,15 +195,19 @@ public:
         lastHeld_ = value;
         if ((changed && value) || events) {
             if (inputOwner != -1) release();
-            inputOwner = -1;
+            inputOwner = -1; lapsed_ = -2;
         }
         if (inputOwner == -1 && (changed || events)) { held = value; send_(smallPacket(0x55, value | events)); }
     }
 private:
     Send send_;
-    unsigned previous_ = 0, lastHeld_ = 0;
-    uint32_t webAt_ = 0, refreshAt_ = 0;
+    unsigned previous_ = 0, lastHeld_ = 0, modeAttempts_ = 0;
+    uint32_t webAt_ = 0, refreshAt_ = 0, modeAt_ = 0;
+    bool modeArmed_ = false;
     int x_ = 0, y_ = 0;
+    // 因网页失联超时被释放的连接；-2 表示无。
+    int lapsed_ = -2;
+    void waitForMode() { modeAttempts_ = 1; modeArmed_ = false; modeTimedOut = false; }
     void resetInput() { previous_ = pad.buttons; lastHeld_ = 0; x_ = y_ = 0; if(inputOwner < 0) held = 0; }
     void release() { if (mode == 1) send_(smallPacket(0x55, 0)); held = 0; }
     void demoInput(unsigned edge) {
