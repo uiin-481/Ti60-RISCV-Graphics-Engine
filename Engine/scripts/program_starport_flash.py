@@ -24,6 +24,8 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--ftdi-url',required=True)
     parser.add_argument('--port',default='COM14')
+    # 软件板不输出 STARPORT_READY，可设为 0 跳过启动串口等待。
+    parser.add_argument('--startup-seconds',type=float,default=90)
     args=parser.parse_args()
     package=args.package.resolve(); out=args.output.resolve()
     manifest=json.loads((package/'manifest.json').read_text(encoding='utf-8'))
@@ -94,7 +96,7 @@ def main():
     try:
         uart.reset_input_buffer()
         run('boot',[str(package/'ti60_board_top.bit'),'-m','jtag'])
-        deadline=time.monotonic()+90
+        deadline=time.monotonic()+args.startup_seconds
         while time.monotonic()<deadline:
             line=uart.readline().decode(errors='replace').strip()
             if line:
