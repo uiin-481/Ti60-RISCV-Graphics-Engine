@@ -21,6 +21,7 @@
         <efx:design_file name="C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/render/pixel_workspace.v" version="default" library="default" />
         <efx:design_file name="C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/render/fill_axi128.v" version="default" library="default" />
         <efx:design_file name="C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/render/rect_engine.v" version="default" library="default" />
+        <efx:design_file name="C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/render/rect_batch.v" version="default" library="default" />
         <efx:design_file name="C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/render/scene_engine.v" version="default" library="default" />
         <efx:design_file name="C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/render/texture_cache.v" version="default" library="default" />
         <efx:design_file name="C:/Users/jinch/OneDrive/Competition/FPGA/Engine/rtl/system/graphics_soc.v" version="default" library="default" />
@@ -111,9 +112,9 @@
     <efx:place_and_route tool_name="efx_pnr">
         <efx:param name="work_dir" value="build/work_pnr" value_type="e_string" />
         <efx:param name="verbose" value="off" value_type="e_string" />
-        <efx:param name="seed" value="1" value_type="e_integer" />
+        <efx:param name="seed" value="2" value_type="e_integer" />
         <efx:param name="placer_effort_level" value="2" value_type="e_option" />
-        <efx:param name="max_threads" value="-1" value_type="e_integer" />
+        <efx:param name="max_threads" value="1" value_type="e_integer" />
         <efx:param name="print_critical_path" value="100" value_type="e_integer" />
         <efx:param name="beneficial_skew" value="on" value_type="e_option" />
     </efx:place_and_route>

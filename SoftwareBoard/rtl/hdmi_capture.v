@@ -17,6 +17,8 @@ module hdmi_capture #(
     output reg [31:0] publish_token,publish_frame_id,
     output wire [31:0] errors,
     output reg [31:0] skipped,
+    // 诊断：{abandoned[15:0],12'b0,overflow,frame_valid,capturing,busy}（像素域寄存器，跨时钟只读）
+    output wire [31:0] debug,
     output wire m_awvalid,input wire m_awready,
     output reg [27:0] m_awaddr,
     output wire [3:0] m_awid,
@@ -39,6 +41,7 @@ module hdmi_capture #(
     wire full=write_gray=={~read_gray_sync[5:4],read_gray_sync[3:0]};
     wire empty=read_gray==write_gray_sync;
     reg capturing,busy,overflow,frame_valid,capture_mode;
+    reg [15:0] abandoned;
     reg [111:0] packed_pixels;
     reg [2:0] word_index;
     reg [27:0] write_address;
@@ -73,11 +76,16 @@ module hdmi_capture #(
             write_binary<=0;write_gray<=0;read_gray_meta<=0;read_gray_sync<=0;
             capturing<=0;busy<=0;overflow<=0;frame_valid<=0;capture_mode<=0;packed_pixels<=0;word_index<=0;write_address<=0;
             token_counter<=0;publish_valid<=0;publish_token<=0;publish_frame_id<=0;
-            completion_sync<=0;completion_seen<=0;error_sync<=0;skipped<=0;
+            completion_sync<=0;completion_seen<=0;error_sync<=0;skipped<=0;abandoned<=0;
         end else begin
             read_gray_meta<=read_gray;read_gray_sync<=read_gray_meta;
             completion_sync<={completion_sync[0],completion_toggle};error_sync<={error_sync[0],bus_error};
             if(origin && !start) skipped<=skipped+1'b1;
+            // 新一帧起点仍在采集，说明上一帧中途失步、未到末像素：放弃该帧并释放 busy，
+            // 否则 busy 永不清零，此后所有帧都被跳过。未发布的后台图不影响显示。
+            if(origin && capturing && !start) begin
+                capturing<=0;busy<=0;frame_valid<=0;abandoned<=abandoned+1'b1;
+            end
             if(start) begin
                 capturing<=1;busy<=1;frame_valid<=0;capture_mode<=0;write_address<=back_base[27:0];word_index<=0;
                 token_counter<=token_counter==32'h7fffffff ? 32'd1 : token_counter+1'b1;
@@ -110,6 +118,7 @@ module hdmi_capture #(
     end
     localparam IDLE=0,LOAD=1,ADDRESS=2,DATA=3,RESPONSE=4;
     reg [2:0] state,read_word_index;
+    assign debug={abandoned,12'b0,overflow,frame_valid,capturing,busy};
     reg [127:0] read_word;
     reg [28:0] descriptor;
     reg final_burst;

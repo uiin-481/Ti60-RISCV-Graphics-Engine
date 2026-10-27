@@ -1,6 +1,7 @@
 """Load one current dual-board role into FPGA SRAM and DDR; never writes Flash.
 
-Connect only the programming USB of the target board. Keep both boards powered
+With one board attached it is selected automatically; with several attached,
+pass --ftdi-url of the target board. Keep both boards powered
 and accelerator HDMI active when loading the software board. The existing
 OpenOCD listener on 16666 is replaced; the new listener remains for inspection.
 The explicit --single-board-cpu measurement option uses the accelerator
@@ -17,7 +18,7 @@ TCL_PORT=16666
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--app',choices=['soc_controller','software_board'],required=True)
 parser.add_argument('--efinity',type=Path,default=Path('E:/Efinity/2026.1'))
-parser.add_argument('--ftdi-url',help='Optional assertion of the single detected programming interface')
+parser.add_argument('--ftdi-url',help='Target programming interface; required when several boards are attached')
 parser.add_argument('--output',type=Path)
 parser.add_argument('--single-board-cpu',action='store_true',
     help='Measurement only: run the unchanged software_board ELF on accelerator hardware; no HDMI RX load')
@@ -72,10 +73,27 @@ enumeration=subprocess.run([str(home/'python311/bin/python.exe'),str(home/'pgm/b
     '--list_usb'],env=env,capture_output=True,text=True,check=True)
 (base/'devices.log').write_text(enumeration.stdout+enumeration.stderr,encoding='utf-8')
 urls=re.findall(r'url\[0\]:\s*(ftdi://\S+)',enumeration.stdout)
-if len(urls)!=1:raise RuntimeError('Connect only the target board programming USB; see devices.log')
-if args.ftdi_url and args.ftdi_url!=urls[0]:raise RuntimeError('Requested interface does not match the attached board')
-args.ftdi_url=urls[0]
-print('Programming',args.app,'on',args.ftdi_url,flush=True)
+# 只接一块板时自动选中；同时接多块时必须用 --ftdi-url 明确指定目标板。
+if args.ftdi_url:
+    if args.ftdi_url not in urls:raise RuntimeError('Requested interface is not attached; see devices.log')
+elif len(urls)==1:
+    args.ftdi_url=urls[0]
+else:
+    raise RuntimeError('Several boards attached; pass --ftdi-url of the target board; see devices.log')
+# 把 pyftdi 的 总线:地址 换算成 OpenOCD 的物理位置（总线-端口路径），保证调试器连到同一块板。
+# 原厂工具的 URL 里总线和地址是十六进制（地址 13 写作 d）。
+bus_address=re.fullmatch(r'ftdi://0x0403:0x6011:([0-9a-fA-F]+):([0-9a-fA-F]+)/1',args.ftdi_url)
+if not bus_address:raise RuntimeError('Unexpected programming interface URL')
+bus_address=[str(int(x,16)) for x in bus_address.groups()]
+location=subprocess.run([str(home/'python311/bin/python.exe'),'-c',
+    'from pyftdi.usbtools import UsbTools\n'
+    'for d in UsbTools._find_devices(0x0403,0x6011,True):print(d.bus,d.address,".".join(map(str,d.port_numbers or ())))'],
+    env=env,capture_output=True,text=True,check=True)
+ports=[line.split()[2] for line in location.stdout.splitlines()
+       if len(line.split())==3 and line.split()[:2]==bus_address]
+if len(ports)!=1:raise RuntimeError('Cannot find USB port of the programming interface')
+usb_location=bus_address[0]+'-'+ports[0]
+print('Programming',args.app,'on',args.ftdi_url,'USB location',usb_location,flush=True)
 try:
     with socket.create_connection(('127.0.0.1',TCL_PORT),timeout=5) as connection:
         connection.sendall(b'shutdown\x1a')
@@ -105,7 +123,7 @@ with (base/'program.log').open('w') as log:
         env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=180)
 with (base/'openocd.log').open('w') as log:
     process=subprocess.Popen([str(home/'debugger/openocd/bin/openocd.exe'),'-c','telnet_port disabled',
-        '-f',str(package/'openocd.cfg'),'-c',f'tcl_port {TCL_PORT}'],cwd=package,stdout=log,stderr=subprocess.STDOUT,
+        '-f',str(package/'openocd.cfg'),'-c',f'adapter usb location {usb_location}','-c',f'tcl_port {TCL_PORT}'],cwd=package,stdout=log,stderr=subprocess.STDOUT,
         creationflags=subprocess.CREATE_NO_WINDOW)
 (base/'openocd.pid').write_text(str(process.pid))
 startup_deadline=time.monotonic()+20

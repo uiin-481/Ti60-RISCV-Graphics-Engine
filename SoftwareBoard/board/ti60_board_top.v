@@ -34,15 +34,27 @@ module ti60_board_top (
     output wire [1:0] ddr_dm_hi, ddr_dm_lo, output wire [0:0] ddr_odt
 );
     `include "board_config.vh"
-    wire rx_de,rx_hsync,rx_vsync,decoder_pll_reset_n;
-    wire [23:0] rx_rgb;
+    wire decoder_de,decoder_hsync,decoder_vsync,decoder_pll_reset_n;
+    wire [23:0] decoder_rgb;
+    // 原厂解码器按 HDMI 视频保护带处理首个有效字符：加速板发送的 DVI 流没有保护带，
+    // 首像素的 DE 被吞掉，DE 比数据晚一拍（实测首行 DE 1919、状态区整体错一像素）。
+    // 数据与同步延迟两拍、DE 取本拍或上一拍再延迟一拍：DE 向行首扩展一拍，
+    // 补回被当作保护带的首像素，恢复 1920 像素且与数据对齐。
+    reg rx_de,rx_hsync,rx_vsync,decoder_de_old,decoder_hsync_old,decoder_vsync_old;
+    reg [23:0] rx_rgb,decoder_rgb_old;
+    always @(posedge pixel_clk) begin
+        decoder_de_old<=decoder_de;decoder_hsync_old<=decoder_hsync;
+        decoder_vsync_old<=decoder_vsync;decoder_rgb_old<=decoder_rgb;
+        rx_de<=decoder_de || decoder_de_old;
+        rx_hsync<=decoder_hsync_old;rx_vsync<=decoder_vsync_old;rx_rgb<=decoder_rgb_old;
+    end
     assign HPD_N=0;
     assign hdmi_rx_clk_RX_ENA=1;
     assign {hdmi_rx_d0_RX_ENA,hdmi_rx_d1_RX_ENA,hdmi_rx_d2_RX_ENA}=3'b111;
     assign {hdmi_rx_d0_RX_RST,hdmi_rx_d1_RX_RST,hdmi_rx_d2_RX_RST}=3'b000;
     dvi_decoder receiver (.pclk(pixel_clk),.bdata(~hdmi_rx_d0_RX_DATA),.gdata(~hdmi_rx_d1_RX_DATA),.rdata(~hdmi_rx_d2_RX_DATA),
-        .pll_lock(pixel_pll_locked),.pll_rst_n(decoder_pll_reset_n),.de(rx_de),.hsync(rx_hsync),.vsync(rx_vsync),
-        .red(rx_rgb[23:16]),.green(rx_rgb[15:8]),.blue(rx_rgb[7:0]),
+        .pll_lock(pixel_pll_locked),.pll_rst_n(decoder_pll_reset_n),.de(decoder_de),.hsync(decoder_hsync),.vsync(decoder_vsync),
+        .red(decoder_rgb[23:16]),.green(decoder_rgb[15:8]),.blue(decoder_rgb[7:0]),
         .DLY_INC(hdmi_rx_clk_RX_DLY_INC),.DLY_ENA(hdmi_rx_clk_RX_DLY_ENA),.DLY_RST(hdmi_rx_clk_RX_DLY_RST));
     wire [8:0] buttons=buttons_raw ^ BUTTON_ACTIVE_LOW;
     wire tmds_oe, tmds_reset;

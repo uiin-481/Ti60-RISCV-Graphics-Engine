@@ -39,6 +39,10 @@ def main():
     for n in rx.find(P('lvds_info')):
         if n.get('ops_type')=='rx':
             n=deepcopy(n);rename_pins(n,{'hdmi_rx_slow_clk':'pixel_clk'})
+            # 原厂配置中 d2 静态延迟为 0、d0/d1 为 16，V4 板实测红色通道对不齐；
+            # 上板对照三路统一为 8 时解码最稳定（时钟通道仍为动态延迟扫描）。
+            if n.get('name')!='hdmi_rx_clk':
+                for info in n.iter(P('adv_lrx_info')):info.set('delay','8')
             root.find(P('lvds_info')).append(n)
     for n in rx.find(P('gpio_info')):
         if n.get('name') in ('HPD_N','HDMI_5V_N'):

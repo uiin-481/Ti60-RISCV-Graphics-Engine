@@ -8,7 +8,10 @@ module video_link_rx (
     output reg [23:0] details,style,
     output reg [23:0] epoch,frame_sequence,
     output reg [6:0] phase,
-    output reg [31:0] errors
+    output reg [31:0] errors,
+    // 诊断：最近一次首行状态区的原始 240 位与首行 DE 长度（跨时钟只读，读数可能撕裂）
+    output reg [239:0] raw_packet,
+    output reg [11:0] first_line_length
 );
     reg old_de,old_vs;
     reg [236:0] packet_prefix;
@@ -25,17 +28,19 @@ module video_link_rx (
         if(!rst_n) begin
             x<=0;y<=0;old_de<=0;old_vs<=0;packet_prefix<=0;
             valid<=0;mode<=0;config_word<=0;epoch<=0;frame_sequence<=0;phase<=0;errors<=0;
-            details<=0;style<=0;
+            details<=0;style<=0;raw_packet<=0;first_line_length<=0;
         end else begin
             old_de<=de;old_vs<=vsync;
             if(vsync && !old_vs) begin x<=0;y<=0;end
             else begin
                 if(de) x<=x+1'b1;else x<=0;
                 if(old_de && !de) y<=y+1'b1;
+                if(old_de && !de && y==0) first_line_length<=x;
             end
             if(de && y==0 && x>=960 && x<1040) begin
                 packet_prefix<={{rgb[16],rgb[8],rgb[0]},packet_prefix[236:3]};
                 if(x==1039) begin
+                raw_packet<=packet;
                 if(words[0]==24'h534257 && words[9]==checksum && words[1][23:8]==16'h0005 &&
                         words[1][7:1]==0 && words[6]==24'h03c438 &&
                         words[3][23]==0 && words[3][21:20]!=3 &&

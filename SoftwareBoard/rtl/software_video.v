@@ -26,13 +26,15 @@ module software_video (
     wire [23:0] link_epoch,link_sequence;
     wire [23:0] link_details,link_style;
     wire [6:0] link_phase;
+    wire [239:0] raw_packet;wire [11:0] first_line_length;
     wire [31:0] packet_errors,capture_errors,skipped,underflows,read_errors;
     video_link_rx receiver (.clk(pixel_clk),.rst_n(pixel_rst_n),.de(rx_de),.vsync(rx_vsync),.rgb(rx_rgb),
         .x(rx_x),.y(rx_y),.valid(link_valid),.mode(link_mode),.config_word(link_config),
         .details(link_details),.style(link_style),
-        .epoch(link_epoch),.frame_sequence(link_sequence),.phase(link_phase),.errors(packet_errors));
+        .epoch(link_epoch),.frame_sequence(link_sequence),.phase(link_phase),.errors(packet_errors),
+        .raw_packet(raw_packet),.first_line_length(first_line_length));
     assign pready=1;
-    assign pslverr=psel && penable && (pwrite || paddr[1:0]!=0 || paddr<16'h0100 || paddr>16'h0134);
+    assign pslverr=psel && penable && (pwrite || paddr[1:0]!=0 || paddr<16'h0100 || paddr>16'h0174);
     always @* begin
         prdata=0;
         case(paddr)
@@ -50,9 +52,31 @@ module software_video (
             16'h012c: prdata=read_errors;
             16'h0130: prdata={8'b0,link_details};
             16'h0134: prdata={8'b0,link_style};
+            // 诊断：0x140..0x15c 原始状态区，0x160 首行 DE 长度
+            16'h0140: prdata=raw_packet[31:0];
+            16'h0144: prdata=raw_packet[63:32];
+            16'h0148: prdata=raw_packet[95:64];
+            16'h014c: prdata=raw_packet[127:96];
+            16'h0150: prdata=raw_packet[159:128];
+            16'h0154: prdata=raw_packet[191:160];
+            16'h0158: prdata=raw_packet[223:192];
+            16'h015c: prdata={16'b0,raw_packet[239:224]};
+            16'h0160: prdata={20'b0,first_line_length};
+            // 诊断：采集/发布握手状态（跨时钟只读）
+            16'h0164: prdata={27'b0,local_enabled,enabled,back_available,publish_valid,publish_ready};
+            16'h0168: prdata=capture_debug;
+            16'h016c: prdata=front_id;
+            16'h0170: prdata=publish_count;
+            16'h0174: prdata=presented_id;
         endcase
     end
     wire enabled,back_available,publish_valid,publish_ready;
+    wire [31:0] capture_debug,presented_id;
+    // 诊断：像素域发布握手计数（跨时钟只读）
+    reg [31:0] publish_count;
+    always @(posedge pixel_clk or negedge pixel_rst_n)
+        if(!pixel_rst_n) publish_count<=0;
+        else if(publish_valid && publish_ready) publish_count<=publish_count+1'b1;
     wire [31:0] back_base,publish_token,publish_id,front_id;
     wire [23:0] remote_rgb;
     hdmi_capture capture (
@@ -60,7 +84,7 @@ module software_video (
         .de(rx_de),.x(rx_x),.y(rx_y),.rgb(rx_rgb),.link_valid(link_valid),.link_mode(link_mode),
         .back_available(back_available),.back_base(back_base),.publish_valid(publish_valid),
         .publish_ready(publish_ready),.publish_token(publish_token),.publish_frame_id(publish_id),
-        .errors(capture_errors),.skipped(skipped),
+        .errors(capture_errors),.skipped(skipped),.debug(capture_debug),
         .m_awvalid(m_awvalid),.m_awready(m_awready),.m_awaddr(m_awaddr),.m_awid(m_awid),
         .m_awlen(m_awlen),.m_awsize(m_awsize),.m_awburst(m_awburst),
         .m_wvalid(m_wvalid),.m_wready(m_wready),.m_wdata(m_wdata),.m_wstrb(m_wstrb),.m_wlast(m_wlast),
@@ -78,7 +102,7 @@ module software_video (
         .publish_valid(publish_valid),.publish_token(publish_token),.publish_frame_id(publish_id),
         .render_busy(1'b0),.render_completed(publish_token),.render_result(32'b0),.publish_ready(publish_ready),
         .back_available(back_available),.back_base(back_base),.front_buffer(),.release_event(),
-        .front_frame_id(front_id),.presented_frame_id(),.presented_token(),.presented_event(),.accepted_time(),.presented_time(),
+        .front_frame_id(front_id),.presented_frame_id(presented_id),.presented_token(),.presented_event(),.accepted_time(),.presented_time(),
         .repeat_frames(),.underflow_frames(underflows),.read_errors(read_errors),
         .fault_scan(),.fault_fetch(),.fault_dma(),.fault_frame_id(),
         .de(de),.hsync(hsync),.vsync(vsync),.rgb(remote_rgb),.urgent(urgent),.pixel_x(x),.pixel_y(y),
