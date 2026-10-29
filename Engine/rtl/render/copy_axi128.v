@@ -9,6 +9,9 @@
 // 两者并行。写响应只计数，命令结束前收齐；组间不等B。
 // 同一命令内，按正/反向遍历保证后组读取的源与背景不落在先组写出的目标字节上，
 // 因此后组读取可越过先组未完成的写；跨命令的先写后读由命令末尾收齐B保证。
+// 源读由预读器发出：它按与装载器相同的规划顺序逐块发读请求，读数据先进入
+// 128拍FIFO，装载器从FIFO取数。无背景读的命令按FIFO额度连续预读，多组读同时在途；
+// 需要背景读的命令改为锁步，装载器进入READ后才发出当前块，源读与背景读不重叠。
 module copy_axi128 (
     input wire clk, rst_n, cmd_valid,
     input wire [31:0] cmd_src, cmd_dst, cmd_width, cmd_height, cmd_src_stride, cmd_dst_stride,
@@ -158,16 +161,174 @@ module copy_axi128 (
         assign w_segment_stops[segment_word]=segment_word>=w_segment_first &&
             (segment_word>=w_beats || !write_present[segment_word]);
     end endgenerate
+    // ---------------- 源读预读器与读数据FIFO ----------------
+    localparam P_IDLE=0, P_PLAN=1, P_PLAN_LIMIT=2, P_PLAN_GROUP=3, P_SOURCE_PLAN=4,
+               P_SOURCE_BOUND=5, P_AR=6, P_NEXT=7;
+    localparam [8:0] FIFO_DEPTH=9'd128;
+    reg [2:0] p_state;
+    reg source_valid, bank_write_valid;
+    reg [7:0] mix_read_valid, mix_valid0, mix_valid1;
+    // p_free：本命令无背景读，可按额度连续预读；p_armed：命令已接收、等待装载器首次规划。
+    reg p_free, p_armed, p_arvalid;
+    reg [31:0] p_src_row, p_dst_row, p_rows_left, p_pixels_left, p_src_cursor, p_dst_cursor;
+    reg [31:0] p_read_start, p_address, p_words_available;
+    reg [7:0] p_planned_q, p_pixels, p_load_index, p_chunk_pixels;
+    reg [4:0] p_beats, p_words_needed;
+    reg p_wide;
+    // p_reserved：已发请求但装载器尚未取走的拍数（FIFO额度）；p_inflight：已发请求但尚未收到的拍数。
+    reg [8:0] p_reserved, p_inflight;
+    // 以下组合逻辑与装载器的PLAN/SOURCE_PLAN/SOURCE_BOUND逐项对应，保证两侧分块完全一致。
+    wire [31:0] p_dst_room=reverse ?
+        (p_dst_cursor[3:0]==0 ? 128 : (240+{28'b0,p_dst_cursor[3:0]})>>1) :
+        (256-{28'b0,p_dst_cursor[3:0]})>>1;
+    wire [31:0] p_dst_page=reverse ? (p_dst_cursor[11:0]==0 ? 2048 : {20'b0,p_dst_cursor[11:0]}>>1) :
+        (4096-{20'b0,p_dst_cursor[11:0]})>>1;
+    wire [31:0] p_src_page=reverse ? (p_src_cursor[11:0]==0 ? 2048 : {20'b0,p_src_cursor[11:0]}>>1) :
+        (4096-{20'b0,p_src_cursor[11:0]})>>1;
+    wire [31:0] p_part0=p_pixels_left<p_dst_room ? p_pixels_left : p_dst_room;
+    wire [31:0] p_part1=p_part0<p_dst_page ? p_part0 : p_dst_page;
+    wire [31:0] p_planned=p_part1<p_src_page ? p_part1 : p_src_page;
+    wire [31:0] p_source_next=p_read_start+{23'b0,p_load_index,1'b0};
+    wire [7:0] p_source_left=p_pixels-p_load_index;
+    wire [31:0] p_source_word={p_source_next[31:4],4'b0};
+    wire p_source_word_allowed=p_source_word>=src_window_base && p_source_word+32'd16<=src_window_limit;
+    wire [8:0] p_source_span={1'b0,p_source_left}+{6'b0,p_source_next[3:1]};
+    wire [4:0] p_source_burst_words=p_words_available<{27'b0,p_words_needed} ?
+        p_words_available[4:0] : p_words_needed;
+    wire [8:0] p_source_burst_capacity={1'b0,p_source_burst_words,3'b0}-{6'b0,p_source_next[3:1]};
+    wire p_ar_done=p_arvalid && m_axi_arready;
+    // 锁步：装载器已进入READ、本块尚未取数且无任何预读在途时才发当前块。
+    reg [4:0] f_issue_index;
+    wire p_credit=p_free ? p_reserved+{4'b0,p_beats}<=FIFO_DEPTH :
+        state==READ && f_issue_index==0 && p_reserved==0;
+    // 读数据FIFO：{错误, 末拍, 数据}。背景读阶段的读数据直接交给混合流水，其余全部入FIFO。
+    reg [129:0] f_mem [0:127];
+    reg [7:0] f_wr_ptr, f_rd_ptr;
+    reg [129:0] f_q;
+    reg f_valid_q;
+    wire background_phase=state==DST_READ || state==BG_DRAIN;
+    wire f_push=m_axi_rvalid && !background_phase && p_inflight!=0;
+    wire [7:0] f_count=f_wr_ptr-f_rd_ptr;
+    wire f_pop=state==READ && f_issue_index<chunk_beats && f_count!=0;
+    wire [127:0] f_data=f_q[127:0];
+    wire f_last=f_q[128];
+    wire f_bad=f_q[129];
+    // 结束条件：写出空闲、写响应收齐、装载流水排空，且预读器停止、在途读全部收回。
+    wire finish_ready=state==FINISH && wstate==W_IDLE && outstanding==0 && !source_valid && !bank_write_valid &&
+        !mix_read_valid && !mix_valid0 && !mix_valid1 && p_state==P_IDLE && !p_arvalid && p_inflight==0 && !f_valid_q;
+    always @(posedge clk) begin
+        if(f_push) f_mem[f_wr_ptr[6:0]]<={m_axi_rresp!=0 || m_axi_rid!=0, m_axi_rlast, m_axi_rdata};
+        if(f_pop) f_q<=f_mem[f_rd_ptr[6:0]];
+    end
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin
+            f_wr_ptr<=0; f_rd_ptr<=0; f_valid_q<=0; f_issue_index<=0;
+            p_reserved<=0; p_inflight<=0;
+        end else begin
+            f_valid_q<=f_pop;
+            if(f_push) f_wr_ptr<=f_wr_ptr+1'b1;
+            // 命令结束时丢弃出错后残留的读数据，下一条命令从空FIFO开始。
+            if(finish_ready) begin f_rd_ptr<=f_wr_ptr; p_reserved<=0; end
+            else begin
+                if(f_pop) f_rd_ptr<=f_rd_ptr+1'b1;
+                p_reserved<=p_reserved+(p_ar_done ? {4'b0,p_beats} : 9'd0)-(f_pop ? 9'd1 : 9'd0);
+            end
+            if(state==SOURCE_PLAN || state==IDLE) f_issue_index<=0;
+            else if(f_pop) f_issue_index<=f_issue_index+1'b1;
+            p_inflight<=p_inflight+(p_ar_done ? {4'b0,p_beats} : 9'd0)-(f_push ? 9'd1 : 9'd0);
+        end
+    end
+    // 预读规划：起点取自装载器首次进入PLAN时的行地址（反向命令已完成末行换算）。
+    // 装载器出错进入FINISH后停止规划；已拉高的ARVALID保持到握手完成。
+    wire p_abort=state==FINISH;
+    always @(posedge clk or negedge rst_n) begin
+        if(!rst_n) begin
+            p_state<=P_IDLE; p_free<=0; p_armed<=0; p_arvalid<=0;
+            p_src_row<=0; p_dst_row<=0; p_rows_left<=0; p_pixels_left<=0; p_src_cursor<=0; p_dst_cursor<=0;
+            p_read_start<=0; p_address<=0; p_words_available<=0;
+            p_planned_q<=0; p_pixels<=0; p_load_index<=0; p_chunk_pixels<=0;
+            p_beats<=0; p_words_needed<=0; p_wide<=0;
+        end else begin
+            if(state==IDLE && cmd_valid) begin p_armed<=1; p_free<=!(cmd_blend && cmd_alpha!=255); end
+            case(p_state)
+                P_IDLE: if(p_armed && state==PLAN) begin
+                    p_armed<=0;
+                    p_src_row<=src_row; p_dst_row<=dst_row; p_rows_left<=rows_left; p_pixels_left<=pixels_left;
+                    p_state<=P_PLAN;
+                end
+                P_PLAN: begin
+                    p_src_cursor<=reverse ? p_src_row+(p_pixels_left<<1) : p_src_row+((width-p_pixels_left)<<1);
+                    p_dst_cursor<=reverse ? p_dst_row+(p_pixels_left<<1) : p_dst_row+((width-p_pixels_left)<<1);
+                    p_state<=p_abort ? P_IDLE : P_PLAN_LIMIT;
+                end
+                P_PLAN_LIMIT: begin p_planned_q<=p_planned[7:0]; p_state<=p_abort ? P_IDLE : P_PLAN_GROUP; end
+                P_PLAN_GROUP: begin
+                    p_pixels<=p_planned_q;
+                    p_read_start<=reverse ? p_src_cursor-({24'b0,p_planned_q}<<1) : p_src_cursor;
+                    p_load_index<=0;
+                    p_state<=p_abort ? P_IDLE : P_SOURCE_PLAN;
+                end
+                P_SOURCE_PLAN: begin
+                    if(p_source_word_allowed) begin
+                        p_wide<=1; p_address<=p_source_word;
+                        p_words_available<=(src_window_limit-p_source_word)>>4;
+                        p_words_needed<=p_source_span>9'd128 ? 5'd16 : (p_source_span+9'd7)>>3;
+                        p_state<=p_abort ? P_IDLE : P_SOURCE_BOUND;
+                    end else begin
+                        p_wide<=0; p_address<=p_source_next; p_beats<=1; p_chunk_pixels<=1;
+                        p_state<=p_abort ? P_IDLE : P_AR;
+                    end
+                end
+                P_SOURCE_BOUND: begin
+                    p_beats<=p_source_burst_words;
+                    p_chunk_pixels<={1'b0,p_source_left}<p_source_burst_capacity ?
+                        p_source_left : p_source_burst_capacity[7:0];
+                    p_state<=p_abort ? P_IDLE : P_AR;
+                end
+                P_AR: begin
+                    if(p_ar_done) begin p_arvalid<=0; p_state<=P_NEXT; end
+                    else if(!p_arvalid && p_abort) p_state<=P_IDLE;
+                    else if(!p_arvalid && p_credit) p_arvalid<=1;
+                end
+                P_NEXT: begin
+                    if(p_abort) p_state<=P_IDLE;
+                    else if(p_load_index+p_chunk_pixels<p_pixels) begin
+                        p_load_index<=p_load_index+p_chunk_pixels; p_state<=P_SOURCE_PLAN;
+                    end else if(p_pixels_left>{24'b0,p_pixels}) begin
+                        p_pixels_left<=p_pixels_left-{24'b0,p_pixels}; p_state<=P_PLAN;
+                    end else if(p_rows_left>1) begin
+                        p_src_row<=reverse ? p_src_row-src_stride : p_src_row+src_stride;
+                        p_dst_row<=reverse ? p_dst_row-dst_stride : p_dst_row+dst_stride;
+                        p_rows_left<=p_rows_left-1; p_pixels_left<=width; p_state<=P_PLAN;
+                    end else p_state<=P_IDLE;
+                end
+                default: p_state<=P_IDLE;
+            endcase
+        end
+    end
+`ifdef COPY_PREFETCH_CHECK
+    // 仿真核对：预读器发出的每块与装载器随后规划的块必须逐一相同。
+    reg [33:0] p_check_queue [$];
+    always @(posedge clk) if(rst_n) begin
+        if(p_ar_done) p_check_queue.push_back({p_address[27:0],p_beats,p_wide});
+        if(state==READ && f_pop && f_issue_index==0) begin
+            if(p_check_queue.size()==0) $fatal(1,"预读块缺失");
+            else if(p_check_queue.pop_front()!=={source_address[27:0],chunk_beats,read_wide})
+                $fatal(1,"预读块与装载块不一致");
+        end
+        if(finish_ready) p_check_queue.delete();
+    end
+`endif
+
     // Capture the bus beat before rotating lanes and distributing writes.
     // Every source beat still enters on consecutive cycles without backpressure.
-    reg source_valid, bank_write_valid;
     reg [127:0] source_data_q;
     reg [7:0] store_pixel_q, source_key_q;
     reg [2:0] source_lane_q;
     reg [3:0] source_pixels_q;
     wire [7:0] source_key_match;
     generate for(genvar key_lane=0;key_lane<8;key_lane=key_lane+1) begin: key_lanes
-        assign source_key_match[key_lane]=m_axi_rdata[key_lane*16 +: 16]==key;
+        assign source_key_match[key_lane]=f_data[key_lane*16 +: 16]==key;
     end endgenerate
     always @(posedge clk or negedge rst_n) begin
         if(!rst_n) begin
@@ -175,10 +336,10 @@ module copy_axi128 (
             source_data_q<=0; store_pixel_q<=0; source_key_q<=0;
             source_lane_q<=0; source_pixels_q<=0;
         end else begin
-            source_valid<=state==READ && m_axi_rvalid;
+            source_valid<=state==READ && f_valid_q;
             bank_write_valid<=source_valid && state!=IDLE;
-            if(state==READ && m_axi_rvalid) begin
-                source_data_q<=m_axi_rdata; store_pixel_q<=store_pixel;
+            if(state==READ && f_valid_q) begin
+                source_data_q<=f_data; store_pixel_q<=store_pixel;
                 source_key_q<=source_key_match;
                 source_lane_q<=read_index==0 ? source_next[3:1] : 3'b0;
                 source_pixels_q<=source_pixels;
@@ -187,7 +348,6 @@ module copy_axi128 (
     end
     reg [127:0] mix_source, mix_background;
     reg [3:0] mix_tag0, mix_tag1, mix_read_tag;
-    reg [7:0] mix_read_valid, mix_valid0, mix_valid1;
     reg [127:0] mix_read_background;
     wire [7:0] mix_issue;
     wire [127:0] mixed_pixels;
@@ -226,13 +386,16 @@ module copy_axi128 (
             if(|mix_valid0) mix_tag1<=mix_tag0;
         end
     end
+    // 源读请求来自预读器，背景读请求来自装载器；锁步保证两者不会同时有效。
+    wire background_ar=state==DST_AR;
     assign m_axi_arid=0;
-    assign m_axi_araddr=source_address[27:0];
-    assign m_axi_arlen={3'b0,chunk_beats}-8'd1;
-    assign m_axi_arsize=read_wide ? 3'd4 : 3'd1;
+    assign m_axi_araddr=background_ar ? source_address[27:0] : p_address[27:0];
+    assign m_axi_arlen={3'b0,background_ar ? chunk_beats : p_beats}-8'd1;
+    assign m_axi_arsize=(background_ar ? read_wide : p_wide) ? 3'd4 : 3'd1;
     assign m_axi_arburst=1;
-    assign m_axi_arvalid=state==AR || state==DST_AR;
-    assign m_axi_rready=state==READ || state==DST_READ || state==BG_DRAIN;
+    assign m_axi_arvalid=background_ar || p_arvalid;
+    // 预读数据有FIFO额度保证，始终接收；背景读阶段由混合流水接收。
+    assign m_axi_rready=background_phase || p_inflight!=0;
     assign m_axi_awid=0;
     assign m_axi_awaddr={w_start[27:4],4'b0}+{19'b0,w_run_start,4'b0};
     assign m_axi_awlen={3'b0,w_run_end}-{3'b0,w_run_start}-8'd1;
@@ -365,14 +528,16 @@ module copy_axi128 (
                         source_left : source_burst_capacity[7:0];
                     state<=AR;
                 end
-                AR: if(m_axi_arready) state<=READ;
-                READ: if(m_axi_rvalid) begin
-                    if(m_axi_rresp!=0 || m_axi_rid!=0 || m_axi_rlast!=(read_index==chunk_beats-1)) read_failed<=1;
-                    if(m_axi_rlast) begin
-                        if(read_failed || m_axi_rresp!=0 || m_axi_rid!=0 || read_index!=chunk_beats-1) begin
+                // 源读请求由预读器发出，装载器直接从FIFO按拍取数。
+                AR: state<=READ;
+                READ: if(f_valid_q) begin
+                    if(f_bad || f_last!=(read_index==chunk_beats-1)) read_failed<=1;
+                    // FIFO只取本块请求的拍数：末拍标志提前或缺失都按读错误结束。
+                    if(f_last || read_index==chunk_beats-1) begin
+                        if(read_failed || f_bad || !f_last || read_index!=chunk_beats-1) begin
                             err<=1; state<=FINISH;
                         end else state<=SOURCE_DRAIN;
-                    end else if(read_index<chunk_beats-1) read_index<=read_index+1'b1;
+                    end else read_index<=read_index+1'b1;
                 end
                 SOURCE_DRAIN: if(!source_valid && !bank_write_valid) begin
                     if(load_index+chunk_pixels<pixels) begin
@@ -446,8 +611,7 @@ module copy_axi128 (
                     end else state<=FINISH;
                 end
                 // 写出结束、写响应收齐且装载流水排空后才报告完成。
-                FINISH: if(wstate==W_IDLE && outstanding==0 && !source_valid && !bank_write_valid &&
-                           !mix_read_valid && !mix_valid0 && !mix_valid1) begin
+                FINISH: if(finish_ready) begin
                     result<=err ? `ENGINE_RESULT_AXI_ERROR : 32'd0; done<=1; state<=IDLE;
                 end
                 default: state<=IDLE;

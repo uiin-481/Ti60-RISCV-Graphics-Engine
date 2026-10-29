@@ -131,7 +131,7 @@ static bool sp_console_help(const sp_game *game, const char *topic, char *out, s
     else if (strcmp(topic, "2") == 0 || strcmp(topic, "spawn") == 0 || strcmp(topic, "demo") == 0)
     {
         unsigned limit=sp_game_get_enemy_limit(game);
-        (void)sp_console_format(out,capacity,"HELP 2/5: spawn chaser|sprinter|armored|stealth N (1..%u); god|ghost on/off; demo on/off; demo count N (1..%u); status.",limit,limit<600u ? limit : 600u);
+        (void)sp_console_format(out,capacity,"HELP 2/5: spawn chaser|sprinter|armored|stealth N (1..%u); god|ghost on/off; demo on/off; demo count N (1..%u); status.",limit,limit);
         return true;
     }
     else if (strcmp(topic, "3") == 0 || strcmp(topic, "weapon") == 0)
@@ -249,7 +249,6 @@ bool sp_demo_console_execute(sp_game *game, const char *line,
     if (strcmp(word1, "demo") == 0 && count == 3 && strcmp(word2, "count") == 0) {
         unsigned long amount;
         unsigned limit=sp_game_get_enemy_limit(game);
-        if (limit>600u) limit=600u;
         if (!sp_parse_amount(word3, limit, &amount)) {
             (void)sp_console_format(output, capacity, "Demo target must be 1..%u.",limit);
             return false;

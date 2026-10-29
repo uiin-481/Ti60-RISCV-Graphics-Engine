@@ -17,7 +17,9 @@ int main(void) {
     sp_game *ga,*gb; sp_game_snapshot sa,sb; sp_input in={0}; char msg[200];
     CHECK(setup(&a,&ga) && setup(&b,&gb));
     CHECK(!sp_demo_console_execute(ga,"demo count 0",msg,sizeof(msg)));
-    CHECK(!sp_demo_console_execute(ga,"demo count 601",msg,sizeof(msg)));
+    /* 演示目标上限为核心容量 SP_GAME_MAX_ENEMIES（768）。 */
+    CHECK(!sp_demo_console_execute(ga,"demo count 769",msg,sizeof(msg)));
+    CHECK(sp_demo_console_execute(ga,"demo count 768",msg,sizeof(msg)));
     CHECK(sp_demo_console_execute(ga,"demo count 300",msg,sizeof(msg)));
     CHECK(sp_demo_console_execute(gb,"demo count 300",msg,sizeof(msg)));
     CHECK(sp_demo_console_execute(ga,"demo on",msg,sizeof(msg)));

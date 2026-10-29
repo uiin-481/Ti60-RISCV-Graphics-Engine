@@ -1,0 +1,28 @@
+HAP 0
+BLT 32 18 0 0 0 0 0 0 0 0 8470656 7342079
+APP 0
+BLT 32 18 600 7014 10690 1461 0 1 0 0 8470656 7342079
+STARPORT_READY 960x540 RECT_LIST=1 A=START B=BACK X=BURST Y=DASH MENU=PAUSE VIEW=RESTART
+APP 1
+HAP 1
+SP 53001 OK Demo enemy target: 256.
+SP 53002 OK Demo ON (auto refill + ghost).
+SP 53003 OK Demo enemy target: 320.
+SP 53004 OK Demo enemy target: 384.
+SP 53006 OK Demo enemy target: 448.
+SP 53007 OK Demo enemy target: 512.
+SP 53008 OK Demo enemy target: 448.
+SP 53010 OK Demo enemy target: 512.
+SP 53011 OK Upgrade all x20: 62 effective levels across 8 stats (caps respected).
+SP 53012 OK RAIL LANCE unlocked (3 evolution steps). Type evolutions to inspect build.
+SP 53013 OK HUNT unlocked (1 evolution steps). Type evolutions to inspect build.
+SP 53014 OK Demo enemy target: 384.
+SP 53016 OK Demo enemy target: 512.
+SP 53017 OK Evolution reset: Bolt NORMAL, Drone ORBIT, perks cleared. Base stats untouched.
+SP 53018 OK NOVA CHAIN unlocked (3 evolution steps). Type evolutions to inspect build.
+SP 53019 OK HUNT unlocked (1 evolution steps). Type evolutions to inspect build.
+SP 53020 OK Demo enemy target: 384.
+SP 53021 OK Demo enemy target: 512.
+SP 53022 OK Demo OFF (auto refill + ghost).
+SP 53023 OK Ghost + invincibility: ON
+SP 53024 ERR Upgrade all x20: 0 effective levels across 0 stats (caps respected).

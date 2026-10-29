@@ -91,6 +91,10 @@ def main():
         local_memory=dict(stack_address=stack_address,stack_bytes=stack_bytes,
                           workspace_address=layout['SCRATCH_ADDRESS'],workspace_bytes=workspace_bytes)
         text=text.replace('LENGTH = 124K','LENGTH = 2044K')
+        # Starport 热路径函数集中放在 .text 开头，避免与其他代码争用 I-cache 组
+        # （LTO 分区后它们默认按分区散落）。
+        if text.count('    *(.text.Proc_1);')!=1: raise RuntimeError('Vendor text layout changed')
+        text=text.replace('    *(.text.Proc_1);','    *(.text.sp_hot_move);\n    *(.text.sp_hot_think);\n    *(.text.sp_hot_render);\n    *(.text.Proc_1);')
         text=text.replace('LENGTH = 2044K',
                           f'LENGTH = 2044K\n  local_stack (wa) : ORIGIN = 0x{stack_address:x}, LENGTH = {stack_bytes}')
         text=text.replace('  ram PT_LOAD;','  ram PT_LOAD;\n  local_stack PT_LOAD;')

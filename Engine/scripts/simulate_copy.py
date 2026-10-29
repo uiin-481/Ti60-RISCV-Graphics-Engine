@@ -17,10 +17,11 @@ def main():
     parser.add_argument("--continuous-read", action="store_true", help="连续供数并检查背景流水满速接收")
     parser.add_argument("--late-read-error", action="store_true", help="长读突发在末拍报错，检查在途混合结果的隔离")
     parser.add_argument("--perf", action="store_true", help="内存模型加入固定读延迟与流水写响应，输出访存重叠周期数")
+    parser.add_argument("--read-queue", type=int, default=0, help="内存模型最多同时接受的读请求数（0为一次一笔）")
     args = parser.parse_args()
     output = ROOT / ("build/rect_list_simulation" if args.rect_list else "build/copy_simulation")
-    if args.continuous_read or args.late_read_error or args.perf:
-        output=output.with_name(output.name+('_stream' if args.continuous_read else '')+('_late_error' if args.late_read_error else '')+('_perf' if args.perf else ''))
+    if args.continuous_read or args.late_read_error or args.perf or args.read_queue:
+        output=output.with_name(output.name+('_stream' if args.continuous_read else '')+('_late_error' if args.late_read_error else '')+('_perf' if args.perf else '')+(f'_rq{args.read_queue}' if args.read_queue else ''))
     output.mkdir(parents=True, exist_ok=True)
     (output / "summary.json").write_text('{"status":"RUNNING"}', encoding="utf-8")
     subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools/generate_copy_fixtures.py")], check=True)
@@ -45,12 +46,12 @@ def main():
     inputs = sources + [ROOT / "sim/axi_shared_bus.svh", Path(__file__).resolve(), ROOT / "rtl/include/engine_regs.vh", ROOT / "tools/generate_copy_fixtures.py", ROOT / "tools/reference_renderer.py"]
     inputs += sorted((ROOT / "build/copy_fixtures").glob("*"))
     hashes = {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
-    run([binaries["vlog"], "-modelsimini", str(ini), "-sv", "+incdir+" + str(ROOT / "sim"), "+incdir+" + str(ROOT / "rtl/include"),
+    run([binaries["vlog"], "-modelsimini", str(ini), "-sv", "+define+COPY_PREFETCH_CHECK", "+incdir+" + str(ROOT / "sim"), "+incdir+" + str(ROOT / "rtl/include"),
          "-work", "work", *map(str, sources)], "compile.log")
     log_parts=[]
     tests=[] if args.skip_math else [('blend_rgb565_tb','blend_math','')]
     tests.append(('copy_tb','copy',f'+CASES={case_count}'+(' -gRECT_LIST_MODE=1' if args.rect_list else '')+
-                  (' -gCONTINUOUS_READ=1' if args.continuous_read else '')+(' -gLATE_READ_ERROR=1' if args.late_read_error else '')+(' -gPERF_MODEL=1' if args.perf else '')))
+                  (' -gCONTINUOUS_READ=1' if args.continuous_read else '')+(' -gLATE_READ_ERROR=1' if args.late_read_error else '')+(' -gPERF_MODEL=1' if args.perf else '')+(f' -gREAD_QUEUE={args.read_queue}' if args.read_queue else '')))
     for top,name,parameters in tests:
         (output / (name+'.do')).write_text(
             "onerror {quit -code 1 -force}\n"

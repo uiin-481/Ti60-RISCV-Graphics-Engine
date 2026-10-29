@@ -4,6 +4,14 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/* 画面准备每帧对每个实体都要走的函数集中在同一段连续地址，避免在 8 KiB 指令 cache 中
+ * 互相挤出；只影响板端代码摆放，主机构建不使用。 */
+#if defined(__GNUC__) && defined(__riscv)
+#define SP_HOT_RENDER __attribute__((section(".text.sp_hot_render")))
+#else
+#define SP_HOT_RENDER
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -77,6 +85,11 @@ typedef struct sp_render_list {
     size_t capacity;
     size_t count;
     sp_render_status status; /* Sticky error until reset. */
+    size_t sprites; /* 本帧 KEY/ALPHA 贴图命令数，即同屏 Sprite 数（调试叠加层显示） */
+    /* 可选：每条命令存入后立即调用（板端用来就地编码，免去整表读回）。
+     * 返回非 0 时列表置 SP_RENDER_INVALID_ARGUMENT。init 置 NULL，reset 保留。 */
+    int (*on_append)(const sp_render_command *command, size_t index, void *user);
+    void *on_append_user;
 } sp_render_list;
 
 sp_render_status sp_render_list_init(sp_render_list *list,

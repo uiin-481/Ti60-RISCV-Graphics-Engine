@@ -82,6 +82,7 @@ typedef struct sp_view_debug_stats {
     uint32_t logic_us, view_us, draw_us, logic_steps;
     uint32_t submit_us, present_us, buffer_us;
     uint32_t enemies, commands, presented_frames, repeat_frames;
+    uint32_t sprites;
     uint32_t underflow_frames, read_errors;
 } sp_view_debug_stats;
 

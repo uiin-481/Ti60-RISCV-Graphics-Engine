@@ -1,0 +1,38 @@
+[
+  {
+    "name": "static_256",
+    "target": 256,
+    "direction": 0,
+    "frames": 473,
+    "logged_total": 1136,
+    "average_fps": 60.0,
+    "one_percent_low_fps": 60.0,
+    "p99_frame_ms": 16.667,
+    "logic_steps_per_frame": 1.0,
+    "logic_ms": 6.042,
+    "view_ms": 3.146,
+    "draw_ms": 11.495,
+    "commands": 627.3,
+    "enemies": 262.9,
+    "window_game_speed_percent": 100.0,
+    "game_speed_percent": 98.19
+  },
+  {
+    "name": "static_320",
+    "target": 320,
+    "direction": 0,
+    "frames": 472,
+    "logged_total": 1923,
+    "average_fps": 60.0,
+    "one_percent_low_fps": 60.0,
+    "p99_frame_ms": 16.667,
+    "logic_steps_per_frame": 1.0,
+    "logic_ms": 7.733,
+    "view_ms": 3.793,
+    "draw_ms": 13.083,
+    "commands": 740.2,
+    "enemies": 331.1,
+    "window_game_speed_percent": 100.0,
+    "game_speed_percent": 98.32
+  }
+]

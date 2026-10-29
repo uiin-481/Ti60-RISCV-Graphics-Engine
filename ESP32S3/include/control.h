@@ -156,7 +156,7 @@ public:
         }
         if (size == 5 && data[1] == 0x56) {
             const unsigned n = data[2] | unsigned(data[3]) << 8;
-            if (n > 256 || mode != 1) return false;
+            if (n > 768 || mode != 1) return false;
             population = n; send_(smallPacket(0x56, n)); return true;
         }
         if (size == 12 && (data[1] == 0x72 || data[1] == 0x73)) {

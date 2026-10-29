@@ -8,8 +8,12 @@
  */
 #if defined(_MSC_VER)
 #define SP_ALIGNAS_16 __declspec(align(16))
+#define SP_ALIGNAS_64 __declspec(align(64))
 #else
 #define SP_ALIGNAS_16 _Alignas(16)
+#define SP_ALIGNAS_64 _Alignas(64)
 #endif
+/* 16 字节对齐即可正确运行；按 64 字节（cache 行）对齐时实体槽的热字段不跨行，
+ * 板端用 SP_ALIGNAS_64。 */
 
 #endif /* SP_ALIGNED_STORAGE_H */

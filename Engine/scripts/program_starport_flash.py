@@ -26,6 +26,8 @@ def main():
     parser.add_argument('--port',default='COM14')
     # 软件板不输出 STARPORT_READY，可设为 0 跳过启动串口等待。
     parser.add_argument('--startup-seconds',type=float,default=90)
+    # 2026-10-26 实测 6 MHz 写应用镜像会超时，3 MHz 可成功。
+    parser.add_argument('--jtag-clock',type=int,default=6000000)
     args=parser.parse_args()
     package=args.package.resolve(); out=args.output.resolve()
     manifest=json.loads((package/'manifest.json').read_text(encoding='utf-8'))
@@ -46,7 +48,7 @@ def main():
     env=tool_environment(home)
     env['PYTHONPATH']=str(home/'debugger/bin')+';'+str(home/'pgm/bin')
     tool=[str(home/'python311/bin/python.exe'),str(home/'pgm/bin/efx_pgm/ftdi_program.py')]
-    common=['-u',args.ftdi_url,'-b','Generic Board Profile Using FT4232H','--jtag_clock_freq','6000000']
+    common=['-u',args.ftdi_url,'-b','Generic Board Profile Using FT4232H','--jtag_clock_freq',str(args.jtag_clock)]
     commands=[]
     def run(name,arguments):
         print(name,flush=True)

@@ -123,11 +123,12 @@ static int test_deterministic_replay(void)
     /* Hard body collision and persistent steering side change this replay.
      * Exact geometry and dense movement have independent collision tests. */
     /* Replay state includes regeneration and the stronger, faster shockwave. */
-    if (sa.state_hash != UINT32_C(0x3bd5347e)) {
+    /* 2026-10-29：自然刷怪间隔缩短（18/12/8/5 步）、后期装甲型 1/4，回放哈希随之更新。 */
+    if (sa.state_hash != UINT32_C(0x628f2433)) {
         fprintf(stderr, "deterministic replay hash: 0x%08" PRIx32 "\n",
                 sa.state_hash);
     }
-    CHECK(sa.state_hash == UINT32_C(0x3bd5347e));
+    CHECK(sa.state_hash == UINT32_C(0x628f2433));
     return 0;
 }
 

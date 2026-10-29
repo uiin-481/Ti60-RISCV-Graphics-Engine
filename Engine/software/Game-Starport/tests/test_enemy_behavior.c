@@ -34,7 +34,7 @@ static sp_entity_slot *make_enemy(sp_game *game, sp_entity_kind kind,
     enemy->view.y = sp_fixed_from_int(y);
     enemy->view.hp = enemy->view.max_hp = kind == SP_ENTITY_ARMORED ? 18 : 8;
     enemy->damage = 10;
-    sp_set_entity_shape(enemy, kind == SP_ENTITY_ARMORED ? 24 : 16,
+    sp_set_entity_shape(game, enemy, kind == SP_ENTITY_ARMORED ? 24 : 16,
                        kind == SP_ENTITY_ARMORED ? 24 : 16, 3,
                        kind == SP_ENTITY_SPRINTER ? 3 :
                        kind == SP_ENTITY_ARMORED ? 4 : 2);

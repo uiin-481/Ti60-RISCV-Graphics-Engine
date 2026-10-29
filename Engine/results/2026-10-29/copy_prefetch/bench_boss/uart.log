@@ -1,0 +1,14 @@
+SP 53001 OK Demo enemy target: 256.
+SP 53002 OK Demo ON (auto refill + ghost).
+SP 53003 OK Demo OFF (auto refill + ghost).
+SP 53004 OK Ghost + invincibility: ON
+SP 53005 OK Evolution reset: Bolt NORMAL, Drone ORBIT, perks cleared. Base stats untouched.
+SP 53006 OK NOVA CHAIN unlocked (3 evolution steps). Type evolutions to inspect build.
+SP 53007 OK HUNT unlocked (1 evolution steps). Type evolutions to inspect build.
+SP 53008 OK Boss command OK: spawn . Use boss status.
+SP 53009 OK Boss command OK: phase 1. Use boss status.
+SP 53010 OK AEGIS-OMEGA: mode=ON phase=2 hp=2542/3400 bullets=12 attack=4 shield=0 armor=256 victory=0. help boss
+SP 53011 OK Boss command OK: phase 2. Use boss status.
+SP 53012 OK AEGIS-OMEGA: mode=ON phase=3 hp=1600/3400 bullets=0 attack=0 shield=0 armor=256 victory=0. help boss
+SP 53013 OK Boss command OK: phase 3. Use boss status.
+SP 53014 OK AEGIS-OMEGA: mode=ON phase=4 hp=600/3400 bullets=0 attack=0 shield=0 armor=256 victory=0. help boss

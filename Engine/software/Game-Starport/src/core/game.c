@@ -2,9 +2,23 @@
 #include "sp/armored_ray.h"
 
 #include <stdalign.h>
+#include <stddef.h>
 #include <string.h>
-#ifdef SP_GRID_POSITION_CHECK
+#if defined(SP_GRID_POSITION_CHECK) || defined(SP_SLOT_STATE_CHECK)
 #include <stdlib.h>
+#endif
+
+/* 每步对每个敌人都要执行的两组热路径各自集中在一段连续地址：板端指令 cache 只有
+ * 8 KiB 双路，函数散落时会互相挤出，256 个敌人每帧多出数千次 DDR 取指。
+ * 只影响代码摆放，不改变语义；主机构建不使用。 */
+#if defined(__GNUC__) && defined(__riscv)
+#define SP_HOT_MOVE __attribute__((section(".text.sp_hot_move")))
+#define SP_HOT_THINK __attribute__((section(".text.sp_hot_think")))
+#define SP_NOINLINE __attribute__((noinline))
+#else
+#define SP_HOT_MOVE
+#define SP_HOT_THINK
+#define SP_NOINLINE
 #endif
 
 #define SP_GAME_SCHEMA_VERSION UINT32_C(1)
@@ -63,7 +77,7 @@ _Static_assert(SP_GAME_GRID_COLUMNS * SP_GAME_GRID_ROWS <= SP_GRID_CELL_COUNT, "
 #define SP_BOSS_FLOOR_2 SP_BOSS_HP_FLOOR2
 #define SP_BOSS_FLOOR_3 SP_BOSS_HP_FLOOR3
 #define SP_BOSS_FLOOR_4 SP_BOSS_HP_FLOOR4
-#define SP_BOSS_BULLET_LIMIT UINT16_C(360)
+#define SP_BOSS_BULLET_LIMIT UINT16_C(640)
 #define SP_BOSS_BULLET_LIFETIME UINT16_C(300)
 #define SP_BOSS_TRANSITION_TICKS UINT16_C(120)
 #define SP_BOSS_DEATH_TICKS UINT16_C(180)
@@ -88,6 +102,8 @@ typedef struct sp_entity_slot {
     uint8_t behavior_state;
     uint8_t alive;
     uint8_t pending_destroy;
+    int8_t steering_side;       /* persistent tie-break for ordinary movement */
+    /* 以上（前 64 字节）是敌人每步 think/移动/绘制要读的字段；以下只属于子弹、Boss 等。 */
     uint8_t bolt_mode;           /* latched at fire time */
     uint8_t piercing_hit_count;
     /* 穿刺记录只属于玩家子弹；Boss 弹复用这 24 字节保存运动参数，槽大小不变。 */
@@ -114,8 +130,11 @@ typedef struct sp_entity_slot {
     uint8_t boss_entry_ticks;
     uint8_t boss_turn_ticks;
     uint8_t boss_turn_from_rear;
-    int8_t steering_side;       /* persistent tie-break for ordinary movement */
+    /* 补齐到 128 字节：槽起点按 64 字节对齐，前 64 字节的热字段不跨 cache 行。 */
+    uint8_t padding[128 - 64 - 2 - 24 - 5];
 } sp_entity_slot;
+_Static_assert(sizeof(sp_entity_slot) == 128, "实体槽固定 128 字节");
+_Static_assert(offsetof(sp_entity_slot, bolt_mode) == 64, "热字段占满前 64 字节");
 
 enum sp_sprinter_state {
     SP_SPRINTER_CHASE = 0,
@@ -172,6 +191,9 @@ enum sp_armored_state {
 };
 
 struct sp_game {
+    /* 放在首位：存储按 64 字节对齐时（板端），每个 128 字节槽的前半正好是一条
+     * cache 行，敌人逐帧遍历用到的字段都在这一行里。 */
+    sp_entity_slot entities[SP_GAME_MAX_ENTITIES];
     uint32_t entity_limit; /* One past the highest occupied slot; derived, not replay state. */
     sp_game_config config;
     sp_game_phase phase;
@@ -231,6 +253,7 @@ struct sp_game {
     uint32_t boss_shield_hits;
     uint16_t boss_bullets_alive;  /* 派生计数：分配时累加、每步更新后重算 */
     uint16_t boss_alloc_hint;     /* 同一步内连续分配从这里继续找空槽 */
+    uint16_t boss_slot_hint;      /* 上次找到 Boss 的槽号，仅作查找缓存，不计入状态哈希 */
     int64_t map_origin_x, map_origin_y; /* 局部 (0,0) 的绝对世界像素 */
     uint16_t grid_columns, grid_rows;   /* 由地图模式决定，不属于回放状态 */
     uint8_t grid_column_shift;          /* 列数为 2 的幂，热路径用移位代替除法 */
@@ -264,8 +287,28 @@ struct sp_game {
      * 网格每步移动前重建，移动经 sp_grid_insert 提交，副本因此始终等于实体位置。 */
     sp_fixed grid_pos[SP_GAME_MAX_ENTITIES][2];
 #endif
-    sp_entity_slot entities[SP_GAME_MAX_ENTITIES];
+    /* 每槽一字节的紧凑状态（派生，不属于回放状态）：0 为空槽，存活为 kind，待销毁为
+     * SP_SLOT_PENDING|kind。只在分配、标记销毁、回收、生成玩家和 Boss 消弹处改写。
+     * 全槽遍历先查这 2 KiB，不必逐个读取 128 字节的实体槽：板端实体槽在 DDR，
+     * 每读一个槽头就是一次 cache 未命中。 */
+    uint8_t slot_state[SP_GAME_MAX_ENTITIES];
+    /* 各槽 view.layer 的紧凑副本，画面准备按图层排序时不必读实体槽。 */
+    uint8_t slot_layer[SP_GAME_MAX_ENTITIES];
 };
+
+#define SP_SLOT_PENDING UINT8_C(0x80)
+/* 正常对局自然刷怪的同屏上限。2026-10-29 复制核心预读与画面准备优化后提高到 384；
+ * 实体容量 768 仍只供演示/控制台。 */
+#ifndef SP_GAME_NATURAL_MAX_ENEMIES
+#define SP_GAME_NATURAL_MAX_ENEMIES 384u
+#endif
+
+/* 存活且未待销毁的槽返回其 kind，否则返回 SP_ENTITY_NONE。 */
+static inline sp_entity_kind sp_slot_kind(const sp_game *game, uint32_t index)
+{
+    uint8_t state = game->slot_state[index];
+    return (state & SP_SLOT_PENDING) ? SP_ENTITY_NONE : (sp_entity_kind)state;
+}
 
 /* 板端定义 SP_GRID_STORAGE_ADDRESS 时，碰撞网格的四个热数组放在该固定地址
  * （CPU 片上本地 RAM），阻挡判定不再读 DDR，也不与硬件绘制抢带宽。此时只允许
@@ -335,7 +378,7 @@ static int32_t sp_world_max_y(const sp_game *game)
  * (also available on RV32 and MSVC), without float or coordinate truncation. */
 #define SP_ENEMY_DIAMETER (INT32_C(22) * SP_GAME_FIXED_ONE)
 typedef struct { uint64_t hi, lo; } sp_product128;
-static sp_product128 sp_multiply_wide(uint64_t a, uint64_t b)
+static SP_HOT_MOVE sp_product128 sp_multiply_wide(uint64_t a, uint64_t b)
 {
     uint64_t a0 = (uint32_t)a, a1 = a >> 32;
     uint64_t b0 = (uint32_t)b, b1 = b >> 32;
@@ -351,20 +394,26 @@ typedef struct {
     int64_t mx, my, length_squared;
     /* 轴向排除界：dx >= x_hi 等价于 dx >= D 且 dx+mx >= D，其余三条同理。 */
     int64_t x_hi, x_lo, y_hi, y_lo;
+    /* 同一组界的 32 位副本。位置被夹在 ±SP_INFINITE_BOUND（固定地图更小）内，两点差
+     * 不超过 2^31，32 位差值与 64 位差值相等；位移量远小于 2^30，界同样不溢出。
+     * 大多数候选在这里被排除，RV32 上免去 64 位比较。 */
+    int32_t x_hi32, x_lo32, y_hi32, y_lo32;
     sp_product128 radius_product;
 } sp_enemy_sweep;
 
-static sp_enemy_sweep sp_enemy_prepare_sweep(int64_t mx, int64_t my)
+static SP_HOT_MOVE sp_enemy_sweep sp_enemy_prepare_sweep(int64_t mx, int64_t my)
 {
     const uint64_t r2 = (uint64_t)SP_ENEMY_DIAMETER * SP_ENEMY_DIAMETER;
     sp_enemy_sweep sweep = {mx, my, mx * mx + my * my,
         SP_ENEMY_DIAMETER + (mx < 0 ? -mx : 0), -SP_ENEMY_DIAMETER - (mx > 0 ? mx : 0),
-        SP_ENEMY_DIAMETER + (my < 0 ? -my : 0), -SP_ENEMY_DIAMETER - (my > 0 ? my : 0), {0, 0}};
+        SP_ENEMY_DIAMETER + (my < 0 ? -my : 0), -SP_ENEMY_DIAMETER - (my > 0 ? my : 0), 0, 0, 0, 0, {0, 0}};
+    sweep.x_hi32 = (int32_t)sweep.x_hi; sweep.x_lo32 = (int32_t)sweep.x_lo;
+    sweep.y_hi32 = (int32_t)sweep.y_hi; sweep.y_lo32 = (int32_t)sweep.y_lo;
     sweep.radius_product = sp_multiply_wide(r2, (uint64_t)sweep.length_squared);
     return sweep;
 }
 
-static bool sp_enemy_segment_blocked(int64_t dx, int64_t dy,
+static SP_HOT_MOVE bool sp_enemy_segment_blocked(int64_t dx, int64_t dy,
                                       const sp_enemy_sweep *sweep)
 {
     const int64_t r2 = (int64_t)SP_ENEMY_DIAMETER * SP_ENEMY_DIAMETER;
@@ -388,7 +437,7 @@ static bool sp_enemy_segment_blocked(int64_t dx, int64_t dy,
            (left.hi == sweep->radius_product.hi && left.lo < sweep->radius_product.lo);
 }
 
-static uint32_t sp_grid_cell_for_position(const sp_game *game, sp_fixed x, sp_fixed y)
+static SP_HOT_MOVE uint32_t sp_grid_cell_for_position(const sp_game *game, sp_fixed x, sp_fixed y)
 {
     int32_t px = sp_fixed_to_int(x) - game->grid_origin_x;
     int32_t py = sp_fixed_to_int(y) - game->grid_origin_y;
@@ -432,7 +481,7 @@ static void sp_grid_clear(sp_game *game)
     }
 }
 
-static void sp_grid_remove(sp_game *game, uint16_t index)
+static SP_HOT_MOVE void sp_grid_remove(sp_game *game, uint16_t index)
 {
     uint16_t cell = SP_GRID_CELL(game)[index];
     uint16_t *link;
@@ -444,7 +493,7 @@ static void sp_grid_remove(sp_game *game, uint16_t index)
     SP_GRID_NEXT(game)[index] = SP_INVALID_SLOT;
 }
 
-static void sp_grid_insert(sp_game *game, sp_entity_slot *enemy)
+static SP_HOT_MOVE void sp_grid_insert(sp_game *game, sp_entity_slot *enemy)
 {
     uint16_t index = enemy->view.handle.index;
     uint16_t cell = (uint16_t)sp_grid_cell_for_position(game, enemy->view.x, enemy->view.y);
@@ -472,11 +521,8 @@ static void sp_grid_rebuild_enemies(sp_game *game)
         SP_GRID_CELL(game)[i] = SP_INVALID_SLOT;
         SP_GRID_NEXT(game)[i] = SP_INVALID_SLOT;
     }
-    for (i = 1; i < game->entity_limit; ++i) {
-        sp_entity_slot *enemy = &game->entities[i];
-        if (enemy->alive && !enemy->pending_destroy && sp_is_enemy_kind(enemy->view.kind))
-            sp_grid_insert(game, enemy);
-    }
+    for (i = 1; i < game->entity_limit; ++i)
+        if (sp_is_enemy_kind(sp_slot_kind(game, i))) sp_grid_insert(game, &game->entities[i]);
 }
 
 /* Query the swept bounding box, not a fixed 3x3 neighborhood. This also
@@ -497,7 +543,12 @@ static inline void sp_enemy_consider(const sp_game *game, uint16_t j, sp_fixed x
         SP_GRID_POS(game)[j][0] != game->entities[j].view.x ||
         SP_GRID_POS(game)[j][1] != game->entities[j].view.y) abort();
 #endif
-    dx = (int64_t)x - SP_GRID_POS(game)[j][0]; dy = (int64_t)y - SP_GRID_POS(game)[j][1];
+    {
+        int32_t dx32 = x - SP_GRID_POS(game)[j][0], dy32 = y - SP_GRID_POS(game)[j][1];
+        if (dx32 >= sweep->x_hi32 || dx32 <= sweep->x_lo32 ||
+            dy32 >= sweep->y_hi32 || dy32 <= sweep->y_lo32) return;
+        dx = dx32; dy = dy32;
+    }
     if (!sp_enemy_segment_blocked(dx, dy, sweep)) return;
     d2 = dx * dx + dy * dy;
     if (d2 < b->best_distance || (d2 == b->best_distance &&
@@ -506,7 +557,7 @@ static inline void sp_enemy_consider(const sp_game *game, uint16_t j, sp_fixed x
     }
 }
 
-static uint16_t sp_enemy_path_blocker(const sp_game *game, uint16_t self,
+static SP_HOT_MOVE uint16_t sp_enemy_path_blocker(const sp_game *game, uint16_t self,
                                       sp_fixed x, sp_fixed y, sp_fixed mx, sp_fixed my)
 {
     sp_fixed x1 = x + mx, y1 = y + my;
@@ -539,7 +590,7 @@ typedef struct {
     uint16_t index[SP_ENEMY_NEAR_MAX];
 } sp_enemy_near;
 
-static bool sp_enemy_gather_near(const sp_game *game, uint16_t self, sp_fixed x, sp_fixed y,
+static SP_HOT_MOVE bool sp_enemy_gather_near(const sp_game *game, uint16_t self, sp_fixed x, sp_fixed y,
                                  sp_fixed reach, sp_enemy_near *near)
 {
     uint32_t lo = sp_grid_cell_for_position(game, x - reach, y - reach);
@@ -561,7 +612,7 @@ static bool sp_enemy_gather_near(const sp_game *game, uint16_t self, sp_fixed x,
     return true;
 }
 
-static uint16_t sp_enemy_path_blocker_near(const sp_game *game, const sp_enemy_near *near,
+static SP_HOT_MOVE uint16_t sp_enemy_path_blocker_near(const sp_game *game, const sp_enemy_near *near,
                                            uint16_t self, sp_fixed x, sp_fixed y,
                                            sp_fixed mx, sp_fixed my)
 {
@@ -582,7 +633,7 @@ static uint16_t sp_enemy_path_blocker_near(const sp_game *game, const sp_enemy_n
     return b.best;
 }
 
-static void sp_enemy_clamp_position(const sp_game *game, sp_fixed *x, sp_fixed *y)
+static SP_HOT_MOVE void sp_enemy_clamp_position(const sp_game *game, sp_fixed *x, sp_fixed *y)
 {
     sp_fixed min_x = sp_fixed_from_int(sp_world_min_x(game));
     sp_fixed min_y = sp_fixed_from_int(sp_world_min_y(game));
@@ -594,7 +645,7 @@ static void sp_enemy_clamp_position(const sp_game *game, sp_fixed *x, sp_fixed *
     if (*y > max_y) *y = max_y;
 }
 
-static void sp_enemy_commit_position(sp_game *game, sp_entity_slot *enemy,
+static SP_HOT_MOVE void sp_enemy_commit_position(sp_game *game, sp_entity_slot *enemy,
                                       sp_fixed x, sp_fixed y)
 {
     enemy->view.x = x; enemy->view.y = y;
@@ -610,7 +661,23 @@ static bool sp_enemy_blink(sp_game *game, sp_entity_slot *enemy, sp_fixed x, sp_
     return true;
 }
 
-static void sp_enemy_move(sp_game *game, sp_entity_slot *enemy, bool allow_turn)
+/* 向零取整的 n/d，与 C 的 64 位除法结果相同。|n| < 2^40、0 < d < 2^24 时按 8 位一段做
+ * 长除法，只用三次 32 位硬件除法；RV32 的 __divdi3 每次约 500 周期。其余情形退回原除法。 */
+static SP_HOT_MOVE int64_t sp_div_small(int64_t n, int64_t d)
+{
+    uint64_t m = n < 0 ? (uint64_t)0 - (uint64_t)n : (uint64_t)n;
+    if (d > 0 && d < (INT64_C(1) << 24) && m < (UINT64_C(1) << 40)) {
+        uint32_t divisor = (uint32_t)d, top = (uint32_t)(m >> 16);
+        uint32_t q1 = top / divisor, r = top - q1 * divisor, t, q2, q3;
+        t = (r << 8) | (uint32_t)((m >> 8) & 0xffu); q2 = t / divisor; r = t - q2 * divisor;
+        t = (r << 8) | (uint32_t)(m & 0xffu); q3 = t / divisor;
+        m = ((uint64_t)q1 << 16) | ((uint64_t)q2 << 8) | q3;
+        return n < 0 ? -(int64_t)m : (int64_t)m;
+    }
+    return n / d;
+}
+
+static SP_HOT_MOVE SP_NOINLINE void sp_enemy_move(sp_game *game, sp_entity_slot *enemy, bool allow_turn)
 {
     sp_fixed x = enemy->view.x, y = enemy->view.y;
     sp_fixed vx = enemy->view.vx, vy = enemy->view.vy, u = x + vx, v = y + vy;
@@ -636,15 +703,17 @@ static void sp_enemy_move(sp_game *game, sp_entity_slot *enemy, bool allow_turn)
         return;
     }
     if (!allow_turn) return; /* dash keeps its stored direction and timer */
-    dx = (int64_t)x - game->entities[blocker].view.x;
-    dy = (int64_t)y - game->entities[blocker].view.y;
+    /* 阻挡者必是网格成员，片上网格坐标与其实体坐标一致（SP_GRID_POSITION_CHECK 校验），
+     * 不再去 DDR 读阻挡者的实体槽。 */
+    dx = (int64_t)x - SP_GRID_POS(game)[blocker][0];
+    dy = (int64_t)y - SP_GRID_POS(game)[blocker][1];
     ax = dx < 0 ? -dx : dx; ay = dy < 0 ? -dy : dy;
     norm = ax > ay ? ax : ay;
     if (!norm) return;
     /* Match Starport's max-axis speed normalization, not survivor's Q8
      * octagonal metric. Round tangent components away from the obstacle:
      * truncation then cannot point into it or exceed the max-axis speed. */
-    tx = -dy * speed / norm; ty = dx * speed / norm;
+    tx = sp_div_small(-dy * speed, norm); ty = sp_div_small(dx * speed, norm);
     gx = (int64_t)game->entities[SP_PLAYER_SLOT].view.x - x;
     gy = (int64_t)game->entities[SP_PLAYER_SLOT].view.y - y;
     for (side = -1; side <= 1; side += 2) {
@@ -890,12 +959,11 @@ static uint16_t sp_count_group(const sp_game *game, sp_entity_kind kind)
 {
     uint32_t index;
     uint16_t count = 0;
+    /* 每次生成子弹/特效都要计数一次；slot_state 与槽的 alive、pending、kind
+     * 同步维护（见 sp_check_slot_state），只读这个字节数组，不逐槽读 DDR。 */
     for (index = 0; index < game->entity_limit; ++index) {
-        if (game->entities[index].alive != 0 &&
-            game->entities[index].pending_destroy == 0 &&
-            sp_kind_group_matches(game->entities[index].view.kind, kind)) {
-            ++count;
-        }
+        sp_entity_kind current = sp_slot_kind(game, index);
+        if (current != SP_ENTITY_NONE && sp_kind_group_matches(current, kind)) ++count;
     }
     return count;
 }
@@ -907,7 +975,7 @@ static sp_entity_slot *sp_claim_slot(sp_game *game, sp_entity_kind kind, uint32_
     uint32_t index;
     for (index = start; index < SP_GAME_MAX_ENTITIES; ++index) {
         sp_entity_slot *slot = &game->entities[index];
-        if (slot->alive == 0) {
+        if (game->slot_state[index] == 0) {
             uint16_t generation = slot->generation;
             memset(slot, 0, sizeof(*slot));
             slot->generation = generation == 0 ? UINT16_C(1) : generation;
@@ -915,6 +983,8 @@ static sp_entity_slot *sp_claim_slot(sp_game *game, sp_entity_kind kind, uint32_
             slot->view.handle.index = (uint16_t)index;
             slot->view.handle.generation = slot->generation;
             slot->view.kind = kind;
+            game->slot_state[index] = (uint8_t)kind;
+            game->slot_layer[index] = 0;
             slot->view.flags = SP_ENTITY_ALIVE;
             slot->view.alpha = UINT8_MAX;
             slot->spawn_tick = (uint32_t)game->tick;
@@ -937,6 +1007,7 @@ static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
 {
     sp_grid_remove(game, slot->view.handle.index);
     slot->pending_destroy = 1;
+    game->slot_state[slot->view.handle.index] |= SP_SLOT_PENDING;
     slot->view.flags |= SP_ENTITY_DYING;
 }
 
@@ -945,6 +1016,7 @@ static void sp_flush_destroyed(sp_game *game)
     uint32_t index;
     for (index = 1; index < game->entity_limit; ++index) {
         sp_entity_slot *slot = &game->entities[index];
+        if ((game->slot_state[index] & SP_SLOT_PENDING) == 0) continue;
         if (slot->alive != 0 && slot->pending_destroy != 0) {
             uint16_t next_generation = (uint16_t)(slot->generation + 1u);
             if (next_generation == 0) {
@@ -952,20 +1024,22 @@ static void sp_flush_destroyed(sp_game *game)
             }
             memset(slot, 0, sizeof(*slot));
             slot->generation = next_generation;
+            game->slot_state[index] = 0;
         }
     }
-    while (game->entity_limit>1u && !game->entities[game->entity_limit-1u].alive)
+    while (game->entity_limit>1u && !game->slot_state[game->entity_limit-1u])
         --game->entity_limit;
 
 }
 
-static void sp_set_entity_shape(sp_entity_slot *slot, uint16_t width,
+static void sp_set_entity_shape(sp_game *game, sp_entity_slot *slot, uint16_t width,
                                 uint16_t height, uint8_t layer,
                                 uint16_t sprite_id)
 {
     slot->view.width = width;
     slot->view.height = height;
     slot->view.layer = layer;
+    game->slot_layer[slot->view.handle.index] = layer; /* 图层只在这里设置，紧凑副本同步 */
     slot->view.sprite_id = sprite_id;
 }
 
@@ -979,6 +1053,7 @@ static void sp_spawn_player(sp_game *game)
     slot->view.handle.index = SP_PLAYER_SLOT;
     slot->view.handle.generation = slot->generation;
     slot->view.kind = SP_ENTITY_PLAYER;
+    game->slot_state[SP_PLAYER_SLOT] = (uint8_t)SP_ENTITY_PLAYER;
     if (!game->entity_limit) game->entity_limit=1;
     slot->view.flags = SP_ENTITY_ALIVE;
     slot->view.x = sp_fixed_from_int((int32_t)game->config.world_width / 2);
@@ -986,7 +1061,7 @@ static void sp_spawn_player(sp_game *game)
     slot->view.hp = game->player_hp;
     slot->view.max_hp = game->player_max_hp;
     slot->view.alpha = UINT8_MAX;
-    sp_set_entity_shape(slot, 18, 18, 5, 0);
+    sp_set_entity_shape(game, slot, 18, 18, 5, 0);
 }
 
 static void sp_spawn_drone(sp_game *game)
@@ -997,7 +1072,7 @@ static void sp_spawn_drone(sp_game *game)
     drone->view.x = player->view.x + sp_fixed_from_int((int32_t)game->drone_radius);
     drone->view.y = player->view.y;
     drone->damage = game->drone_damage;
-    sp_set_entity_shape(drone, 10, 10, 4, 6);
+    sp_set_entity_shape(game, drone, 10, 10, 4, 6);
 }
 
 static void sp_begin_run(sp_game *game)
@@ -1045,16 +1120,17 @@ static void sp_begin_run(sp_game *game)
 static uint32_t sp_spawn_interval(const sp_game *game)
 {
     uint32_t elapsed = game->config.run_ticks - game->remaining_ticks;
+    /* 每秒 3.3 / 5 / 7.5 / 12 只（原为 2 / 3 / 5 / 7.5 只）。 */
     if (elapsed > UINT32_C(4) * UINT32_C(60) * SP_GAME_TICK_HZ) {
-        return 8;
+        return 5;
     }
     if (elapsed > UINT32_C(150) * SP_GAME_TICK_HZ) {
-        return 12;
+        return 8;
     }
     if (elapsed > UINT32_C(60) * SP_GAME_TICK_HZ) {
-        return 20;
+        return 12;
     }
-    return 30;
+    return 18;
 }
 
 /* Shared enemy initialization ensures developer spawns have precisely the
@@ -1076,18 +1152,18 @@ static bool sp_spawn_enemy_at(sp_game *game, sp_entity_kind kind,
     if (kind == SP_ENTITY_STEALTH) {
         slot->view.hp = slot->view.max_hp = 16;
         slot->damage = 10;
-        sp_set_entity_shape(slot, 24, 24, 4, 6);
+        sp_set_entity_shape(game, slot, 24, 24, 4, 6);
         slot->view.sprite_id = 0;
         slot->behavior_timer = SP_STEALTH_VISIBLE_TICKS;
     } else if (kind == SP_ENTITY_SPRINTER) {
         slot->view.hp = slot->view.max_hp = 4;
         slot->damage = 8;
         slot->behavior_timer = (uint16_t)(60u + (random % 61u));
-        sp_set_entity_shape(slot, 12, 12, 3, 3);
+        sp_set_entity_shape(game, slot, 12, 12, 3, 3);
     } else if (kind == SP_ENTITY_ARMORED) {
         slot->view.hp = slot->view.max_hp = 18;
         slot->damage = 15;
-        sp_set_entity_shape(slot, 24, 24, 3, 4);
+        sp_set_entity_shape(game, slot, 24, 24, 3, 4);
         slot->view.sprite_id = 4;
         slot->view.animation_frame = 0;
         slot->behavior_state = SP_ARMORED_STATE_MOVE;
@@ -1095,7 +1171,7 @@ static bool sp_spawn_enemy_at(sp_game *game, sp_entity_kind kind,
     } else {
         slot->view.hp = slot->view.max_hp = 8;
         slot->damage = 10;
-        sp_set_entity_shape(slot, 16, 16, 3, 2);
+        sp_set_entity_shape(game, slot, 16, 16, 3, 2);
     }
     sp_grid_insert(game, slot);
     return true;
@@ -1114,7 +1190,7 @@ static void sp_spawn_enemy(sp_game *game)
         if ((random % stealth_mod) == 0u) kind = SP_ENTITY_STEALTH;
     }
     if (kind != SP_ENTITY_STEALTH &&
-        elapsed >= UINT32_C(150) * SP_GAME_TICK_HZ && (random % 5u) == 0u) {
+        elapsed >= UINT32_C(150) * SP_GAME_TICK_HZ && (random % 4u) == 0u) {
         kind = SP_ENTITY_ARMORED;
     } else if (kind == SP_ENTITY_CHASER &&
                elapsed >= UINT32_C(60) * SP_GAME_TICK_HZ && (random % 3u) == 0u) {
@@ -1153,7 +1229,9 @@ static void sp_spawn_enemy(sp_game *game)
             if (y >= game->config.world_height) y = (int32_t)game->config.world_height - 1;
         }
     }
-    (void)sp_spawn_enemy_at(game, kind, random, x, y);
+    /* 先消耗随机数再判断上限，达到上限时随机序列照常推进。 */
+    if (sp_count_group(game, SP_ENTITY_CHASER) < SP_GAME_NATURAL_MAX_ENEMIES)
+        (void)sp_spawn_enemy_at(game, kind, random, x, y);
 }
 
 static sp_game_status sp_debug_spawn_enemies(sp_game *game, sp_entity_kind kind,
@@ -1180,8 +1258,11 @@ static sp_game_status sp_debug_spawn_enemies(sp_game *game, sp_entity_kind kind,
             game->config.world_height > SP_GAME_LEGACY_WORLD_HEIGHT || game->config.infinite_map) {
             /* In a scrolling world the console populates the visible combat
              * neighborhood instead of hiding most demo enemies far away. */
-            x = px + (int32_t)((random >> 5) % 601u) - 300;
-            y = py + (int32_t)((sp_rng_next(&game->gameplay_rng) >> 5) % 381u) - 190;
+            /* 演示目标超过 256 时铺满整个 960x476 战斗视野，否则玩家周围放不下这么多。
+             * 256 及以下沿用原来的范围，旧演示与测试不变。 */
+            bool wide = game->demo_active && game->demo_target > 256u;
+            x = px + (int32_t)((random >> 5) % (wide ? 921u : 601u)) - (wide ? 460 : 300);
+            y = py + (int32_t)((sp_rng_next(&game->gameplay_rng) >> 5) % (wide ? 441u : 381u)) - (wide ? 220 : 190);
             if (!game->config.infinite_map) {
                 if (x < 0) x = 0;
                 if (y < 0) y = 0;
@@ -1239,7 +1320,8 @@ sp_game_status sp_game_debug_demo(sp_game *game, bool enabled)
     if (enabled) {
         if (!game->demo_active) game->demo_prior_ghost = game->demo_ghost_mode;
         game->demo_active = 1;
-        if (game->demo_target == 0) game->demo_target = game->config.max_enemies<300u ? game->config.max_enemies : 300u;
+        /* 未指定数量时沿用原来的 256（上限放开前的实际默认值）。 */
+        if (game->demo_target == 0) game->demo_target = game->config.max_enemies<256u ? game->config.max_enemies : 256u;
         return sp_game_debug_set_ghost(game, true);
     }
     if (game->demo_active) {
@@ -1252,7 +1334,7 @@ sp_game_status sp_game_debug_demo(sp_game *game, bool enabled)
 
 sp_game_status sp_game_debug_demo_target(sp_game *game, uint16_t target)
 {
-    if (game == NULL || target < 1 || target > 600 || target>game->config.max_enemies) return SP_GAME_INVALID_ARGUMENT;
+    if (game == NULL || target < 1 || target > SP_GAME_MAX_ENEMIES || target>game->config.max_enemies) return SP_GAME_INVALID_ARGUMENT;
     if (game->phase != SP_GAME_PHASE_RUNNING && game->phase != SP_GAME_PHASE_PAUSED)
         return SP_GAME_WRONG_PHASE;
     game->demo_target = target;
@@ -1292,7 +1374,7 @@ sp_game_status sp_game_debug_weapon_boost(sp_game *game, bool enabled)
     return SP_GAME_OK;
 }
 
-static int64_t sp_distance_squared_pixels(const sp_entity_slot *a,
+static SP_HOT_THINK int64_t sp_distance_squared_pixels(const sp_entity_slot *a,
                                           const sp_entity_slot *b)
 {
     int64_t dx = (int64_t)sp_fixed_to_int(a->view.x) - sp_fixed_to_int(b->view.x);
@@ -1306,6 +1388,7 @@ static sp_entity_slot *sp_nearest_enemy(sp_game *game, const sp_entity_slot *ori
     int64_t best_distance = INT64_MAX;
     sp_entity_slot *best = NULL;
     for (index = 1; index < game->entity_limit; ++index) {
+        if (!sp_is_enemy_kind(sp_slot_kind(game, index)) && sp_slot_kind(game, index) != SP_ENTITY_BOSS) continue;
         sp_entity_slot *slot = &game->entities[index];
         if (slot->alive != 0 && slot->pending_destroy == 0 &&
             slot->view.kind >= SP_ENTITY_CHASER &&
@@ -1321,7 +1404,7 @@ static sp_entity_slot *sp_nearest_enemy(sp_game *game, const sp_entity_slot *ori
     return best;
 }
 
-static void sp_normalized_velocity(const sp_entity_slot *from,
+static SP_HOT_THINK void sp_normalized_velocity(const sp_entity_slot *from,
                                    const sp_entity_slot *to, int32_t speed,
                                    sp_fixed *vx, sp_fixed *vy)
 {
@@ -1344,7 +1427,7 @@ static void sp_normalized_velocity(const sp_entity_slot *from,
         (sp_fixed)(((int64_t)dy * speed * SP_GAME_FIXED_ONE) / scale);
 }
 
-static uint16_t sp_direction8_from_delta(int32_t dx, int32_t dy)
+static SP_HOT_THINK uint16_t sp_direction8_from_delta(int32_t dx, int32_t dy)
 {
     int32_t ax = dx < 0 ? -dx : dx;
     int32_t ay = dy < 0 ? -dy : dy;
@@ -1505,7 +1588,7 @@ static void sp_fire_bolt(sp_game *game)
         }
         bolt->view.sprite_id = game->bolt_mode;
         bolt->lifetime = 120;
-        sp_set_entity_shape(bolt, 6, 6, 4, 5);
+        sp_set_entity_shape(game, bolt, 6, 6, 4, 5);
     }
 }
 
@@ -1519,7 +1602,7 @@ static bool sp_spawn_shockwave(sp_game *game)
     wave->view.alpha = 228;
     wave->damage = game->shockwave_damage;
     wave->lifetime = SP_BURST_LIFETIME_TICKS;
-    sp_set_entity_shape(wave, SP_BURST_DIAMETER, SP_BURST_DIAMETER, 4, 7);
+    sp_set_entity_shape(game, wave, SP_BURST_DIAMETER, SP_BURST_DIAMETER, 4, 7);
     return true;
 }
 
@@ -1564,6 +1647,7 @@ static void sp_infinite_rebase(sp_game *game)
     fx = sp_fixed_from_int(shift_x);
     fy = sp_fixed_from_int(shift_y);
     for (i = 0; i < game->entity_limit; ++i) {
+        if (game->slot_state[i] == 0) continue;
         sp_entity_slot *slot = &game->entities[i];
         if (!slot->alive) continue;
         slot->view.x -= fx;
@@ -1591,6 +1675,11 @@ static void sp_infinite_cull_distant(sp_game *game)
     if (!game->config.infinite_map) return;
     player = &game->entities[SP_PLAYER_SLOT];
     for (i = 1; i < game->entity_limit; ++i) {
+        sp_entity_kind kind = sp_slot_kind(game, i);
+        /* 玩家子弹与 Boss 弹每步移动后已按 ±768/±528px 出界框回收；下一步玩家
+         * 最多再移动约 60px（含冲刺 56px），到这里不可能超出 900px，跳过它们
+         * 可省去弹幕期间每发一次的槽读取（数据 cache 未命中）。 */
+        if (kind == SP_ENTITY_NONE || kind == SP_ENTITY_BOLT || kind == SP_ENTITY_BOSS_BULLET) continue;
         sp_entity_slot *e = &game->entities[i];
         int64_t dx, dy;
         if (!e->alive || e->pending_destroy) continue;
@@ -1684,7 +1773,7 @@ static void sp_update_player(sp_game *game, const sp_input *input)
     }
 }
 
-static void sp_update_sprinter(sp_entity_slot *enemy,
+static SP_HOT_THINK void sp_update_sprinter(sp_entity_slot *enemy,
                                const sp_entity_slot *player)
 {
     int64_t distance = sp_distance_squared_pixels(enemy, player);
@@ -1742,13 +1831,16 @@ static void sp_update_sprinter(sp_entity_slot *enemy,
     }
 }
 
-static void sp_update_enemies(sp_game *game)
+static void sp_move_enemies(sp_game *game);
+
+static SP_HOT_THINK void sp_update_enemies(sp_game *game)
 {
     uint32_t index;
     sp_entity_slot *player = &game->entities[SP_PLAYER_SLOT];
     /* Keep behavior/velocity decisions separate from movement. Actual moves
      * commit sequentially against the live grid in deterministic slot order. */
     for (index = 1; index < game->entity_limit; ++index) {
+        if (!sp_is_enemy_kind(sp_slot_kind(game, index))) continue;
         sp_entity_slot *enemy = &game->entities[index];
         if (enemy->alive == 0 || enemy->pending_destroy != 0 ||
             enemy->view.kind < SP_ENTITY_CHASER ||
@@ -1856,7 +1948,17 @@ static void sp_update_enemies(sp_game *game)
                                    &enemy->view.vx, &enemy->view.vy);
         }
     }
+    sp_move_enemies(game);
+}
+
+/* 移动循环单独成函数并放进移动热段，与 sp_enemy_move 等一起集中摆放，
+ * 避免和 think 代码争用同一批 I-cache 组。 */
+static SP_HOT_MOVE SP_NOINLINE void sp_move_enemies(sp_game *game)
+{
+    uint32_t index;
+    sp_entity_slot *player = &game->entities[SP_PLAYER_SLOT];
     for (index = 1; index < game->entity_limit; ++index) {
+        if (!sp_is_enemy_kind(sp_slot_kind(game, index))) continue;
         sp_entity_slot *enemy = &game->entities[index];
         if (enemy->alive == 0 || enemy->pending_destroy != 0 ||
             enemy->view.kind < SP_ENTITY_CHASER ||
@@ -1888,7 +1990,7 @@ static void sp_spawn_pickup(sp_game *game, const sp_entity_slot *enemy)
     pickup->view.x = enemy->view.x;
     pickup->view.y = enemy->view.y;
     pickup->damage = enemy->view.kind == SP_ENTITY_ARMORED ? 3 : 1;
-    sp_set_entity_shape(pickup, 8, 8, 2, 8);
+    sp_set_entity_shape(game, pickup, 8, 8, 2, 8);
 }
 
 static void sp_spawn_explosion(sp_game *game, const sp_entity_slot *enemy)
@@ -1899,7 +2001,7 @@ static void sp_spawn_explosion(sp_game *game, const sp_entity_slot *enemy)
     effect->view.y = enemy->view.y;
     effect->view.alpha = 240;
     effect->lifetime = 14;
-    sp_set_entity_shape(effect, 32, 32, 6, 9);
+    sp_set_entity_shape(game, effect, 32, 32, 6, 9);
 }
 
 static void sp_spawn_stealth_fx_at(sp_game *game, sp_fixed x, sp_fixed y, uint16_t sprite_id)
@@ -1910,7 +2012,7 @@ static void sp_spawn_stealth_fx_at(sp_game *game, sp_fixed x, sp_fixed y, uint16
     effect->view.y = y;
     effect->view.alpha = UINT8_MAX;
     effect->lifetime = 12;
-    sp_set_entity_shape(effect, 48, 48, 6, sprite_id);
+    sp_set_entity_shape(game, effect, 48, 48, 6, sprite_id);
 }
 
 /* Lightweight one-shot hit flash. The animation is visual-only; hitboxes
@@ -1924,7 +2026,7 @@ static void sp_spawn_attack_impact(sp_game *game, const sp_entity_slot *target,
     effect->view.y = target->view.y;
     effect->view.alpha = UINT8_MAX;
     effect->lifetime = 12;
-    sp_set_entity_shape(effect, 24, 24, 6, sprite_id);
+    sp_set_entity_shape(game, effect, 24, 24, 6, sprite_id);
 }
 
 static void sp_spawn_score_popup(sp_game *game, const sp_entity_slot *enemy)
@@ -1934,6 +2036,7 @@ static void sp_spawn_score_popup(sp_game *game, const sp_entity_slot *enemy)
     sp_entity_slot *popup;
     /* Bound the number of text commands during large AoE kill streaks. */
     for (i = 1; i < game->entity_limit; ++i) {
+        if (sp_slot_kind(game, i) != SP_ENTITY_EXPLOSION) continue;
         const sp_entity_slot *slot = &game->entities[i];
         if (slot->alive && !slot->pending_destroy &&
             slot->view.kind == SP_ENTITY_EXPLOSION &&
@@ -1947,7 +2050,7 @@ static void sp_spawn_score_popup(sp_game *game, const sp_entity_slot *enemy)
     popup->view.x = enemy->view.x;
     popup->view.y = enemy->view.y;
     popup->lifetime = 36;
-    sp_set_entity_shape(popup, 1, 1, 7,
+    sp_set_entity_shape(game, popup, 1, 1, 7,
                         enemy->view.kind == SP_ENTITY_ARMORED ?
                         SP_SPRITE_KILL_30 : SP_SPRITE_KILL_10);
 }
@@ -1959,8 +2062,10 @@ static void sp_boss_cancel_bullets(sp_game *game)
     uint32_t i;
     for (i = 1u; i < game->entity_limit; ++i) {
         sp_entity_slot *b = &game->entities[i];
+        if (sp_slot_kind(game, i) != SP_ENTITY_BOSS_BULLET) continue;
         if (!b->alive || b->pending_destroy || b->view.kind != SP_ENTITY_BOSS_BULLET) continue;
         b->view.kind = SP_ENTITY_EXPLOSION;
+        game->slot_state[i] = (uint8_t)SP_ENTITY_EXPLOSION;
         b->view.vx = 0;
         b->view.vy = -SP_GAME_FIXED_ONE / 2; /* 火花缓缓上飘 */
         b->view.alpha = UINT8_MAX;
@@ -1969,7 +2074,7 @@ static void sp_boss_cancel_bullets(sp_game *game)
         b->lifetime = 16u;
         b->damage = 0u;
         memset(&b->bullet, 0, sizeof(b->bullet));
-        sp_set_entity_shape(b, 32u, 32u, 6u, SP_SPRITE_BOSS_SPARK);
+        sp_set_entity_shape(game, b, 32u, 32u, 6u, SP_SPRITE_BOSS_SPARK);
         game->score += SP_BOSS_CANCEL_SCORE;
     }
     game->boss_bullets_alive = 0u;
@@ -2108,6 +2213,8 @@ static sp_entity_slot *sp_grid_find_target(sp_game *game,
     return best_index == SP_INVALID_SLOT ? NULL : &game->entities[best_index];
 }
 
+static sp_entity_slot *sp_find_boss(sp_game *game);
+
 static void sp_update_drone(sp_game *game, sp_entity_slot *drone)
 {
     static const int16_t orbit_x[16] = {
@@ -2159,16 +2266,10 @@ static void sp_update_drone(sp_game *game, sp_entity_slot *drone)
     if (drone->cooldown != 0) return;
     enemy = sp_grid_find_target(game, drone, INT64_C(1024), false);
     if (!enemy) {
-        uint32_t j;
-        for (j=1u;j<game->entity_limit;++j) {
-            sp_entity_slot *candidate = &game->entities[j];
-            if (candidate->alive && !candidate->pending_destroy &&
-                candidate->view.kind==SP_ENTITY_BOSS &&
-                (candidate->view.flags & SP_ENTITY_DYING) == 0u &&
-                sp_distance_squared_pixels(drone,candidate)<=INT64_C(1024)) {
-                enemy=candidate;break;
-            }
-        }
+        sp_entity_slot *candidate = sp_find_boss(game);
+        if (candidate != NULL && (candidate->view.flags & SP_ENTITY_DYING) == 0u &&
+            sp_distance_squared_pixels(drone,candidate)<=INT64_C(1024))
+            enemy=candidate;
     }
     if (enemy != NULL) {
         sp_damage_enemy(game, enemy, drone->damage);
@@ -2195,6 +2296,7 @@ static void sp_update_shockwave(sp_game *game, sp_entity_slot *wave)
         }
         int64_t radius_squared = (int64_t)SP_BURST_RADIUS * SP_BURST_RADIUS;
         for (enemy_index = 1; enemy_index < game->entity_limit; ++enemy_index) {
+            if (!sp_is_enemy_kind(sp_slot_kind(game, enemy_index))) continue;
             sp_entity_slot *enemy = &game->entities[enemy_index];
             if (enemy->alive != 0 && enemy->pending_destroy == 0 &&
                 enemy->view.kind >= SP_ENTITY_CHASER &&
@@ -2268,7 +2370,7 @@ static void sp_blast_at(sp_game *game, const sp_entity_slot *primary,
         effect->view.y = primary->view.y;
         effect->view.alpha = UINT8_MAX;
         effect->lifetime = 12;
-        sp_set_entity_shape(effect, 96, 96, 6, SP_SPRITE_BLAST_EXPLOSION); /* authored orange explosion atlas */
+        sp_set_entity_shape(game, effect, 96, 96, 6, SP_SPRITE_BLAST_EXPLOSION); /* authored orange explosion atlas */
     }
     for (dy = -2; dy <= 2; ++dy) {
         int32_t row = cy + dy;
@@ -2304,6 +2406,7 @@ static void sp_blast_secondary(sp_game *game, const sp_entity_slot *center,
     uint32_t i;
     uint8_t hit = 0;
     for (i = 1; i < game->entity_limit && hit < max_hits; ++i) {
+        if (!sp_is_enemy_kind(sp_slot_kind(game, i))) continue;
         sp_entity_slot *enemy = &game->entities[i];
         if (!enemy->alive || enemy->pending_destroy || !sp_is_enemy_kind(enemy->view.kind) ||
             enemy->view.handle.index == center->view.handle.index ||
@@ -2319,7 +2422,8 @@ static void sp_spawn_plasma(sp_game *game, const sp_entity_slot *center, uint16_
     uint32_t i;
     uint8_t active = 0u;
     for (i = 1u; i < game->entity_limit; ++i)
-        if (game->entities[i].alive && !game->entities[i].pending_destroy &&
+        if (sp_slot_kind(game, i) == SP_ENTITY_EXPLOSION &&
+            game->entities[i].alive && !game->entities[i].pending_destroy &&
             game->entities[i].view.kind == SP_ENTITY_EXPLOSION &&
             game->entities[i].view.sprite_id == SP_SPRITE_PLASMA_FIELD && ++active >= 12u)
             return;
@@ -2330,7 +2434,7 @@ static void sp_spawn_plasma(sp_game *game, const sp_entity_slot *center, uint16_
     field->damage = damage;
     field->lifetime = 60u;
     field->view.alpha = 174u;
-    sp_set_entity_shape(field, 64, 64, 6, SP_SPRITE_PLASMA_FIELD);
+    sp_set_entity_shape(game, field, 64, 64, 6, SP_SPRITE_PLASMA_FIELD);
 }
 
 /* AEGIS-OMEGA：确定性的东方风格弹幕 Boss。
@@ -2467,7 +2571,7 @@ static sp_entity_slot *sp_boss_emit(sp_game *game, sp_fixed x, sp_fixed y,
     b->view.alpha = 255u;
     b->damage = large ? 14u : game->boss_stage <= 1u ? 7u : game->boss_stage == 2u ? 8u : 9u;
     b->lifetime = SP_BOSS_BULLET_LIFETIME;
-    sp_set_entity_shape(b, large ? 16u : 6u, large ? 16u : 6u, 4u, look);
+    sp_set_entity_shape(game, b, large ? 16u : 6u, large ? 16u : 6u, 4u, look);
     return b;
 }
 
@@ -2557,12 +2661,21 @@ static void sp_boss_steer_bullet(sp_entity_slot *b, const sp_entity_slot *player
     sp_boss_bullet_velocity(b);
 }
 
+/* Boss 至多一个：先查缓存槽号，失效时再全表扫描并更新缓存。 */
 static sp_entity_slot *sp_find_boss(sp_game *game)
 {
-    uint32_t i;
-    for (i = 1u; i < game->entity_limit; ++i) {
+    uint32_t i = game->boss_slot_hint;
+    if (i > 0u && i < game->entity_limit && sp_slot_kind(game, i) == SP_ENTITY_BOSS) {
         sp_entity_slot *b = &game->entities[i];
         if (b->alive && !b->pending_destroy && b->view.kind == SP_ENTITY_BOSS) return b;
+    }
+    for (i = 1u; i < game->entity_limit; ++i) {
+        if (sp_slot_kind(game, i) != SP_ENTITY_BOSS) continue;
+        sp_entity_slot *b = &game->entities[i];
+        if (b->alive && !b->pending_destroy && b->view.kind == SP_ENTITY_BOSS) {
+            game->boss_slot_hint = (uint16_t)i;
+            return b;
+        }
     }
     return NULL;
 }
@@ -2694,7 +2807,7 @@ sp_game_status sp_game_debug_boss_spawn(sp_game *game)
     boss->view.hp = SP_BOSS_MAX_HP;
     boss->view.max_hp = SP_BOSS_MAX_HP;
     boss->damage = 12u;
-    sp_set_entity_shape(boss, 96u, 96u, 3u, 0u);
+    sp_set_entity_shape(game, boss, 96u, 96u, 3u, 0u);
     boss->view.animation_frame = 0u;
     sp_boss_reset_state(game);
     game->boss_stage = 1u;
@@ -2783,30 +2896,30 @@ static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
     uint32_t i;
     switch (game->boss_attack) {
     case SP_BOSS_ATTACK_LOCKDOWN:
-        /* 左右侧炮交替 9 发扇形幕，隔两轮错开半格；中炮精确三连瞄准。 */
+        /* 左右侧炮交替 13 发扇形幕（张角同原 9 发），隔两轮错开半格；中炮精确五连瞄准。 */
         if (t < 180u && t % 18u == 0u) {
             uint32_t k = t / 18u;
             uint32_t muzzle = (k & 1u) ? SP_BOSS_MUZZLE_RIGHT : SP_BOSS_MUZZLE_LEFT;
-            uint32_t skew = (k & 2u) ? 5u : 0u;
-            for (i = 0u; i < 9u; ++i)
+            uint32_t skew = (k & 2u) ? 4u : 0u;
+            for (i = 0u; i < 13u; ++i)
                 (void)sp_boss_shoot(game, boss, muzzle,
-                                    sp_boss_face(boss, 20u + i * 11u + skew), 576u, 0u);
+                                    sp_boss_face(boss, 20u + i * 22u / 3u + skew), 576u, 0u);
         }
         if (t < 200u && t % 45u == 20u)
-            sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 3u, 7u, 768u, 4u);
+            sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 5u, 6u, 768u, 4u);
         return SP_BOSS_MOVE_PATROL;
     case SP_BOSS_ATTACK_SNIPER:
-        /* 16 发环形弹减速停住，依次（每发晚 2 步）转为对准玩家的青色直线弹。 */
+        /* 24 发环形弹减速停住，依次（每发晚 1~2 步）转为对准玩家的青色直线弹。 */
         if (t == 0u || t == 60u || t == 120u) {
             uint32_t ring = t / 60u;
-            for (i = 0u; i < 16u; ++i) {
+            for (i = 0u; i < 24u; ++i) {
                 sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
-                                                  ring * 8u + i * 16u, 896u, 1u);
+                                                  ring * 5u + i * 256u / 24u, 896u, 1u);
                 if (!b) break;
                 b->bullet.motion = SP_BULLET_STEER | SP_BULLET_HOLD;
                 b->bullet.accel = -24;
                 b->bullet.speed_limit = 0u;
-                b->bullet.hold = (uint16_t)(18u + i * 2u);
+                b->bullet.hold = (uint16_t)(18u + i * 4u / 3u);
                 b->bullet.aim_speed = 832u;
                 b->bullet.aim_look = 5u;
             }
@@ -2828,12 +2941,12 @@ static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
         if (t == 108u) sp_boss_set_laser(game, SP_BOSS_LASER_NONE, 0u, 0, 0);
         return SP_BOSS_MOVE_PATROL;
     case SP_BOSS_ATTACK_HELIX:
-        /* 四条弹流两两反向旋转，弹体出膛后再缓慢弯曲，形成星系状双螺旋。 */
+        /* 六条弹流三三反向旋转，弹体出膛后再缓慢弯曲，形成星系状三臂双螺旋。 */
         if (t < 220u && t % 4u == 0u) {
             uint32_t theta = (t / 4u) * 5u;
-            static const uint32_t base[4] = {0u, 128u, 0u, 128u};
-            for (i = 0u; i < 4u; ++i) {
-                bool cw = i < 2u;
+            static const uint32_t base[6] = {0u, 85u, 171u, 0u, 85u, 171u};
+            for (i = 0u; i < 6u; ++i) {
+                bool cw = i < 3u;
                 uint32_t a = cw ? theta + base[i] : base[i] + 256u - (theta & 255u);
                 sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
                                                   sp_boss_face(boss, a), 512u, cw ? 1u : 2u);
@@ -2847,15 +2960,15 @@ static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
             sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u, 768u, 4u);
         return SP_BOSS_MOVE_PATROL;
     case SP_BOSS_ATTACK_PULSE:
-        /* 40 发加速环，缺口交替开在玩家左右两侧约 25 度，必须横移进缺口。 */
+        /* 56 发加速环，缺口交替开在玩家左右两侧约 25 度，必须横移进缺口。 */
         if (t < 180u && t % 30u == 0u) {
             uint32_t k = t / 30u, aim, gap;
             sp_fixed x, y;
             sp_boss_muzzle(boss, SP_BOSS_MUZZLE_CENTER, &x, &y);
             aim = sp_boss_aim8(x, y, player);
             gap = (aim + ((k & 1u) ? 18u : 238u)) & 255u;
-            for (i = 0u; i < 40u; ++i) {
-                uint32_t a = (i * 256u / 40u + ((k & 1u) ? 3u : 0u)) & 255u;
+            for (i = 0u; i < 56u; ++i) {
+                uint32_t a = (i * 256u / 56u + ((k & 1u) ? 2u : 0u)) & 255u;
                 uint32_t d = (a - gap) & 255u;
                 sp_entity_slot *b;
                 if (d > 128u) d = 256u - d;
@@ -2891,10 +3004,12 @@ static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
         if (t < 40u) return SP_BOSS_MOVE_TRACK;
         if (t == 40u) sp_boss_set_laser(game, SP_BOSS_LASER_CROSS, 1u, 0, 0);
         if (t == 44u || t == 64u) {
-            for (i = 0u; i < 32u; ++i) {
-                if ((i >= 5u && i <= 11u) || (i >= 21u && i <= 25u)) continue;
+            for (i = 0u; i < 48u; ++i) {
+                /* 安全楔与原 32 发版相同角度：40..88 与 168..200（256 制）。 */
+                uint32_t a = i * 16u / 3u;
+                if ((a >= 40u && a <= 88u) || (a >= 168u && a <= 200u)) continue;
                 (void)sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
-                                    sp_boss_face(boss, i * 8u + (t == 64u ? 4u : 0u)),
+                                    sp_boss_face(boss, a + (t == 64u ? 3u : 0u)),
                                     (i & 1u) ? 768u : 512u, (uint16_t)(1u + (i & 1u)));
             }
         }
@@ -2908,19 +3023,19 @@ static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
             return SP_BOSS_MOVE_HOLD;
         }
         if (t == 110u) sp_boss_set_laser(game, SP_BOSS_LASER_NONE, 0u, 0, 0);
-        if (t == 125u) sp_boss_fire_ring(game, boss, 24u, 5u, 128u, 5, 832u, 2u);
+        if (t == 125u) sp_boss_fire_ring(game, boss, 32u, 5u, 128u, 5, 832u, 2u);
         return SP_BOSS_MOVE_PATROL;
     case SP_BOSS_ATTACK_BLOOM:
-        /* 五瓣花：每 4 步五发，奇偶轮反向弯曲，颜色每 6 轮换一次；
+        /* 七瓣花：每 4 步七发，奇偶轮反向弯曲，颜色每 6 轮换一次；
          * 每秒一颗瞄准玩家的橙色大玉。 */
         if (t < 208u && t % 4u == 0u) {
             uint32_t v = t / 4u;
             uint32_t phi = v * 7u;
             uint32_t hue = (v / 6u) % 3u;
             uint16_t look = (uint16_t)(hue == 0u ? 1u : hue == 1u ? 2u : 5u);
-            for (i = 0u; i < 5u; ++i) {
+            for (i = 0u; i < 7u; ++i) {
                 sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
-                                                  sp_boss_face(boss, phi + i * 256u / 5u),
+                                                  sp_boss_face(boss, phi + i * 256u / 7u),
                                                   448u, look);
                 if (!b) break;
                 b->bullet.motion = SP_BULLET_STEER;
@@ -2935,7 +3050,7 @@ static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
         return SP_BOSS_MOVE_PATROL;
     case SP_BOSS_ATTACK_METEOR:
         /* 侧炮向斜上方抛射，弹体边飞边转向并加速落下；中炮放加速环和瞄准弹。 */
-        if (t < 200u && t % 10u == 0u) {
+        if (t < 200u && t % 6u == 0u) {
             uint32_t r = sp_rng_next(&game->gameplay_rng);
             sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_LEFT,
                                               sp_boss_face(boss, 160u - (r & 15u)), 640u,
@@ -2959,19 +3074,19 @@ static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
             }
         }
         if (t == 30u || t == 90u || t == 150u)
-            sp_boss_fire_ring(game, boss, 24u, (t / 60u) * 5u, 128u, 5, 832u, 2u);
+            sp_boss_fire_ring(game, boss, 32u, (t / 60u) * 5u, 128u, 5, 832u, 2u);
         if (t < 210u && t % 40u == 20u)
             sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u, 768u, 4u);
         return SP_BOSS_MOVE_PATROL;
     case SP_BOSS_ATTACK_LAST_STAND:
-        /* 三臂螺旋越转越快，每 50 步一颗金色大玉加一圈慢环。核心全程暴露。 */
+        /* 四臂螺旋越转越快，每 50 步一颗金色大玉加一圈慢环。核心全程暴露。 */
         if (t % 3u == 0u) {
             uint32_t v = t / 3u;
             uint32_t theta = v * 3u + v * v / 160u;
-            for (i = 0u; i < 3u; ++i) {
+            for (i = 0u; i < 4u; ++i) {
                 sp_entity_slot *b = sp_boss_shoot(game, boss, SP_BOSS_MUZZLE_CENTER,
-                                                  theta + i * 85u, 576u,
-                                                  (uint16_t)(i == 0u ? 1u : i == 1u ? 2u : 0u));
+                                                  theta + i * 64u, 576u,
+                                                  (uint16_t)(i == 0u || i == 2u ? 1u : i == 1u ? 2u : 0u));
                 if (!b) break;
                 b->bullet.motion = SP_BULLET_STEER;
                 b->bullet.turn = (v & 1u) ? 32 : -32;
@@ -2982,7 +3097,7 @@ static uint32_t sp_boss_run_attack(sp_game *game, const sp_entity_slot *boss,
         if (t % 50u == 25u) {
             sp_boss_fire_aimed(game, boss, player, SP_BOSS_MUZZLE_CENTER, 1u, 0u, 640u,
                                (uint16_t)(4u | SP_BOSS_LOOK_LARGE));
-            sp_boss_fire_ring(game, boss, 20u, t & 15u, 384u, 0, 0u, 5u);
+            sp_boss_fire_ring(game, boss, 28u, t & 15u, 384u, 0, 0u, 5u);
         }
         return SP_BOSS_MOVE_HOVER;
     default:
@@ -3076,8 +3191,8 @@ static void sp_boss_update_death(sp_game *game, sp_entity_slot *boss)
                 fx->view.y = boss->view.y + sp_fixed_from_int((int32_t)((r >> 8) % 64u) - 32);
                 fx->view.alpha = UINT8_MAX;
                 fx->lifetime = big ? 12u : 14u;
-                if (big) sp_set_entity_shape(fx, 96u, 96u, 6u, SP_SPRITE_BLAST_EXPLOSION);
-                else sp_set_entity_shape(fx, 32u, 32u, 6u, 9u);
+                if (big) sp_set_entity_shape(game, fx, 96u, 96u, 6u, SP_SPRITE_BLAST_EXPLOSION);
+                else sp_set_entity_shape(game, fx, 32u, 32u, 6u, 9u);
             }
         }
         if (left == SP_BOSS_DEATH_COLLAPSE_TICKS + 1u) {
@@ -3091,7 +3206,7 @@ static void sp_boss_update_death(sp_game *game, sp_entity_slot *boss)
                 fx->view.y = boss->view.y + sp_fixed_from_int(oy[i]);
                 fx->view.alpha = UINT8_MAX;
                 fx->lifetime = 12u;
-                sp_set_entity_shape(fx, 96u, 96u, 6u, SP_SPRITE_BLAST_EXPLOSION);
+                sp_set_entity_shape(game, fx, 96u, 96u, 6u, SP_SPRITE_BLAST_EXPLOSION);
             }
             ++game->boss_cancel_events;
         }
@@ -3262,6 +3377,7 @@ static void sp_update_boss(sp_game *game)
 update_boss_projectiles:
     /* Boss 弹每步推进；判定只取弹心：小玉 5px、大玉 12px，留出擦弹空间。 */
     for (i = 1u; i < game->entity_limit; ++i) {
+        if (sp_slot_kind(game, i) != SP_ENTITY_BOSS_BULLET) continue;
         sp_entity_slot *b = &game->entities[i];
         bool large;
         int64_t distance;
@@ -3302,7 +3418,7 @@ static void sp_blast_boss(sp_game *game, sp_entity_slot *boss, const sp_entity_s
         effect->view.y = bolt->view.y;
         effect->view.alpha = UINT8_MAX;
         effect->lifetime = 12;
-        sp_set_entity_shape(effect, 96, 96, 6, SP_SPRITE_BLAST_EXPLOSION);
+        sp_set_entity_shape(game, effect, 96, 96, 6, SP_SPRITE_BLAST_EXPLOSION);
     }
     sp_damage_enemy(game, boss, (uint16_t)((bolt->damage + 1u) / 2u));
     if (bolt->evolution_branch == 3u)
@@ -3321,6 +3437,8 @@ static void sp_update_projectiles_and_collisions(sp_game *game)
 {
     uint32_t projectile_index;
     for (projectile_index = 1; projectile_index < game->entity_limit; ++projectile_index) {
+        { sp_entity_kind fast = sp_slot_kind(game, projectile_index);
+          if (fast != SP_ENTITY_BOLT && fast != SP_ENTITY_DRONE && fast != SP_ENTITY_SHOCKWAVE) continue; }
         sp_entity_slot *weapon = &game->entities[projectile_index];
         sp_entity_slot *enemy;
         if (weapon->alive == 0 || weapon->pending_destroy != 0) continue;
@@ -3342,11 +3460,9 @@ static void sp_update_projectiles_and_collisions(sp_game *game)
         }
         /* Direct core hit test, independent from 32px regular-enemy grid. */
         {
-            uint32_t j;
-            for (j = 1; j < game->entity_limit; ++j) {
-                sp_entity_slot *boss = &game->entities[j];
-                if (!boss->alive || boss->pending_destroy || boss->view.kind != SP_ENTITY_BOSS ||
-                    (boss->view.flags & SP_ENTITY_DYING) != 0u) continue;
+            /* Boss 至多一个，经缓存查找，不再每发子弹扫描全部槽。 */
+            sp_entity_slot *boss = sp_find_boss(game);
+            if (boss != NULL && (boss->view.flags & SP_ENTITY_DYING) == 0u) {
                 if (sp_distance_squared_pixels(weapon, boss) <= INT64_C(900)) {
                     sp_damage_enemy(game, boss, weapon->damage);
                     if (weapon->bolt_mode == SP_BOLT_BLAST) sp_blast_boss(game, boss, weapon);
@@ -3356,7 +3472,6 @@ static void sp_update_projectiles_and_collisions(sp_game *game)
                         ++weapon->piercing_hit_count;
                         sp_mark_destroy(game, weapon);
                     }
-                    break;
                 }
             }
             if (weapon->pending_destroy) continue;
@@ -3573,6 +3688,7 @@ static void sp_collect_pickups(sp_game *game)
     int64_t attract_radius = game->pickup_radius;
     int64_t attract_squared = attract_radius * attract_radius;
     for (index = 1; index < game->entity_limit; ++index) {
+        if (sp_slot_kind(game, index) != SP_ENTITY_XP_ORB) continue;
         sp_entity_slot *pickup = &game->entities[index];
         int64_t distance;
         if (pickup->alive == 0 || pickup->pending_destroy != 0 ||
@@ -3608,6 +3724,7 @@ static void sp_update_effects(sp_game *game)
 {
     uint32_t index;
     for (index = 1; index < game->entity_limit; ++index) {
+        if (sp_slot_kind(game, index) != SP_ENTITY_EXPLOSION) continue;
         sp_entity_slot *slot = &game->entities[index];
         if (slot->alive != 0 && slot->pending_destroy == 0 &&
             slot->view.kind == SP_ENTITY_EXPLOSION) {
@@ -3748,6 +3865,21 @@ void sp_game_reset(sp_game *game)
     sp_refresh_hash(game);
 }
 
+#ifdef SP_SLOT_STATE_CHECK
+/* 调试构建：核对槽状态字节与实体槽一致，以及 entity_limit 之后没有存活槽。 */
+static void sp_check_slot_state(const sp_game *game)
+{
+    uint32_t i;
+    for (i = 0; i < SP_GAME_MAX_ENTITIES; ++i) {
+        const sp_entity_slot *slot = &game->entities[i];
+        uint8_t expect = slot->alive ? (uint8_t)((uint8_t)slot->view.kind |
+                         (slot->pending_destroy ? SP_SLOT_PENDING : 0u)) : 0u;
+        if (game->slot_state[i] != expect || (slot->alive && i >= game->entity_limit) ||
+            (slot->alive && game->slot_layer[i] != slot->view.layer)) abort();
+    }
+}
+#endif
+
 sp_game_status sp_game_update(sp_game *game, const sp_input *input)
 {
     if (game == NULL || input == NULL) return SP_GAME_INVALID_ARGUMENT;
@@ -3817,7 +3949,8 @@ sp_game_status sp_game_update(sp_game *game, const sp_input *input)
         game->remaining_ticks <= 90u * SP_GAME_TICK_HZ &&
         sp_count_group(game, SP_ENTITY_BOSS) == 0u)
         (void)sp_game_debug_boss_spawn(game);
-    if (!game->boss_mode && (game->tick % sp_spawn_interval(game)) == 0)
+    /* 演示模式的敌人数只由补怪维持在目标值，不叠加自然刷怪。 */
+    if (!game->boss_mode && !game->demo_active && (game->tick % sp_spawn_interval(game)) == 0)
         sp_spawn_enemy(game);
     sp_update_player(game, input);
     sp_infinite_rebase(game);
@@ -3853,12 +3986,9 @@ sp_game_status sp_game_update(sp_game *game, const sp_input *input)
     if (game->demo_active && !game->boss_mode) {
         uint32_t i;
         uint16_t alive = 0;
-        for (i = 0; i < game->entity_limit; ++i) {
-            const sp_entity_slot *e = &game->entities[i];
-            if (e->alive && !e->pending_destroy &&
-                e->view.kind >= SP_ENTITY_CHASER && sp_is_enemy_kind(e->view.kind))
-                ++alive;
-        }
+        /* slot_state 已区分存活/待销毁与类型，计数不读实体槽。 */
+        for (i = 0; i < game->entity_limit; ++i)
+            if (sp_is_enemy_kind(sp_slot_kind(game, i))) ++alive;
         if (alive < game->demo_target) {
             uint16_t needed = (uint16_t)(game->demo_target - alive);
             if (needed > 12) needed = 12; /* no huge single-tick stalls */
@@ -3882,6 +4012,9 @@ sp_game_status sp_game_update(sp_game *game, const sp_input *input)
         }
     }
     sp_refresh_hash(game);
+#ifdef SP_SLOT_STATE_CHECK
+    sp_check_slot_state(game);
+#endif
     return SP_GAME_OK;
 }
 
@@ -3942,19 +4075,21 @@ sp_game_status sp_game_get_snapshot(const sp_game *game,
     out_snapshot->boss_victory = game->boss_victory;
     out_snapshot->boss_cancel_events = game->boss_cancel_events;
     out_snapshot->boss_shield_hits = game->boss_shield_hits;
+    /* 计数只看槽状态字节里的类型，不读实体槽；只有 Boss 需要读槽内字段。 */
     for (index = 0; index < game->entity_limit; ++index) {
-        const sp_entity_slot *b = &game->entities[index];
-        if (!b->alive || b->pending_destroy) continue;
+        sp_entity_kind kind = sp_slot_kind(game, index);
+        if (kind == SP_ENTITY_NONE) continue;
         ++out_snapshot->active_entities;
-        if (b->view.kind >= SP_ENTITY_CHASER && sp_is_enemy_kind(b->view.kind))
+        if (kind >= SP_ENTITY_CHASER && sp_is_enemy_kind(kind))
             ++out_snapshot->active_enemies;
-        if (b->view.kind >= SP_ENTITY_BOLT && b->view.kind <= SP_ENTITY_SHOCKWAVE)
+        if (kind >= SP_ENTITY_BOLT && kind <= SP_ENTITY_SHOCKWAVE)
             ++out_snapshot->active_projectiles;
-        if (b->view.kind == SP_ENTITY_XP_ORB || b->view.kind == SP_ENTITY_HEALTH)
+        if (kind == SP_ENTITY_XP_ORB || kind == SP_ENTITY_HEALTH)
             ++out_snapshot->active_pickups;
-        if (b->view.kind == SP_ENTITY_EXPLOSION || b->view.kind == SP_ENTITY_SHIELD)
+        if (kind == SP_ENTITY_EXPLOSION || kind == SP_ENTITY_SHIELD)
             ++out_snapshot->active_effects;
-        if (b->view.kind == SP_ENTITY_BOSS) {
+        if (kind == SP_ENTITY_BOSS) {
+            const sp_entity_slot *b = &game->entities[index];
             out_snapshot->boss_phase = game->boss_stage;
             out_snapshot->boss_arena_x = game->boss_arena_x;
             out_snapshot->boss_arena_y = game->boss_arena_y;
@@ -3980,7 +4115,7 @@ sp_game_status sp_game_get_snapshot(const sp_game *game,
                 out_snapshot->boss_laser_dx[0] = game->boss_laser_dx[0];
                 out_snapshot->boss_laser_dx[1] = game->boss_laser_dx[1];
             }
-        } else if (b->view.kind == SP_ENTITY_BOSS_BULLET) {
+        } else if (kind == SP_ENTITY_BOSS_BULLET) {
             ++out_snapshot->boss_bullet_count;
         }
     }
@@ -3993,12 +4128,37 @@ sp_game_status sp_game_visit_entities(const sp_game *game,
     uint32_t index;
     if (game == NULL || visitor == NULL) return SP_GAME_INVALID_ARGUMENT;
     for (index = 0; index < game->entity_limit; ++index) {
+        if (sp_slot_kind(game, index) == SP_ENTITY_NONE) continue;
         const sp_entity_slot *slot = &game->entities[index];
         if (slot->alive != 0 && slot->pending_destroy == 0 &&
             (slot->view.flags & SP_ENTITY_HIDDEN) == 0 &&
             !visitor(&slot->view, user)) {
             break;
         }
+    }
+    return SP_GAME_OK;
+}
+
+/* 按 (图层 0..7 升序, 槽号升序) 访问，图层 >= 8 的实体不访问。排序只读紧凑的
+ * slot_state/slot_layer 字节（计数排序），每个实体槽只在调用 visitor 时读一次。 */
+sp_game_status sp_game_visit_entities_by_layer(const sp_game *game,
+                                               sp_entity_visitor visitor, void *user)
+{
+    static uint16_t order[SP_GAME_MAX_ENTITIES];
+    uint16_t start[9] = {0};
+    uint32_t index, n;
+    if (game == NULL || visitor == NULL) return SP_GAME_INVALID_ARGUMENT;
+    for (index = 0; index < game->entity_limit; ++index)
+        if (sp_slot_kind(game, index) != SP_ENTITY_NONE && game->slot_layer[index] < 8u)
+            ++start[game->slot_layer[index] + 1u];
+    for (n = 1; n < 9u; ++n) start[n] = (uint16_t)(start[n] + start[n - 1u]);
+    for (index = 0; index < game->entity_limit; ++index)
+        if (sp_slot_kind(game, index) != SP_ENTITY_NONE && game->slot_layer[index] < 8u)
+            order[start[game->slot_layer[index]]++] = (uint16_t)index;
+    /* 此时 start[l] 为第 l 层末尾，start[7] 即总数。 */
+    for (n = 0; n < start[7]; ++n) {
+        const sp_entity_slot *slot = &game->entities[order[n]];
+        if ((slot->view.flags & SP_ENTITY_HIDDEN) == 0 && !visitor(&slot->view, user)) break;
     }
     return SP_GAME_OK;
 }

@@ -3,7 +3,11 @@
 #include "sp/assets.h"
 #include "sp/camera.h"
 #include "sp/hitstop.h"
-#define SP_RUNTIME_MAX_ENEMIES 256u
+/* 普通敌人同时存活上限取核心容量。正常对局最快每 8 步刷一只，远到不了这个数；
+ * 更高的数量只在演示压力测试中出现，用来测同屏极限。 */
+#ifndef SP_RUNTIME_MAX_ENEMIES
+#define SP_RUNTIME_MAX_ENEMIES 768u
+#endif
 
 /* Identical fixed-tick presentation state on the PC and the board. */
 typedef struct sp_runtime {

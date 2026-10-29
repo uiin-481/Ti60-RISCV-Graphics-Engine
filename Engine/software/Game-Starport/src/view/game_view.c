@@ -56,7 +56,7 @@ typedef struct sp_view_emit_context {
     const sp_game_snapshot *snapshot; /* Boss 激光、护盾等需要的全局状态 */
 } sp_view_emit_context;
 
-static bool sp_emit(sp_view_emit_context *ctx, const sp_render_command *command)
+static SP_HOT_RENDER bool sp_emit(sp_view_emit_context *ctx, const sp_render_command *command)
 {
     if (ctx->status != SP_VIEW_OK) return false;
     if (!ctx->sink(command, ctx->user)) {
@@ -219,7 +219,7 @@ static uint8_t sp_snapshot_low_hp_state(const sp_game_snapshot *snapshot)
  * cropped to a 16px band; diagonal rays need their bounding square. No muzzle
  * or target reticle is cropped. A Python regression checks these assumptions
  * against all 6x8 source frames so edited art cannot silently get clipped. */
-static bool sp_emit_ray_sprite(sp_view_emit_context *ctx, uint32_t asset,
+static SP_HOT_RENDER bool sp_emit_ray_sprite(sp_view_emit_context *ctx, uint32_t asset,
                                uint32_t direction, uint32_t frame,
                                int32_t x, int32_t y, bool narrow)
 {
@@ -525,30 +525,7 @@ static bool sp_emit_boss_shield(sp_view_emit_context *ctx, int32_t cx, int32_t c
     return true;
 }
 
-/* 按图层分桶的可见实体（静态存储：板端栈只有 4 KiB）。 */
-static struct {
-    const sp_entity_view *views[SP_GAME_MAX_ENTITIES];
-    uint16_t next[SP_GAME_MAX_ENTITIES];
-    uint16_t head[8], tail[8];
-    uint16_t count;
-} sp_layer_buckets;
-
-static bool sp_bucket_entity(const sp_entity_view *view, void *user)
-{
-    (void)user;
-    uint16_t n;
-    uint8_t layer = view->layer;
-    if (layer >= 8u || sp_layer_buckets.count >= SP_GAME_MAX_ENTITIES) return true;
-    n = sp_layer_buckets.count++;
-    sp_layer_buckets.views[n] = view;
-    sp_layer_buckets.next[n] = UINT16_MAX;
-    if (sp_layer_buckets.head[layer] == UINT16_MAX) sp_layer_buckets.head[layer] = n;
-    else sp_layer_buckets.next[sp_layer_buckets.tail[layer]] = n;
-    sp_layer_buckets.tail[layer] = n;
-    return true;
-}
-
-static bool sp_emit_entity(const sp_entity_view *view, void *user)
+static SP_HOT_RENDER bool sp_emit_entity(const sp_entity_view *view, void *user)
 {
     sp_view_emit_context *ctx = (sp_view_emit_context *)user;
     sp_render_command command;
@@ -1837,34 +1814,43 @@ static bool sp_emit_debug(sp_view_emit_context *ctx)
     char text[64];
     int32_t right = (int32_t)ctx->config->framebuffer_width;
     int32_t x = right - 280;
+    /* Boss 面板（x 656–944，y 11–58）显示时，右上角 FPS 框会压住面板右侧的阶段文字，
+     * 此时把 FPS 放进下方统计框的第一行，其余各行下移一行。 */
+    bool boss_panel = ctx->snapshot != NULL && ctx->snapshot->boss_max_hp != 0u;
+    int32_t y = boss_panel ? 91 : 79;
     if (!d->enabled) return true;
-    /* 固定位置和背景，保持数字清楚且不遮住原有 HUD。 */
-    if (!sp_emit_fill(ctx, right - 80, 8, 72, 18, UINT16_C(0x0841)) ||
-        !sp_emit_fill(ctx, x - 8, 72, 280, 94, UINT16_C(0x0841))) return false;
     if (d->fps_x10)
         sp_format_numbers(text, sizeof(text), "FPS %u.%u", d->fps_x10 / 10u, d->fps_x10 % 10u);
     else
         sp_format_numbers(text, sizeof(text), "FPS --.-");
-    if (!sp_emit_debug_text(ctx, right - 74, 13, text, SP_COLOR_CYAN)) return false;
+    /* 固定位置和背景，保持数字清楚且不遮住原有 HUD。 */
+    if (boss_panel) {
+        if (!sp_emit_fill(ctx, x - 8, 72, 280, 106, UINT16_C(0x0841)) ||
+            !sp_emit_debug_text(ctx, x, 79, text, SP_COLOR_CYAN)) return false;
+    } else {
+        if (!sp_emit_fill(ctx, right - 80, 8, 72, 18, UINT16_C(0x0841)) ||
+            !sp_emit_fill(ctx, x - 8, 72, 280, 94, UINT16_C(0x0841)) ||
+            !sp_emit_debug_text(ctx, right - 74, 13, text, SP_COLOR_CYAN)) return false;
+    }
     sp_format_numbers(text, sizeof(text), "CPU %u.%02u MS  VIEW %u.%02u MS",
                       d->logic_us / 1000u, (d->logic_us % 1000u) / 10u,
                       d->view_us / 1000u, (d->view_us % 1000u) / 10u);
-    if (!sp_emit_debug_text(ctx, x, 79, text, SP_COLOR_WHITE)) return false;
+    if (!sp_emit_debug_text(ctx, x, y, text, SP_COLOR_WHITE)) return false;
     sp_format_numbers(text, sizeof(text), "DRAW %u.%02u MS  STEPS %u",
                       d->draw_us / 1000u, (d->draw_us % 1000u) / 10u, d->logic_steps);
-    if (!sp_emit_debug_text(ctx, x, 91, text, SP_COLOR_WHITE)) return false;
+    if (!sp_emit_debug_text(ctx, x, y + 12, text, SP_COLOR_WHITE)) return false;
     sp_format_numbers(text, sizeof(text), "SUB %u.%02u MS  WAIT %u.%02u MS",
                       d->submit_us / 1000u, (d->submit_us % 1000u) / 10u,
                       d->present_us / 1000u, (d->present_us % 1000u) / 10u);
-    if (!sp_emit_debug_text(ctx, x, 103, text, SP_COLOR_WHITE)) return false;
+    if (!sp_emit_debug_text(ctx, x, y + 24, text, SP_COLOR_WHITE)) return false;
     sp_format_numbers(text, sizeof(text), "BUF %u.%02u MS", d->buffer_us / 1000u, (d->buffer_us % 1000u) / 10u);
-    if (!sp_emit_debug_text(ctx, x, 115, text, SP_COLOR_WHITE)) return false;
-    sp_format_numbers(text, sizeof(text), "ENEMY %u  CMD %u", d->enemies, d->commands);
-    if (!sp_emit_debug_text(ctx, x, 127, text, SP_COLOR_WHITE)) return false;
+    if (!sp_emit_debug_text(ctx, x, y + 36, text, SP_COLOR_WHITE)) return false;
+    sp_format_numbers(text, sizeof(text), "ENEMY %u  SPRITE %u  CMD %u", d->enemies, d->sprites, d->commands);
+    if (!sp_emit_debug_text(ctx, x, y + 48, text, SP_COLOR_WHITE)) return false;
     sp_format_numbers(text, sizeof(text), "FRAME %u  REPEAT %u", d->presented_frames, d->repeat_frames);
-    if (!sp_emit_debug_text(ctx, x, 139, text, SP_COLOR_WHITE)) return false;
+    if (!sp_emit_debug_text(ctx, x, y + 60, text, SP_COLOR_WHITE)) return false;
     sp_format_numbers(text, sizeof(text), "UF %u  RD %u", d->underflow_frames, d->read_errors);
-    return sp_emit_debug_text(ctx, x, 151, text,
+    return sp_emit_debug_text(ctx, x, y + 72, text,
                         d->underflow_frames || d->read_errors ? SP_COLOR_RED : SP_COLOR_GREEN);
 }
 
@@ -2040,13 +2026,19 @@ static bool sp_emit_boss_overlays(sp_view_emit_context *ctx, const sp_game_snaps
     return sp_emit_boss_panel(ctx, s);
 }
 
+/* 实体已按图层顺序到达：先把当前层设为实体所在层，再走单层输出逻辑。 */
+static SP_HOT_RENDER bool sp_emit_entity_in_order(const sp_entity_view *view, void *user)
+{
+    ((sp_view_emit_context *)user)->layer = view->layer;
+    return sp_emit_entity(view, user);
+}
+
 sp_view_status sp_game_view_emit(const sp_game *game,
                                  const sp_game_snapshot *snapshot,
                                  const sp_view_config *config,
                                  sp_view_command_sink sink, void *user)
 {
     sp_view_emit_context ctx;
-    uint8_t layer;
     if (game == NULL || snapshot == NULL || config == NULL || sink == NULL ||
         config->framebuffer_width == 0 || config->framebuffer_height == 0 ||
         config->world_width == 0 || config->world_height == 0 ||
@@ -2070,18 +2062,10 @@ sp_view_status sp_game_view_emit(const sp_game *game,
         return ctx.status;
     }
     if (!sp_emit_background(&ctx)) return ctx.status;
-    /* 实体槽只遍历一遍：按槽号升序挂到各图层链上，再逐层输出，
-     * 输出顺序与原来逐层各遍历一次相同（原做法每帧把 2048 个 96 字节槽读 8 遍）。 */
-    for (layer = 0; layer < 8u; ++layer) sp_layer_buckets.head[layer] = UINT16_MAX;
-    sp_layer_buckets.count = 0;
-    if (sp_game_visit_entities(game, sp_bucket_entity, &sp_layer_buckets) != SP_GAME_OK) {
+    /* 按图层升序、同层按槽号升序输出；排序由核心按紧凑的槽状态/图层字节完成，
+     * 每个实体槽只读一次。 */
+    if (sp_game_visit_entities_by_layer(game, sp_emit_entity_in_order, &ctx) != SP_GAME_OK) {
         return SP_VIEW_GAME_ERROR;
-    }
-    for (layer = 0; layer < 8 && ctx.status == SP_VIEW_OK; ++layer) {
-        uint16_t n;
-        ctx.layer = layer;
-        for (n = sp_layer_buckets.head[layer]; n != UINT16_MAX; n = sp_layer_buckets.next[n])
-            if (!sp_emit_entity(sp_layer_buckets.views[n], &ctx)) break;
     }
     if (ctx.status != SP_VIEW_OK || !sp_emit_player_dash_fx(&ctx, snapshot)) return ctx.status;
     if (ctx.status != SP_VIEW_OK || !sp_emit_low_hp_warning(&ctx, snapshot) ||
@@ -2102,7 +2086,7 @@ sp_view_status sp_game_view_emit(const sp_game *game,
     return ctx.status;
 }
 
-static bool sp_list_sink(const sp_render_command *command, void *user)
+static SP_HOT_RENDER bool sp_list_sink(const sp_render_command *command, void *user)
 {
     return sp_render_list_append((sp_render_list *)user, command) == SP_RENDER_OK;
 }

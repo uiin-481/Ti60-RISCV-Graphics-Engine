@@ -90,7 +90,8 @@ module display_tb;
     assign wvalid[0]=0; assign wdata[0]=0; assign wstrb[0]=0; assign wlast[0]=1; assign bready[0]=1;
     integer cpu_reads=0,engine_reads=0,display_reads=0,three_outstanding_cycles=0,pixels=0,frames=0;
     integer engine_read_bytes=0,engine_requested_beats=0;
-    reg [2:0] active_reads=0;
+    // 每端口在途读突发数：复制核心预读时同一端口可有多笔读同时在途。
+    integer active_reads [0:2] = '{0,0,0};
     integer held_front,old_underflows,old_errors;
     reg allow_faults=0, inject_display_error=0, done=0;
     reg fault_observed=0;
@@ -119,7 +120,7 @@ module display_tb;
     always @(negedge clk)
         inject_rresp=inject_display_error && m_araddr>=front_base && m_araddr<front_base+SPAN ? 2'b10 : 2'b00;
     always @(posedge clk) begin
-        if (!rst_n) begin cpu_pending<=0; active_reads<=0; end
+        if (!rst_n) begin cpu_pending<=0; for(integer q=0;q<3;q++) active_reads[q]<=0; end
         else begin
             if (arvalid[0] && arready[0]) cpu_pending<=1;
             if (rvalid[0]) begin
@@ -137,12 +138,12 @@ module display_tb;
             // overlapping accepted work, not simultaneous unaccepted requests.
             for(integer q=0;q<3;q++) begin
                 case({arvalid[q] && arready[q],rvalid[q] && rready[q] && rlast[q]})
-                    2'b10: active_reads[q]<=1;
-                    2'b01: active_reads[q]<=0;
+                    2'b10: active_reads[q]<=active_reads[q]+1;
+                    2'b01: active_reads[q]<=active_reads[q]-1;
                     default: ;
                 endcase
             end
-            if (&active_reads) three_outstanding_cycles++;
+            if (active_reads[0]>0 && active_reads[1]>0 && active_reads[2]>0) three_outstanding_cycles++;
             if (hold_ar && (!arvalid[2] || {araddr[2],arlen[2]}!==saved_ar)) $fatal(1,"扫描AR背压不稳定");
             if (arvalid[2] && arready[2]) begin
                 integer offset;

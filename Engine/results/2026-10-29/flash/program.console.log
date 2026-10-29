@@ -1,0 +1,34 @@
+bridge
+backup
+program_0
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\scripts\program_starport_flash.py", line 118, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\scripts\program_starport_flash.py", line 85, in main
+    run(f'program_{index}',[str(package/item['file']),'-m','jtag_bridge','--address',str(item['offset']),
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\scripts\program_starport_flash.py", line 66, in run
+    raise RuntimeError('Programmer did not confirm '+name+': '+log_text[-2000:])
+RuntimeError: Programmer did not confirm program_0: Using board profile: 'Generic Board Profile Using FT4232H' for pinout connection
+Connecting to JTAG_TAP: efx_ti
+Connecting to JTAG_TAP: efx_ti
+Flash device: Winbond W25Q64 8 MiB (JEDEC ID: 0xEF6017) @ JTAG freq 3.0 MHz
+Unlock all sectors for write.
+Erasing 960 KiB from flash @ 0x00000000 (may take a while...)
+Finished erase in 5 seconds
+Writing 956 KiB to flash @ 0x00000000 ...
+Finished write in 5 seconds
+Reading 956 KiB from flash @ 0x00000000 ...
+Finished read in 5 seconds
+ERROR: Flash verify unsuccessful... mismatch found
+retry program using max clk ...
+Erasing 960 KiB from flash @ 0x00000000 (may take a while...)
+Finished erase in 5 seconds
+Writing 956 KiB to flash @ 0x00000000 ...
+Finished write in 16 seconds
+Reading 956 KiB from flash @ 0x00000000 ...
+Finished read in 5 seconds
+Flash verify successful
+Restore Write-protect status register.
+JTAG2SPI programming...done
+

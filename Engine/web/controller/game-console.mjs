@@ -14,9 +14,9 @@ export function mountGameConsole(root, send) {
     <header class="command-heading"><div><span class="eyebrow">STARPORT</span><h2>游戏指令</h2></div><p class="hint">选择操作后点击执行，无需输入指令。修改战局需先开始游戏，暂停时也可使用。</p></header>
     <div class="command-grid">
       <section><h3>敌人与无敌</h3>
-        <form data-action="spawn" class="command-row">${field('kind','敌人类型',[['chaser','追击者'],['sprinter','冲刺者'],['armored','重甲敌人'],['stealth','隐身敌人']])}<div class="command-field command-number"><label for="starport-spawn-count">数量</label><input id="starport-spawn-count" name="count" type="number" inputmode="numeric" min="1" max="256" step="1" value="12" required></div><button type="submit" class="button glass">生成</button></form>
+        <form data-action="spawn" class="command-row">${field('kind','敌人类型',[['chaser','追击者'],['sprinter','冲刺者'],['armored','重甲敌人'],['stealth','隐身敌人']])}<div class="command-field command-number"><label for="starport-spawn-count">数量</label><input id="starport-spawn-count" name="count" type="number" inputmode="numeric" min="1" max="768" step="1" value="12" required></div><button type="submit" class="button glass">生成</button></form>
         <form data-action="god" class="command-row">${field('value','无敌模式',[['on','开启'],['off','关闭']])}<button type="submit" class="button glass">应用</button></form>
-        <p class="hint">普通敌人总数最多 256。无敌免伤，并暂停生存倒计时。</p>
+        <p class="hint">普通敌人总数最多 768。无敌免伤，并暂停生存倒计时。</p>
       </section>
       <section><h3>武器与成长</h3>
         <form data-action="weapon" class="command-row">${field('value','武器模式',[['bolt normal','普通弹'],['bolt pierce','穿透弹'],['bolt blast','爆裂弹'],['drone orbit','环绕无人机'],['drone hunt','追击无人机'],['boost on','开启武器强化'],['boost off','关闭武器强化']])}<button type="submit" class="button glass">切换</button></form>

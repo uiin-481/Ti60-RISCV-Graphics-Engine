@@ -1,0 +1,4 @@
+program_2_1000khz
+readback_2_1000khz
+boot_1000khz
+FLASH_PROGRAM_AND_READBACK_PASS

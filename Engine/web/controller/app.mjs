@@ -440,7 +440,7 @@ $('pause').addEventListener('click',()=>{paused^=1;$('pause').textContent=paused
 $('reset').addEventListener('click',()=>{showDemo(defaults);sendDemo(true);});
 async function setPopulation(value) {
   if(active!=='game' || !sender || sender.failed) return;
-  if(!Number.isInteger(value) || value<0 || value>256) { notice('请输入0–256的整数敌人数。',true);return; }
+  if(!Number.isInteger(value) || value<0 || value>768) { notice('请输入0–768的整数敌人数。',true);return; }
   $('population').value=String(value);
   try { await sender.population(value);notice(`目标敌人数 ${value} 已发送，实际数量请看 HDMI 画面。`); }
   catch { /* PacketWriter reports the transport error once. */ }

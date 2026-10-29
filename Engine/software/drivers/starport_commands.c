@@ -49,53 +49,64 @@ int starport_prepare_sprite_bounds(const sp_texture *textures,starport_sprite_bo
     return 0;
 }
 
+int starport_encode_rect(const sp_render_command *c,const sp_texture *textures,
+                         const starport_sprite_bounds *bounds,uint32_t *checked,
+                         engine_rect_command_t *output)
+{
+    if(c->op<SP_RENDER_FILL || c->op>SP_RENDER_ALPHA || c->flags>1u ||
+       (c->flags && c->op!=SP_RENDER_ALPHA) || c->width>65535 || c->height>65535) return -2;
+    /* 逐字段赋值（不先清零整条命令）：线协议命令在 DDR 中，每字只写一次。 */
+    engine_rect_command_t r;
+    r.op=(uint32_t)c->op;r.flags=c->flags;
+    r.source=0;r.source_stride=0;r.source_width=0;r.source_height=0;
+    r.source_x=c->src_x;r.source_y=c->src_y;
+    r.destination_x=c->dst_x;r.destination_y=c->dst_y;
+    r.width=c->width;r.height=c->height;r.color=c->fill_color;r.key=c->color_key;r.alpha=c->alpha;
+    r.reserved=0;
+    if(c->op!=SP_RENDER_FILL) {
+        if(c->src_asset_id>=SP_TEXTURE_COUNT) return -3;
+        const sp_texture *t=&textures[c->src_asset_id];
+        uintptr_t address=(uintptr_t)t->pixels;
+        uint32_t bit=UINT32_C(1)<<(c->src_asset_id%32u);
+        /* Texture metadata is immutable throughout this conversion. */
+        if(!(checked[c->src_asset_id/32u]&bit)) {
+            uint64_t span=(uint64_t)(t->height ? t->height-1u : 0u)*t->pitch_bytes+(uint64_t)t->width*2u;
+            if(!t->width || !t->height || t->width>65535 || t->height>65535 ||
+               t->pitch_bytes<t->width*2u || ((address|t->pitch_bytes)&1u) ||
+               address>=0x10000000u || span>t->byte_size || (uint64_t)address+span>0x10000000u) return -4;
+            checked[c->src_asset_id/32u]|=bit;
+        }
+        r.source=(uint32_t)address;r.source_stride=t->pitch_bytes;
+        r.source_width=t->width;r.source_height=t->height;
+        unsigned side=bounds->side[c->src_asset_id];
+        /* 纹理宽高不超过 65535（上面已校验），src 坐标落在纹理内即 <65536。 */
+        uint32_t column=0,row=0;
+        if(side && c->width==side && c->height==side && c->color_key==SP_COLOR_KEY &&
+           (c->op==SP_RENDER_KEY || (c->op==SP_RENDER_ALPHA && c->flags==SP_RENDER_FLAG_KEY_ENABLE)) &&
+           c->src_x>=0 && c->src_y>=0 && (uint32_t)c->src_x<t->width && (uint32_t)c->src_y<t->height &&
+           (column=((uint32_t)c->src_x*bounds->reciprocal[c->src_asset_id])>>16)*side==(uint32_t)c->src_x &&
+           (row=((uint32_t)c->src_y*bounds->reciprocal[c->src_asset_id])>>16)*side==(uint32_t)c->src_y) {
+            unsigned frame=bounds->first[c->src_asset_id]+row*bounds->columns[c->src_asset_id]+column;
+            const starport_sprite_rows *crop=&bounds->frames[frame];
+            if((int64_t)c->dst_y+crop->top<=INT32_MAX) {
+                r.source_y+=crop->top;r.destination_y+=crop->top;r.height=crop->height;
+            }
+        }
+    }
+    *output=r;
+    return 0;
+}
+
 int starport_encode_rects(const sp_render_list *list,const sp_texture *textures,
                           const starport_sprite_bounds *bounds,
                           engine_rect_command_t *output,size_t capacity)
 {
-    uint32_t checked[(SP_TEXTURE_COUNT+31u)/32u]={0};
+    uint32_t checked[STARPORT_TEXTURE_CHECK_WORDS]={0};
     if(!list || !textures || !bounds || !output || list->status!=SP_RENDER_OK || !list->count ||
        list->count>capacity || list->count>ENGINE_LAYOUT_RECT_LIST_MAX) return -1;
     for(size_t i=0;i<list->count;i++) {
-        const sp_render_command *c=&list->commands[i];
-        if(c->op<SP_RENDER_FILL || c->op>SP_RENDER_ALPHA || c->flags>1u ||
-           (c->flags && c->op!=SP_RENDER_ALPHA) || c->width>65535 || c->height>65535) return -2;
-        engine_rect_command_t r={0};
-        r.op=(uint32_t)c->op;r.flags=c->flags;
-        r.source_x=c->src_x;r.source_y=c->src_y;
-        r.destination_x=c->dst_x;r.destination_y=c->dst_y;
-        r.width=c->width;r.height=c->height;r.color=c->fill_color;r.key=c->color_key;r.alpha=c->alpha;
-        if(c->op!=SP_RENDER_FILL) {
-            if(c->src_asset_id>=SP_TEXTURE_COUNT) return -3;
-            const sp_texture *t=&textures[c->src_asset_id];
-            uintptr_t address=(uintptr_t)t->pixels;
-            uint32_t bit=UINT32_C(1)<<(c->src_asset_id%32u);
-            /* Texture metadata is immutable throughout this conversion. */
-            if(!(checked[c->src_asset_id/32u]&bit)) {
-                uint64_t span=(uint64_t)(t->height ? t->height-1u : 0u)*t->pitch_bytes+(uint64_t)t->width*2u;
-                if(!t->width || !t->height || t->width>65535 || t->height>65535 ||
-                   t->pitch_bytes<t->width*2u || ((address|t->pitch_bytes)&1u) ||
-                   address>=0x10000000u || span>t->byte_size || (uint64_t)address+span>0x10000000u) return -4;
-                checked[c->src_asset_id/32u]|=bit;
-            }
-            r.source=(uint32_t)address;r.source_stride=t->pitch_bytes;
-            r.source_width=t->width;r.source_height=t->height;
-            unsigned side=bounds->side[c->src_asset_id];
-            /* 纹理宽高不超过 65535（上面已校验），src 坐标落在纹理内即 <65536。 */
-            uint32_t column=0,row=0;
-            if(side && c->width==side && c->height==side && c->color_key==SP_COLOR_KEY &&
-               (c->op==SP_RENDER_KEY || (c->op==SP_RENDER_ALPHA && c->flags==SP_RENDER_FLAG_KEY_ENABLE)) &&
-               c->src_x>=0 && c->src_y>=0 && (uint32_t)c->src_x<t->width && (uint32_t)c->src_y<t->height &&
-               (column=((uint32_t)c->src_x*bounds->reciprocal[c->src_asset_id])>>16)*side==(uint32_t)c->src_x &&
-               (row=((uint32_t)c->src_y*bounds->reciprocal[c->src_asset_id])>>16)*side==(uint32_t)c->src_y) {
-                unsigned frame=bounds->first[c->src_asset_id]+row*bounds->columns[c->src_asset_id]+column;
-                const starport_sprite_rows *crop=&bounds->frames[frame];
-                if((int64_t)c->dst_y+crop->top<=INT32_MAX) {
-                    r.source_y+=crop->top;r.destination_y+=crop->top;r.height=crop->height;
-                }
-            }
-        }
-        output[i]=r;
+        int status=starport_encode_rect(&list->commands[i],textures,bounds,checked,&output[i]);
+        if(status) return status;
     }
     return 0;
 }

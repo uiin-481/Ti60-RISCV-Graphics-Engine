@@ -1,7 +1,7 @@
 `timescale 1ns/1ps
 `default_nettype none
 `include "engine_regs.vh"
-module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_READ_ERROR=0, PERF_MODEL=0);
+module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_READ_ERROR=0, PERF_MODEL=0, READ_QUEUE=0);
     longint command_started,alpha_cycles=0,copy_cycles=0;
     integer alpha_cases=0,copy_cases=0;
     localparam READ_PORTS=2;
@@ -23,6 +23,7 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
     // 性能模型：读首拍40周期、写响应30周期，仅用于比较访存重叠，不代表实板DDR时序。
     defparam ram.READ_LATENCY=PERF_MODEL ? 40 : 0;
     defparam ram.WRITE_LATENCY=PERF_MODEL ? 30 : 0;
+    defparam ram.READ_QUEUE=READ_QUEUE;
     wire [27:0] engine_read_addr;
     wire [3:0] engine_read_id;
     assign araddr[1]={4'b0,engine_read_addr};
@@ -310,8 +311,9 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
             if (values[23]==3) begin
                 if (ram.reads-old_reads!=source_reads+background_reads+list_reads) $fatal(1,"错误后未排空已发读取");
                 if (values[32]==32'hfffffffe) begin
-                    // 多组写响应错误：至少写完首组16拍，至多全部38拍，且出错后不再发新组。
-                    if (ram.writes-old_writes<16 || ram.writes-old_writes>=38) $fatal(1,"多组写错误后的写入拍数=%0d",ram.writes-old_writes);
+                    // 多组写响应错误：至少写完首组16拍，且出错后不再发新组。性能模型加读队列时
+                    // 预读使三组在首个错误响应返回前即可全部写出，此时允许写满38拍。
+                    if (ram.writes-old_writes<16 || ram.writes-old_writes>=(PERF_MODEL && READ_QUEUE ? 39 : 38)) $fatal(1,"多组写错误后的写入拍数=%0d",ram.writes-old_writes);
                 end else if (ram.writes-old_writes!=(values[32]==32'hffffffff ? (values[25]!=0 || values[27]!=0) : values[32])) $fatal(1,"错误后的写入次数不正确");
             end
             if (values[30]!=32'hffffffff && source_reads!=values[30]) $fatal(1,"源读取量错误 case=%0d",case_index);
@@ -426,7 +428,7 @@ module copy_tb #(parameter integer RECT_LIST_MODE=0, CONTINUOUS_READ=0, LATE_REA
         $display("COPY_OVERLAP read_with_write_cycles=%0d read_with_pending_b_cycles=%0d",overlap_read_write,overlap_read_response);
         $display("COPY_BACKGROUND_PIPELINE continuous=%0d late_error=%0d max_run=%0d",CONTINUOUS_READ,LATE_READ_ERROR,max_background_run);
         $display("COPY_PASS rect_list=%0d cases=%0d read_beats=%0d write_beats=%0d copy_write_beats=%0d copy_write_bursts=%0d max_copy_burst=%0d stall_checks=%0d",RECT_LIST_MODE,count,total_reads,total_writes,copy_writes,copy_bursts,max_copy_burst,write_stall_checks);
-        $display("COPY_PERF perf_model=%0d alpha_cases=%0d alpha_command_cycles=%0d copy_cases=%0d copy_command_cycles=%0d",PERF_MODEL,alpha_cases,alpha_cycles,copy_cases,copy_cycles);
+        $display("COPY_PERF perf_model=%0d read_queue=%0d peak_reads=%0d alpha_cases=%0d alpha_command_cycles=%0d copy_cases=%0d copy_command_cycles=%0d",PERF_MODEL,READ_QUEUE,ram.peak_reads_in_flight,alpha_cases,alpha_cycles,copy_cases,copy_cycles);
         $display("COPY_SOURCE_REQUESTS bursts=%0d",total_source_bursts);
         done=1; $finish;
     end

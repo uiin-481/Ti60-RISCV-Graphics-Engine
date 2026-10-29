@@ -1,0 +1,16 @@
+{
+  "routed_build": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\work\\usb_uart_copy_overlap_20261027\\out",
+  "pins": "uart_rx=GPIOL_02 uart_tx=GPIOR_28 (onboard FT4232 UART)",
+  "pnr_setup_min_ns": 0.04,
+  "pnr_hold_min_ns": 0.02,
+  "routed_lbf_sha256": "19fedc0c3c7d5d44bd9474a1e619eb09125feba4466a796642dc3736fc0f79cf",
+  "updated_lbf_sha256": "d288a65cbd771997efe4d30a219dcbffa08756c8ba39db40fe73f8a500ac716c",
+  "wait_bit_sha256": "917c985ea8684005f50b1a212a849b2987e7d07e111003d1a84f81708213ab1a",
+  "wait_image_sha256": {
+    "ram_symbol0": "3122a8d02a02f3f0bdb73cf87f0a10f648464227d804eec9a32871f974005f3a",
+    "ram_symbol1": "6e234c0f1dc8065aa75e54058d2d8a8c2640fb37723ce150c903ec1bd971cebe",
+    "ram_symbol2": "5bed18e1eee2b7e709ed4ad7a285987b6980da52124c5e1a74205eb5994c93e6",
+    "ram_symbol3": "6a16cf0a8fa6660b427bf918e52a44ef88292ed4741c64140093286f6c2669d5"
+  },
+  "peri_sha256": "14160c4685426413c1c1ac4076394c2a8b3ff79079492fdc64dd9035dd9eed11"
+}

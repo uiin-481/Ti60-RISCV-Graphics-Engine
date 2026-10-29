@@ -371,6 +371,9 @@ sp_game_status sp_game_get_world_origin(const sp_game *game,
                                         int64_t *out_x, int64_t *out_y);
 sp_game_status sp_game_visit_entities(const sp_game *game,
                                       sp_entity_visitor visitor, void *user);
+/* 绘制顺序访问：图层 0..7 升序、同层按槽号升序；图层 >= 8 的实体不访问。 */
+sp_game_status sp_game_visit_entities_by_layer(const sp_game *game,
+                                               sp_entity_visitor visitor, void *user);
 
 /* Upgrade choices are valid only in SP_GAME_PHASE_UPGRADE.  The options are
  * deterministic for a given tick and gameplay seed.  Selecting a choice is a

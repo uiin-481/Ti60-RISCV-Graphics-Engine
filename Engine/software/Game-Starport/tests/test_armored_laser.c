@@ -30,7 +30,7 @@ static int scenario(bool evade)
     enemy->view.x = sp_fixed_from_int(160);
     enemy->view.y = sp_fixed_from_int(200);
     enemy->view.hp = enemy->view.max_hp = 18;
-    sp_set_entity_shape(enemy, 24,24,3,4);
+    sp_set_entity_shape(g, enemy, 24,24,3,4);
     enemy->cooldown = 0;
     g->player_invincible = 0;
     sp_update_enemies(g);

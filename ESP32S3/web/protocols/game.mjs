@@ -40,7 +40,7 @@ export function encodePacket(held, events=0) {
 }
 
 export function encodePopulation(value) {
-  if(!Number.isInteger(value) || value<0 || value>256) throw new RangeError('敌人数范围为 0～256');
+  if(!Number.isInteger(value) || value<0 || value>768) throw new RangeError('敌人数范围为 0～768');
   const bytes=new Uint8Array([0xaa,0x56,value&255,value>>8,0]);
   bytes[4]=crc8(bytes.subarray(0,4));return bytes;
 }

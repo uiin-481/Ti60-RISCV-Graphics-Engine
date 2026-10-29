@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "elf_sha256": "6ceaf98cc2736c0a972cbafcb00c745857ecfd7aa682de5a86ee23b12656f33f",
+  "sections": [
+    {
+      "name": ".init",
+      "address": 4096,
+      "size": 108,
+      "sha256": "fcb963a3541f89663349a023066f771a0278c0f0b9ec240df9bcbc5760798a43"
+    },
+    {
+      "name": ".text",
+      "address": 4204,
+      "size": 143804,
+      "sha256": "83bdb22e096db3303cd80bcd607b2932dbdda98976d23ea00df7e8cf5b8d4931"
+    },
+    {
+      "name": ".data",
+      "address": 148008,
+      "size": 11322,
+      "sha256": "b47b95abb1bc2ce2aca5ddfb6bf1cdc0f55766f1bc852f6e84d1b4e0a1ca21bf"
+    }
+  ],
+  "asset_pack": {
+    "address": "0x7000000",
+    "bytes": 3209298,
+    "sha256": "551c4496b2bd2ec44e64b044b94bf797f94849ee22bc28828a9bffbb70a840a3",
+    "readback_sha256": "551c4496b2bd2ec44e64b044b94bf797f94849ee22bc28828a9bffbb70a840a3",
+    "seconds": 557.7969999999996
+  },
+  "asset_source": {
+    "address": "0x26de0",
+    "value": "0x4a544147"
+  }
+}

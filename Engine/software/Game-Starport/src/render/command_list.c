@@ -10,7 +10,10 @@ sp_render_status sp_render_list_init(sp_render_list *list,
     list->commands = storage;
     list->capacity = capacity;
     list->count = 0;
+    list->sprites = 0;
     list->status = SP_RENDER_OK;
+    list->on_append = NULL;
+    list->on_append_user = NULL;
     if ((capacity != 0 && storage == NULL) ||
         capacity > SIZE_MAX / sizeof(*storage)) {
         list->commands = NULL;
@@ -24,11 +27,12 @@ void sp_render_list_reset(sp_render_list *list)
 {
     if (list != NULL) {
         list->count = 0;
+        list->sprites = 0;
         list->status = SP_RENDER_OK;
     }
 }
 
-sp_render_status sp_render_list_append(sp_render_list *list,
+SP_HOT_RENDER sp_render_status sp_render_list_append(sp_render_list *list,
                                        const sp_render_command *command)
 {
     if (list == NULL) {
@@ -47,6 +51,13 @@ sp_render_status sp_render_list_append(sp_render_list *list,
         list->status = SP_RENDER_CAPACITY;
         return list->status;
     }
-    list->commands[list->count++] = *command;
+    list->commands[list->count] = *command;
+    if (list->on_append != NULL &&
+        list->on_append(command, list->count, list->on_append_user) != 0) {
+        list->status = SP_RENDER_INVALID_ARGUMENT;
+        return list->status;
+    }
+    ++list->count;
+    if (command->op == SP_RENDER_KEY || command->op == SP_RENDER_ALPHA) ++list->sprites;
     return SP_RENDER_OK;
 }

@@ -29,7 +29,7 @@ static sp_entity_slot *make_enemy(sp_game *game, int32_t distance)
     slot->view.hp=100;
     slot->view.max_hp=100;
     slot->view.alpha=UINT8_MAX;
-    sp_set_entity_shape(slot,16,16,3,2);
+    sp_set_entity_shape(game, slot,16,16,3,2);
     return slot;
 }
 int main(void)

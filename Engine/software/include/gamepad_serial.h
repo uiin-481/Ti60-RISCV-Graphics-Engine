@@ -7,7 +7,7 @@
  * These masks describe the production Starport controller. */
 #define GAMEPAD_SERIAL_HELD_MASK 0x000fu
 #define GAMEPAD_SERIAL_EVENT_MASK 0x03f0u
-#define GAMEPAD_SERIAL_MAX_POPULATION 256u
+#define GAMEPAD_SERIAL_MAX_POPULATION 768u
 #define GAMEPAD_SERIAL_POLL_HZ 1000u
 typedef struct {
     uint8_t bytes[5], count;

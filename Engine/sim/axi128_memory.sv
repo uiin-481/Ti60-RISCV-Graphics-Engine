@@ -4,9 +4,11 @@
 // 单AXI从端行为内存。稀疏字节数组支持测试256MiB窗口顶端，默认不模拟DDR时序。
 // READ_LATENCY/WRITE_LATENCY非零时为性能模型：读突发首拍延迟固定周期；
 // 写末拍后经固定周期回B，期间可接收后续写（最多8项在途），用于评估访存重叠。
+// READ_QUEUE非零时可同时接受最多READ_QUEUE笔读地址：每笔自被接受起经READ_LATENCY
+// 周期后按接受顺序返回，模拟能流水处理读请求的DDR控制器；为0时一次只处理一笔。
 module axi128_memory #(parameter LOAD_PROGRAM = 0, parameter READ_STEP_BYTES = 0,
     parameter CONTINUOUS_READ = 0, parameter LATE_READ_ERROR = 0,
-    parameter READ_LATENCY = 0, parameter WRITE_LATENCY = 0) (
+    parameter READ_LATENCY = 0, parameter WRITE_LATENCY = 0, parameter READ_QUEUE = 0) (
     input wire clk, rst_n,
     input wire awvalid, output wire awready,
     input wire [27:0] awaddr, input wire [3:0] awid,
@@ -54,16 +56,26 @@ module axi128_memory #(parameter LOAD_PROGRAM = 0, parameter READ_STEP_BYTES = 0
     reg [3:0] pending_bid;
     reg [1:0] pending_bresp;
     integer b_head = 0, b_tail = 0, b_count = 0, read_wait = 0;
+    // 读请求队列（READ_QUEUE非零时使用）。
+    longint r_due [0:15];
+    reg [27:0] r_queue_addr [0:15];
+    reg [7:0] r_queue_len [0:15];
+    reg [2:0] r_queue_size [0:15];
+    reg [3:0] r_queue_id [0:15];
+    reg [1:0] r_queue_resp [0:15];
+    integer r_head = 0, r_tail = 0, r_count = 0, peak_reads_in_flight = 0;
     wire b_room = WRITE_LATENCY ? b_count < 8 : !bvalid && response_delay == 0;
     assign awready = rst_n && !writing && b_room && random_state[0] && !pause_aw;
     assign wready = rst_n && writing && random_state[2] && !pause_w;
-    assign arready = rst_n && !reading && !rvalid && random_state[4] && !pause_ar;
+    assign arready = rst_n && (READ_QUEUE ? r_count < READ_QUEUE : !reading && !rvalid) &&
+                     random_state[4] && !pause_ar;
 
     always @(posedge clk) begin
         random_state <= {random_state[30:0], random_state[31] ^ random_state[21] ^ random_state[1] ^ random_state[0]};
         cycle <= cycle + 1;
         if (!rst_n) begin
             b_head = 0; b_tail = 0; b_count = 0; read_wait <= 0;
+            r_head = 0; r_tail = 0; r_count = 0;
             writing <= 0; reading <= 0; bvalid <= 0; rvalid <= 0; rlast <= 0;
             bid <= 0; bresp <= 0; rid <= 0; rresp <= 0; rdata <= 0;
             write_address <= 0; write_left <= 0; write_step <= 0; response_delay <= 0;
@@ -119,13 +131,32 @@ module axi128_memory #(parameter LOAD_PROGRAM = 0, parameter READ_STEP_BYTES = 0
                 if (arid != 0 || arburst != 1 || arsize > 4 || arlock ||
                     (araddr & (4095 & ~((1 << arsize) - 1))) + ((int'(arlen) + 1) << arsize) > 4096)
                     $fatal(1, "DDR收到非法AR addr=%x", araddr);
-                reading <= 1; read_address <= araddr; read_left <= int'(arlen) + 1;
-                read_total <= int'(arlen) + 1;
-                read_step <= READ_STEP_BYTES ? READ_STEP_BYTES : 1 << arsize;
-                rid <= inject_bad_rid ? 4'hf : arid;
-                rresp <= inject_rresp; read_bursts <= read_bursts + 1;
-                saved_rid <= inject_bad_rid ? 4'hf : arid; saved_rresp <= inject_rresp;
-                read_wait <= READ_LATENCY;
+                read_bursts <= read_bursts + 1;
+                if (READ_QUEUE) begin
+                    r_due[r_tail] = cycle + READ_LATENCY; r_queue_addr[r_tail] = araddr;
+                    r_queue_len[r_tail] = arlen; r_queue_size[r_tail] = arsize;
+                    r_queue_id[r_tail] = inject_bad_rid ? 4'hf : arid; r_queue_resp[r_tail] = inject_rresp;
+                    r_tail = (r_tail + 1) % 16; r_count = r_count + 1;
+                    if (r_count > peak_reads_in_flight) peak_reads_in_flight = r_count;
+                end else begin
+                    reading <= 1; read_address <= araddr; read_left <= int'(arlen) + 1;
+                    read_total <= int'(arlen) + 1;
+                    read_step <= READ_STEP_BYTES ? READ_STEP_BYTES : 1 << arsize;
+                    rid <= inject_bad_rid ? 4'hf : arid;
+                    rresp <= inject_rresp;
+                    saved_rid <= inject_bad_rid ? 4'hf : arid; saved_rresp <= inject_rresp;
+                    read_wait <= READ_LATENCY;
+                end
+            end
+            // 队列模式：当前突发结束后取队首，到期才开始返回数据（等待已计入r_due）。
+            if (READ_QUEUE && !reading && !rvalid && r_count > 0 && cycle >= r_due[r_head]) begin
+                reading <= 1; read_address <= r_queue_addr[r_head];
+                read_left <= int'(r_queue_len[r_head]) + 1; read_total <= int'(r_queue_len[r_head]) + 1;
+                read_step <= READ_STEP_BYTES ? READ_STEP_BYTES : 1 << r_queue_size[r_head];
+                rid <= r_queue_id[r_head]; rresp <= r_queue_resp[r_head];
+                saved_rid <= r_queue_id[r_head]; saved_rresp <= r_queue_resp[r_head];
+                read_wait <= 0;
+                r_head = (r_head + 1) % 16; r_count = r_count - 1;
             end
             if (read_wait > 0) read_wait <= read_wait - 1;
             if (reading && !rvalid && read_wait == 0 && (CONTINUOUS_READ || random_state[5]) && !pause_r) begin

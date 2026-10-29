@@ -36,6 +36,8 @@ def summarize(status, data, min_enemies=0, since=0):
     n = min(count, LOG_ENTRIES)
     first = count % LOG_ENTRIES if count >= LOG_ENTRIES else 0
     rows = [dict(zip(FIELDS, struct.unpack_from('<8I', data, ((first + i) % LOG_ENTRIES) * 32))) for i in range(n)]
+    for row in rows:  # logic_steps 高 16 位为贴图命令数（2026-10-29 起的固件，旧固件为 0）
+        row['sprites'] = row['logic_steps'] >> 16; row['logic_steps'] &= 0xffff
     frames = []
     for index, (previous, row) in enumerate(zip(rows, rows[1:]), count - n + 2):
         if index <= since or row['enemies'] < min_enemies: continue
@@ -53,7 +55,7 @@ def summarize(status, data, min_enemies=0, since=0):
         p99_frame_ms=ms(intervals[min(len(intervals) - 1, len(intervals) * 99 // 100)], pixel_hz),
         logic_steps_per_frame=round(mean('logic_steps'), 3),
         logic_ms=ms(mean('logic_ticks'), hz), view_ms=ms(mean('view_ticks'), hz), draw_ms=ms(mean('draw_ticks'), hz),
-        commands=round(mean('commands'), 1), enemies=round(mean('enemies'), 1),
+        commands=round(mean('commands'), 1), enemies=round(mean('enemies'), 1), sprites=round(mean('sprites'), 1),
         # 窗口内实际跑的逻辑步 / 墙钟时间应跑的步数（60 Hz）；累计值另见 status[32..33]。
         window_game_speed_percent=round(100 * sum(f['logic_steps'] for f in frames) * pixel_hz / (60 * sum(intervals)), 2),
         game_speed_percent=round(100 * steps / (steps + dropped), 2) if steps + dropped else None)

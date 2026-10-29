@@ -23,7 +23,8 @@ test('population configuration uses the same ordered UART queue',async()=>{
   assert.deepEqual(writes.map(p=>p[1]),[0x55,0x56,0x55]);
   assert.deepEqual(writes[1].slice(0,4),[0xaa,0x56,0,1]);
   assert.equal(writes[1][4],crc8(writes[1].slice(0,4)));
-  assert.throws(()=>encodePopulation(257),RangeError);
+  assert.throws(()=>encodePopulation(769),RangeError);
+  assert.equal(encodePopulation(768)[3],3);
 });
 test('CRC reference and independently calculated down + pause packet',()=>{
   assert.equal(crc8(new TextEncoder().encode('123456789')),0xf4);

@@ -12,11 +12,23 @@
 #include "sp/aligned_storage.h"
 _Static_assert(SP_RUNTIME_MAX_ENEMIES==GAMEPAD_SERIAL_MAX_POPULATION,"Starport population contract");
 
-static SP_ALIGNAS_16 uint8_t game_storage[512*1024];
+static SP_ALIGNAS_64 uint8_t game_storage[512*1024];
 static sp_runtime runtime;
 static sp_texture textures[SP_TEXTURE_COUNT];
 static starport_sprite_bounds sprite_bounds;
 static sp_render_list commands;
+/* 画面准备追加命令时就地编码成线协议命令，免去整表从 DDR 读回再编码。 */
+static struct {
+    engine_rect_command_t *wire;
+    uint32_t checked[STARPORT_TEXTURE_CHECK_WORDS];
+} encode_context;
+
+static SP_HOT_RENDER int encode_on_append(const sp_render_command *command,size_t index,void *user)
+{
+    (void)user;
+    if(index>=SP_COMMAND_CAPACITY || index>=ENGINE_LAYOUT_RECT_LIST_MAX) return -1;
+    return starport_encode_rect(command,textures,&sprite_bounds,encode_context.checked,&encode_context.wire[index]);
+}
 static unsigned assets_ready;
 /* The JTAG loader explicitly selects its preloaded DDR pack. Flash boot uses
  * the initialized FLASH value; neither path silently substitutes old assets. */
@@ -106,7 +118,7 @@ static void sample_input(platform_t platform) {
 }
 typedef struct {
     frame_slot_t slot;
-    uint32_t tick,phase,enemies,hp,state_hash,boss_hp,commands;
+    uint32_t tick,phase,enemies,hp,state_hash,boss_hp,commands,sprites;
     uint32_t logic_ticks,logic_steps,view_ticks,submit_ticks,buffer_ticks;
 } game_frame_t;
 
@@ -165,7 +177,7 @@ void game_run(void) {
                 status[11]=result.underflow_frames;status[12]=result.read_errors;
                 status[13]=(uint32_t)result.presented_time;status[14]=result.repeat_frames;
                 status[18]=record->hp;status[19]=record->state_hash;status[20]=record->boss_hp;
-                status[23]=result.address;status[26]=record->submit_ticks;
+                status[21]=record->sprites;status[23]=result.address;status[26]=record->submit_ticks;
                 status[27]=result.present_wait_ticks;status[28]=record->buffer_ticks;
                 status[29]=STARPORT_COMMAND_ADDRESS;
                 status[30]=STARPORT_WIRE_ADDRESS+((retired-1u)&1u)*STARPORT_WIRE_SLOT_BYTES;
@@ -182,7 +194,7 @@ void game_run(void) {
                             .draw_us=to_us(result.render_ticks,hz),.logic_steps=record->logic_steps,
                             .submit_us=to_us(record->submit_ticks,hz),.present_us=to_us(result.present_wait_ticks,hz),
                             .buffer_us=to_us(record->buffer_ticks,hz),
-                            .enemies=record->enemies,.commands=record->commands,.presented_frames=retired,
+                            .enemies=record->enemies,.commands=record->commands,.sprites=record->sprites,.presented_frames=retired,
                             .repeat_frames=result.repeat_frames,.underflow_frames=result.underflow_frames,.read_errors=result.read_errors
                         };
                         fps_begin=result.presented_time;fps_frames=0;
@@ -195,7 +207,8 @@ void game_run(void) {
                     volatile uint32_t *entry=(volatile uint32_t *)STARPORT_FRAME_LOG_ADDRESS+
                         (frame_log_count%STARPORT_FRAME_LOG_ENTRIES)*8u;
                     entry[0]=(uint32_t)result.presented_time;entry[1]=record->logic_ticks;
-                    entry[2]=record->logic_steps;entry[3]=record->view_ticks;entry[4]=result.render_ticks;
+                    entry[2]=record->logic_steps|(record->sprites<<16); /* 高 16 位为本帧贴图命令数 */
+                    entry[3]=record->view_ticks;entry[4]=result.render_ticks;
                     entry[5]=record->commands;entry[6]=record->enemies;entry[7]=record->tick;
                     status[34]=++frame_log_count;
                 }
@@ -277,11 +290,14 @@ void game_run(void) {
         game_frame_t *record=&frames[submitted&1u];
         record->buffer_ticks=waiting_buffer ? now()-buffer_begin : 0;waiting_buffer=0;
         uint32_t begin=now();
-        if(sp_runtime_render(&runtime,&commands)) fail(6);
         engine_rect_command_t *wire=(engine_rect_command_t *)(STARPORT_WIRE_ADDRESS+(submitted&1u)*STARPORT_WIRE_SLOT_BYTES);
-        if(starport_encode_rects(&commands,textures,&sprite_bounds,wire,SP_COMMAND_CAPACITY)) fail(8);
+        encode_context.wire=wire;
+        for(unsigned i=0;i<STARPORT_TEXTURE_CHECK_WORDS;i++) encode_context.checked[i]=0;
+        commands.on_append=encode_on_append;
+        if(sp_runtime_render(&runtime,&commands)) fail(6);
+        if(!commands.count) fail(8);
         publish();
-        record->view_ticks=now()-begin;record->commands=(uint32_t)commands.count;
+        record->view_ticks=now()-begin;record->commands=(uint32_t)commands.count;record->sprites=(uint32_t)commands.sprites;
         record->logic_ticks=logic_ticks;record->logic_steps=logic_steps;logic_ticks=0;logic_steps=0;
         record->tick=(uint32_t)runtime.snapshot.tick;record->phase=runtime.snapshot.phase;
         record->enemies=runtime.snapshot.active_enemies;record->hp=runtime.snapshot.player_hp;

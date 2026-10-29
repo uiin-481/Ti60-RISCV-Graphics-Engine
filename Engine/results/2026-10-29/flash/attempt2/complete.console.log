@@ -1,0 +1,16 @@
+readback_0_3mhz
+program_1_3mhz
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-10-29\flash\complete_program.py", line 54, in <module>
+    run(f'program_{index}_3mhz', [str(package / item['file']), '-m', 'jtag_bridge',
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-10-29\flash\complete_program.py", line 47, in run
+    assert result.returncode == 0 and text.rfind(marker) > text.rfind('ERROR:'), text[-2000:]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Using board profile: 'Generic Board Profile Using FT4232H' for pinout connection
+Connecting to JTAG_TAP: efx_ti
+Connecting to JTAG_TAP: efx_ti
+Flash device: Winbond W25Q64 8 MiB (JEDEC ID: 0xEF6017) @ JTAG freq 3.0 MHz
+Unlock all sectors for write.
+Command timeout (1 cycles), aborting flash programming
+ERROR: problem occurred during jtag_bridge programming, aborting!
+

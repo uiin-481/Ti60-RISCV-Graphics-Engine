@@ -58,7 +58,7 @@ int main(int argc,char **argv)
     pack[size-1]^=1;
     CHECK(sp_runtime_init(&runtime,storage,sizeof(storage))==0);
     CHECK(runtime.config.world_width==1024 && runtime.config.world_height==768);
-    CHECK(runtime.config.max_enemies==256);
+    CHECK(runtime.config.max_enemies==SP_RUNTIME_MAX_ENEMIES);
     CHECK(sp_render_list_init(&list,buffer,SP_COMMAND_CAPACITY)==SP_RENDER_OK);
     for (tick=0;tick<24;++tick) step(0,0);
     frame("title");
@@ -104,7 +104,18 @@ int main(int argc,char **argv)
     step(0,SP_INPUT_RESTART); frame("restart");
     CHECK(runtime.snapshot.phase==SP_GAME_PHASE_TITLE);
     step(0,SP_INPUT_CONFIRM);
-    CHECK(sp_game_debug_spawn_enemies(runtime.game,SP_ENTITY_STEALTH,SP_RUNTIME_MAX_ENEMIES+1,&spawned)==SP_GAME_CAPACITY);
+    {
+        /* 一次生成超过上限会报容量不足；单次数量本身不能超过核心容量。 */
+        sp_game_status status=SP_GAME_OK;
+        unsigned total=0;
+        while (total<=SP_RUNTIME_MAX_ENEMIES && status==SP_GAME_OK) {
+            status=sp_game_debug_spawn_enemies(runtime.game,SP_ENTITY_STEALTH,64,&spawned);
+            total+=spawned;
+            if (status==SP_GAME_CAPACITY && spawned==0) break;
+        }
+        CHECK(status==SP_GAME_CAPACITY);
+        spawned=(uint16_t)total;
+    }
     CHECK(spawned>0 && spawned<=SP_RUNTIME_MAX_ENEMIES && test_enemy_spacing(runtime.game));
     for (tick=0;tick<10;++tick) step(0,0);
     CHECK(sp_game_get_snapshot(runtime.game,&runtime.snapshot)==SP_GAME_OK);
