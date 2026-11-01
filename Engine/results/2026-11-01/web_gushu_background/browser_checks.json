@@ -1,0 +1,93 @@
+{
+  "results": [
+    {
+      "name": "desktop-light",
+      "selected": "true",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "image": "radial-gradient(76% 140% at 38% 40%, rgba(237, 242, 234, 0.79) 0%, rgba(237, 242, 234, 0.55) 54%, rgba(201, 219, 212, 0.25) 100%), linear-gradient(rgba(237, 243, 231, 0.5), rgba(237, 243, 231, 0.5)), url(\"http://127.0.0.1:18766/assets/starport-background.webp\")",
+      "position": "50% 50%, 50% 50%, 50% 50%",
+      "overflow": false
+    },
+    {
+      "name": "mobile-light",
+      "selected": "true",
+      "width": 390,
+      "scrollWidth": 390,
+      "image": "radial-gradient(76% 140% at 38% 40%, rgba(237, 242, 234, 0.79) 0%, rgba(237, 242, 234, 0.55) 54%, rgba(201, 219, 212, 0.25) 100%), linear-gradient(rgba(237, 243, 231, 0.5), rgba(237, 243, 231, 0.5)), url(\"http://127.0.0.1:18766/assets/starport-background.webp\")",
+      "position": "50% 50%, 50% 50%, 70% 50%",
+      "overflow": false
+    },
+    {
+      "name": "mobile-landscape",
+      "selected": "true",
+      "width": 844,
+      "scrollWidth": 844,
+      "image": "radial-gradient(76% 140% at 38% 40%, rgba(237, 242, 234, 0.79) 0%, rgba(237, 242, 234, 0.55) 54%, rgba(201, 219, 212, 0.25) 100%), linear-gradient(rgba(237, 243, 231, 0.5), rgba(237, 243, 231, 0.5)), url(\"http://127.0.0.1:18766/assets/starport-background.webp\")",
+      "position": "50% 50%, 50% 50%, 50% 42%",
+      "overflow": false
+    },
+    {
+      "name": "desktop-dark",
+      "selected": "true",
+      "width": 1440,
+      "scrollWidth": 1425,
+      "image": "linear-gradient(rgba(7, 27, 32, 0.65), rgba(7, 27, 32, 0.65)), url(\"http://127.0.0.1:18766/assets/starport-background.webp\")",
+      "position": "50% 50%, 50% 50%",
+      "overflow": false
+    },
+    {
+      "name": "animation-progress",
+      "before": [
+        {
+          "name": "gushu-temple-glow",
+          "transform": "matrix(0.943577, 0, 0, 0.943577, 0, 0)",
+          "opacity": "0.381047",
+          "play": "running"
+        },
+        {
+          "name": "gushu-fireflies",
+          "transform": "matrix(1, 0, 0, 1, 5.37506, -72.1651)",
+          "opacity": "0.580639",
+          "play": "running"
+        },
+        {
+          "name": "gushu-fireflies gushu-fireflies-far",
+          "transform": "matrix(1, 0, 0, 1, 26.4679, -355.356)",
+          "opacity": "0.497069",
+          "play": "running"
+        }
+      ],
+      "after": [
+        {
+          "name": "gushu-temple-glow",
+          "transform": "matrix(0.98306, 0, 0, 0.98306, 0, 0)",
+          "opacity": "0.51677",
+          "play": "running"
+        },
+        {
+          "name": "gushu-fireflies",
+          "transform": "matrix(1, 0, 0, 1, 8.8299, -118.55)",
+          "opacity": "0.676142",
+          "play": "running"
+        },
+        {
+          "name": "gushu-fireflies gushu-fireflies-far",
+          "transform": "matrix(1, 0, 0, 1, 28.9356, -388.488)",
+          "opacity": "0.472015",
+          "play": "running"
+        }
+      ]
+    },
+    {
+      "name": "demo-return",
+      "selected": "true",
+      "image": "radial-gradient(64% 100% at 50% 33%, rgba(237, 244, 251, 0.72) 0%, rgba(237, 244, 251, 0.5) 54%, rgba(0, 0, 0, 0) 95%), linear-gradient(rgba(238, 245, 252, 0.08), rgba(238, 245, 252, 0.08)), url(\"http://127.0.0.1:18766/assets/landscape-background.webp\")"
+    },
+    {
+      "name": "inactive-background",
+      "play": "paused"
+    }
+  ],
+  "errors": []
+}

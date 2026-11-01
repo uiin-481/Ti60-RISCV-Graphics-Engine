@@ -1,0 +1,9 @@
+{
+  "Engine/software/Game-Starport/src/core/game.c": true,
+  "Engine/software/Game-Starport/src/view/game_view.c": true,
+  "Engine/software/apps/soc_controller/game_mode.c": true,
+  "Engine\\software\\Game-Starport\\include\\sp\\game.h": true,
+  "Engine\\software\\Game-Starport\\include\\sp\\game_view.h": true,
+  "Engine\\software\\Game-Starport\\include\\sp\\boss_patterns.h": true,
+  "asset_pack_unchanged": true
+}

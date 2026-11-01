@@ -1,0 +1,44 @@
+[
+  {
+    "stage": "bridge",
+    "returncode": 0,
+    "seconds": 7.625,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "backup",
+    "returncode": 0,
+    "seconds": 100.01600000000008,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "write_1",
+    "returncode": 0,
+    "seconds": 14.202999999999975,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "readback_1",
+    "returncode": 0,
+    "seconds": 4.0470000000000255,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "write_2",
+    "returncode": 0,
+    "seconds": 242.5,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "readback_2",
+    "returncode": 0,
+    "seconds": 51.483999999999924,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "boot",
+    "returncode": 0,
+    "seconds": 11.780999999999949,
+    "recovered_vendor_error": false
+  }
+]

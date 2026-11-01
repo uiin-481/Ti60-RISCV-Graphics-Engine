@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\capacity_balance\jtag_server.py", line 24, in <module>
+    flags=rpc('source {'+raw+'};poll off;echo "RAW_FLAGS [engine_raw_debug_transfer 0x100000000042e0000000]')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\scripts\probe_starport_board.py", line 23, in rpc
+    if 'HOST_COMMAND_ERROR' in text: raise RuntimeError(text)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: HOST_COMMAND_ERROR: missing quote
+

@@ -1,0 +1,25 @@
+[0/2] Re-checking globbed directories...
+-- GLOB mismatch!
+[1/2] Re-running CMake...
+-- Configuring done (1.5s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+[0/4] Re-checking globbed directories...
+[1/10] Building C object CMakeFiles/sp_game_view.dir/src/view/assets_config.c.obj
+[2/10] Building C object CMakeFiles/sp_game_view.dir/src/view/camera.c.obj
+[3/10] Building C object CMakeFiles/sp_render.dir/src/render/assets.c.obj
+[4/10] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[5/10] Linking C static library libsp_render.a
+[6/10] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c: In function 'sp_emit_bird_dot':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1762:5: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 1762 |     if(x+w>x1)w=x1-x; if(y+h>y1)h=y1-y;
+      |     ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1762:23: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 1762 |     if(x+w>x1)w=x1-x; if(y+h>y1)h=y1-y;
+      |                       ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c: At top level:
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1056:13: warning: 'sp_emit_nine_patch' defined but not used [-Wunused-function]
+ 1056 | static bool sp_emit_nine_patch(sp_view_emit_context *ctx, uint32_t asset,
+      |             ^~~~~~~~~~~~~~~~~~
+[7/10] Linking C static library libsp_game_view.a

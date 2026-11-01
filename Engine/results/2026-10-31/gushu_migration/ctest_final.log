@@ -1,0 +1,144 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+      Start  4: world_camera_contract
+      Start 26: attack_fx_sprite_contract
+      Start 32: runtime_render_cadence
+      Start 34: rectangle_list_transport
+      Start 35: infinite_map_view
+      Start 36: hud_static_layer
+ 1/69 Test  #4: world_camera_contract .........................   Passed    1.79 sec
+ 2/69 Test #26: attack_fx_sprite_contract .....................   Passed    1.63 sec
+ 3/69 Test #32: runtime_render_cadence ........................   Passed    1.30 sec
+ 4/69 Test #34: rectangle_list_transport ......................   Passed    0.97 sec
+      Start 38: sprite_png_converters_contract
+      Start 41: rgb565_asset_manifest_contract
+      Start 54: v7t_boss_rgb565_source
+      Start 48: v7p_fx_geometry_contract
+ 5/69 Test #35: infinite_map_view .............................   Passed    0.71 sec
+      Start 51: v7s_player_png_header_contract
+ 6/69 Test #48: v7p_fx_geometry_contract ......................   Passed    1.06 sec
+      Start 20: infinite_map_core
+ 7/69 Test #36: hud_static_layer ..............................   Passed    1.45 sec
+      Start  5: enemies_spawn_offscreen
+ 8/69 Test #51: v7s_player_png_header_contract ................   Passed    1.40 sec
+      Start 19: enemy_collision_behavior
+ 9/69 Test #54: v7t_boss_rgb565_source ........................   Passed    1.82 sec
+      Start 63: v8e_sprite_orientation_and_rgb565_contract
+10/69 Test #20: infinite_map_core .............................   Passed    1.00 sec
+      Start 22: v7d_boundary_upgrade_contract
+11/69 Test #19: enemy_collision_behavior ......................   Passed    0.97 sec
+12/69 Test  #5: enemies_spawn_offscreen .......................   Passed    1.30 sec
+      Start 60: v7z_cinematics_exact_rgb565
+      Start 25: enemy_feedback_view_contract
+13/69 Test #22: v7d_boundary_upgrade_contract .................   Passed    0.66 sec
+      Start 46: v7l_weapon_visual_contract
+14/69 Test #63: v8e_sprite_orientation_and_rgb565_contract ....   Passed    1.24 sec
+      Start 58: v7y_boss_north_wall_rear_facing
+15/69 Test #25: enemy_feedback_view_contract ..................   Passed    0.98 sec
+      Start 62: v8e_dash_four_directions_real_game_core
+16/69 Test #60: v7z_cinematics_exact_rgb565 ...................   Passed    1.03 sec
+17/69 Test #46: v7l_weapon_visual_contract ....................   Passed    0.69 sec
+      Start 64: sp_huishi_core_tests
+      Start 24: enemy_sprites_contract
+18/69 Test #58: v7y_boss_north_wall_rear_facing ...............   Passed    1.08 sec
+19/69 Test #62: v8e_dash_four_directions_real_game_core .......   Passed    0.75 sec
+20/69 Test #64: sp_huishi_core_tests ..........................   Passed    0.72 sec
+      Start 16: player_animation_contract
+      Start 68: sp_gushu_feathers_tests
+      Start 47: v7l_weapon_art_contract
+21/69 Test #24: enemy_sprites_contract ........................   Passed    1.03 sec
+      Start 37: windows_publish_assets_contract
+22/69 Test #16: player_animation_contract .....................   Passed    0.70 sec
+      Start 45: v7k_ui_atlas_contract
+23/69 Test #68: sp_gushu_feathers_tests .......................   Passed    0.70 sec
+      Start 30: enemy_collision_exact_geometry
+24/69 Test #45: v7k_ui_atlas_contract .........................   Passed    0.39 sec
+      Start 57: v7w_boss_spacing_phase_presentation
+25/69 Test #37: windows_publish_assets_contract ...............   Passed    0.75 sec
+26/69 Test #47: v7l_weapon_art_contract .......................   Passed    0.76 sec
+      Start 66: sp_gushu_curtain_tests
+      Start  8: player_regeneration
+27/69 Test #30: enemy_collision_exact_geometry ................   Passed    0.76 sec
+28/69 Test #57: v7w_boss_spacing_phase_presentation ...........   Passed    0.70 sec
+29/69 Test #41: rgb565_asset_manifest_contract ................   Passed    5.96 sec
+      Start 18: enemy_behavior_contract
+      Start 65: sp_gushu_patterns_tests
+      Start 50: v7s_player_6actions_4directions_rgb565
+30/69 Test #66: sp_gushu_curtain_tests ........................   Passed    1.02 sec
+31/69 Test  #8: player_regeneration ...........................   Passed    0.68 sec
+32/69 Test #18: enemy_behavior_contract .......................   Passed    0.67 sec
+33/69 Test #65: sp_gushu_patterns_tests .......................   Passed    0.65 sec
+      Start 10: weapon_modes_contract
+      Start 27: hitstop_controller
+      Start 40: armored_ray_art_contract
+      Start 44: v7k_weapon_evolution_contract
+34/69 Test #50: v7s_player_6actions_4directions_rgb565 ........   Passed    0.39 sec
+35/69 Test #27: hitstop_controller ............................   Passed    0.04 sec
+      Start 49: v7q_console_evolution_contract
+      Start 11: demo_mode_contract
+36/69 Test #44: v7k_weapon_evolution_contract .................   Passed    0.05 sec
+      Start 43: v7j_native_ui_contract
+37/69 Test #49: v7q_console_evolution_contract ................   Passed    0.37 sec
+38/69 Test #11: demo_mode_contract ............................   Passed    0.36 sec
+      Start 61: v8e_real_rgb565_laser_axes_dash_source_crop
+      Start  9: demo_console_contract
+39/69 Test #10: weapon_modes_contract .........................   Passed    0.79 sec
+      Start 23: armored_ray_budget_contract
+40/69 Test #43: v7j_native_ui_contract ........................   Passed    1.02 sec
+41/69 Test #40: armored_ray_art_contract ......................   Passed    1.10 sec
+42/69 Test #61: v8e_real_rgb565_laser_axes_dash_source_crop ...   Passed    0.68 sec
+      Start 59: v7z_normal_finale_and_boss_cinematics
+      Start  3: v4_progression_contract
+      Start 55: v7t_boss_view_rgb565_and_beam
+43/69 Test  #9: demo_console_contract .........................   Passed    1.01 sec
+      Start 56: v7v_boss_free_camera_and_animation
+44/69 Test #23: armored_ray_budget_contract ...................   Passed    1.32 sec
+45/69 Test #59: v7z_normal_finale_and_boss_cinematics .........   Passed    0.99 sec
+46/69 Test  #3: v4_progression_contract .......................   Passed    0.67 sec
+      Start 28: burst_skill_contract
+      Start  7: game_contract
+      Start  1: riscv_memory_contract
+47/69 Test #55: v7t_boss_view_rgb565_and_beam .................   Passed    0.71 sec
+      Start 52: v7t_boss_phases_and_debug
+48/69 Test #56: v7v_boss_free_camera_and_animation ............   Passed    0.38 sec
+49/69 Test #28: burst_skill_contract ..........................   Passed    0.06 sec
+      Start 21: armored_laser_contract
+      Start  2: v4_damage_view_contract
+50/69 Test  #1: riscv_memory_contract .........................   Passed    0.37 sec
+51/69 Test #52: v7t_boss_phases_and_debug .....................   Passed    0.35 sec
+52/69 Test #21: armored_laser_contract ........................   Passed    0.34 sec
+      Start 42: stealth_enemy_contract
+      Start 67: sp_gushu_birds_tests
+      Start  6: render_contract
+53/69 Test  #7: game_contract .................................   Passed    0.73 sec
+      Start 17: player_low_hp_key_contract
+54/69 Test  #2: v4_damage_view_contract .......................   Passed    1.00 sec
+55/69 Test #42: stealth_enemy_contract ........................   Passed    0.67 sec
+56/69 Test #67: sp_gushu_birds_tests ..........................   Passed    0.65 sec
+      Start 12: console_upgrades_contract
+      Start 33: game_feedback_events
+      Start 29: public_headers
+57/69 Test  #6: render_contract ...............................   Passed    0.68 sec
+58/69 Test #38: sprite_png_converters_contract ................   Passed   10.18 sec
+      Start 13: console_hotkeys_contract
+      Start 14: game_view_contract
+59/69 Test #17: player_low_hp_key_contract ....................   Passed    1.01 sec
+60/69 Test #12: console_upgrades_contract .....................   Passed    0.68 sec
+61/69 Test #33: game_feedback_events ..........................   Passed    0.67 sec
+62/69 Test #29: public_headers ................................   Passed    0.36 sec
+63/69 Test #13: console_hotkeys_contract ......................   Passed    0.34 sec
+      Start 53: boss_rework_mechanics
+      Start 39: title_art_contract
+      Start 69: gushu_scenery_core_and_reference
+      Start 15: title_animation_contract
+      Start 31: starport_production_port
+64/69 Test #14: game_view_contract ............................   Passed    1.64 sec
+65/69 Test #53: boss_rework_mechanics .........................   Passed    1.30 sec
+66/69 Test #69: gushu_scenery_core_and_reference ..............   Passed    0.98 sec
+67/69 Test #15: title_animation_contract ......................   Passed    0.66 sec
+68/69 Test #39: title_art_contract ............................   Passed    1.00 sec
+69/69 Test #31: starport_production_port ......................   Passed    0.82 sec
+
+100% tests passed, 0 tests failed out of 69
+
+Total Test time (real) =  14.14 sec

@@ -1,0 +1,38 @@
+[
+  {
+    "stage": "bridge",
+    "returncode": 0,
+    "seconds": 7.75,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "backup",
+    "returncode": 0,
+    "seconds": 51.672000000000025,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "write",
+    "returncode": 0,
+    "seconds": 234.76499999999987,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "bridge_reconnect",
+    "returncode": 0,
+    "seconds": 7.625,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "readback",
+    "returncode": 0,
+    "seconds": 49.125,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "boot",
+    "returncode": 0,
+    "seconds": 10.952999999999975,
+    "recovered_vendor_error": false
+  }
+]

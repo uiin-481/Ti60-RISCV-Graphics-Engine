@@ -1,0 +1,26 @@
+{
+  "status": "V56_INTEGRATION_FLASH_AND_BOARD_CHECK_PASS",
+  "application_binary_bytes": 166730,
+  "application_flash_payload_bytes": 166734,
+  "asset_bytes": 3965086,
+  "asset_count": 50,
+  "source_and_output_hash_checks": 390,
+  "hashes": {
+    "firmware\\soc_controller.bin": "156b7c76dd137956011a64559aff0dab6546874b034c01a2d5e44055a461bf0f",
+    "firmware\\starport.spak": "b91615aa2bd7f40e62031561e446bac46c709705431b6c47dd5c29c3959b3bbe",
+    "esp32\\firmware.bin": "ebbcf07ec22fd6dcc60a70dba4600e2d69bdf6c747f947c5f3731f02fe6c98a2",
+    "pc\\starport_game.exe": "7786c2d2b9a33cd7ba06e73c0a11a090599a7b15a862fa8d26051be5d95e735d"
+  },
+  "fpga_application_flash": "independent full readback match",
+  "fpga_asset_flash": "independent full readback match",
+  "fpga_bitstream_flash_written": false,
+  "esp32_upload_verified": true,
+  "targeted_ctest_count": 5,
+  "board_sample_frames": 1608,
+  "stable_60_in_all_sampled_windows": true,
+  "assembly_actual_sources": 375,
+  "controls_tested_at": "decoded FPGA controller input",
+  "physical_button_press_tested": false,
+  "physical_cold_boot_tested": false,
+  "final_state": "normal title, reset game state"
+}

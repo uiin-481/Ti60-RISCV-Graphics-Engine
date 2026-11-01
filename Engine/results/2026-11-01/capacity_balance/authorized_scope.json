@@ -1,0 +1,9 @@
+{
+  "shockwave_delay_ms": 50,
+  "adaptive_load_policy": "agent to decide, FPS first",
+  "compile_board_tests_authorized": true,
+  "rtl_changes": false,
+  "overlay_first_frames": false,
+  "target_enemy_limit": 512,
+  "target_bullet_capacity": 768
+}

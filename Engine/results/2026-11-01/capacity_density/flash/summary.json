@@ -1,0 +1,40 @@
+{
+  "status": "STATIC_REUSE_FLASH_READBACK_PASS",
+  "application_bytes": 171374,
+  "application_sha256": "93514da3d73e4b3df77ae1de92477a149cb2fa14a55e8660af1455e0917cf11f",
+  "backup_sha256": "dc7b00f8bd2f725ca8499b765cfa62997d1ee21d9ca61e5a03bd76a3a2f0b911",
+  "asset_written": false,
+  "physical_cold_boot_tested": false,
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 8.593999999999141,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 5.375,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write",
+      "returncode": 0,
+      "seconds": 15.109000000000378,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "readback",
+      "returncode": 0,
+      "seconds": 4.71900000000096,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 11.375,
+      "recovered_vendor_error": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "bridge",
+    "returncode": 0,
+    "seconds": 8.887203693389893,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "before",
+    "returncode": 0,
+    "seconds": 5.771945476531982,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "write",
+    "returncode": 0,
+    "seconds": 14.36843729019165,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "readback",
+    "returncode": 0,
+    "seconds": 5.151397466659546,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "boot",
+    "returncode": 0,
+    "seconds": 12.058156490325928,
+    "recovered_vendor_error": false
+  }
+]

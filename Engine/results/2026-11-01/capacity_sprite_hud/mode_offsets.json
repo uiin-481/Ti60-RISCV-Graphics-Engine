@@ -1,0 +1,19 @@
+{
+  "snapshot_play_mode": 151,
+  "runtime_sprites": 500,
+  "runtime_camera_x": 208,
+  "runtime_camera_y": 212,
+  "game_remaining_ticks": 262200,
+  "game_run_ticks": 262160,
+  "entity_stride": 128,
+  "entity_kind": 4,
+  "entity_x": 12,
+  "entity_y": 16,
+  "entity_alive": 61,
+  "entity_pending": 62,
+  "kind_bullet": 14,
+  "kind_chaser": 2,
+  "kind_sprinter": 3,
+  "kind_armored": 4,
+  "kind_stealth": 12
+}

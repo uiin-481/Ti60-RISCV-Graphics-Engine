@@ -1,0 +1,122 @@
+[
+  {
+    "stage": "baseline",
+    "target_enemies": 384,
+    "phases": {
+      "0": {
+        "instructions": 19.381944444444443,
+        "cycles": 768.1736111111111,
+        "estimated_ms_250mhz": 0.003
+      },
+      "1": {
+        "instructions": 613113.9652777778,
+        "cycles": 1181941.5625,
+        "estimated_ms_250mhz": 4.728
+      },
+      "2": {
+        "instructions": 407045.375,
+        "cycles": 876445.9652777778,
+        "estimated_ms_250mhz": 3.506
+      },
+      "3": {
+        "instructions": 6.0,
+        "cycles": 6.0,
+        "estimated_ms_250mhz": 0.0
+      },
+      "4": {
+        "instructions": 622845.3194444445,
+        "cycles": 1307325.013888889,
+        "estimated_ms_250mhz": 5.229
+      }
+    },
+    "estimated_cpu_peak_ms": 11.525,
+    "stdout": [
+      "382",
+      "835",
+      "951",
+      "1719782136",
+      "0"
+    ],
+    "estimate_only": true
+  },
+  {
+    "stage": "baseline",
+    "target_enemies": 512,
+    "phases": {
+      "0": {
+        "instructions": 19.506944444444443,
+        "cycles": 768.0486111111111,
+        "estimated_ms_250mhz": 0.003
+      },
+      "1": {
+        "instructions": 806259.3194444445,
+        "cycles": 1527068.7222222222,
+        "estimated_ms_250mhz": 6.108
+      },
+      "2": {
+        "instructions": 507705.8541666667,
+        "cycles": 1075704.763888889,
+        "estimated_ms_250mhz": 4.303
+      },
+      "3": {
+        "instructions": 6.0,
+        "cycles": 6.0,
+        "estimated_ms_250mhz": 0.0
+      },
+      "4": {
+        "instructions": 768463.3472222222,
+        "cycles": 1612498.5972222222,
+        "estimated_ms_250mhz": 6.45
+      }
+    },
+    "estimated_cpu_peak_ms": 15.078,
+    "stdout": [
+      "501",
+      "1046",
+      "1246",
+      "1640872471",
+      "0"
+    ],
+    "estimate_only": true
+  },
+  {
+    "stage": "baseline",
+    "target_enemies": 640,
+    "phases": {
+      "0": {
+        "instructions": 19.555555555555557,
+        "cycles": 768.0,
+        "estimated_ms_250mhz": 0.003
+      },
+      "1": {
+        "instructions": 863550.8888888889,
+        "cycles": 1628907.4583333333,
+        "estimated_ms_250mhz": 6.516
+      },
+      "2": {
+        "instructions": 525127.9722222222,
+        "cycles": 1110351.4027777778,
+        "estimated_ms_250mhz": 4.441
+      },
+      "3": {
+        "instructions": 6.0,
+        "cycles": 6.0,
+        "estimated_ms_250mhz": 0.0
+      },
+      "4": {
+        "instructions": 795284.1736111111,
+        "cycles": 1668907.5208333333,
+        "estimated_ms_250mhz": 6.676
+      }
+    },
+    "estimated_cpu_peak_ms": 16.23,
+    "stdout": [
+      "531",
+      "1081",
+      "1317",
+      "-1618461018",
+      "0"
+    ],
+    "estimate_only": true
+  }
+]

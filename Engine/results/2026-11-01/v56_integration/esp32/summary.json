@@ -1,0 +1,14 @@
+{
+  "status": "ESP32_BUILD_UPLOAD_VERIFY_PASS",
+  "port": "COM22",
+  "application_bytes": 1677744,
+  "sha256": {
+    "bootloader.bin": "e01a2300de23c8d601e9f2a37684b5dbc83ae37132d5a8833e23520afd895f92",
+    "firmware.bin": "ebbcf07ec22fd6dcc60a70dba4600e2d69bdf6c747f947c5f3731f02fe6c98a2",
+    "firmware.elf": "422ecbb9f0fd5883493ae85ee1176a7550e6e3c661357a82a8f78a6b25f767e0",
+    "partitions.bin": "355ac8468c6a86ec381f2447d20acf7cb2efa488d87632eca3cecc85e6602ec2"
+  },
+  "B": "bird toggle in gameplay, continue when paused",
+  "Xbox": "return to title, enter game from Demo",
+  "physical_button_press_tested": false
+}

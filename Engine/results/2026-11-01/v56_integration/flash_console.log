@@ -1,0 +1,8 @@
+bridge
+backup
+write_1
+readback_1
+write_2
+readback_2
+boot
+V56_FLASH_READBACK_PASS

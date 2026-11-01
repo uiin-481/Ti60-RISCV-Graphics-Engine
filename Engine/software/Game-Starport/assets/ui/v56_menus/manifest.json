@@ -1,0 +1,26 @@
+{
+  "version": "V56_04",
+  "panel_size": [
+    384,
+    320
+  ],
+  "dim_tile_size": [
+    64,
+    64
+  ],
+  "texture_bytes": {
+    "panel": 245760,
+    "dim": 8192,
+    "total": 253952
+  },
+  "runtime": "One native KEY panel; 80 ALPHA tiles at 640x480; existing jade action plaque",
+  "shared_states": [
+    "paused",
+    "victory",
+    "defeat"
+  ],
+  "sources": {
+    "panel.png": "dd825f91a519a27888d072ce7399fa57f9d2f8674f473649af0f70a1555b39f5",
+    "dim.png": "e0a600268e4e838cbb2d645ad9b64530a4ccac386ae25907aad6d9f68271b733"
+  }
+}

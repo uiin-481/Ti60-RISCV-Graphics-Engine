@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "B_running": "toggles unlocked birds",
+  "B_paused": "continues without switching",
+  "Xbox": "returns to title",
+  "physical_button_press_tested": false,
+  "input_injected_at": "decoded controller input"
+}

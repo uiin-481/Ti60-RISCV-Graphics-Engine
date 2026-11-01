@@ -1,12 +1,14 @@
 export const defaults = Object.freeze({count:32,size:1,concentrated:0,mode:0,speed:1,paused:0,
   width:128,height:80,color:0x07ff,alpha:112,test:0,picture:0,key_enable:1});
 // 网页与手柄的数量上限：按正式版实测取“还能流畅演示的最重档”，低于固件容量 4096 / 32768。
+// 尺寸档位：星河 6/10/16/24，粒子压力 8/16/24/32，均用 2 位编码。
+export const sizeOptions=Object.freeze({galaxy:[6,10,16,24],stress:[8,16,24,32]});
 export const countLimits=Object.freeze([128,4096,2048,4096,16384]);
 export function sceneDefaults(scene) {
   const settings=[{}, {test:1,width:768,height:640,alpha:255},
     {test:2,count:768,width:40,height:40,color:0xdc72,alpha:31},
     {test:3,mode:1,count:4096,size:3,alpha:255},
-    {test:4,mode:1,count:4096,size:2,alpha:96}];
+    {test:4,mode:1,count:4096,size:1,alpha:96}];
   if(!Number.isInteger(scene)||scene<0||scene>=settings.length) throw new RangeError('未知展示场景');
   return {...defaults,...settings[scene]};
 }
@@ -29,8 +31,9 @@ export function encode(c, reset=false) {
 export function parseTelemetry(line) {
   if(!/^BLT(?: \d+){12}$/.test(line.trim())) return null;
   const [count,flags,fps10,drawUs,maxUs,cpuUs,prepUs,repeats,errors,accepted,details,style]=line.trim().split(' ').slice(1).map(Number);
-  return {count,size:[6,10,16,24][(flags>>1)&3],layers:(flags>>1)&3,mode:flags&1,concentrated:(flags>>3)&1,paused:(flags>>6)&1,
-    width:details&1023,height:(details>>10)&1023,test:((details>>20)&3)===0&&(flags&1)?4:(details>>20)&3,picture:(details>>22)&1,
+  const test=((details>>20)&3)===0&&(flags&1)?4:(details>>20)&3;
+  return {count,size:sizeOptions[test===4?'stress':'galaxy'][(flags>>1)&3],layers:(flags>>1)&3,mode:flags&1,concentrated:(flags>>3)&1,paused:(flags>>6)&1,
+    width:details&1023,height:(details>>10)&1023,test,picture:(details>>22)&1,
     key_enable:(details>>23)&1,color:style&65535,alpha:(style>>16)&255,
     fps10,drawUs,maxUs,cpuUs,prepUs,repeats,errors,accepted};
 }

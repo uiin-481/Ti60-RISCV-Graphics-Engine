@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\v56_integration\jtag_server.py", line 39, in <module>
+    if time.monotonic()>deadline:raise RuntimeError('初始化超时: '+text)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 初始化超时: STARTUP 0x53505431 0xf6a 0xf68 0x0 0x0 0x0 0xe44 0x1 0x269f1 0x1c2 0xc7a7a 0x0 0x0 0x2443ce5b 0x24b 0x0 0x0 0x0
+STARPORT_PROBE_PASS
+

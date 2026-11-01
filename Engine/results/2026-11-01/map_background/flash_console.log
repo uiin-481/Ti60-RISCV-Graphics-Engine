@@ -1,0 +1,7 @@
+bridge
+backup
+write
+bridge_reconnect
+readback
+boot
+MAP_ASSET_FLASH_READBACK_PASS

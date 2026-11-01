@@ -2,6 +2,7 @@
  * 平移后画面连续、同一全局视野命令逐字节一致，以及板端矩形编码逐像素一致。 */
 #include "sp/runtime.h"
 #include "sp/aligned_storage.h"
+#include "sp/map_layout.h"
 #include "starport_commands.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,42 +19,61 @@ static engine_rect_command_t wire[SP_COMMAND_CAPACITY];
 static starport_sprite_bounds sprite_bounds;
 static sp_runtime runtime;
 static sp_render_list list;
-static unsigned max_floor, max_prefab, prefab_frames, full_prefabs, rebases_seen;
+static unsigned max_floor, rebases_seen;
+static unsigned scenery_kinds, totem_kinds, shadows_seen, max_map;
 
 static int is_map(const sp_render_command *c)
 {
-    return c->src_asset_id == ASSET_MAP_FLOOR || c->src_asset_id == ASSET_MAP_PREFABS;
+    return c->src_asset_id == ASSET_MAP_FLOOR || c->src_asset_id == ASSET_MAP_PREFABS ||
+           c->src_asset_id == ASSET_MAP_TOTEMS || c->src_asset_id == ASSET_MAP_SHADOWS;
 }
 
-/* 地图在背景层：命令必须位于列表最前，且源/目标都在边界内。 */
+/* 地图在背景层：命令必须位于列表最前，且源/目标都在边界内。
+ * 背景顺序为地板、图腾、摆件和阴影；角色后方可有局部摆件遮挡。 */
 static size_t map_commands(sp_render_command *out)
 {
     size_t i, n = 0;
-    unsigned floor = 0, prefab = 0;
+    unsigned floor = 0, layer = 0;
     for (i = 0; i < list.count && is_map(&list.commands[i]); ++i) {
         const sp_render_command *c = &list.commands[i];
         const sp_texture *t = &textures[c->src_asset_id];
-        CHECK(c->op == (c->src_asset_id == ASSET_MAP_FLOOR ? SP_RENDER_COPY : SP_RENDER_KEY));
+        if (c->src_asset_id == ASSET_MAP_FLOOR) {
+            CHECK(layer == 0 && c->op == SP_RENDER_COPY);
+            ++floor;
+        } else if (c->src_asset_id == ASSET_MAP_TOTEMS) {
+            CHECK(layer <= 1u && c->op == SP_RENDER_KEY);
+            layer = 1u; totem_kinds |= 1u << ((unsigned)c->src_x / 160u);
+        } else {
+            layer = 2u;
+            if (c->src_asset_id == ASSET_MAP_PREFABS) {
+                CHECK(c->op == SP_RENDER_KEY);
+                scenery_kinds |= 1u << ((unsigned)c->src_x / 160u);
+            } else {
+                CHECK(c->op == SP_RENDER_ALPHA && c->flags == SP_RENDER_FLAG_KEY_ENABLE);
+                CHECK(c->alpha == 162u); ++shadows_seen;
+            }
+        }
+        if (c->src_asset_id != ASSET_MAP_FLOOR) CHECK(c->color_key == SP_COLOR_KEY);
         CHECK(c->width > 0 && c->height > 0);
         CHECK(c->dst_x >= 0 && c->dst_y >= SP_HUD_H);
         CHECK(c->dst_x + (int32_t)c->width <= SP_SCREEN_W && c->dst_y + (int32_t)c->height <= SP_SCREEN_H);
         CHECK(c->src_x >= 0 && c->src_y >= 0);
         CHECK((uint32_t)c->src_x + c->width <= t->width && (uint32_t)c->src_y + c->height <= t->height);
-        if (c->src_asset_id == ASSET_MAP_FLOOR) ++floor;
-        else {
-            ++prefab;
-            CHECK(c->color_key == SP_COLOR_KEY);
-            if (c->width == 80u && c->height == 80u) ++full_prefabs;
-        }
         CHECK(n < 256u);
         out[n++] = *c;
     }
-    for (; i < list.count; ++i) CHECK(!is_map(&list.commands[i]));
+    for (; i < list.count; ++i) {
+        const sp_render_command *c = &list.commands[i];
+        if (!is_map(c)) continue;
+        CHECK(c->src_asset_id == ASSET_MAP_PREFABS && c->op == SP_RENDER_ALPHA);
+        CHECK(c->flags == SP_RENDER_FLAG_KEY_ENABLE && (c->alpha == 148u || c->alpha == 112u));
+        CHECK(c->width <= 32u && c->height <= 32u);
+        CHECK(c->dst_x >= 0 && c->dst_y >= SP_HUD_H);
+        CHECK(c->dst_x + (int32_t)c->width <= SP_SCREEN_W && c->dst_y + (int32_t)c->height <= SP_SCREEN_H);
+    }
     CHECK(floor >= 1u && floor <= 6u);
-    CHECK(prefab <= 24u); /* 与视野相交的 256px 建筑区块最多 6x4 */
     if (floor > max_floor) max_floor = floor;
-    if (prefab > max_prefab) max_prefab = prefab;
-    if (prefab) ++prefab_frames;
+    if (n > max_map) max_map = (unsigned)n;
     return n;
 }
 
@@ -63,7 +83,9 @@ static void check_coverage(const sp_render_command *map, size_t n)
     sp_asset_registry registry = {textures, SP_ASSET_COUNT};
     sp_surface s = {frame, SP_SCREEN_W, SP_SCREEN_H, SP_SCREEN_W*2, sizeof(frame)};
     sp_render_list l = {(sp_render_command *)map, n, n, SP_RENDER_OK};
-    size_t i;
+    size_t i, floors = 0;
+    while (floors < n && map[floors].src_asset_id == ASSET_MAP_FLOOR) ++floors;
+    l.count = floors;
     for (i = 0; i < sizeof(frame)/2; ++i) { frame[i*2] = SENTINEL & 0xff; frame[i*2+1] = SENTINEL >> 8; }
     CHECK(sp_sw_execute(&s, &registry, &l) == SP_RENDER_OK);
     for (i = 0; i < sizeof(frame)/2; ++i) {
@@ -71,6 +93,11 @@ static void check_coverage(const sp_render_command *map, size_t n)
         if (i < (size_t)SP_SCREEN_W * SP_HUD_H) CHECK(v == SENTINEL);
         else CHECK(v != SENTINEL);
     }
+    /* 阴影混色可能恰好产生哨兵色，因此先验证地板覆盖，再验证全部装饰的HUD裁剪。 */
+    l.count = n;
+    CHECK(sp_sw_execute(&s, &registry, &l) == SP_RENDER_OK);
+    for (i = 0; i < (size_t)SP_SCREEN_W * SP_HUD_H; ++i)
+        CHECK((uint16_t)(frame[i*2] | frame[i*2+1] << 8) == SENTINEL);
 }
 
 /* 原生命令经板端固定格式编码后，再用参考渲染器逐像素对照。 */
@@ -118,7 +145,6 @@ int main(int argc, char **argv)
         board[i].pixels = (unsigned char *)(uintptr_t)(0x06000000u + (textures[i].pixels - pixels));
     }
     CHECK(textures[ASSET_MAP_FLOOR].width == 512u && textures[ASSET_MAP_FLOOR].height == 512u);
-    CHECK(textures[ASSET_MAP_PREFABS].width == 480u && textures[ASSET_MAP_PREFABS].height == 80u);
     /* 哨兵值不能出现在地板里，否则覆盖检查无意义。 */
     for (i = 0; i < 512u*512u; ++i) {
         const unsigned char *p = textures[ASSET_MAP_FLOOR].pixels + (i / 512u) * textures[ASSET_MAP_FLOOR].pitch_bytes + (i % 512u) * 2u;
@@ -162,9 +188,35 @@ int main(int argc, char **argv)
         if (runtime.view.map_origin_x != origin_x) { ++rebases_seen; origin_x = runtime.view.map_origin_x; }
         prev_gx = gx; prev_gy = gy; prev_sx = sx; prev_sy = sy;
         if (tick % 97u == 0u) check_coverage(map_a, n1);
-        if (tick % 499u == 0u || (full_prefabs && transports == 0u)) { check_transport(); ++transports; }
+        if (tick % 499u == 0u) { check_transport(); ++transports; }
     }
-    CHECK(rebases_seen > 4u && prefab_frames > 0u && full_prefabs > 0u && transports > 2u);
+    CHECK(rebases_seen > 4u && transports > 2u);
+    /* 同一青铜像前后两侧：后方补画遮挡，跨过脚底线后不遮挡人物。 */
+    {
+        sp_view_config view = runtime.view;
+        sp_game_snapshot snapshot;
+        sp_map_place prop;
+        sp_fixed px, py;
+        int cell = -64;
+        while (!sp_map_scenery_at(cell++, 0, &prop) || prop.kind != 0u) CHECK(cell < 64);
+        CHECK(sp_game_get_player_position(runtime.game, &px, &py) == SP_GAME_OK);
+        CHECK(sp_game_get_snapshot(runtime.game, &snapshot) == SP_GAME_OK);
+        view.map_origin_x = prop.x + 80 - px / SP_GAME_FIXED_ONE;
+        for (unsigned front = 0; front < 2u; ++front) {
+            bool found = false;
+            view.map_origin_y = prop.y + (front ? 133 : 100) - py / SP_GAME_FIXED_ONE;
+            CHECK(sp_game_view_build(runtime.game, &snapshot, &view, &list) == SP_VIEW_OK);
+            for (i = 0; i + 1 < list.count; ++i) {
+                if (commands[i].src_asset_id != ASSET_PLAYER) continue;
+                const sp_render_command *next = &commands[i + 1];
+                bool covered = next->src_asset_id == ASSET_MAP_PREFABS &&
+                               next->op == SP_RENDER_ALPHA && next->alpha == 148u;
+                CHECK(covered == !front); found = true; break;
+            }
+            CHECK(found);
+            check_transport();
+        }
+    }
     /* 同一全局视野的两种局部表示：地图命令逐字节一致（往返同一地点画面相同）。 */
     {
         sp_view_config view = runtime.view;
@@ -185,7 +237,8 @@ int main(int argc, char **argv)
             CHECK(n1 == n2 && memcmp(map_a, map_b, n1 * sizeof(*map_a)) == 0);
         }
     }
-    printf("INFINITE_MAP_PASS rebases=%u max_floor=%u max_prefab=%u prefab_frames=%u full_prefabs=%u transports=%u\n",
-           rebases_seen, max_floor, max_prefab, prefab_frames, full_prefabs, transports);
+    CHECK(scenery_kinds == 63u && totem_kinds == 63u && shadows_seen > 0u);
+    printf("INFINITE_MAP_PASS rebases=%u max_floor=%u transports=%u scenery_kinds=%u totem_kinds=%u max_map=%u\n",
+           rebases_seen, max_floor, transports, scenery_kinds, totem_kinds, max_map);
     return 0;
 }

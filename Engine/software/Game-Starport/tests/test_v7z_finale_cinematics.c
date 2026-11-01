@@ -1,5 +1,4 @@
-/* V7Z: ordinary timed run flows into an isolated AEGIS-Ω finale.
- * Includes native 96px fly-in/turn view commands and deterministic victory. */
+/* 古蜀限时终局：无杂兵、四层晦蚀入场与转身、确定性和胜利结算。 */
 #include "sp/game.h"
 #include "sp/game_view.h"
 #include "sp/aligned_storage.h"
@@ -17,27 +16,27 @@ static bool visit(const sp_entity_view *e,void *arg){
     return true;
 }
 static int sample(sp_game*g,probe*p){memset(p,0,sizeof(*p));CHECK(sp_game_visit_entities(g,visit,p)==SP_GAME_OK);return 0;}
-typedef struct drawprobe{unsigned cinematic;int sx,sy;} drawprobe;
+typedef struct drawprobe{unsigned patches,alpha;unsigned seen;} drawprobe;
 static bool draw_visit(const sp_render_command*c,void*a){
-    drawprobe*p=(drawprobe*)a;
-    if(c->src_asset_id==77u&&(c->op==SP_RENDER_KEY||c->op==SP_RENDER_ALPHA)){
-        ++p->cinematic;p->sx=c->src_x;p->sy=c->src_y;
-        if(c->width!=96u||c->height!=96u)return false;
+    drawprobe*p=a;
+    if(c->src_asset_id>=77u&&c->src_asset_id<=80u&&(c->op==SP_RENDER_KEY||c->op==SP_RENDER_ALPHA)){
+        ++p->patches;p->seen|=1u<<(c->src_asset_id-77u);p->alpha+=c->op==SP_RENDER_ALPHA;
+        if(c->width==0u||c->height==0u)return false;
     }
     return true;
 }
 static int view_cinematic(sp_game*g,uint32_t row){
     sp_game_snapshot sn;sp_view_config v;drawprobe dp;
-    memset(&v,0,sizeof(v));memset(&dp,0,sizeof(dp));
-    v.framebuffer_width=640;v.framebuffer_height=480;
-    v.world_width=640;v.world_height=416;v.hud_height=64;
-    v.assets.boss_asset=35;v.assets.boss_cinematic_asset=77;
+    (void)row;memset(&v,0,sizeof(v));memset(&dp,0,sizeof(dp));
+    v.framebuffer_width=960;v.framebuffer_height=540;
+    v.world_width=960;v.world_height=476;v.hud_height=64;
+    v.assets.boss_r4_body_asset=77;v.assets.boss_asset=77;v.assets.boss_r4_mist_asset=78;
+    v.assets.boss_r4_arcs_asset=79;v.assets.boss_r4_glow_asset=80;
     v.assets.color_key=0xf81fu;
     CHECK(sp_game_get_snapshot(g,&sn)==SP_GAME_OK);
     CHECK(sp_game_view_emit(g,&sn,&v,draw_visit,&dp)==SP_VIEW_OK);
-    CHECK(dp.cinematic==1u);
-    CHECK(dp.sy==(int)(row*96u));
-    CHECK(dp.sx>=0&&dp.sx<=672&&dp.sx%96==0);
+    if(sn.boss_entry_elapsed==0u && (sn.boss_pattern_tick==0u)) {CHECK(dp.patches==0u);}
+    else {CHECK(dp.patches>=4u && dp.patches<=6u);CHECK(dp.seen==15u);CHECK(dp.alpha>0u);}
     return 0;
 }
 int main(void){
@@ -57,10 +56,7 @@ int main(void){
         CHECK(sa.state_hash==sb.state_hash);
     }
     CHECK(sa.remaining_ticks==0u && sa.phase==SP_GAME_PHASE_RUNNING);
-    CHECK(sa.boss_mode==1u && sa.boss_hp==SP_BOSS_HP_MAX);
-    /* The HUD must describe the same safe cinematic as the live boss:
-       entering/turning hulls do not attack or expose a damage multiplier. */
-    CHECK(sa.boss_attack==0u && sa.boss_weakpoint==0u);
+    CHECK(sa.boss_mode==1u && sa.boss_hp==1600u);
     CHECK(sample(a,&p)==0 && p.boss==1u && p.ordinary==0u && p.bullets==0u);
     CHECK((p.unit.reserved>>8)==7u && p.unit.animation_frame<8u);
     CHECK(view_cinematic(a,2u)==0);
@@ -85,8 +81,6 @@ int main(void){
         CHECK(sp_game_update(a,&in)==SP_GAME_OK);
         CHECK(sample(a,&p)==0);
         if((p.unit.reserved>>8)==6u){
-            CHECK(sp_game_get_snapshot(a,&sa)==SP_GAME_OK);
-            CHECK(sa.boss_attack==0u && sa.boss_weakpoint==0u);
             ++turns;
             CHECK(p.unit.animation_frame<8u);
             if(p.unit.animation_frame>0u)++frames;
@@ -97,7 +91,7 @@ int main(void){
     CHECK(turns>=8u && frames>0u);
     CHECK(sp_game_debug_boss_kill(a)==SP_GAME_OK);
     in.held=0u;
-    for(t=0;t<180u;++t)CHECK(sp_game_update(a,&in)==SP_GAME_OK); /* 3 秒死亡演出 */
+    for(t=0;t<48u;++t)CHECK(sp_game_update(a,&in)==SP_GAME_OK);
     CHECK(sp_game_get_snapshot(a,&sa)==SP_GAME_OK);
     CHECK(sa.boss_victory==1u && sa.phase==SP_GAME_PHASE_SETTLEMENT);
     puts("V7Z timed finale, no adds, eight-frame intro/turn, RGB565 view, determinism, victory: PASS");

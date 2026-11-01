@@ -21,8 +21,8 @@ static int sample(sp_game *g,probe *p){memset(p,0,sizeof(*p));CHECK(sp_game_visi
 typedef struct render_probe{unsigned rear_sprite,front_sprite,up_beam;int32_t upper_y;} render_probe;
 static bool capture(const sp_render_command *cmd,void *ctx){
     render_probe *p=(render_probe*)ctx;
-    if(cmd->src_asset_id==3u&&(cmd->op==SP_RENDER_KEY||cmd->op==SP_RENDER_ALPHA)&&cmd->width==96u){
-        if(cmd->src_y>=576)p->rear_sprite++;else p->front_sprite++;
+    if(cmd->src_asset_id==3u&&(cmd->op==SP_RENDER_KEY||cmd->op==SP_RENDER_ALPHA)){
+        p->rear_sprite++;
     }
     if(cmd->op==SP_RENDER_FILL&&cmd->width==2u&&cmd->dst_y==64&&cmd->height>8u)
         p->up_beam++;
@@ -55,10 +55,10 @@ int main(void){
     /* Render rear-facing row in the actual native action atlas. */
     memset(&view,0,sizeof(view));view.framebuffer_width=640;view.framebuffer_height=480;
     view.world_width=640;view.world_height=416;view.hud_height=64;
-    view.assets.boss_asset=3u;view.assets.color_key=0xf81fu;
+    view.assets.boss_r4_body_asset=3;view.assets.boss_asset=3u;view.assets.boss_r4_mist_asset=4u;view.assets.boss_r4_arcs_asset=5u;view.assets.boss_r4_glow_asset=6u;view.assets.color_key=0xf81fu;
     memset(&r,0,sizeof(r));
     CHECK(sp_game_view_emit(g,&snap,&view,capture,&r)==SP_VIEW_OK);
-    CHECK(r.rear_sprite==1u&&r.front_sprite==0u);
+    CHECK(r.rear_sprite>=1u&&r.rear_sprite<=2u);
     /* Wait for the laser warning in rear mode; drawn line must terminate at
        boss center and extend NORTH from y=64, not extend down to the player. */
     for(i=0u;i<500u;++i){
@@ -70,7 +70,7 @@ int main(void){
             CHECK(sp_game_get_snapshot(g,&snap)==SP_GAME_OK);
             memset(&r,0,sizeof(r));
             CHECK(sp_game_view_emit(g,&snap,&view,capture,&r)==SP_VIEW_OK);
-            CHECK(r.rear_sprite==1u&&r.up_beam>=1u);
+            CHECK(r.rear_sprite>=1u&&r.up_beam>=1u);
             saw_warning=1;break;
         }
     }

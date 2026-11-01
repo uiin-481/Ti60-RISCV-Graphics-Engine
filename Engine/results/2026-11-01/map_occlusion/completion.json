@@ -1,0 +1,10 @@
+{
+  "status": "BUILT_AWAITING_USB_CONNECTION",
+  "occlusion_restored": true,
+  "scenery_collisions": false,
+  "pc_build": "PASS",
+  "rv32_build": "PASS",
+  "map_check": "PASS",
+  "board_programmed": false,
+  "fps_comparison_performed": false
+}

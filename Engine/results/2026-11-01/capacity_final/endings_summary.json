@@ -1,0 +1,47 @@
+{
+  "status": "ENDINGS_REUSE_PASS",
+  "results": [
+    {
+      "name": "victory_settlement",
+      "frames": 175,
+      "logged_total": 702,
+      "average_fps": 60.0,
+      "one_percent_low_fps": 60.0,
+      "p99_frame_ms": 16.667,
+      "logic_steps_per_frame": 1.0,
+      "logic_ms": 0.026,
+      "view_ms": 1.064,
+      "draw_ms": 0.828,
+      "commands": 218.0,
+      "enemies": 0.0,
+      "sprites": 202.0,
+      "window_game_speed_percent": 100.0,
+      "game_speed_percent": 90.37,
+      "reused_frames": 171,
+      "phase": 4,
+      "player_hp": 100
+    },
+    {
+      "name": "defeat_settlement",
+      "frames": 174,
+      "logged_total": 860,
+      "average_fps": 60.0,
+      "one_percent_low_fps": 60.0,
+      "p99_frame_ms": 16.667,
+      "logic_steps_per_frame": 1.0,
+      "logic_ms": 0.076,
+      "view_ms": 4.821,
+      "draw_ms": 0.843,
+      "commands": 844.0,
+      "enemies": 384.0,
+      "sprites": 815.0,
+      "window_game_speed_percent": 100.0,
+      "game_speed_percent": 85.26,
+      "reused_frames": 170,
+      "phase": 4,
+      "player_hp": 0
+    }
+  ],
+  "final_state": "title",
+  "cold_boot_tested": false
+}

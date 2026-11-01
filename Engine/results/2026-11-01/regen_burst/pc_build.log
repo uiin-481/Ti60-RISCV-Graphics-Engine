@@ -1,0 +1,22 @@
+[0/2] Re-checking globbed directories...
+[1/22] Building C object CMakeFiles/sp_render.dir/src/render/assets.c.obj
+[2/22] Building C object CMakeFiles/sp_game.dir/src/core/demo_console.c.obj
+[3/22] Linking C static library libsp_render.a
+[4/22] Building C object CMakeFiles/sp_game_view.dir/src/view/camera.c.obj
+[5/22] Building C object CMakeFiles/sp_game_view.dir/src/view/assets_config.c.obj
+[6/22] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[7/22] Building C object CMakeFiles/sp_console_upgrades_tests.dir/tests/test_console_upgrades.c.obj
+[8/22] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+[9/22] Building C object CMakeFiles/starport_game.dir/platform/pc/win32_main.c.obj
+[10/22] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[11/22] Linking C static library libsp_game.a
+[12/22] Linking C static library libsp_game_view.a
+[13/22] Building C object CMakeFiles/sp_v56_board_integration_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[14/22] Building C object CMakeFiles/sp_burst_skill_tests.dir/tests/test_burst_skill.c.obj
+[15/22] Building C object CMakeFiles/sp_regeneration_tests.dir/tests/test_regeneration.c.obj
+[16/22] Linking C executable sp_console_upgrades_tests.exe
+[17/22] Linking C executable sp_burst_skill_tests.exe
+[18/22] Linking C executable sp_regeneration_tests.exe
+[19/22] Linking C executable starport_game.exe
+[20/22] Building C object CMakeFiles/sp_v56_board_integration_tests.dir/tests/test_v56_board_integration.c.obj
+[21/22] Linking C executable sp_v56_board_integration_tests.exe

@@ -127,7 +127,8 @@ static int test_player_hurt_direction_and_death_frame(void)
     view.flags = SP_ENTITY_HIT_FLASH;
     view.animation_frame = SP_PLAYER_HURT_RIGHT;
     CHECK(sp_emit_entity(&view, &context));
-    CHECK(capture.count == 2);
+    CHECK(capture.count == 3);
+    CHECK(capture.commands[2].op == SP_RENDER_FILL && capture.commands[2].width==3u);
     CHECK(capture.commands[0].op == SP_RENDER_FILL);
     CHECK(capture.commands[0].fill_color == SP_COLOR_RED);
     CHECK(capture.commands[1].op == SP_RENDER_ALPHA);
@@ -137,7 +138,7 @@ static int test_player_hurt_direction_and_death_frame(void)
     view.flags = SP_ENTITY_DYING;
     view.alpha = 96;
     CHECK(sp_emit_entity(&view, &context));
-    CHECK(capture.count == 3);
+    CHECK(capture.count == 3); /* 死亡动画不再显示判定点。 */
     CHECK(capture.commands[0].op == SP_RENDER_FILL);
     CHECK(capture.commands[1].op == SP_RENDER_FILL);
     CHECK(capture.commands[2].op == SP_RENDER_ALPHA);
@@ -163,7 +164,8 @@ static int test_player_low_hp_blink(void)
     view.hp = 12; view.max_hp = 100;
     view.alpha = UINT8_MAX;
     CHECK(sp_emit_entity(&view, &context));
-    CHECK(capture.count == 1);
+    CHECK(capture.count == 2);
+    CHECK(capture.commands[1].op==SP_RENDER_FILL && capture.commands[1].width==3u);
     CHECK(capture.commands[0].op == SP_RENDER_ALPHA);
     CHECK(capture.commands[0].src_asset_id == 1);
     CHECK(capture.commands[0].alpha == 184);

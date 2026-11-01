@@ -57,7 +57,7 @@ int main(void)
     snap.demo_ghost_mode = 1u;
     CHECK(sp_game_view_build(game, &snap, &view, &list) == SP_VIEW_OK);
     CHECK(count_color(&list, 0x9801u) == 0);
-    /* Synthetic maxed XP bar uses the full 142px width, no overflow. */
+    /* Synthetic maxed XP bar uses the full 230px width, no overflow. */
     snap.demo_ghost_mode = 0u;
     snap.player_blood_ticks = 0;
     snap.experience_to_next = 100;
@@ -66,9 +66,9 @@ int main(void)
     { size_t i; int full = 0;
       for (i = 0; i < list.count; ++i)
         if (list.commands[i].op == SP_RENDER_FILL &&
-            list.commands[i].fill_color == 0x3516u &&
-            list.commands[i].dst_x == 410 && list.commands[i].dst_y == 12 &&
-            list.commands[i].width == 142) full = 1;
+            list.commands[i].fill_color == 0x3b72u &&
+            list.commands[i].dst_x == 155 && list.commands[i].dst_y == 40 &&
+            list.commands[i].width == 230) full = 1;
       CHECK(full);
     }
     puts("V4 damage view: stepped warning, brief blood, full XP bar: OK");

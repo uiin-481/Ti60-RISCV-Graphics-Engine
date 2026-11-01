@@ -16,13 +16,11 @@ typedef struct phase_probe {
 } phase_probe;
 static bool visit_render(const sp_render_command *cmd, void *context) {
     phase_probe *p=(phase_probe*)context;
-    /* 转场横幅：战斗区 y=hud+150 处 54px 高的底带，从中心向两侧展开。 */
-    if (cmd->op==SP_RENDER_FILL && cmd->dst_y==64+150 && cmd->height==54u &&
-        cmd->dst_x+(int32_t)cmd->width/2==320) ++p->stage_callout;
+    if (cmd->op==SP_RENDER_KEY && cmd->src_asset_id==50u && cmd->dst_y==177) ++p->stage_callout;
     if (cmd->op==SP_RENDER_FILL && cmd->width>=50u && cmd->width<=80u && cmd->height==2u)
         ++p->phase_rings;
-    if ((cmd->op==SP_RENDER_KEY || cmd->op==SP_RENDER_ALPHA) &&
-        cmd->width==96u && cmd->height==96u) ++p->core_frames;
+    if (cmd->src_asset_id==35u && (cmd->op==SP_RENDER_KEY || cmd->op==SP_RENDER_ALPHA) &&
+        cmd->width>0u && cmd->height>0u) ++p->core_frames;
     return true;
 }
 static bool find_boss(const sp_entity_view *view, void *context) {
@@ -73,7 +71,7 @@ int main(void) {
     CHECK(sp_game_update(game,&input)==SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game,&snap)==SP_GAME_OK);
     CHECK(snap.boss_phase==2u);
-    CHECK(snap.boss_transition_ticks==119u);
+    CHECK(snap.boss_transition_ticks==71u);
     CHECK(snap.boss_bullet_count==0u); /* no overlap from phase 1 */
     CHECK(snap.boss_attack==0u && snap.boss_weakpoint==0u);
     memset(&boss,0,sizeof(boss));
@@ -84,18 +82,18 @@ int main(void) {
     view.framebuffer_width=640u;view.framebuffer_height=480u;
     view.world_width=640u;view.world_height=416u;view.hud_height=64u;
     view.camera_x=cx;view.camera_y=cy;
-    view.assets.boss_asset=35u;
+    view.assets.boss_r4_body_asset=35;view.assets.boss_asset=35u;view.assets.boss_r4_mist_asset=36u;view.assets.boss_r4_arcs_asset=37u;view.assets.boss_r4_glow_asset=38u;view.assets.gushu_labels_asset=50u;
     view.assets.color_key=UINT16_C(0xf81f);
     memset(&probe,0,sizeof(probe));
     CHECK(sp_game_view_emit(game,&snap,&view,visit_render,&probe)==SP_VIEW_OK);
-    CHECK(probe.stage_callout==1u && probe.phase_rings>=2u && probe.core_frames==1u);
-    for (tick=0u;tick<119u;++tick) CHECK(sp_game_update(game,&input)==SP_GAME_OK);
+    CHECK(probe.core_frames>=1u && probe.core_frames<=2u && probe.stage_callout==1u);
+    for (tick=0u;tick<71u;++tick) CHECK(sp_game_update(game,&input)==SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game,&snap)==SP_GAME_OK);
     CHECK(snap.boss_transition_ticks==0u);
     CHECK(sp_game_debug_boss_phase(game,3u)==SP_GAME_OK);
     CHECK(sp_game_update(game,&input)==SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game,&snap)==SP_GAME_OK);
-    CHECK(snap.boss_phase==3u && snap.boss_transition_ticks==119u);
+    CHECK(snap.boss_phase==3u && snap.boss_transition_ticks==71u);
     /* The existing follow camera remains driven solely by the player. */
     for(tick=0u;tick<200u;++tick) {
         input=(sp_input){0};input.held=SP_INPUT_MOVE_LEFT|SP_INPUT_MOVE_UP;

@@ -1,0 +1,20 @@
+ghost on
+evolve hunt
+ghost on
+demo count 384
+demo on
+upgrade all 20
+evolve preset lance
+evolve hunt
+ghost on
+demo count 384
+demo on
+upgrade all 20
+evolve preset nova
+evolve hunt
+ghost on
+demo count 768
+demo on
+boss spawn
+boss phase 1
+boss phase 2

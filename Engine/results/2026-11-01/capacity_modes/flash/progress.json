@@ -1,0 +1,74 @@
+[
+  {
+    "stage": "bridge",
+    "returncode": 0,
+    "seconds": 8.09400000000096,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "backup",
+    "returncode": 0,
+    "seconds": 5.092999999997119,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "write",
+    "returncode": 0,
+    "seconds": 15.09400000000096,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "readback",
+    "returncode": 0,
+    "seconds": 4.860000000000582,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "assets_0_backup",
+    "returncode": 0,
+    "seconds": 3.5,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "assets_0_write",
+    "returncode": 0,
+    "seconds": 7.984000000000378,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "assets_0_readback",
+    "returncode": 0,
+    "seconds": 3.2809999999990396,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "assets_1_backup",
+    "returncode": 0,
+    "seconds": 10.59400000000096,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "assets_1_write",
+    "returncode": 1,
+    "seconds": 43.46799999999712,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "bridge_recover",
+    "returncode": 0,
+    "seconds": 9.078000000001339,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "assets_1_readback",
+    "returncode": 0,
+    "seconds": 10.5779999999977,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "boot",
+    "returncode": 0,
+    "seconds": 11.81199999999808,
+    "recovered_vendor_error": false
+  }
+]

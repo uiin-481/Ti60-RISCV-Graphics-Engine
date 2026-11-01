@@ -1,0 +1,30 @@
+{
+  "status": "DEMO_BOSS_DENSITY_COMPLETE",
+  "completed_local": "2026-11-01T21:07:56",
+  "scope": "仅提高演示模式 Boss 弹池及发射频率；正常模式保持原样。",
+  "normal_bullet_capacity": 768,
+  "demo_bullet_capacity_before": 768,
+  "demo_bullet_capacity_after": 1024,
+  "host_result": "host_result.json",
+  "host_tests": [
+    "normal_before.log == normal_after.log",
+    "patterns.log PASS",
+    "curtain.log PASS"
+  ],
+  "visible_peak_phase3_before": 687,
+  "visible_peak_phase3_after": 956,
+  "visible_peak_boundary": "离线相同摄像机场景，按弹幕中心位于视野内统计。",
+  "board_report": "../capacity_demo_boss1024/board_summary.json",
+  "board_frames": 2884,
+  "board_all_three_windows_average_and_1_percent_low_fps": 60,
+  "cpu_max_ms": 9.372,
+  "gpu_max_ms": 8.372,
+  "flash_report": "../capacity_demo_boss1024/flash/summary.json",
+  "application_sha256": "b745604bc155b067dad7bc8641c90359817c9547ad4074feb80b06cdc5a5b6ce",
+  "asset_written": false,
+  "cold_boot_tested": false,
+  "compiled_source_archive_count": 150,
+  "source_archive_note": "每个归档输入均与原构建记录的 SHA256 完全一致，ELF/BIN 未改。并行地图改动保留在工作区，未混入本包。",
+  "source_archive_map": "../capacity_demo_boss1024/firmware/source_archive_map.json",
+  "final_state": "demo_boss_left_running"
+}

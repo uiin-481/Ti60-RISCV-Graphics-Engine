@@ -1,0 +1,48 @@
+{
+  "status": "MAP_SCENERY_FLASH_STARTUP_PASS",
+  "application_bytes": 173442,
+  "asset_bytes": 3820592,
+  "vendor_verify": "PASS",
+  "application_sha256": "ec48e4c20e4a07451de3fcf0cfb86cc170a9089a0adb6e48400f5e8f9516ffbb",
+  "asset_sha256": "10f4f286ce8ef91ae0bf4fd833901166d1a00c4afef70d39d300fcdd538595e2",
+  "bitstream_flash_written": false,
+  "backup_sha256": "e9655c069e0796d7f8241a0336fe5e2d6e28e4aacf446391cadc59cd6a89a8ef",
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 8.61,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 61.45,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write_application",
+      "returncode": 0,
+      "seconds": 16.41,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "write_starport_assets",
+      "returncode": 0,
+      "seconds": 242.89,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 12.41,
+      "recovered_vendor_error": false
+    }
+  ],
+  "fps_comparison_performed": false,
+  "physical_cold_boot_tested": false,
+  "asset_source": "FLASH",
+  "display_refreshing": true,
+  "startup_errors": 0,
+  "phase": 0
+}

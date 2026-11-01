@@ -1,0 +1,46 @@
+{
+  "status": "REGEN_BURST_FLASH_READBACK_PASS",
+  "application_bytes": 166846,
+  "application_sha256": "d0da84a79d9d21914646c44e9ea81e00cc9500922d97b24952bb479f6181749c",
+  "backup_sha256": "fcc15ed865ce18393686b077b4cbe09d33236d478d487c0b6ad88de1703c69b2",
+  "asset_written": false,
+  "physical_cold_boot_tested": false,
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 7.9379999999998745,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 4.4220000000000255,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write",
+      "returncode": 1,
+      "seconds": 13.812999999999874,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "bridge_reconnect",
+      "returncode": 0,
+      "seconds": 7.9220000000000255,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "readback",
+      "returncode": 0,
+      "seconds": 4.1870000000001255,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 11.0,
+      "recovered_vendor_error": false
+    }
+  ]
+}

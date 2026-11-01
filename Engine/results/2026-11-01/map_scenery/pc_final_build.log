@@ -1,0 +1,4 @@
+[0/2] Re-checking globbed directories...
+[1/4] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+[2/4] Linking C static library libsp_game_view.a
+[3/4] Linking C executable starport_game.exe

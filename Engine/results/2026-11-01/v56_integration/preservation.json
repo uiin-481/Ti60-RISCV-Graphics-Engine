@@ -1,0 +1,55 @@
+{
+  "title_animation_source_identical": true,
+  "title_animation_utf8_sha256": "b448cdb084d3449af546bdb288b885fed7055459c2a63a6fbc0ce9368fdb0a9d",
+  "unchanged_assets": [
+    {
+      "id": 1,
+      "name": "player",
+      "bytes": 294912,
+      "sha256": "22a55e2be71bb8b4837e509dfc40c151234fa6cbf7558ddc336415e84718f6eb"
+    },
+    {
+      "id": 28,
+      "name": "title",
+      "bytes": 1036800,
+      "sha256": "f34a3a58e5f1b6defafa893ab2ddec0b21ea121873dba28d20c61481654e4964"
+    },
+    {
+      "id": 37,
+      "name": "floor",
+      "bytes": 524288,
+      "sha256": "794b4152f1c3fc2fc85234dd4820a3d3e2ceba285466cc81398ecc64843026a8"
+    },
+    {
+      "id": 38,
+      "name": "prefabs",
+      "bytes": 307200,
+      "sha256": "3d534fb22d3019c0e15512e5bbf328cb55790e5fc8cba475e701481607c03dc6"
+    },
+    {
+      "id": 43,
+      "name": "gushu_hud",
+      "bytes": 122880,
+      "sha256": "ffc9877f5fb7890d5a08d6e0edf68cff734ae585018c91a9886c1ed9a34acb7d"
+    },
+    {
+      "id": 44,
+      "name": "talismans",
+      "bytes": 52224,
+      "sha256": "b4cb4a08e01b4475b67c7a08d881a13c859498154551a53b502dfafd0276cc22"
+    },
+    {
+      "id": 45,
+      "name": "relic_upgrades",
+      "bytes": 638976,
+      "sha256": "b2672c5e021fc6bcff37c3563c8f4bb2a24449fe69af8d0e67636e7ad229acb5"
+    },
+    {
+      "id": 46,
+      "name": "feather",
+      "bytes": 55296,
+      "sha256": "5a90d9ae3fad41536059795419f257c7133047d4e1f4a8ed3d34b090b3273970"
+    }
+  ],
+  "asset_comparison": "decoded original board Flash backup versus final package"
+}

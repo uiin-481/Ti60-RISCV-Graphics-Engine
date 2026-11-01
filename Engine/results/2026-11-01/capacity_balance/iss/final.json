@@ -1,0 +1,42 @@
+[
+  {
+    "stage": "final",
+    "target_enemies": 512,
+    "phases": {
+      "0": {
+        "instructions": 21.46527777777778,
+        "cycles": 936.7013888888889,
+        "estimated_ms_250mhz": 0.004
+      },
+      "1": {
+        "instructions": 690201.8333333334,
+        "cycles": 1448733.9722222222,
+        "estimated_ms_250mhz": 5.795
+      },
+      "2": {
+        "instructions": 398090.18055555556,
+        "cycles": 890392.9791666666,
+        "estimated_ms_250mhz": 3.562
+      },
+      "3": {
+        "instructions": 6.0,
+        "cycles": 156.0,
+        "estimated_ms_250mhz": 0.001
+      },
+      "4": {
+        "instructions": 611982.4930555555,
+        "cycles": 1285612.4305555555,
+        "estimated_ms_250mhz": 5.142
+      }
+    },
+    "estimated_cpu_peak_ms": 13.057,
+    "stdout": [
+      "506",
+      "750",
+      "938",
+      "-1153730960",
+      "0"
+    ],
+    "estimate_only": true
+  }
+]

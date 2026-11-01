@@ -8,7 +8,7 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
 ATTACK=ROOT/'assets'/'attack_fx'
-EXPECTED={'bolt_pierce':(144,96,24,4),'bolt_blast':(144,96,24,4),
+EXPECTED={'bolt_pierce':(216,288,36,8),'bolt_blast':(216,288,36,8),
           'blast_explosion':(576,96,96,1),'plasma_field':(384,64,64,1)}
 
 for name,(w,h,side,rows) in EXPECTED.items():
@@ -18,10 +18,8 @@ for name,(w,h,side,rows) in EXPECTED.items():
     assert {a for _,_,_,a in pixels}<={0,255},f'semi-transparent pixel in {name}'
     opaque=[(r,g,b) for r,g,b,a in pixels if a==255]
     assert len(opaque)>100,f'empty atlas: {name}'
-    if name in ('bolt_pierce','plasma_field'):
-        assert sum(b>r for r,g,b in opaque)>int(len(opaque)*.92),name
-    else:
-        assert sum(r>g for r,g,b in opaque)>int(len(opaque)*.91),name
+    # 古蜀源图和 RGB565 的精确颜色由 SHA256/逐像素检查约束。
+    assert len(set(opaque))>=8,(name,"lost authored shading")
     with Image.open(ATTACK/f'{name}.png') as image:
         frame_hashes=[]
         for row in range(rows):

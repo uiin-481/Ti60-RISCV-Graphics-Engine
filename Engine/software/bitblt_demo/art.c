@@ -56,4 +56,10 @@ void demo_scene_assets(engine_asset_t *a,void *pixels,uint32_t address) {
     p=allocate(a+DEMO_CORE_ASSET,base,address,&offset,36,36,ENGINE_ASSET_MODE_KEY_ALPHA,DEMO_KEY);
     shape(p,a[DEMO_CORE_ASSET].stride,36,0,RGB(0xffbd91));
     allocate(a+DEMO_STAR_ASSET,base,address,&offset,2,2,ENGINE_ASSET_MODE_KEY_ALPHA,RGB(0xa4bebd));
+    static const unsigned stress_sizes[2]={8,32};
+    for(unsigned level=0;level<2;level++) for(unsigned kind=0;kind<4;kind++) for(unsigned color=0;color<4;color++) {
+        unsigned index=DEMO_STRESS_ASSET+level*16u+kind*4u+color;
+        p=allocate(a+index,base,address,&offset,stress_sizes[level],stress_sizes[level],ENGINE_ASSET_MODE_KEY_ALPHA,DEMO_KEY);
+        shape(p,a[index].stride,stress_sizes[level],kind,colors[color]);
+    }
 }

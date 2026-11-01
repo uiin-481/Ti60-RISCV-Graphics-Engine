@@ -1,0 +1,28 @@
+[
+  {
+    "name": "pause_384",
+    "reused_frames_in_1s": 56,
+    "tries": [
+      {
+        "capture": 0,
+        "draw_ms": 17.115,
+        "commands": 1269,
+        "reuse_total": 298,
+        "renderer": "STARPORT_BOARD_PIXELS commands=1269 pixels=518400 mismatches=0",
+        "mismatch_detail": "",
+        "returncode": 0
+      },
+      {
+        "capture": 1,
+        "draw_ms": 0.005,
+        "commands": 1270,
+        "reuse_total": 336,
+        "renderer": "STARPORT_BOARD_PIXELS commands=1270 pixels=518400 mismatches=0",
+        "mismatch_detail": "",
+        "returncode": 0
+      }
+    ],
+    "verified_reused_frame": true,
+    "all_pixel_exact": true
+  }
+]

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\capacity_demo_showcase\jtag_server.py", line 26, in <module>
+    func=symbols[next(k for k in symbols if k.startswith('sp_game_update'))];n=func['size'];a=func['address'];controller=symbols['controller']['address'];source=symbols['starport_asset_source']['address']
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

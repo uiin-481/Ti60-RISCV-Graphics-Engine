@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "commands": [
+    {
+      "command": [
+        "C:\\Program Files\\nodejs\\node.EXE",
+        "--test",
+        "--test-reporter=tap",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\app-lifecycle.test.mjs",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\game-console.test.mjs",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\haptics.test.mjs",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\input.test.mjs",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\protocol.test.mjs"
+      ],
+      "output": "TAP version 13\n# Subtest: a different APP confirmation releases held input and blocks keyboard, touch and gamepad\nok 1 - a different APP confirmation releases held input and blocks keyboard, touch and gamepad\n  ---\n  duration_ms: 14.875\n  type: 'test'\n  ...\n# Subtest: FPGA booting into game mode cannot leave Demo handpad control active\nok 2 - FPGA booting into game mode cannot leave Demo handpad control active\n  ---\n  duration_ms: 3.0919\n  type: 'test'\n  ...\n# Subtest: the frame itself requires the current application to be confirmed\nok 3 - the frame itself requires the current application to be confirmed\n  ---\n  duration_ms: 6.0637\n  type: 'test'\n  ...\n# Subtest: matching APP confirmation accepts gamepad input directly and preserves its event edge\nok 4 - matching APP confirmation accepts gamepad input directly and preserves its event edge\n  ---\n  duration_ms: 5.9774\n  type: 'test'\n  ...\n# Subtest: real serial telemetry reaches the selected PC gamepad and stops on application change\nok 5 - real serial telemetry reaches the selected PC gamepad and stops on application change\n  ---\n  duration_ms: 5.7876\n  type: 'test'\n  ...\n# Subtest: hidden pages ignore feedback and explicit stop cancels the current pulse\nok 6 - hidden pages ignore feedback and explicit stop cancels the current pulse\n  ---\n  duration_ms: 2.2822\n  type: 'test'\n  ...\n# Subtest: a new action resumes control after matching confirmation without an enable step\nok 7 - a new action resumes control after matching confirmation without an enable step\n  ---\n  duration_ms: 2.6735\n  type: 'test'\n  ...\n# Subtest: disconnect stops new Demo submissions while completing serial cleanup\nok 8 - disconnect stops new Demo submissions while completing serial cleanup\n  ---\n  duration_ms: 3.5401\n  type: 'test'\n  ...\n# Subtest: a missing APP confirmation resends only the mode packet, then still accepts a late reply\nok 9 - a missing APP confirmation resends only the mode packet, then still accepts a late reply\n  ---\n  duration_ms: 5.4477\n  type: 'test'\n  ...\n# Subtest: a matching APP confirmation stops the mode resend\nok 10 - a matching APP confirmation stops the mode resend\n  ---\n  duration_ms: 3.4517\n  type: 'test'\n  ...\n# Subtest: CONTROLLER_READY after a board reset restores the selected application\nok 11 - CONTROLLER_READY after a board reset restores the selected application\n  ---\n  duration_ms: 18.3284\n  type: 'test'\n  ...\n# Subtest: line noise keeps the serial connection while a lost device closes it\nok 12 - line noise keeps the serial connection while a lost device closes it\n  ---\n  duration_ms: 6.9781\n  type: 'test'\n  ...\n# Subtest: an unexpected close retries the remembered port with backoff; USB loss waits for re-plug\nok 13 - an unexpected close retries the remembered port with backoff; USB loss waits for re-plug\n  ---\n  duration_ms: 3.1612\n  type: 'test'\n  ...\n# Subtest: only an unambiguous granted port is reopened, including after it is plugged back in\nok 14 - only an unambiguous granted port is reopened, including after it is plugged back in\n  ---\n  duration_ms: 3.9927\n  type: 'test'\n  ...\n# CONSOLE_AVAILABILITY_COST {\"updates\":5000,\"buttons\":7,\"disabled\":0,\"attributes\":0}\n# Subtest: console preserves a single pending command and only accepts its matching reply\nok 15 - console preserves a single pending command and only accepts its matching reply\n  ---\n  duration_ms: 7.4768\n  type: 'test'\n  ...\n# Subtest: unchanged availability avoids redundant DOM writes while transitions still update controls\nok 16 - unchanged availability avoids redundant DOM writes while transitions still update controls\n  ---\n  duration_ms: 5.9659\n  type: 'test'\n  ...\n# Subtest: all FPGA event masks have bounded effects; malformed serial data is rejected\nok 17 - all FPGA event masks have bounded effects; malformed serial data is rejected\n  ---\n  duration_ms: 4.8519\n  type: 'test'\n  ...\n# Subtest: the four actions have distinct motor balance and attack shapes\nok 18 - the four actions have distinct motor balance and attack shapes\n  ---\n  duration_ms: 0.3389\n  type: 'test'\n  ...\n# Subtest: phases run in order and finish with no trailing effects or active priority\nok 19 - phases run in order and finish with no trailing effects or active priority\n  ---\n  duration_ms: 1.6424\n  type: 'test'\n  ...\n# Subtest: hurt preempts dash; confirmation and repeat hurt never restart it or play later\nok 20 - hurt preempts dash; confirmation and repeat hurt never restart it or play later\n  ---\n  duration_ms: 0.4588\n  type: 'test'\n  ...\n# Subtest: stop, transport loss and pad changes invalidate all remaining phases even after a late completion\nok 21 - stop, transport loss and pad changes invalidate all remaining phases even after a late completion\n  ---\n  duration_ms: 0.6344\n  type: 'test'\n  ...\n# Subtest: browser preemption and driver failure end the whole pattern\nok 22 - browser preemption and driver failure end the whole pattern\n  ---\n  duration_ms: 0.5656\n  type: 'test'\n  ...\n# Subtest: late browser work skips expired phases and never extends an old event\nok 23 - late browser work skips expired phases and never extends an old event\n  ---\n  duration_ms: 0.4156\n  type: 'test'\n  ...\n# Subtest: pad selection and disconnect stop the previous actuator, without replaying old feedback\nok 24 - pad selection and disconnect stop the previous actuator, without replaying old feedback\n  ---\n  duration_ms: 1.7442\n  type: 'test'\n  ...\n# Subtest: disabled transport blocks effects and browser rejections are reported without unhandled promises\nok 25 - disabled transport blocks effects and browser rejections are reported without unhandled promises\n  ---\n  duration_ms: 2.9194\n  type: 'test'\n  ...\n# PASS input arbitration, combined actions, release, automatic resume\n# Subtest: C:\\\\Users\\\\jinch\\\\OneDrive\\\\Competition\\\\FPGA\\\\Engine\\\\web\\\\controller\\\\tests\\\\input.test.mjs\nok 4 - C:\\\\Users\\\\jinch\\\\OneDrive\\\\Competition\\\\FPGA\\\\Engine\\\\web\\\\controller\\\\tests\\\\input.test.mjs\n  ---\n  duration_ms: 196.7073\n  type: 'test'\n  ...\n# Subtest: console framing preserves request identity and rejects invalid text\nok 27 - console framing preserves request identity and rejects invalid text\n  ---\n  duration_ms: 6.2532\n  type: 'test'\n  ...\n# Subtest: population configuration uses the same ordered UART queue\nok 28 - population configuration uses the same ordered UART queue\n  ---\n  duration_ms: 1.1379\n  type: 'test'\n  ...\n# Subtest: CRC reference and independently calculated down + pause packet\nok 29 - CRC reference and independently calculated down + pause packet\n  ---\n  duration_ms: 7.6\n  type: 'test'\n  ...\n# Subtest: stick drift, hysteresis, diagonals, opposite directions; burst button sends one edge\nok 30 - stick drift, hysteresis, diagonals, opposite directions; burst button sends one edge\n  ---\n  duration_ms: 1.1388\n  type: 'test'\n  ...\n# Subtest: pause/restart are one-shot, release/repress works, arming ignores already-held actions\nok 31 - pause/restart are one-shot, release/repress works, arming ignores already-held actions\n  ---\n  duration_ms: 1.0122\n  type: 'test'\n  ...\n# Subtest: slow serial writer preserves short tap, one-shot event and release in exact order\nok 32 - slow serial writer preserves short tap, one-shot event and release in exact order\n  ---\n  duration_ms: 0.7333\n  type: 'test'\n  ...\n# Subtest: write failure stops later packets and reports once\nok 33 - write failure stops later packets and reports once\n  ---\n  duration_ms: 1.5623\n  type: 'test'\n  ...\n# Subtest: all six action buttons map to distinct Starport one-shot bits\nok 34 - all six action buttons map to distinct Starport one-shot bits\n  ---\n  duration_ms: 0.3998\n  type: 'test'\n  ...\n# Subtest: LB保持状态，RB只发一次，松开与协议掩码正确\nok 35 - LB保持状态，RB只发一次，松开与协议掩码正确\n  ---\n  duration_ms: 0.522\n  type: 'test'\n  ...\n1..35\n# tests 35\n# suites 0\n# pass 35\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 485.7416\n",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\msys64\\ucrt64\\bin\\gcc.EXE",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include",
+        "-I",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\include",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\gamepad_serial.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\src\\core\\game.c",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\gamepad_serial_checks.c",
+        "-o",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\gamepad_checks\\gamepad_serial_checks.exe"
+      ],
+      "output": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\gamepad_checks\\gamepad_serial_checks.exe",
+        "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\gamepad_checks\\browser_packets.bin"
+      ],
+      "output": "GAMEPAD_SERIAL_PASS payloads=1024 corruptions=40 truncated=4 short_tap=pass game_events=pass state_bytes=28\r\n",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\gamepad_serial.c": "0640797565167e542765e6aba1af505b6aa07bae1a254ff6fd3dd3c62ca64f60",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\include\\gamepad_serial.h": "740d770a7bdae753df8e691c66e9fc1cdcd9a96e8630720ab3a31321c96d79ea",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\src\\core\\game.c": "6b6f06075a5e076dbc4164d44adc4d1686bf15f5870b201cc423dd3dd5c71621",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\include\\sp\\game.h": "bc781f79f1cdc4f0907949bb8998aeef557b9e06e9099d8c349dce82eea722af",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\tests\\gamepad_serial_checks.c": "ffda978b3cf94e90b6559cc1049a3c5977e1eaf4f257b816d5b870044b89361d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\protocols\\game.mjs": "6e7bbb3844cb8834302bf1c31e49b11bc4aab2486b111902ab48e84e2b267145",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\app.mjs": "d7f4b59ee55be9ca58669426722e208382ae9c42283b19557d7cfdf24c1bc788",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\game-console.mjs": "2ddfda790feae0c8709f269d360054d81126f01498472de8ca12ba79c9643f79",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\export-fixtures.mjs": "6bff50bc1aa8957fc5d785bb7ea4334b3af5a978b0bc8b786f0b9db77179aa7a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\scripts\\check_gamepad.py": "3342a40bfc107664cc33199e00dbfb11535b4aecb602f0acd3af4c5cdf8070a8",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\app-lifecycle.test.mjs": "b83b16decaf92d93d3a71c07c15d39e24696166ad668a5595834b4d6b56b4dc0",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\game-console.test.mjs": "2ab6c73a0ad82f526ad472f2e18806f87ba958fb1c7d2047104afb7654c9dc85",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\haptics.test.mjs": "01eab09e503d2d72bff448fd458fb246893d0beabada549a1c4b1d7cc0bef771",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\input.test.mjs": "a0f9506c73d227f03edd81f1088f685b36ce2974a49a7509232e1006cda4933d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\web\\controller\\tests\\protocol.test.mjs": "f2f9463def92362b65434072432cbe78c69edd457fdbd68aac92aff2e91992f3"
+  }
+}

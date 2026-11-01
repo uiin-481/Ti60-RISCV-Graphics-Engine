@@ -12,4 +12,7 @@ input.update('touch',5,512,true);assert.deepEqual(packets.at(-1).slice(0,2),[5,5
 input.update('touch',0);assert.equal(input.held,0,'pointer release stops movement');
 input.release();input.update('keyboard',2,0,true);assert.equal(input.held,2,'new action resumes without enable');
 assert.equal(directions(15),0);assert.equal(directions(7),4);
+input.update('pad',4096|8,8192,true);input.heartbeat();
+assert.deepEqual(packets.at(-1).slice(0,2),[4104,0],'LB心跳保留，RB不重发');
+input.release('pad');assert.equal(packets.at(-1)[0],0,'释放来源同时松开LB');
 console.log('PASS input arbitration, combined actions, release, automatic resume');

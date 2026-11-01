@@ -1,0 +1,13 @@
+{
+  "status": "MAP_SCENERY_FLASH_STARTUP_PASS",
+  "collisions": false,
+  "reference": "11.01_960x540/11.01_960x540/starport",
+  "pc_build": "PASS",
+  "rv32_build": "PASS",
+  "targeted_ctest_passed": 5,
+  "asset_manifest": "PASS",
+  "fps_comparison_performed": false,
+  "board_programmed": true,
+  "flash_vendor_verification": "PASS",
+  "startup": "PASS"
+}

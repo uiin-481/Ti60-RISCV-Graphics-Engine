@@ -1,0 +1,37 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+    Start 14: game_view_contract
+1/6 Test #14: game_view_contract ...............***Failed    0.15 sec
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game_view.c:60: sp_game_view_build(game, &snapshot, &view_config, &list) == SP_VIEW_OK
+
+    Start 15: title_animation_contract
+2/6 Test #15: title_animation_contract .........***Failed    0.28 sec
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_title_animation.c:41: sp_game_view_build(game, &snapshot, &view, &commands) == SP_VIEW_OK
+
+    Start 31: starport_production_port
+3/6 Test #31: starport_production_port .........***Failed    0.37 sec
+PORT FAIL 24: sp_runtime_render(&runtime,&list)==0
+
+    Start 34: rectangle_list_transport
+4/6 Test #34: rectangle_list_transport .........***Failed    0.38 sec
+TRANSPORT_FAIL line=95
+
+    Start 36: hud_static_layer
+5/6 Test #36: hud_static_layer .................***Failed    0.34 sec
+HUD_STATIC FAIL 26: sp_game_view_build(runtime.game, snapshot, config, &list) == SP_VIEW_OK
+HUD static layer commands=1
+
+    Start 39: title_art_contract
+6/6 Test #39: title_art_contract ...............   Passed    1.02 sec
+
+17% tests passed, 5 tests failed out of 6
+
+Total Test time (real) =   2.57 sec
+
+The following tests FAILED:
+	 14 - game_view_contract (Failed)
+	 15 - title_animation_contract (Failed)
+	 31 - starport_production_port (Failed)
+	 34 - rectangle_list_transport (Failed)
+	 36 - hud_static_layer (Failed)
+Errors while running CTest

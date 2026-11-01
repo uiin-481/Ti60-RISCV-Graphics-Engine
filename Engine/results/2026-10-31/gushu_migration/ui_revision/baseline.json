@@ -1,0 +1,6 @@
+{
+  "说明": "ui_revision：仅主机验证，未连接开发板。DRAW 为实际运行生成的命令。",
+  "resource_bytes": 3831070,
+  "core_sha256": "83eb5739aa624e32cb1d30184e17e414d49298aefce0c5cd0762e32e06887d79",
+  "view_sha256": "03576d29933ced03feaec6384fc8e21a993c7cbf4c315fd83e501b3fa51011fb"
+}

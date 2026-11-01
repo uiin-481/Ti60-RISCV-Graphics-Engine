@@ -1,0 +1,32 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+      Start 26: attack_fx_sprite_contract
+      Start 41: rgb565_asset_manifest_contract
+      Start 37: windows_publish_assets_contract
+      Start 22: v7d_boundary_upgrade_contract
+      Start 43: v7j_native_ui_contract
+      Start 14: game_view_contract
+ 1/13 Test #26: attack_fx_sprite_contract .........   Passed    0.69 sec
+ 2/13 Test #22: v7d_boundary_upgrade_contract .....   Passed    0.41 sec
+ 3/13 Test #37: windows_publish_assets_contract ...   Passed    0.43 sec
+      Start 45: v7k_ui_atlas_contract
+      Start 44: v7k_weapon_evolution_contract
+      Start 39: title_art_contract
+ 4/13 Test #43: v7j_native_ui_contract ............   Passed    0.30 sec
+      Start 36: hud_static_layer
+ 5/13 Test #14: game_view_contract ................   Passed    0.29 sec
+ 6/13 Test #44: v7k_weapon_evolution_contract .....   Passed    0.09 sec
+      Start 31: starport_production_port
+      Start 15: title_animation_contract
+ 7/13 Test #45: v7k_ui_atlas_contract .............   Passed    0.57 sec
+      Start 34: rectangle_list_transport
+ 8/13 Test #15: title_animation_contract ..........   Passed    0.23 sec
+ 9/13 Test #34: rectangle_list_transport ..........   Passed    0.20 sec
+10/13 Test #31: starport_production_port ..........   Passed    0.74 sec
+11/13 Test #39: title_art_contract ................   Passed    0.90 sec
+12/13 Test #36: hud_static_layer ..................   Passed    1.01 sec
+13/13 Test #41: rgb565_asset_manifest_contract ....   Passed    4.64 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   4.91 sec

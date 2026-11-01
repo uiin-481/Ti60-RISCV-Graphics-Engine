@@ -1,0 +1,6 @@
+firmware bridge
+firmware before
+firmware write
+firmware readback
+firmware boot
+USER_REBUILD_FLASH_AND_STARTUP_PASS

@@ -1,0 +1,6 @@
+[0/2] Re-checking globbed directories...
+[1/6] Linking C executable sp_title_animation_tests.exe
+[2/6] Building C object CMakeFiles/sp_v56_jade_core_tests.dir/tests/test_v56_jade_core.c.obj
+[3/6] Building C object CMakeFiles/sp_v56_assembly_tests.dir/tests/test_v56_boss_assembly.c.obj
+[4/6] Linking C executable sp_v56_jade_core_tests.exe
+[5/6] Linking C executable sp_v56_assembly_tests.exe

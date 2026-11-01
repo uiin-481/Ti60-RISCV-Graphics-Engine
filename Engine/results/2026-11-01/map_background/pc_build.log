@@ -1,0 +1,6 @@
+[0/2] Re-checking globbed directories...
+[1/5] Generating starport.spak
+STARPORT_ASSETS_OK textures=50 packed=3773126 decoded=11044736
+[2/5] Building C object CMakeFiles/sp_infinite_map_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[3/5] Building C object CMakeFiles/sp_infinite_map_tests.dir/tests/test_infinite_map.c.obj
+[4/5] Linking C executable sp_infinite_map_tests.exe

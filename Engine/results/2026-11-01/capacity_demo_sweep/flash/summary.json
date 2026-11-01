@@ -1,0 +1,40 @@
+{
+  "status": "DEMO_SWEEP_FLASH_PASS",
+  "application_bytes": 171990,
+  "application_sha256": "bd072d86cb83b73cf27b659465c1929583e34c1303752f1afdac95803a5da162",
+  "backup_sha256": "3bd8e126f75e9855cc940bc288effa8a51bb504b0f149f8e64ccb10e50aecae7",
+  "asset_written": false,
+  "physical_cold_boot_tested": false,
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 7.937999999998283,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 4.297000000002299,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write",
+      "returncode": 0,
+      "seconds": 14.546999999998661,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "readback",
+      "returncode": 0,
+      "seconds": 4.0459999999984575,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 10.829000000001543,
+      "recovered_vendor_error": false
+    }
+  ]
+}

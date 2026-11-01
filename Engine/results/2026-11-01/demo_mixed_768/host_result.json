@@ -1,0 +1,187 @@
+{
+  "normal_population_and_hashes": "EXACT_MATCH",
+  "density": [
+    {
+      "seconds": 1,
+      "active_enemies": 279,
+      "visible_centers": 0,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17940
+    },
+    {
+      "seconds": 2,
+      "active_enemies": 497,
+      "visible_centers": 15,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17886
+    },
+    {
+      "seconds": 3,
+      "active_enemies": 730,
+      "visible_centers": 31,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17828
+    },
+    {
+      "seconds": 4,
+      "active_enemies": 768,
+      "visible_centers": 103,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17774
+    },
+    {
+      "seconds": 5,
+      "active_enemies": 768,
+      "visible_centers": 203,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17718
+    },
+    {
+      "seconds": 6,
+      "active_enemies": 768,
+      "visible_centers": 314,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17663
+    },
+    {
+      "seconds": 7,
+      "active_enemies": 768,
+      "visible_centers": 399,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17608
+    },
+    {
+      "seconds": 8,
+      "active_enemies": 768,
+      "visible_centers": 495,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17552
+    },
+    {
+      "seconds": 9,
+      "active_enemies": 768,
+      "visible_centers": 560,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17496
+    },
+    {
+      "seconds": 10,
+      "active_enemies": 768,
+      "visible_centers": 619,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17442
+    },
+    {
+      "seconds": 20,
+      "active_enemies": 768,
+      "visible_centers": 736,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 16888
+    },
+    {
+      "seconds": 30,
+      "active_enemies": 768,
+      "visible_centers": 730,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 16334
+    }
+  ],
+  "kinds_chaser_sprinter_armored_stealth": [
+    [
+      69,
+      75,
+      65,
+      70
+    ],
+    [
+      124,
+      127,
+      128,
+      118
+    ],
+    [
+      181,
+      186,
+      189,
+      174
+    ],
+    [
+      194,
+      195,
+      198,
+      181
+    ],
+    [
+      194,
+      194,
+      198,
+      182
+    ],
+    [
+      195,
+      192,
+      199,
+      182
+    ],
+    [
+      195,
+      190,
+      200,
+      183
+    ],
+    [
+      196,
+      188,
+      201,
+      183
+    ],
+    [
+      196,
+      188,
+      201,
+      183
+    ],
+    [
+      196,
+      187,
+      201,
+      184
+    ],
+    [
+      201,
+      175,
+      204,
+      188
+    ],
+    [
+      200,
+      165,
+      208,
+      195
+    ]
+  ]
+}

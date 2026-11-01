@@ -67,8 +67,8 @@ int main(void)
     CHECK(after.player_speed == before.player_speed + 1u);
     CHECK(after.pickup_radius == before.pickup_radius + 48u);
     CHECK(after.drone_damage == before.drone_damage + 2u);
-    CHECK(after.shockwave_damage == before.shockwave_damage + 6u);
-    CHECK(after.shockwave_interval == before.shockwave_interval - 90u);
+    CHECK(after.shockwave_damage == before.shockwave_damage + 3u);
+    CHECK(after.shockwave_interval == before.shockwave_interval - 3u*SP_BURST_COOLDOWN_UPGRADE_TICKS);
     CHECK(after.levels[SP_UPGRADE_BOLT_DAMAGE - 1u] == before.levels[SP_UPGRADE_BOLT_DAMAGE - 1u] + 3u);
     CHECK(sp_demo_console_execute(a, "upgrades", out, sizeof(out)));
     CHECK(strstr(out, "Dmg:") != NULL && strstr(out, "Drone:") != NULL);
@@ -91,7 +91,7 @@ int main(void)
     CHECK(after.fire_interval >= 12u && after.fire_interval <= before.fire_interval);
     CHECK(after.projectile_count == 3u);
     CHECK(after.player_speed <= 6u);
-    CHECK(after.shockwave_interval == 180u);
+    CHECK(after.shockwave_interval == SP_BURST_MIN_COOLDOWN_TICKS);
     CHECK(sp_game_get_snapshot(a, &sa) == SP_GAME_OK);
     CHECK(sa.phase == SP_GAME_PHASE_RUNNING);
     CHECK(sa.tick == 0u); /* Console actions do not advance simulation time. */

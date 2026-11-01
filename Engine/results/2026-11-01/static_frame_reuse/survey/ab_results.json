@@ -1,0 +1,9 @@
+[
+  {
+    "name": "pause_384",
+    "reused_frames_in_1s": 56,
+    "bytes": 1036800,
+    "identical": false,
+    "different_pixels": 316
+  }
+]

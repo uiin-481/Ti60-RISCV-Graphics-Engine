@@ -1,0 +1,46 @@
+[
+  {
+    "count": 4096,
+    "size": 8,
+    "samples": 9,
+    "fps": 60.0,
+    "fps_min": 60.0,
+    "draw_ms": 11.03,
+    "draw_max_ms": 13.65,
+    "cpu_ms": 0.992,
+    "errors": 0
+  },
+  {
+    "count": 4096,
+    "size": 16,
+    "samples": 10,
+    "fps": 60.0,
+    "fps_min": 60.0,
+    "draw_ms": 13.84,
+    "draw_max_ms": 16.27,
+    "cpu_ms": 1.032,
+    "errors": 0
+  },
+  {
+    "count": 4096,
+    "size": 24,
+    "samples": 10,
+    "fps": 52.34,
+    "fps_min": 30.0,
+    "draw_ms": 17.97,
+    "draw_max_ms": 20.14,
+    "cpu_ms": 1.296,
+    "errors": 0
+  },
+  {
+    "count": 4096,
+    "size": 32,
+    "samples": 10,
+    "fps": 43.29,
+    "fps_min": 40.0,
+    "draw_ms": 23.0,
+    "draw_max_ms": 24.96,
+    "cpu_ms": 1.167,
+    "errors": 0
+  }
+]

@@ -1,0 +1,3 @@
+[0/2] Re-checking globbed directories...
+[1/3] Building C object CMakeFiles/sp_v56_carryover_tests.dir/tests/test_v56_phase_carryover.c.obj
+[2/3] Linking C executable sp_v56_carryover_tests.exe

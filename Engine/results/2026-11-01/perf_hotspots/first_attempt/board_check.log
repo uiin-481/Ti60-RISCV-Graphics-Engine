@@ -1,0 +1,14 @@
+CONSOLE ghost on
+CONSOLE demo count 384
+CONSOLE demo on
+CONSOLE upgrade all 20
+CONSOLE evolve preset lance
+CONSOLE evolve hunt
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\perf_hotspots\check_board.py", line 24, in <module>
+    results.append(c.measure(f'full_{preset}_{count}',seconds=6,settle=4))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\perf_hotspots\control_board.py", line 42, in measure
+    (OUT/(name+'.log')).write_text(text);status=tagged(text,'STATUS');assert not any(status[i] for i in (11,12,15)),status
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [1112298545, 571, 595, 38, 18, 600, 7471, 13102, 1304, 0, 1, 0, 20, 4194304, 80, 0, 0, 70254592, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 143, 35, 143, 0, 148500000, 200000000, 0, 0]

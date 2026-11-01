@@ -32,10 +32,18 @@ int main(void)
     view.hud_height = 64;
     view.assets.background_asset = 5;
     view.assets.title_background_asset = 31;
-    view.assets.title_ambient_fx_asset = 32;
     view.assets.color_key = 0xf81f;
     CHECK(sp_render_list_init(&commands, buffer, 2048) == SP_RENDER_OK);
-    for (tick = 0; tick < 48; tick += 6) {
+    /* 淡入阶段：只有黑底与半透明整张封面，菜单与动效尚未出现。 */
+    for (tick = 0; tick < SP_VIEW_TITLE_ENTER_FADE; tick += 6) {
+        view.title_animation_tick = tick;
+        CHECK(sp_game_view_build(game, &snapshot, &view, &commands) == SP_VIEW_OK);
+        CHECK(commands.count >= 1u && commands.count <= 2u);
+        CHECK(commands.commands[0].op == SP_RENDER_FILL);
+        CHECK(commands.count == 1u || (commands.commands[1].op == SP_RENDER_ALPHA &&
+              commands.commands[1].src_asset_id == 31 && commands.commands[1].width == 960u));
+    }
+    for (tick = SP_VIEW_TITLE_ENTER_FADE; tick < SP_VIEW_TITLE_ENTER_FADE + 48u; tick += 6) {
         uint32_t i;
         unsigned copy = 0u, key = 0u;
         view.title_animation_tick = tick;
@@ -44,8 +52,12 @@ int main(void)
         for (i = 0; i < commands.count; ++i) {
             const sp_render_command *c = &commands.commands[i];
             if (c->src_asset_id == 31 && c->op == SP_RENDER_COPY) {
-                CHECK(i == 0u && c->width == 960u && c->height == 540u);
-                ++copy;
+                /* 整张封面只在首条复制；之后是瀑布/水面的局部不透明复制。 */
+                if (i == 0u) CHECK(c->width == 960u && c->height == 540u);
+                else CHECK(c->width < 960u && c->height <= 80u &&
+                           c->dst_x >= 0 && c->dst_x + (int32_t)c->width <= 960 &&
+                           c->dst_y >= 0 && c->dst_y + (int32_t)c->height <= 540);
+                if (c->width == 960u && c->height == 540u) ++copy;
             }
             if (c->src_asset_id == 32 && c->op == SP_RENDER_KEY) {
                 CHECK(c->src_x >= 0 && c->src_x <= 168);
@@ -59,10 +71,8 @@ int main(void)
             }
         }
         CHECK(copy == 1u);
-        CHECK(key == 14u); /* 13 ambient elements + one animated cursor */
+        CHECK(key == 0u); /* 宽屏封面已烘焙，旧环境特效不参与运行时。 */
         CHECK(commands.commands[commands.count-1].op == SP_RENDER_KEY);
-        CHECK(commands.commands[commands.count-1].src_y == 72); /* cursor row */
-        CHECK(commands.commands[commands.count-1].src_x == (int32_t)((tick / 6u) * 24u));
     }
     CHECK(snapshot.tick == 0); /* title art must not advance deterministic game core */
     input.pressed = SP_INPUT_CONFIRM;
@@ -71,6 +81,20 @@ int main(void)
     CHECK(snapshot.phase == SP_GAME_PHASE_RUNNING);
     CHECK(sp_game_view_build(game, &snapshot, &view, &commands) == SP_VIEW_OK);
     CHECK(commands.commands[0].src_asset_id != 31);
+    {   /* 溶解进入战斗：最后一条是半透明整张封面，不透明度随剩余步数递减。 */
+        const sp_render_command *last;
+        uint8_t previous = 255u;
+        for (tick = SP_VIEW_TITLE_EXIT_FADE; tick > 0u; --tick) {
+            view.title_exit_fade = (uint8_t)tick;
+            CHECK(sp_game_view_build(game, &snapshot, &view, &commands) == SP_VIEW_OK);
+            last = &commands.commands[commands.count - 1u];
+            CHECK(last->op == SP_RENDER_ALPHA && last->src_asset_id == 31 &&
+                  last->width == 960u && last->height == 540u);
+            CHECK(last->alpha <= previous);
+            previous = last->alpha;
+        }
+        view.title_exit_fade = 0u;
+    }
     puts("title animation: static art + looped sprites + enter transition OK");
     return 0;
 }

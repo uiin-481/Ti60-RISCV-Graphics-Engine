@@ -1,0 +1,5 @@
+game sprites=1014 commands=1077
+pause sprites=1184 commands=1251
+boss sprites=62 commands=127
+victory sprites=221 commands=238
+defeat sprites=219 commands=236

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build platform/pc/enemy_sprites.h from three editable 128x32 PNG sheets.
+"""Build platform/pc/enemy_sprites.h from two 256x32 and one 128x32 PNG sheet.
 
 Run from any directory: python tools/build_enemy_sprites_header.py
 Optional: --assets-dir DIR --output FILE (useful for offline validation).
@@ -23,18 +23,18 @@ def convert(assets_dir: Path, output: Path) -> None:
         "#ifndef SP_ENEMY_SPRITES_H",
         "#define SP_ENEMY_SPRITES_H",
         "#include <stdint.h>",
-        "/* 4 frames at 32x32 each, horizontal 128x32, little-endian RGB565, key=0xF81F. */",
-        "#define SP_ENEMY_SHEET_WIDTH 128u",
+        "/* Chaser/sprinter 8 frames x 32px; armored_walk 4 frames (unused in runtime). */",
+        "#define SP_ENEMY_SHEET_WIDTH 256u",
         "#define SP_ENEMY_SHEET_HEIGHT 32u",
         "#define SP_ENEMY_FRAME_SIZE 32u",
     ]
     for name in ENEMIES:
-        data = read_sprite(assets_dir / f"{name}_walk.png", (128, 32))
+        data = read_sprite(assets_dir / f"{name}_walk.png", (128 if name == "armored" else 256, 32))
         lines.append(f"/* Source: assets/enemies/{name}_walk.png */")
         lines.append(c_array("sp_enemy_" + name, data, bytes_per_line=16, spacing=" "))
     lines.append("#endif")
     atomic_write_ascii(output, "\n".join(lines) + "\n")
-    print(f"RGB565 enemy header updated: {output} ({len(ENEMIES)} 128x32 sprite sheets)")
+    print(f"RGB565 enemy header updated: {output} ({len(ENEMIES)} converted sprite sheets)")
 
 
 def main() -> int:

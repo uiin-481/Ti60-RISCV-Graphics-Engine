@@ -32,13 +32,15 @@ static uint32_t key_action(WPARAM key)
     case 'R': return SP_INPUT_RESTART;
     case VK_SPACE: return SP_INPUT_BURST;
     case VK_SHIFT: return SP_INPUT_FOCUS;
+    case 'F': return SP_INPUT_DRONE_TOGGLE;
+    case VK_HOME: return SP_INPUT_HOME;
     default: return 0;
     }
 }
 static uint32_t held_keys(HWND window)
 {
     static const unsigned keys[]={'W','S','A','D',VK_UP,VK_DOWN,VK_LEFT,VK_RIGHT,
-        VK_RETURN,'P',VK_ESCAPE,'R',VK_SPACE,VK_SHIFT};
+        VK_RETURN,'P',VK_ESCAPE,'R',VK_SPACE,VK_SHIFT,'F',VK_HOME};
     uint32_t result=0;
     if (GetForegroundWindow()!=window) return 0;
     for (unsigned i=0;i<sizeof(keys)/sizeof(keys[0]);++i)
@@ -156,6 +158,7 @@ int WINAPI WinMain(HINSTANCE instance,HINSTANCE previous,LPSTR command_line,int 
         if (sp_runtime_render(&runtime,&list) || sp_sw_execute(&target,&assets,&list)!=SP_RENDER_OK) {
             MessageBoxA(window,"Frame rendering failed","Starport",MB_ICONERROR); break;
         }
+        runtime.view.debug.sprites=(uint32_t)list.sprites;
         InvalidateRect(window,NULL,FALSE); UpdateWindow(window);
         if (accumulator<1.0/SP_GAME_TICK_HZ) Sleep(1);
     }

@@ -1,0 +1,9 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Configuring done (0.9s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+[0/4] Re-checking globbed directories...
+[1/6] Building C object CMakeFiles/sp_v56_board_integration_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[2/6] Building C object CMakeFiles/sp_v56_board_integration_tests.dir/tests/test_v56_board_integration.c.obj
+[3/6] Linking C executable sp_v56_board_integration_tests.exe

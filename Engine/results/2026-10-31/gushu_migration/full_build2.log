@@ -1,0 +1,198 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Configuring done (1.3s)
+-- Generating done (0.4s)
+-- Build files have been written to: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+[0/4] Re-checking globbed directories...
+[1/94] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[2/94] Building C object CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj
+[3/94] Building C object CMakeFiles/sp_game.dir/src/core/demo_console.c.obj
+[4/94] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+[5/94] Building C object CMakeFiles/sp_player_low_hp_key_tests.dir/tests/test_player_low_hp_key.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c: In function 'check_player':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c:41:16: warning: conversion from 'uint64_t' {aka 'long long unsigned int'} to 'uint32_t' {aka 'unsigned int'} may change value [-Wconversion]
+   41 |     ctx.tick = tick;
+      |                ^~~~
+[6/94] Building C object CMakeFiles/sp_armored_ray_budget_tests.dir/tests/test_armored_ray_budget.c.obj
+[7/94] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[8/94] Building C object CMakeFiles/sp_v4_progression_tests.dir/tests/test_v4_progression.c.obj
+[9/94] Building C object CMakeFiles/sp_enemy_behavior_tests.dir/tests/test_enemy_behavior.c.obj
+[10/94] Linking C static library libsp_game.a
+[11/94] Building C object CMakeFiles/sp_enemy_collision_tests.dir/tests/test_enemy_collision.c.obj
+[12/94] Building C object CMakeFiles/sp_armored_laser_tests.dir/tests/test_armored_laser.c.obj
+[13/94] Linking C static library libsp_game_view.a
+[14/94] Building C object CMakeFiles/sp_attack_fx_tests.dir/tests/test_attack_fx.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c: In function 'render_single':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c:53:14: warning: conversion from 'uint64_t' {aka 'long long unsigned int'} to 'uint32_t' {aka 'unsigned int'} may change value [-Wconversion]
+   53 |     ctx.tick=tick;
+      |              ^~~~
+[15/94] Building C object CMakeFiles/sp_enemy_feedback_view_tests.dir/tests/test_enemy_feedback_view.c.obj
+[16/94] Building C object CMakeFiles/sp_enemy_sprites_tests.dir/tests/test_enemy_sprites.c.obj
+[17/94] Building C object CMakeFiles/sp_burst_skill_tests.dir/tests/test_burst_skill.c.obj
+[18/94] Building C object CMakeFiles/sp_hud_static_tests.dir/tests/test_hud_static.c.obj
+[19/94] Building C object CMakeFiles/sp_regeneration_tests.dir/tests/test_regeneration.c.obj
+[20/94] Building C object CMakeFiles/sp_v7d_boundary_upgrade_tests.dir/tests/test_v7d_boundary_upgrade.c.obj
+[21/94] Building C object CMakeFiles/sp_infinite_core_tests.dir/tests/test_infinite_core.c.obj
+[22/94] Building C object CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj
+[23/94] Building C object CMakeFiles/sp_port_tests.dir/tests/test_port.c.obj
+[24/94] Building C object CMakeFiles/sp_v7l_weapon_visual_tests.dir/tests/test_v7l_weapon_visual.c.obj
+[25/94] Building C object CMakeFiles/sp_v7t_boss_tests.dir/tests/test_v7t_boss.c.obj
+[26/94] Building C object CMakeFiles/sp_stealth_enemy_tests.dir/tests/test_stealth_enemy.c.obj
+[27/94] Building C object CMakeFiles/sp_v7k_evolution_tests.dir/tests/test_v7k_evolution.c.obj
+[28/94] Building C object CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj
+FAILED: [code=1] CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj -MF CMakeFiles\sp_v7z_finale_cinematics_tests.dir\tests\test_v7z_finale_cinematics.c.obj.d -o CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c: In function 'view_cinematic':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:34:36: error: 'sp_view_asset_map' has no member named 'boss_cinematic_asset'
+   34 |     v.assets.boss_asset=35;v.assets.boss_cinematic_asset=77;
+      |                                    ^
+[29/94] Building C object CMakeFiles/sp_v7s_player_view_tests.dir/tests/test_v7s_player_view.c.obj
+[30/94] Building C object CMakeFiles/sp_huishi_core_tests.dir/tests/test_huishi_r4_core.c.obj
+[31/94] Building C object CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj
+[32/94] Building C object CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj
+FAILED: [code=1] CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj -MF CMakeFiles\sp_gushu_curtain_tests.dir\tests\test_v55_boss_curtain.c.obj.d -o CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c: In function 'fixture':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:30:30: error: passing argument 1 of 'sp_mark_destroy' from incompatible pointer type [-Wincompatible-pointer-types]
+   30 |         else sp_mark_destroy(e);
+      |                              ^
+      |                              |
+      |                              sp_entity_slot *
+In file included from C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:7:
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/core/game.c:974:38: note: expected 'sp_game *' but argument is of type 'sp_entity_slot *'
+  974 | static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
+      |                             ~~~~~~~~~^~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:30:14: error: too few arguments to function 'sp_mark_destroy'
+   30 |         else sp_mark_destroy(e);
+      |              ^~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/core/game.c:974:13: note: declared here
+  974 | static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
+      |             ^~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c: In function 'combined_ring_gaps_and_mirror':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:110:65: error: passing argument 1 of 'sp_mark_destroy' from incompatible pointer type [-Wincompatible-pointer-types]
+  110 |         for(facing=0u;facing<2u;++facing){sp_mark_destroy(bosses[facing]);sp_flush_destroyed(games[facing]);}
+      |                                                           ~~~~~~^~~~~~~~
+      |                                                                 |
+      |                                                                 sp_entity_slot *
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/core/game.c:974:38: note: expected 'sp_game *' but argument is of type 'sp_entity_slot *'
+  974 | static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
+      |                             ~~~~~~~~~^~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:110:43: error: too few arguments to function 'sp_mark_destroy'
+  110 |         for(facing=0u;facing<2u;++facing){sp_mark_destroy(bosses[facing]);sp_flush_destroyed(games[facing]);}
+      |                                           ^~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/core/game.c:974:13: note: declared here
+  974 | static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
+      |             ^~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c: In function 'actual_birth_damage_protection':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:170:39: error: passing argument 1 of 'sp_mark_destroy' from incompatible pointer type [-Wincompatible-pointer-types]
+  170 |             else sp_mark_destroy(shots[i]);
+      |                                  ~~~~~^~~
+      |                                       |
+      |                                       sp_entity_slot *
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/core/game.c:974:38: note: expected 'sp_game *' but argument is of type 'sp_entity_slot *'
+  974 | static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
+      |                             ~~~~~~~~~^~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:170:18: error: too few arguments to function 'sp_mark_destroy'
+  170 |             else sp_mark_destroy(shots[i]);
+      |                  ^~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/core/game.c:974:13: note: declared here
+  974 | static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
+      |             ^~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:172:39: error: passing argument 1 of 'sp_mark_destroy' from incompatible pointer type [-Wincompatible-pointer-types]
+  172 |         CHECK(chosen);sp_mark_destroy(boss);sp_flush_destroyed(game);hp=game->player_hp;
+      |                                       ^~~~
+      |                                       |
+      |                                       sp_entity_slot *
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/core/game.c:974:38: note: expected 'sp_game *' but argument is of type 'sp_entity_slot *'
+  974 | static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
+      |                             ~~~~~~~~~^~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:172:23: error: too few arguments to function 'sp_mark_destroy'
+  172 |         CHECK(chosen);sp_mark_destroy(boss);sp_flush_destroyed(game);hp=game->player_hp;
+      |                       ^~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/core/game.c:974:13: note: declared here
+  974 | static void sp_mark_destroy(sp_game *game, sp_entity_slot *slot)
+      |             ^~~~~~~~~~~~~~~
+[33/94] Building C object CMakeFiles/sp_gushu_birds_tests.dir/tests/test_v42_divine_birds.c.obj
+FAILED: [code=1] CMakeFiles/sp_gushu_birds_tests.dir/tests/test_v42_divine_birds.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_gushu_birds_tests.dir/tests/test_v42_divine_birds.c.obj -MF CMakeFiles\sp_gushu_birds_tests.dir\tests\test_v42_divine_birds.c.obj.d -o CMakeFiles/sp_gushu_birds_tests.dir/tests/test_v42_divine_birds.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c: In function 'main':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c:162:33: error: 'SP_RENDER_FLAG_ROTATE' undeclared (first use in this function); did you mean 'SP_RENDER_FLAG_KEY_ENABLE'?
+  162 |                 CHECK((c->flags&SP_RENDER_FLAG_ROTATE)!=0u);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c:8:28: note: in definition of macro 'CHECK'
+    8 | #define CHECK(e) do { if(!(e)){ fprintf(stderr,"V42 FAIL %s:%d %s\n",__FILE__,__LINE__,#e);return 1;} } while(0)
+      |                            ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c:162:33: note: each undeclared identifier is reported only once for each function it appears in
+  162 |                 CHECK((c->flags&SP_RENDER_FLAG_ROTATE)!=0u);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c:8:28: note: in definition of macro 'CHECK'
+    8 | #define CHECK(e) do { if(!(e)){ fprintf(stderr,"V42 FAIL %s:%d %s\n",__FILE__,__LINE__,#e);return 1;} } while(0)
+      |                            ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c:163:24: error: 'sp_render_command' has no member named 'sample_width'
+  163 |                 CHECK(c->sample_width==16u && c->sample_height==16u);
+      |                        ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c:8:28: note: in definition of macro 'CHECK'
+    8 | #define CHECK(e) do { if(!(e)){ fprintf(stderr,"V42 FAIL %s:%d %s\n",__FILE__,__LINE__,#e);return 1;} } while(0)
+      |                            ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c:163:48: error: 'sp_render_command' has no member named 'sample_height'
+  163 |                 CHECK(c->sample_width==16u && c->sample_height==16u);
+      |                                                ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v42_divine_birds.c:8:28: note: in definition of macro 'CHECK'
+    8 | #define CHECK(e) do { if(!(e)){ fprintf(stderr,"V42 FAIL %s:%d %s\n",__FILE__,__LINE__,#e);return 1;} } while(0)
+      |                            ^
+[34/94] Building C object CMakeFiles/sp_v8e_fx_render_tests.dir/tests/test_v8e_fx_render.c.obj
+[35/94] Building C object CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj
+[36/94] Building C object CMakeFiles/sp_boss_rework_tests.dir/tests/test_boss_rework.c.obj
+[37/94] Linking C executable sp_v4_damage_view_tests.exe
+[38/94] Linking C executable sp_v4_progression_tests.exe
+[39/94] Linking C executable sp_offscreen_spawn_tests.exe
+[40/94] Linking C executable sp_demo_console_tests.exe
+[41/94] Linking C executable sp_world_camera_tests.exe
+[42/94] Building C object CMakeFiles/sp_v7t_boss_view_tests.dir/tests/test_v7t_boss_view.c.obj
+[43/94] Linking C executable sp_demo_mode_tests.exe
+[44/94] Linking C executable sp_weapon_modes_tests.exe
+[45/94] Linking C executable sp_game_tests.exe
+[46/94] Linking C executable sp_console_upgrades_tests.exe
+[47/94] Linking C executable sp_game_view_tests.exe
+[48/94] Linking C executable sp_title_animation_tests.exe
+[49/94] Linking C executable sp_player_low_hp_key_tests.exe
+[50/94] Linking C executable sp_player_animation_tests.exe
+[51/94] Building C object CMakeFiles/sp_gushu_patterns_tests.dir/tests/test_v53_boss_patterns.c.obj
+[52/94] Linking C executable sp_enemy_behavior_tests.exe
+[53/94] Linking C executable sp_enemy_collision_tests.exe
+[54/94] Linking C executable sp_armored_laser_tests.exe
+[55/94] Linking C executable sp_armored_ray_budget_tests.exe
+[56/94] Linking C executable sp_enemy_sprites_tests.exe
+[57/94] Linking C executable sp_enemy_feedback_view_tests.exe
+[58/94] Linking C executable sp_burst_skill_tests.exe
+[59/94] Linking C executable sp_v7d_boundary_upgrade_tests.exe
+[60/94] Linking C executable sp_attack_fx_tests.exe
+[61/94] Linking C executable sp_regeneration_tests.exe
+[62/94] Linking C executable sp_infinite_core_tests.exe
+[63/94] Building C object CMakeFiles/sp_gushu_feathers_tests.dir/tests/test_v43_bird_facing_feathers.c.obj
+[64/94] Linking C executable sp_port_tests.exe
+[65/94] Linking C executable sp_feedback_tests.exe
+[66/94] Linking C executable sp_runtime_cadence_tests.exe
+[67/94] Linking C executable sp_rect_transport_tests.exe
+[68/94] Linking C executable sp_infinite_map_tests.exe
+[69/94] Linking C executable sp_hud_static_tests.exe
+[70/94] Linking C executable sp_stealth_enemy_tests.exe
+[71/94] Linking C executable sp_v7j_ui_tests.exe
+[72/94] Linking C executable starport_game.exe
+[73/94] Linking C executable sp_v7k_evolution_tests.exe
+[74/94] Linking C executable sp_v7k_ui_tests.exe
+[75/94] Linking C executable sp_v7l_weapon_visual_tests.exe
+[76/94] Linking C executable sp_v7q_console_evolution_tests.exe
+[77/94] Linking C executable sp_v7s_player_view_tests.exe
+[78/94] Linking C executable sp_boss_rework_tests.exe
+[79/94] Linking C executable sp_v7t_boss_tests.exe
+[80/94] Linking C executable sp_v7t_boss_view_tests.exe
+[81/94] Linking C executable sp_v7v_boss_free_camera_tests.exe
+[82/94] Linking C executable sp_v7w_boss_spacing_phase_tests.exe
+[83/94] Linking C executable sp_v7y_boss_wall_turn_tests.exe
+[84/94] Linking C executable sp_v8e_dash_logic_tests.exe
+[85/94] Linking C executable sp_v8e_fx_render_tests.exe
+[86/94] Linking C executable sp_huishi_core_tests.exe
+[87/94] Linking C executable sp_gushu_patterns_tests.exe
+[88/94] Linking C executable sp_gushu_feathers_tests.exe
+ninja: build stopped: cannot make progress due to previous errors.

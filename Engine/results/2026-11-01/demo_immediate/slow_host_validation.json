@@ -1,0 +1,143 @@
+{
+  "normal_hashes": "EXACT_MATCH",
+  "demo_experience_multiplier": 16,
+  "density": [
+    {
+      "seconds": 1,
+      "active_enemies": 261,
+      "visible_centers": 0,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17940
+    },
+    {
+      "seconds": 2,
+      "active_enemies": 486,
+      "visible_centers": 0,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17884
+    },
+    {
+      "seconds": 3,
+      "active_enemies": 512,
+      "visible_centers": 0,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17828
+    },
+    {
+      "seconds": 4,
+      "active_enemies": 512,
+      "visible_centers": 137,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17772
+    },
+    {
+      "seconds": 5,
+      "active_enemies": 512,
+      "visible_centers": 322,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17716
+    },
+    {
+      "seconds": 6,
+      "active_enemies": 512,
+      "visible_centers": 462,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17662
+    },
+    {
+      "seconds": 7,
+      "active_enemies": 512,
+      "visible_centers": 497,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17610
+    },
+    {
+      "seconds": 8,
+      "active_enemies": 512,
+      "visible_centers": 505,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17554
+    },
+    {
+      "seconds": 9,
+      "active_enemies": 512,
+      "visible_centers": 508,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17498
+    },
+    {
+      "seconds": 10,
+      "active_enemies": 512,
+      "visible_centers": 509,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 17444
+    },
+    {
+      "seconds": 20,
+      "active_enemies": 512,
+      "visible_centers": 508,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 16890
+    },
+    {
+      "seconds": 30,
+      "active_enemies": 512,
+      "visible_centers": 508,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 16336
+    },
+    {
+      "seconds": 40,
+      "active_enemies": 512,
+      "visible_centers": 509,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 15782
+    },
+    {
+      "seconds": 50,
+      "active_enemies": 512,
+      "visible_centers": 509,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 15228
+    },
+    {
+      "seconds": 60,
+      "active_enemies": 512,
+      "visible_centers": 508,
+      "hp": 100,
+      "level": 1,
+      "upgrade_confirmations": 0,
+      "remaining_ticks": 14674
+    }
+  ],
+  "demo_damage_immunity_and_clock": "PASS",
+  "initial_stats": "DEFAULT"
+}

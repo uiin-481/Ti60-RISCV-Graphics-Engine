@@ -1,0 +1,17 @@
+{
+  "burst_skill": "PASS: four bands, single hit, moving targets, cooldown",
+  "enemy_collision": "PASS: 3571 invariant steps, populations 96 and 768, cached counts checked",
+  "visible_blink_enemy": "PASS",
+  "culling_pixel_equivalence": {
+    "cases": 9,
+    "pixels_each": 518400,
+    "mismatches_each": 0
+  },
+  "baseline_reused_pause_frame": {
+    "draw_ms": 0.005325,
+    "pixels": 518400,
+    "mismatches": 0,
+    "path": "static_reuse_174633/ab_results.json"
+  },
+  "scope_reduction": "User requested shorter duration; final version measured once instead of flashing each intermediate version."
+}

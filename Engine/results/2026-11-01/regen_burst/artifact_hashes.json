@@ -1,0 +1,8 @@
+{
+  "checks": 390,
+  "sha256": {
+    "firmware\\soc_controller.bin": "f3704d434d7da1cdfc9ed847c3b91436205ab547e1904b338b36e6ab2ba9d999",
+    "firmware\\starport.spak": "b91615aa2bd7f40e62031561e446bac46c709705431b6c47dd5c29c3959b3bbe",
+    "pc\\starport_game.exe": "887d2142855d7b5f13a7786c373d1a31d2d19abd2f48dcd271437edc252f3ba2"
+  }
+}

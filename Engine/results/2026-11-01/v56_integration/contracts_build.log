@@ -1,0 +1,19 @@
+[0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Configuring done (1.1s)
+-- Generating done (0.3s)
+-- Build files have been written to: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+[0/4] Re-checking globbed directories...
+[1/13] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[2/13] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1028:17: warning: 'sp_min_u32' defined but not used [-Wunused-function]
+ 1028 | static uint32_t sp_min_u32(uint32_t a, uint32_t b)
+      |                 ^~~~~~~~~~
+[3/13] Linking C static library libsp_game_view.a
+[4/13] Linking C executable sp_title_animation_tests.exe
+[5/13] Building C object CMakeFiles/sp_v56_carryover_tests.dir/tests/test_v56_phase_carryover.c.obj
+[6/13] Building C object CMakeFiles/sp_v56_jade_core_tests.dir/tests/test_v56_jade_core.c.obj
+[7/13] Building C object CMakeFiles/sp_v56_assembly_tests.dir/tests/test_v56_boss_assembly.c.obj
+[8/13] Linking C executable sp_v56_carryover_tests.exe
+[9/13] Linking C executable sp_v56_jade_core_tests.exe
+[10/13] Linking C executable sp_v56_assembly_tests.exe

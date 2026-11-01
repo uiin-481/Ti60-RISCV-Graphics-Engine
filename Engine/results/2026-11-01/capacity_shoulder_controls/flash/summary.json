@@ -1,0 +1,40 @@
+{
+  "status": "SHOULDER_CONTROLS_FLASH_PASS",
+  "application_bytes": 172054,
+  "application_sha256": "4c5e399005b7e036164d6f66b7106902c5bc33d4d386d307d414b2f591929bf7",
+  "backup_sha256": "b7297b87be92cd302743b6a73ee92495820673cd84d537416e6687691742c21c",
+  "asset_written": false,
+  "physical_cold_boot_tested": false,
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 8.640999999999622,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 6.546999999998661,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write",
+      "returncode": 0,
+      "seconds": 16.389999999999418,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "readback",
+      "returncode": 0,
+      "seconds": 4.813000000001921,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 12.437000000001717,
+      "recovered_vendor_error": false
+    }
+  ]
+}

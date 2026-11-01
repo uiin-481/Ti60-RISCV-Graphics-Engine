@@ -1,0 +1,344 @@
+{
+  "status": "DEMO_MIXED_768_DEPLOYED_AND_MEASURED",
+  "normal_mode": "unchanged; exact state-hash and population match",
+  "demo": {
+    "target": 768,
+    "spawn_chances_percent": {
+      "chaser": 25,
+      "sprinter": 25,
+      "armored": 25,
+      "blink": 25
+    },
+    "spawn_attempts_per_step": 12,
+    "player_immunity": true,
+    "starting_weapons": "original defaults",
+    "xp_cost_multiplier": 16
+  },
+  "host": {
+    "normal_population_and_hashes": "EXACT_MATCH",
+    "density": [
+      {
+        "seconds": 1,
+        "active_enemies": 279,
+        "visible_centers": 0,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17940
+      },
+      {
+        "seconds": 2,
+        "active_enemies": 497,
+        "visible_centers": 15,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17886
+      },
+      {
+        "seconds": 3,
+        "active_enemies": 730,
+        "visible_centers": 31,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17828
+      },
+      {
+        "seconds": 4,
+        "active_enemies": 768,
+        "visible_centers": 103,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17774
+      },
+      {
+        "seconds": 5,
+        "active_enemies": 768,
+        "visible_centers": 203,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17718
+      },
+      {
+        "seconds": 6,
+        "active_enemies": 768,
+        "visible_centers": 314,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17663
+      },
+      {
+        "seconds": 7,
+        "active_enemies": 768,
+        "visible_centers": 399,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17608
+      },
+      {
+        "seconds": 8,
+        "active_enemies": 768,
+        "visible_centers": 495,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17552
+      },
+      {
+        "seconds": 9,
+        "active_enemies": 768,
+        "visible_centers": 560,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17496
+      },
+      {
+        "seconds": 10,
+        "active_enemies": 768,
+        "visible_centers": 619,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 17442
+      },
+      {
+        "seconds": 20,
+        "active_enemies": 768,
+        "visible_centers": 736,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 16888
+      },
+      {
+        "seconds": 30,
+        "active_enemies": 768,
+        "visible_centers": 730,
+        "hp": 100,
+        "level": 1,
+        "upgrade_confirmations": 0,
+        "remaining_ticks": 16334
+      }
+    ],
+    "kinds_chaser_sprinter_armored_stealth": [
+      [
+        69,
+        75,
+        65,
+        70
+      ],
+      [
+        124,
+        127,
+        128,
+        118
+      ],
+      [
+        181,
+        186,
+        189,
+        174
+      ],
+      [
+        194,
+        195,
+        198,
+        181
+      ],
+      [
+        194,
+        194,
+        198,
+        182
+      ],
+      [
+        195,
+        192,
+        199,
+        182
+      ],
+      [
+        195,
+        190,
+        200,
+        183
+      ],
+      [
+        196,
+        188,
+        201,
+        183
+      ],
+      [
+        196,
+        188,
+        201,
+        183
+      ],
+      [
+        196,
+        187,
+        201,
+        184
+      ],
+      [
+        201,
+        175,
+        204,
+        188
+      ],
+      [
+        200,
+        165,
+        208,
+        195
+      ]
+    ]
+  },
+  "board": {
+    "status": "DEMO_MIXED_768_BOARD_MEASURED",
+    "frames": 126,
+    "logged_total": 2310,
+    "average_fps": 40.86,
+    "one_percent_low_fps": 30.0,
+    "p99_frame_ms": 33.333,
+    "logic_steps_per_frame": 1.0,
+    "logic_ms": 11.467,
+    "view_ms": 10.912,
+    "draw_ms": 13.232,
+    "commands": 1737.9,
+    "enemies": 768.0,
+    "sprites": 1673.7,
+    "window_game_speed_percent": 68.11,
+    "game_speed_percent": 85.25,
+    "cpu_max_ms": 26.08,
+    "gpu_max_ms": 15.308,
+    "minimum_enemies": 768,
+    "tick_advanced_fraction": 0.92,
+    "visible_enemy_centers_observed": 689,
+    "world_enemies_at_observation": 768,
+    "world_enemy_kinds": {
+      "3": 142,
+      "12": 215,
+      "4": 243,
+      "2": 168
+    },
+    "visible_enemy_kinds": {
+      "12": 188,
+      "4": 217,
+      "2": 153,
+      "3": 131
+    },
+    "snapshot_before": {
+      "tick": 923,
+      "phase": 1,
+      "player_hp": 100,
+      "active_enemies": 768,
+      "active_entities": 777,
+      "active_projectiles": 3,
+      "demo_active": 0,
+      "demo_target": 0,
+      "boss_hp": 0,
+      "boss_max_hp": 0,
+      "boss_phase": 0,
+      "boss_bullet_count": 0,
+      "boss_pattern_tick": 0,
+      "boss_pattern_variant": 0,
+      "boss_attack_warning": 0,
+      "boss_transition_ticks": 0,
+      "boss_attack": 0,
+      "bolt_mode": 0,
+      "evolution_stage": 0,
+      "boss_entry_elapsed": 0,
+      "boss_assembly_active": 0,
+      "boss_essence_count": 0,
+      "drone_mode": 0,
+      "drone_hunt_unlocked": 0,
+      "drone_switch_ticks": 0,
+      "graze_count": 0
+    },
+    "snapshot_after": {
+      "tick": 1158,
+      "phase": 1,
+      "player_hp": 100,
+      "active_enemies": 768,
+      "active_entities": 798,
+      "active_projectiles": 3,
+      "demo_active": 0,
+      "demo_target": 0,
+      "boss_hp": 0,
+      "boss_max_hp": 0,
+      "boss_phase": 0,
+      "boss_bullet_count": 0,
+      "boss_pattern_tick": 0,
+      "boss_pattern_variant": 0,
+      "boss_attack_warning": 0,
+      "boss_transition_ticks": 0,
+      "boss_attack": 0,
+      "bolt_mode": 0,
+      "evolution_stage": 0,
+      "boss_entry_elapsed": 0,
+      "boss_assembly_active": 0,
+      "boss_essence_count": 0,
+      "drone_mode": 0,
+      "drone_hunt_unlocked": 0,
+      "drone_switch_ticks": 0,
+      "graze_count": 0
+    },
+    "jtag_in_measurement_window": false,
+    "starting_weapons": true,
+    "ghost_enabled": false,
+    "experience_overrides": false,
+    "normal_rules_unchanged": true,
+    "cold_boot_tested": false,
+    "final_state": "live_demo_left_running"
+  },
+  "flash": {
+    "status": "DEMO_MIXED_768_FLASH_PASS",
+    "application_bytes": 171982,
+    "application_sha256": "5d90ac3be104da516174976bac5c8e3e33538a73137c08e816105c3e3fe6b2d5",
+    "backup_sha256": "6294bbd1ddcf4e1edb1f650c3f6471710d67435cd1e9a98ffa83e0681b226943",
+    "asset_written": false,
+    "physical_cold_boot_tested": false,
+    "operations": [
+      {
+        "stage": "bridge",
+        "returncode": 0,
+        "seconds": 8.2029999999977,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "backup",
+        "returncode": 0,
+        "seconds": 4.922000000002299,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "write",
+        "returncode": 0,
+        "seconds": 15.28099999999904,
+        "recovered_vendor_error": true
+      },
+      {
+        "stage": "readback",
+        "returncode": 0,
+        "seconds": 4.875,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "boot",
+        "returncode": 0,
+        "seconds": 11.421999999998661,
+        "recovered_vendor_error": false
+      }
+    ]
+  },
+  "conclusion": "768 mixed enemies exceed the current 60 FPS budget; CPU logic plus view averages 22.379 ms. The exact stable-60 mixed-population limit is not yet measured.",
+  "scope": "Only game.c spawn selection/limit and README changed; assets and RTL unchanged; source matches firmware snapshot; game left running."
+}

@@ -1,0 +1,84 @@
+{
+  "normal_baseline_population_and_hashes": "EXACT_MATCH",
+  "demo_density": [
+    {
+      "mode": "natural",
+      "seconds": 15,
+      "enemies": 83,
+      "in_centered_view": 48,
+      "level": 7
+    },
+    {
+      "mode": "natural",
+      "seconds": 30,
+      "enemies": 115,
+      "in_centered_view": 64,
+      "level": 11
+    },
+    {
+      "mode": "natural",
+      "seconds": 60,
+      "enemies": 166,
+      "in_centered_view": 111,
+      "level": 20
+    },
+    {
+      "mode": "natural",
+      "seconds": 90,
+      "enemies": 243,
+      "in_centered_view": 142,
+      "level": 27
+    },
+    {
+      "mode": "natural",
+      "seconds": 120,
+      "enemies": 502,
+      "in_centered_view": 317,
+      "level": 27
+    },
+    {
+      "mode": "boss",
+      "phase": 1,
+      "variant": 0,
+      "peak_bullets": 349,
+      "peak_in_centered_view": 301
+    },
+    {
+      "mode": "boss",
+      "phase": 1,
+      "variant": 1,
+      "peak_bullets": 352,
+      "peak_in_centered_view": 296
+    },
+    {
+      "mode": "boss",
+      "phase": 2,
+      "variant": 0,
+      "peak_bullets": 423,
+      "peak_in_centered_view": 338
+    },
+    {
+      "mode": "boss",
+      "phase": 2,
+      "variant": 1,
+      "peak_bullets": 512,
+      "peak_in_centered_view": 412
+    },
+    {
+      "mode": "boss",
+      "phase": 3,
+      "variant": 0,
+      "peak_bullets": 767,
+      "peak_in_centered_view": 618
+    },
+    {
+      "mode": "boss",
+      "phase": 3,
+      "variant": 1,
+      "peak_bullets": 463,
+      "peak_in_centered_view": 371
+    }
+  ],
+  "curtain_geometry": "PASS",
+  "six_boss_patterns": "PASS"
+}

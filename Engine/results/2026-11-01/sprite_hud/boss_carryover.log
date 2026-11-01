@@ -1,0 +1,3 @@
+V56: all three old motion types match a no-transition control, through pause and world rebasing.
+V56: retained bullets still hit; near misses do not score; birth protection never restarts.
+V56: 12000 updates, 18 phase changes, 10237 births, 1278 overlapping intro ticks, peak 476/800, no missed volleys.

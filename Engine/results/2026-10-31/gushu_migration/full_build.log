@@ -1,0 +1,475 @@
+[0/2] Re-checking globbed directories...
+[1/97] Building C object CMakeFiles/sp_console_hotkeys_tests.dir/tests/test_console_hotkeys.c.obj
+[2/97] Building C object CMakeFiles/sp_v4_damage_view_tests.dir/tests/test_v4_damage_view.c.obj
+[3/97] Building C object CMakeFiles/sp_offscreen_spawn_tests.dir/tests/test_offscreen_spawn.c.obj
+[4/97] Building C object CMakeFiles/sp_world_camera_tests.dir/tests/test_world_camera.c.obj
+[5/97] Building C object CMakeFiles/sp_render_tests.dir/tests/test_render.c.obj
+[6/97] Building C object CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj
+FAILED: [code=1] CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj -MF CMakeFiles\sp_game_tests.dir\tests\test_game.c.obj.d -o CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c: In function 'test_invalid_inputs_and_settlement':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:191:59: error: 'SP_BOSS_HP_MAX' undeclared (first use in this function)
+  191 |     CHECK(snapshot.boss_mode == 1u && snapshot.boss_hp == SP_BOSS_HP_MAX);
+      |                                                           ^~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:9:29: note: in definition of macro 'CHECK'
+    9 | #define CHECK(c) do { if (!(c)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:191:59: note: each undeclared identifier is reported only once for each function it appears in
+  191 |     CHECK(snapshot.boss_mode == 1u && snapshot.boss_hp == SP_BOSS_HP_MAX);
+      |                                                           ^~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:9:29: note: in definition of macro 'CHECK'
+    9 | #define CHECK(c) do { if (!(c)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:198:63: error: 'sp_game_snapshot' has no member named 'boss_death_ticks'; did you mean 'boss_attack'?
+  198 |     CHECK(snapshot.phase == SP_GAME_PHASE_RUNNING && snapshot.boss_death_ticks == 1u);
+      |                                                               ^~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:9:29: note: in definition of macro 'CHECK'
+    9 | #define CHECK(c) do { if (!(c)) { fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #c); return 1; } } while (0)
+      |                             ^
+[7/97] Building C object CMakeFiles/sp_demo_console_tests.dir/tests/test_demo_console.c.obj
+[8/97] Building C object CMakeFiles/sp_demo_mode_tests.dir/tests/test_demo_mode.c.obj
+[9/97] Building C object CMakeFiles/sp_console_upgrades_tests.dir/tests/test_console_upgrades.c.obj
+[10/97] Building C object CMakeFiles/sp_weapon_modes_tests.dir/tests/test_weapon_modes.c.obj
+[11/97] Building C object CMakeFiles/sp_game_view_tests.dir/tests/test_game_view.c.obj
+[12/97] Building C object CMakeFiles/sp_title_animation_tests.dir/tests/test_title_animation.c.obj
+[13/97] Building C object CMakeFiles/sp_player_animation_tests.dir/tests/test_player_animation.c.obj
+[14/97] Building C object CMakeFiles/sp_player_low_hp_key_tests.dir/tests/test_player_low_hp_key.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c: In function 'check_player':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c:41:16: warning: conversion from 'uint64_t' {aka 'long long unsigned int'} to 'uint32_t' {aka 'unsigned int'} may change value [-Wconversion]
+   41 |     ctx.tick = tick;
+      |                ^~~~
+In file included from C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c:5:
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c: At top level:
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1476:13: warning: 'sp_emit_upgrade_icon' defined but not used [-Wunused-function]
+ 1476 | static bool sp_emit_upgrade_icon(sp_view_emit_context *ctx, uint16_t upgrade_id,
+      |             ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1459:17: warning: 'sp_upgrade_route_rule' defined but not used [-Wunused-function]
+ 1459 | static uint16_t sp_upgrade_route_rule(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1449:17: warning: 'sp_upgrade_route_fill' defined but not used [-Wunused-function]
+ 1449 | static uint16_t sp_upgrade_route_fill(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1439:17: warning: 'sp_upgrade_route_accent' defined but not used [-Wunused-function]
+ 1439 | static uint16_t sp_upgrade_route_accent(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1110:13: warning: 'sp_emit_progress_bar' defined but not used [-Wunused-function]
+ 1110 | static bool sp_emit_progress_bar(sp_view_emit_context *ctx, int32_t x, int32_t y,
+      |             ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:146:13: warning: 'sp_huishi_r4_enabled' defined but not used [-Wunused-function]
+  146 | static bool sp_huishi_r4_enabled(const sp_view_asset_map *a)
+      |             ^~~~~~~~~~~~~~~~~~~~
+[15/97] Building C object CMakeFiles/sp_armored_ray_budget_tests.dir/tests/test_armored_ray_budget.c.obj
+[16/97] Building C object CMakeFiles/sp_v4_progression_tests.dir/tests/test_v4_progression.c.obj
+[17/97] Building C object CMakeFiles/sp_enemy_feedback_view_tests.dir/tests/test_enemy_feedback_view.c.obj
+In file included from C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_enemy_feedback_view.c:6:
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1476:13: warning: 'sp_emit_upgrade_icon' defined but not used [-Wunused-function]
+ 1476 | static bool sp_emit_upgrade_icon(sp_view_emit_context *ctx, uint16_t upgrade_id,
+      |             ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1459:17: warning: 'sp_upgrade_route_rule' defined but not used [-Wunused-function]
+ 1459 | static uint16_t sp_upgrade_route_rule(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1449:17: warning: 'sp_upgrade_route_fill' defined but not used [-Wunused-function]
+ 1449 | static uint16_t sp_upgrade_route_fill(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1439:17: warning: 'sp_upgrade_route_accent' defined but not used [-Wunused-function]
+ 1439 | static uint16_t sp_upgrade_route_accent(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1110:13: warning: 'sp_emit_progress_bar' defined but not used [-Wunused-function]
+ 1110 | static bool sp_emit_progress_bar(sp_view_emit_context *ctx, int32_t x, int32_t y,
+      |             ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:146:13: warning: 'sp_huishi_r4_enabled' defined but not used [-Wunused-function]
+  146 | static bool sp_huishi_r4_enabled(const sp_view_asset_map *a)
+      |             ^~~~~~~~~~~~~~~~~~~~
+[18/97] Building C object CMakeFiles/sp_enemy_behavior_tests.dir/tests/test_enemy_behavior.c.obj
+[19/97] Building C object CMakeFiles/sp_hitstop_tests.dir/tests/test_hitstop.c.obj
+[20/97] Building C object CMakeFiles/sp_armored_laser_tests.dir/tests/test_armored_laser.c.obj
+[21/97] Building C object CMakeFiles/sp_enemy_sprites_tests.dir/tests/test_enemy_sprites.c.obj
+In file included from C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_enemy_sprites.c:5:
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1476:13: warning: 'sp_emit_upgrade_icon' defined but not used [-Wunused-function]
+ 1476 | static bool sp_emit_upgrade_icon(sp_view_emit_context *ctx, uint16_t upgrade_id,
+      |             ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1459:17: warning: 'sp_upgrade_route_rule' defined but not used [-Wunused-function]
+ 1459 | static uint16_t sp_upgrade_route_rule(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1449:17: warning: 'sp_upgrade_route_fill' defined but not used [-Wunused-function]
+ 1449 | static uint16_t sp_upgrade_route_fill(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1439:17: warning: 'sp_upgrade_route_accent' defined but not used [-Wunused-function]
+ 1439 | static uint16_t sp_upgrade_route_accent(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1110:13: warning: 'sp_emit_progress_bar' defined but not used [-Wunused-function]
+ 1110 | static bool sp_emit_progress_bar(sp_view_emit_context *ctx, int32_t x, int32_t y,
+      |             ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:146:13: warning: 'sp_huishi_r4_enabled' defined but not used [-Wunused-function]
+  146 | static bool sp_huishi_r4_enabled(const sp_view_asset_map *a)
+      |             ^~~~~~~~~~~~~~~~~~~~
+[22/97] Building C object CMakeFiles/sp_enemy_collision_tests.dir/tests/test_enemy_collision.c.obj
+[23/97] Building C object CMakeFiles/sp_header_check.dir/tests/header_check.c.obj
+[24/97] Building C object CMakeFiles/sp_attack_fx_tests.dir/tests/test_attack_fx.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c: In function 'render_single':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c:53:14: warning: conversion from 'uint64_t' {aka 'long long unsigned int'} to 'uint32_t' {aka 'unsigned int'} may change value [-Wconversion]
+   53 |     ctx.tick=tick;
+      |              ^~~~
+In file included from C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c:3:
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c: At top level:
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1476:13: warning: 'sp_emit_upgrade_icon' defined but not used [-Wunused-function]
+ 1476 | static bool sp_emit_upgrade_icon(sp_view_emit_context *ctx, uint16_t upgrade_id,
+      |             ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1459:17: warning: 'sp_upgrade_route_rule' defined but not used [-Wunused-function]
+ 1459 | static uint16_t sp_upgrade_route_rule(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1449:17: warning: 'sp_upgrade_route_fill' defined but not used [-Wunused-function]
+ 1449 | static uint16_t sp_upgrade_route_fill(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1439:17: warning: 'sp_upgrade_route_accent' defined but not used [-Wunused-function]
+ 1439 | static uint16_t sp_upgrade_route_accent(uint16_t id, bool selected)
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1110:13: warning: 'sp_emit_progress_bar' defined but not used [-Wunused-function]
+ 1110 | static bool sp_emit_progress_bar(sp_view_emit_context *ctx, int32_t x, int32_t y,
+      |             ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:146:13: warning: 'sp_huishi_r4_enabled' defined but not used [-Wunused-function]
+  146 | static bool sp_huishi_r4_enabled(const sp_view_asset_map *a)
+      |             ^~~~~~~~~~~~~~~~~~~~
+[25/97] Building C object CMakeFiles/sp_riscv_memory_tests.dir/tests/test_riscv_memory.c.obj
+[26/97] Building C object CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj
+FAILED: [code=1] CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj -MF CMakeFiles\sp_feedback_tests.dir\tests\test_feedback.c.obj.d -o CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_feedback.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_feedback.c: In function 'main':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_feedback.c:57:52: error: 'sp_game' has no member named 'boss_death_ticks'
+   57 |     CHECK(boss);boss->view.flags|=SP_ENTITY_DYING;g->boss_death_ticks=2;
+      |                                                    ^~
+[27/97] Building C object CMakeFiles/sp_runtime_cadence_tests.dir/tests/test_runtime_cadence.c.obj
+[28/97] Building C object CMakeFiles/sp_board_frame.dir/tools/render_board_frame.c.obj
+[29/97] Building C object CMakeFiles/sp_burst_skill_tests.dir/tests/test_burst_skill.c.obj
+[30/97] Building C object CMakeFiles/sp_regeneration_tests.dir/tests/test_regeneration.c.obj
+[31/97] Building C object CMakeFiles/sp_infinite_core_tests.dir/tests/test_infinite_core.c.obj
+[32/97] Building C object CMakeFiles/sp_stealth_enemy_tests.dir/tests/test_stealth_enemy.c.obj
+[33/97] Building C object CMakeFiles/sp_v7d_boundary_upgrade_tests.dir/tests/test_v7d_boundary_upgrade.c.obj
+[34/97] Building C object CMakeFiles/sp_v7l_weapon_visual_tests.dir/tests/test_v7l_weapon_visual.c.obj
+FAILED: [code=1] CMakeFiles/sp_v7l_weapon_visual_tests.dir/tests/test_v7l_weapon_visual.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_v7l_weapon_visual_tests.dir/tests/test_v7l_weapon_visual.c.obj -MF CMakeFiles\sp_v7l_weapon_visual_tests.dir\tests\test_v7l_weapon_visual.c.obj.d -o CMakeFiles/sp_v7l_weapon_visual_tests.dir/tests/test_v7l_weapon_visual.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7l_weapon_visual.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7l_weapon_visual.c: In function 'main':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7l_weapon_visual.c:58:27: error: 'sp_fx_bolt' undeclared (first use in this function)
+   58 |     textures[0] = texture(sp_fx_bolt, 96u, 64u);
+      |                           ^~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7l_weapon_visual.c:58:27: note: each undeclared identifier is reported only once for each function it appears in
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7l_weapon_visual.c:59:27: error: 'sp_fx_bolt_pierce' undeclared (first use in this function); did you mean 'sp_fx_bolt_impact'?
+   59 |     textures[1] = texture(sp_fx_bolt_pierce, 144u, 96u);
+      |                           ^~~~~~~~~~~~~~~~~
+      |                           sp_fx_bolt_impact
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7l_weapon_visual.c:60:27: error: 'sp_fx_bolt_blast' undeclared (first use in this function); did you mean 'sp_fx_bolt_impact'?
+   60 |     textures[2] = texture(sp_fx_bolt_blast, 144u, 96u);
+      |                           ^~~~~~~~~~~~~~~~
+      |                           sp_fx_bolt_impact
+[35/97] Building C object CMakeFiles/sp_v7q_console_evolution_tests.dir/tests/test_v7q_console_evolution.c.obj
+[36/97] Building C object CMakeFiles/sp_v7t_boss_tests.dir/tests/test_v7t_boss.c.obj
+FAILED: [code=1] CMakeFiles/sp_v7t_boss_tests.dir/tests/test_v7t_boss.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_v7t_boss_tests.dir/tests/test_v7t_boss.c.obj -MF CMakeFiles\sp_v7t_boss_tests.dir\tests\test_v7t_boss.c.obj.d -o CMakeFiles/sp_v7t_boss_tests.dir/tests/test_v7t_boss.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c: In function 'main':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:47:43: error: 'SP_BOSS_HP_MAX' undeclared (first use in this function)
+   47 |     CHECK(sa.boss_mode==1u && sa.boss_hp==SP_BOSS_HP_MAX && sa.boss_max_hp==SP_BOSS_HP_MAX && sa.boss_phase==1u);
+      |                                           ^~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:47:43: note: each undeclared identifier is reported only once for each function it appears in
+   47 |     CHECK(sa.boss_mode==1u && sa.boss_hp==SP_BOSS_HP_MAX && sa.boss_max_hp==SP_BOSS_HP_MAX && sa.boss_phase==1u);
+      |                                           ^~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:48:13: error: 'sp_game_snapshot' has no member named 'boss_entry_ticks'
+   48 |     CHECK(sa.boss_entry_ticks>0u && sa.boss_attack==SP_BOSS_ATTACK_NONE);
+      |             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:52:13: error: 'sp_game_snapshot' has no member named 'boss_entry_ticks'
+   52 |     CHECK(sa.boss_entry_ticks==0u && sa.boss_attack==SP_BOSS_ATTACK_LOCKDOWN);
+      |             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:52:54: error: 'SP_BOSS_ATTACK_LOCKDOWN' undeclared (first use in this function); did you mean 'SP_BOSS_ATTACK_AIMED'?
+   52 |     CHECK(sa.boss_entry_ticks==0u && sa.boss_attack==SP_BOSS_ATTACK_LOCKDOWN);
+      |                                                      ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:60:23: error: 'SP_BOSS_HP_FLOOR2' undeclared (first use in this function)
+   60 |     CHECK(sa.boss_hp==SP_BOSS_HP_FLOOR2 && sa.boss_cancel_events>0u);
+      |                       ^~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:60:46: error: 'sp_game_snapshot' has no member named 'boss_cancel_events'
+   60 |     CHECK(sa.boss_hp==SP_BOSS_HP_FLOOR2 && sa.boss_cancel_events>0u);
+      |                                              ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:63:48: error: 'SP_BOSS_ATTACK_HELIX' undeclared (first use in this function); did you mean 'SP_BOSS_ATTACK_PETAL'?
+   63 |     CHECK(sa.boss_phase==2u && sa.boss_attack==SP_BOSS_ATTACK_HELIX && sa.boss_bullet_count>0u);
+      |                                                ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:73:52: error: 'SP_BOSS_ATTACK_CORE' undeclared (first use in this function); did you mean 'SP_BOSS_ATTACK_NONE'?
+   73 |     CHECK(sa.boss_weakpoint==1u && sa.boss_attack==SP_BOSS_ATTACK_CORE);
+      |                                                    ^~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:84:44: error: 'SP_BOSS_HP_FLOOR4' undeclared (first use in this function)
+   84 |     CHECK(sa.boss_phase==4u && sa.boss_hp==SP_BOSS_HP_FLOOR4 && sa.boss_transition_ticks==90u && sa.boss_overload_ticks==900u);
+      |                                            ^~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:84:100: error: 'sp_game_snapshot' has no member named 'boss_overload_ticks'
+   84 |     CHECK(sa.boss_phase==4u && sa.boss_hp==SP_BOSS_HP_FLOOR4 && sa.boss_transition_ticks==90u && sa.boss_overload_ticks==900u);
+      |                                                                                                    ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:87:27: error: 'SP_BOSS_ATTACK_LAST_STAND' undeclared (first use in this function); did you mean 'SP_BOSS_ATTACK_LASER_TELL'?
+   87 |     CHECK(sa.boss_attack==SP_BOSS_ATTACK_LAST_STAND && sa.boss_weakpoint==0u);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:89:79: error: 'sp_game_snapshot' has no member named 'boss_overload_ticks'
+   89 |     CHECK(sp_game_get_snapshot(a,&sa)==SP_GAME_OK && sa.boss_victory==0u && sa.boss_overload_ticks==1u);
+      |                                                                               ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:92:37: error: 'sp_game_snapshot' has no member named 'boss_death_ticks'; did you mean 'boss_attack'?
+   92 |     CHECK(sa.boss_victory==1u && sa.boss_death_ticks==180u && sa.boss_bullet_count==0u);
+      |                                     ^~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:7:27: note: in definition of macro 'CHECK'
+    7 | #define CHECK(x) do {if(!(x)){fprintf(stderr,"boss FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);return 1;}}while(0)
+      |                           ^
+[37/97] Building C object CMakeFiles/sp_boss_rework_tests.dir/tests/test_boss_rework.c.obj
+FAILED: [code=1] CMakeFiles/sp_boss_rework_tests.dir/tests/test_boss_rework.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_boss_rework_tests.dir/tests/test_boss_rework.c.obj -MF CMakeFiles\sp_boss_rework_tests.dir\tests\test_boss_rework.c.obj.d -o CMakeFiles/sp_boss_rework_tests.dir/tests/test_boss_rework.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c: In function 'main':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:37:28: error: 'SP_BOSS_MAX_HP' undeclared (first use in this function); did you mean 'SP_BOSS_CAST_END'?
+   37 |     CHECK(boss->view.hp == SP_BOSS_MAX_HP);
+      |                            ^~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:37:28: note: each undeclared identifier is reported only once for each function it appears in
+   37 |     CHECK(boss->view.hp == SP_BOSS_MAX_HP);
+      |                            ^~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:39:15: error: 'sp_game' has no member named 'boss_stage'
+   39 |     CHECK(game->boss_stage == 1u && game->boss_attack == SP_BOSS_ATTACK_LOCKDOWN);
+      |               ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:39:41: error: 'sp_game' has no member named 'boss_attack'
+   39 |     CHECK(game->boss_stage == 1u && game->boss_attack == SP_BOSS_ATTACK_LOCKDOWN);
+      |                                         ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:39:58: error: 'SP_BOSS_ATTACK_LOCKDOWN' undeclared (first use in this function); did you mean 'SP_BOSS_ATTACK_AIMED'?
+   39 |     CHECK(game->boss_stage == 1u && game->boss_attack == SP_BOSS_ATTACK_LOCKDOWN);
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:44:28: error: 'SP_BOSS_FLOOR_2' undeclared (first use in this function)
+   44 |     CHECK(boss->view.hp == SP_BOSS_FLOOR_2 && game->boss_shielded == 1u);
+      |                            ^~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:44:51: error: 'sp_game' has no member named 'boss_shielded'
+   44 |     CHECK(boss->view.hp == SP_BOSS_FLOOR_2 && game->boss_shielded == 1u);
+      |                                                   ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:45:15: error: 'sp_game' has no member named 'boss_shield_hits'
+   45 |     CHECK(game->boss_shield_hits == 1u);
+      |               ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:47:15: error: 'sp_game' has no member named 'boss_stage'
+   47 |     CHECK(game->boss_stage == 1u && game->boss_transition == 0u);
+      |               ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:47:41: error: 'sp_game' has no member named 'boss_transition'
+   47 |     CHECK(game->boss_stage == 1u && game->boss_transition == 0u);
+      |                                         ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:50:19: error: 'sp_game' has no member named 'boss_cancel_events'
+   50 |     cancels = game->boss_cancel_events;
+      |                   ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:51:9: error: 'sp_game' has no member named 'boss_rotation_done'
+   51 |     game->boss_rotation_done = 1u;
+      |         ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:53:15: error: 'sp_game' has no member named 'boss_stage'
+   53 |     CHECK(game->boss_stage == 2u && game->boss_shielded == 0u);
+      |               ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:53:41: error: 'sp_game' has no member named 'boss_shielded'
+   53 |     CHECK(game->boss_stage == 2u && game->boss_shielded == 0u);
+      |                                         ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:54:15: error: 'sp_game' has no member named 'boss_transition'
+   54 |     CHECK(game->boss_transition == SP_BOSS_TRANSITION_TICKS - 1u);
+      |               ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:54:36: error: 'SP_BOSS_TRANSITION_TICKS' undeclared (first use in this function); did you mean 'SP_BOSS_PATTERN_TICKS'?
+   54 |     CHECK(game->boss_transition == SP_BOSS_TRANSITION_TICKS - 1u);
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:55:49: error: 'sp_game' has no member named 'boss_cancel_events'
+   55 |     CHECK(game->boss_bullets_alive == 0u && game->boss_cancel_events == cancels + 1u);
+      |                                                 ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:59:85: error: 'SP_SPRITE_BOSS_SPARK' undeclared (first use in this function); did you mean 'SP_SPRITE_BOLT_IMPACT'?
+   59 |         if (s->alive && s->view.kind == SP_ENTITY_EXPLOSION && s->view.sprite_id == SP_SPRITE_BOSS_SPARK)
+      |                                                                                     ^~~~~~~~~~~~~~~~~~~~
+      |                                                                                     SP_SPRITE_BOLT_IMPACT
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:72:15: error: 'sp_game' has no member named 'boss_attack'
+   72 |     CHECK(game->boss_attack == SP_BOSS_ATTACK_HELIX && game->boss_transition == 0u);
+      |               ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:72:32: error: 'SP_BOSS_ATTACK_HELIX' undeclared (first use in this function); did you mean 'SP_BOSS_ATTACK_PETAL'?
+   72 |     CHECK(game->boss_attack == SP_BOSS_ATTACK_HELIX && game->boss_transition == 0u);
+      |                                ^~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:72:60: error: 'sp_game' has no member named 'boss_transition'
+   72 |     CHECK(game->boss_attack == SP_BOSS_ATTACK_HELIX && game->boss_transition == 0u);
+      |                                                            ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:75:15: error: 'sp_game' has no member named 'boss_armor_q8'
+   75 |     CHECK(game->boss_armor_q8 == 256u);
+      |               ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:76:9: error: 'sp_game' has no member named 'boss_stage_ticks'
+   76 |     game->boss_stage_ticks = sp_boss_expected_ticks[1] + SP_BOSS_ARMOR_STEP_TICKS - 1u;
+      |         ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:76:30: error: 'sp_boss_expected_ticks' undeclared (first use in this function)
+   76 |     game->boss_stage_ticks = sp_boss_expected_ticks[1] + SP_BOSS_ARMOR_STEP_TICKS - 1u;
+      |                              ^~~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:76:58: error: 'SP_BOSS_ARMOR_STEP_TICKS' undeclared (first use in this function); did you mean 'SP_BOSS_CAST_TELL_TICKS'?
+   76 |     game->boss_stage_ticks = sp_boss_expected_ticks[1] + SP_BOSS_ARMOR_STEP_TICKS - 1u;
+      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                          SP_BOSS_CAST_TELL_TICKS
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:78:15: error: 'sp_game' has no member named 'boss_armor_q8'
+   78 |     CHECK(game->boss_armor_q8 == 256u + SP_BOSS_ARMOR_STEP_Q8);
+      |               ^~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:78:41: error: 'SP_BOSS_ARMOR_STEP_Q8' undeclared (first use in this function)
+   78 |     CHECK(game->boss_armor_q8 == 256u + SP_BOSS_ARMOR_STEP_Q8);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_boss_rework.c:6:29: note: in definition of macro 'CHECK'
+    6 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "BOSS_REWORK FAIL line %d: %s\n", __LINE__, #x); return 1; } } while (0)
+      |                             ^
+[38/97] Building C object CMakeFiles/sp_v7v_boss_free_camera_tests.dir/tests/test_v7v_boss_free_camera.c.obj
+[39/97] Building C object CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj
+[40/97] Building C object CMakeFiles/sp_v7w_boss_spacing_phase_tests.dir/tests/test_v7w_boss_spacing_phase.c.obj
+[41/97] Building C object CMakeFiles/sp_v7y_boss_wall_turn_tests.dir/tests/test_v7y_boss_wall_turn.c.obj
+[42/97] Building C object CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj
+FAILED: [code=1] CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj -MF CMakeFiles\sp_v7z_finale_cinematics_tests.dir\tests\test_v7z_finale_cinematics.c.obj.d -o CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c: In function 'view_cinematic':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:34:36: error: 'sp_view_asset_map' has no member named 'boss_cinematic_asset'
+   34 |     v.assets.boss_asset=35;v.assets.boss_cinematic_asset=77;
+      |                                    ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c: In function 'main':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:60:43: error: 'SP_BOSS_HP_MAX' undeclared (first use in this function)
+   60 |     CHECK(sa.boss_mode==1u && sa.boss_hp==SP_BOSS_HP_MAX);
+      |                                           ^~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:8:28: note: in definition of macro 'CHECK'
+    8 | #define CHECK(a) do { if(!(a)){fprintf(stderr,"V7Z FAIL %d: %s\n",__LINE__,#a);return 1;} }while(0)
+      |                            ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:60:43: note: each undeclared identifier is reported only once for each function it appears in
+   60 |     CHECK(sa.boss_mode==1u && sa.boss_hp==SP_BOSS_HP_MAX);
+      |                                           ^~~~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:8:28: note: in definition of macro 'CHECK'
+    8 | #define CHECK(a) do { if(!(a)){fprintf(stderr,"V7Z FAIL %d: %s\n",__LINE__,#a);return 1;} }while(0)
+      |                            ^
+[43/97] Building C object CMakeFiles/sp_v7s_player_view_tests.dir/tests/test_v7s_player_view.c.obj
+[44/97] Building C object CMakeFiles/sp_v7k_evolution_tests.dir/tests/test_v7k_evolution.c.obj
+[45/97] Linking C executable sp_v4_progression_tests.exe
+[46/97] Building C object CMakeFiles/sp_v8e_dash_logic_tests.dir/tests/test_v8e_dash_logic.c.obj
+[47/97] Linking C executable sp_v4_damage_view_tests.exe
+[48/97] Building C object CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj
+[49/97] Linking C executable sp_world_camera_tests.exe
+[50/97] Linking C executable sp_render_tests.exe
+[51/97] Building C object CMakeFiles/sp_v7t_boss_view_tests.dir/tests/test_v7t_boss_view.c.obj
+[52/97] Linking C executable sp_offscreen_spawn_tests.exe
+[53/97] Linking C executable sp_console_hotkeys_tests.exe
+[54/97] Linking C executable sp_demo_console_tests.exe
+[55/97] Building C object CMakeFiles/sp_v8e_fx_render_tests.dir/tests/test_v8e_fx_render.c.obj
+[56/97] Linking C executable sp_weapon_modes_tests.exe
+[57/97] Linking C executable sp_game_view_tests.exe
+[58/97] Linking C executable sp_console_upgrades_tests.exe
+[59/97] Linking C executable sp_demo_mode_tests.exe
+[60/97] Linking C executable sp_title_animation_tests.exe
+[61/97] Linking C executable sp_player_animation_tests.exe
+[62/97] Linking C executable sp_player_low_hp_key_tests.exe
+[63/97] Linking C executable sp_enemy_behavior_tests.exe
+[64/97] Linking C executable sp_armored_laser_tests.exe
+[65/97] Linking C executable sp_enemy_collision_tests.exe
+[66/97] Linking C executable sp_armored_ray_budget_tests.exe
+[67/97] Linking C executable sp_enemy_sprites_tests.exe
+[68/97] Linking C executable sp_enemy_feedback_view_tests.exe
+[69/97] Linking C executable sp_attack_fx_tests.exe
+[70/97] Linking C executable sp_burst_skill_tests.exe
+[71/97] Linking C executable sp_hitstop_tests.exe
+[72/97] Linking C executable sp_header_check.exe
+[73/97] Linking C executable sp_v7d_boundary_upgrade_tests.exe
+[74/97] Linking C executable sp_riscv_memory_tests.exe
+[75/97] Linking C executable sp_regeneration_tests.exe
+[76/97] Linking C executable sp_infinite_core_tests.exe
+[77/97] Linking C executable sp_runtime_cadence_tests.exe
+[78/97] Linking C executable sp_board_frame.exe
+[79/97] Linking C executable sp_stealth_enemy_tests.exe
+[80/97] Linking C executable sp_v7j_ui_tests.exe
+[81/97] Linking C executable sp_v7k_evolution_tests.exe
+[82/97] Linking C executable sp_v7k_ui_tests.exe
+[83/97] Linking C executable sp_v7s_player_view_tests.exe
+[84/97] Linking C executable sp_v7q_console_evolution_tests.exe
+[85/97] Linking C executable sp_v7t_boss_view_tests.exe
+[86/97] Linking C executable sp_v7v_boss_free_camera_tests.exe
+[87/97] Linking C executable sp_v7w_boss_spacing_phase_tests.exe
+[88/97] Linking C executable sp_v7y_boss_wall_turn_tests.exe
+[89/97] Linking C executable sp_v8e_fx_render_tests.exe
+[90/97] Linking C executable sp_v8e_dash_logic_tests.exe
+ninja: build stopped: cannot make progress due to previous errors.

@@ -1,0 +1,5 @@
+[
+  "Engine\\software\\Game-Starport\\src\\view\\game_view.c",
+  "Engine\\software\\Game-Starport\\src\\view\\runtime.c",
+  "Engine\\software\\Game-Starport\\include\\sp\\game_view.h"
+]

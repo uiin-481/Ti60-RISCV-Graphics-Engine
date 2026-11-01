@@ -1,0 +1,148 @@
+CONSOLE ghost on
+CONSOLE demo count 384
+CONSOLE demo on
+CONSOLE upgrade all 20
+CONSOLE evolve preset lance
+CONSOLE evolve hunt
+{"name": "burst_lance_384", "note": "对照：对局中不走复用", "frames": 481, "jtag_stalled_frames_excluded": 8, "average_fps": 60.0, "dropped_frames": 0, "longest_interval_ms": 16.667, "cpu_max_ms": 24.799, "cpu_p99_ms": 12.385, "cpu_mean_ms": 9.972, "cpu_max_logic_ms": 20.19, "cpu_max_view_ms": 4.609, "gpu_max_ms": 8.4, "gpu_p99_ms": 8.283, "gpu_mean_ms": 6.788, "max_commands": 1091, "max_enemies": 384}
+{"name": "pause_menu_384", "note": "384 敌人对局中打开暂停菜单 3 秒再继续", "frames": 350, "jtag_stalled_frames_excluded": 4, "average_fps": 60.0, "dropped_frames": 0, "longest_interval_ms": 16.667, "cpu_max_ms": 13.381, "cpu_p99_ms": 11.905, "cpu_mean_ms": 6.875, "cpu_max_logic_ms": 8.728, "cpu_max_view_ms": 4.653, "gpu_max_ms": 16.853, "gpu_p99_ms": 16.846, "gpu_mean_ms": 1.8, "max_commands": 1213, "max_enemies": 384}
+{
+  "submitted": 1414,
+  "presented": 1414,
+  "tick": 858,
+  "phase": 1,
+  "enemies": 384,
+  "logic_ms": 0.0,
+  "logic_steps": 0,
+  "view_ms": 4.468075,
+  "commands": 1035,
+  "draw_ms": 7.379635,
+  "submit_ms": 0.00345,
+  "present_wait_ms": 4.776205,
+  "buffer_wait_ms": 0.0,
+  "pending": 0,
+  "capture": 3,
+  "underflows": 0,
+  "read_errors": 0,
+  "error": 0,
+  "hp": 300,
+  "boss_hp": 0,
+  "framebuffer": "0x400000",
+  "present_fps": 29.4,
+  "total_steps": 1413,
+  "dropped_steps": 164,
+  "game_speed_percent": 89.6
+}
+AB pause_384 {"capture": 0, "draw_ms": 7.38, "commands": 1035, "reuse_total": 298, "renderer": "STARPORT_BOARD_PIXELS commands=1035 pixels=518400 mismatches=0", "mismatch_detail": "", "returncode": 0}
+{
+  "submitted": 1450,
+  "presented": 1450,
+  "tick": 889,
+  "phase": 1,
+  "enemies": 384,
+  "logic_ms": 0.0,
+  "logic_steps": 0,
+  "view_ms": 4.589695,
+  "commands": 1045,
+  "draw_ms": 7.25701,
+  "submit_ms": 0.00345,
+  "present_wait_ms": 4.800485,
+  "buffer_wait_ms": 0.0,
+  "pending": 0,
+  "capture": 3,
+  "underflows": 0,
+  "read_errors": 0,
+  "error": 0,
+  "hp": 300,
+  "boss_hp": 0,
+  "framebuffer": "0x400000",
+  "present_fps": 60.0,
+  "total_steps": 1448,
+  "dropped_steps": 174,
+  "game_speed_percent": 89.27
+}
+AB pause_384 {"capture": 1, "draw_ms": 7.257, "commands": 1045, "reuse_total": 298, "renderer": "STARPORT_BOARD_PIXELS commands=1045 pixels=518400 mismatches=0", "mismatch_detail": "", "returncode": 0}
+{
+  "submitted": 1489,
+  "presented": 1489,
+  "tick": 921,
+  "phase": 1,
+  "enemies": 384,
+  "logic_ms": 0.0,
+  "logic_steps": 0,
+  "view_ms": 4.607115,
+  "commands": 1054,
+  "draw_ms": 7.32903,
+  "submit_ms": 0.00356,
+  "present_wait_ms": 4.710135,
+  "buffer_wait_ms": 0.0,
+  "pending": 0,
+  "capture": 3,
+  "underflows": 0,
+  "read_errors": 0,
+  "error": 0,
+  "hp": 300,
+  "boss_hp": 0,
+  "framebuffer": "0x400000",
+  "present_fps": 60.0,
+  "total_steps": 1486,
+  "dropped_steps": 184,
+  "game_speed_percent": 88.98
+}
+AB pause_384 {"capture": 2, "draw_ms": 7.329, "commands": 1054, "reuse_total": 298, "renderer": "STARPORT_BOARD_PIXELS commands=1054 pixels=518400 mismatches=0", "mismatch_detail": "", "returncode": 0}
+{
+  "submitted": 1525,
+  "presented": 1525,
+  "tick": 952,
+  "phase": 1,
+  "enemies": 384,
+  "logic_ms": 0.0,
+  "logic_steps": 0,
+  "view_ms": 4.795275,
+  "commands": 1122,
+  "draw_ms": 7.617,
+  "submit_ms": 0.003945,
+  "present_wait_ms": 15.881825,
+  "buffer_wait_ms": 176.656585,
+  "pending": 0,
+  "capture": 3,
+  "underflows": 0,
+  "read_errors": 0,
+  "error": 0,
+  "hp": 300,
+  "boss_hp": 0,
+  "framebuffer": "0x400000",
+  "present_fps": 60.0,
+  "total_steps": 1521,
+  "dropped_steps": 194,
+  "game_speed_percent": 88.69
+}
+AB pause_384 {"capture": 3, "draw_ms": 7.617, "commands": 1122, "reuse_total": 298, "renderer": "STARPORT_BOARD_PIXELS commands=1122 pixels=518400 mismatches=0", "mismatch_detail": "", "returncode": 0}
+{
+  "submitted": 1561,
+  "presented": 1561,
+  "tick": 983,
+  "phase": 1,
+  "enemies": 384,
+  "logic_ms": 0.0,
+  "logic_steps": 0,
+  "view_ms": 4.710805,
+  "commands": 1091,
+  "draw_ms": 7.84838,
+  "submit_ms": 0.00345,
+  "present_wait_ms": 4.088795,
+  "buffer_wait_ms": 0.0,
+  "pending": 0,
+  "capture": 3,
+  "underflows": 0,
+  "read_errors": 0,
+  "error": 0,
+  "hp": 300,
+  "boss_hp": 0,
+  "framebuffer": "0x400000",
+  "present_fps": 60.0,
+  "total_steps": 1556,
+  "dropped_steps": 205,
+  "game_speed_percent": 88.36
+}
+AB pause_384 {"capture": 4, "draw_ms": 7.848, "commands": 1091, "reuse_total": 298, "renderer": "STARPORT_BOARD_PIXELS commands=1091 pixels=518400 mismatches=0", "mismatch_detail": "", "returncode": 0}

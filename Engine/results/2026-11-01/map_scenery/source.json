@@ -1,0 +1,17 @@
+[
+  {
+    "source": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\11.01_960x540\\11.01_960x540\\starport\\assets\\map\\facility_prefabs_6x160.png",
+    "target": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\assets\\map\\facility_prefabs_6x160.png",
+    "sha256": "8eacd844deefee743afbc407e242b1c120a6684b2fc51c3a13300e1fe5493052"
+  },
+  {
+    "source": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\11.01_960x540\\11.01_960x540\\starport\\assets\\map\\totems_6x160.png",
+    "target": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\assets\\map\\totems_6x160.png",
+    "sha256": "35158bbb95e0dd815d69ed848084c4e8bf85f22201059c449d684e7366cbe9a5"
+  },
+  {
+    "source": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\11.01_960x540\\11.01_960x540\\starport\\assets\\map\\contact_shadows_224x128.png",
+    "target": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\Game-Starport\\assets\\map\\contact_shadows_224x128.png",
+    "sha256": "d36a36fedd6da0dd3df62fb232d6f389a431c911a3cc4c68c247493d91f657e2"
+  }
+]

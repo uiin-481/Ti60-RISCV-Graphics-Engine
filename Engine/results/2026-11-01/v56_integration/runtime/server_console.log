@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-10-31\gushu_migration\board\jtag_server.py", line 23, in <module>
+    func=symbols[next(k for k in symbols if k.startswith('sp_boss_fire_pattern.'))];n=func['size'];a=func['address'];controller=symbols['controller']['address'];source=symbols['starport_asset_source']['address']
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

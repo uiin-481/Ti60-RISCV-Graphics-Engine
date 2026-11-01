@@ -48,8 +48,7 @@ int main(void) {
         sp_camera_step(&camera,px,py);
         CHECK(sample(g,&boss)==0);
         CHECK(boss.x>=48&&boss.x<=976&&boss.y>=48&&boss.y<=720);
-        /* 激光招式的瞄准阶段横向最快 5px/步（带缓动），其余移动 3px/步。 */
-        CHECK(boss.x-bx0<=5&&bx0-boss.x<=5);
+        CHECK(boss.x-bx0<=3&&bx0-boss.x<=3);
         CHECK(boss.y-by0<=3&&by0-boss.y<=3);
         bx0=boss.x;by0=boss.y;
     }
@@ -64,8 +63,7 @@ int main(void) {
         sp_camera_step(&camera,px,py);
         CHECK(sample(g,&boss)==0);
         CHECK(boss.x>=48&&boss.x<=976&&boss.y>=48&&boss.y<=720);
-        /* 激光招式的瞄准阶段横向最快 5px/步（带缓动），其余移动 3px/步。 */
-        CHECK(boss.x-bx0<=5&&bx0-boss.x<=5);
+        CHECK(boss.x-bx0<=3&&bx0-boss.x<=3);
         CHECK(boss.y-by0<=3&&by0-boss.y<=3);
         bx0=boss.x;by0=boss.y;
     }
@@ -77,23 +75,22 @@ int main(void) {
     CHECK(sample(g,&previous)==0);
     input=(sp_input){0};CHECK(sp_game_update(g,&input)==SP_GAME_OK);
     CHECK(sample(g,&boss)==0);
-    CHECK(boss.x-previous.x<=5&&previous.x-boss.x<=5);
-    /* 死亡演出 180 步：前 132 步船体抖动、连环爆炸（动作行 4），
-     * 终爆后 48 步播放 8 帧解体（动作行 5），然后结算。 */
+    CHECK(boss.x-previous.x<=3&&previous.x-boss.x<=3);
+    /* Starting death holds the Boss for 8 visible frames, then settlement. */
     CHECK(sp_game_debug_boss_kill(g)==SP_GAME_OK);
     CHECK(sp_game_get_snapshot(g,&snap)==SP_GAME_OK);
     CHECK(snap.boss_victory==1u&&snap.phase==SP_GAME_PHASE_RUNNING);
-    for(i=0u;i<180u;++i) {
-        if(i<179u) {
+    for(i=0u;i<48u;++i) {
+        if(i<47u) {
             CHECK(sample(g,&boss)==0);
             CHECK((boss.flags&SP_ENTITY_DYING)!=0u);
-            CHECK(i==0u || (boss.reserved>>8)==(i<=132u ? 4u : 5u));
+            CHECK((boss.reserved>>8)==5u || i==0u);
             CHECK(boss.frame<=7u);
         }
         CHECK(sp_game_update(g,&input)==SP_GAME_OK);
     }
     CHECK(sp_game_get_snapshot(g,&snap)==SP_GAME_OK);
     CHECK(snap.phase==SP_GAME_PHASE_SETTLEMENT);
-    puts("V7V free 1024x768 movement, normal follow camera, smooth mobile Boss, 3 s death sequence: OK");
+    puts("V7V free 1024x768 movement, normal follow camera, smooth mobile Boss, eight-frame death: OK");
     return 0;
 }

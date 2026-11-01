@@ -39,7 +39,7 @@ static void stress_coverage(const demo_config_t *c,unsigned phase,void *memory,u
     assert(total==count);
 }
 static void stress_bounds(void) {
-    const unsigned counts[]={0,1,16384,DEMO_STRESS_MAX_COUNT},sizes[]={6,10,16,24};
+    const unsigned counts[]={0,1,16384,DEMO_STRESS_MAX_COUNT},sizes[]={8,16,24,32};
     for(unsigned ci=0;ci<4;ci++) for(unsigned size=0;size<4;size++) for(unsigned dense=0;dense<2;dense++) {
         demo_config_t c=demo_default();c.test=DEMO_TEST_STRESS;c.mode=1;
         c.count=counts[ci];c.size=size;c.concentrated=dense;c.alpha=96;

@@ -1,0 +1,32 @@
+title_before presented 187 underflow 0 read_err 0 fw_err 0 phase 0 enemies 0
+title_before presented 249 underflow 0 read_err 0 fw_err 0 phase 0 enemies 0
+title_before presented 311 underflow 0 read_err 0 fw_err 0 phase 0 enemies 0
+title_before presented 373 underflow 0 read_err 0 fw_err 0 phase 1 enemies 4
+CONSOLE ghost on
+game_plain presented 134 underflow 0 read_err 0 fw_err 0 phase 1 enemies 3
+game_plain presented 196 underflow 0 read_err 0 fw_err 0 phase 1 enemies 6
+game_plain presented 259 underflow 0 read_err 0 fw_err 0 phase 1 enemies 8
+game_plain presented 322 underflow 0 read_err 0 fw_err 0 phase 1 enemies 12
+CONSOLE demo count 64
+CONSOLE demo on
+demo64 presented 398 underflow 0 read_err 0 fw_err 0 phase 1 enemies 39
+demo64 presented 460 underflow 0 read_err 0 fw_err 0 phase 1 enemies 64
+demo64 presented 522 underflow 0 read_err 0 fw_err 0 phase 1 enemies 64
+demo64 presented 584 underflow 0 read_err 0 fw_err 0 phase 1 enemies 64
+CONSOLE demo count 384
+demo384 presented 652 underflow 0 read_err 0 fw_err 0 phase 1 enemies 98
+demo384 presented 713 underflow 0 read_err 0 fw_err 0 phase 1 enemies 201
+demo384 presented 775 underflow 0 read_err 0 fw_err 0 phase 1 enemies 313
+demo384 presented 836 underflow 0 read_err 0 fw_err 0 phase 1 enemies 384
+CONSOLE upgrade all 20
+CONSOLE evolve preset lance
+CONSOLE evolve hunt
+full384 presented 912 underflow 0 read_err 0 fw_err 0 phase 1 enemies 384
+full384 presented 973 underflow 0 read_err 0 fw_err 0 phase 1 enemies 384
+full384 presented 1035 underflow 0 read_err 0 fw_err 0 phase 1 enemies 384
+full384 presented 1096 underflow 0 read_err 0 fw_err 0 phase 1 enemies 384
+full384 presented 1158 underflow 0 read_err 0 fw_err 0 phase 1 enemies 384
+full384 presented 1220 underflow 0 read_err 0 fw_err 0 phase 1 enemies 384
+title_after presented 1294 underflow 0 read_err 0 fw_err 0 phase 0 enemies 0
+title_after presented 1356 underflow 0 read_err 0 fw_err 0 phase 0 enemies 0
+title_after presented 1417 underflow 0 read_err 0 fw_err 0 phase 0 enemies 0

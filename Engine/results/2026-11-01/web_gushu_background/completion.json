@@ -1,0 +1,33 @@
+{
+  "status": "GUSHU_WEB_BACKGROUND_FLASH_PASS",
+  "scope": "仅Starport背景与自动动效；基础Demo、网页控制功能及FPGA固件不变。",
+  "animations": [
+    "神树呼吸光",
+    "金色流萤",
+    "湖面波光",
+    "薄雾漂移",
+    "缓慢背景漂移"
+  ],
+  "new_controls": 0,
+  "asset_bytes": 308788,
+  "asset_sha256": "7f930455ac65f5bb67d513a4e55c147453bba0d1846560a973484f8cecc9000a",
+  "asset_record": "asset_record.json",
+  "image_generation": "built-in image_gen",
+  "browser_checks": "browser_checks.json",
+  "browser_console_errors": 0,
+  "preview": "desktop-dark.png",
+  "flash_port": "COM22",
+  "flash_hash_verified": true,
+  "firmware_sha256": "4a7b301d741c6428a5149f4b283c60b8af975104be07b15ee2fd61fb07fee974",
+  "firmware_bytes": 1720192,
+  "hardware_hotspot_browser_tested": false,
+  "preview_method": "交互工具初始化失败后，使用已有本地Chromium渲染真实网页，检查桌面明暗主题及手机横竖屏。",
+  "files": {
+    "Engine\\web\\controller\\background.css": "fb6f88f097a63d038037174f40e9865a029c77d82b8633a9c001a5dbd2170b12",
+    "Engine\\web\\controller\\index.html": "ac577bb2cd5457f204faefe28066ad50f623a59d3353fc153e6c86a53e53345d",
+    "Engine\\web\\controller\\assets\\starport-background.webp": "7f930455ac65f5bb67d513a4e55c147453bba0d1846560a973484f8cecc9000a",
+    "ESP32S3\\web\\background.css": "abd4a19c7631c79df355dcb6d52d10beded53f5530439ef0a5e225bfc41872f9",
+    "ESP32S3\\web\\index.html": "930170606a4dc095672d46b472c6d5cbcaa29abfe7b5b8abdb2f097e090df46f",
+    "ESP32S3\\web\\assets\\starport-background.webp": "7f930455ac65f5bb67d513a4e55c147453bba0d1846560a973484f8cecc9000a"
+  }
+}

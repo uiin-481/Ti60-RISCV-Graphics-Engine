@@ -1,0 +1,26 @@
+{
+  "software/Game-Starport/src/core/game.c": {
+    "sha256": "3e0f824486bc2bbed1706851658ee29db91c3d8b9b7a7a963d32ff65d37b41b2",
+    "mtime_ns": 1793520132718664900
+  },
+  "software/Game-Starport/src/view/game_view.c": {
+    "sha256": "a043736a6c694edda88f6928962dbb893038314fa68a4c05691c50ca95ed4d77",
+    "mtime_ns": 1793519022793901500
+  },
+  "software/Game-Starport/include/sp/game.h": {
+    "sha256": "484aa9361a58336b44645d941842dd02577d2e690b5c54cbd3d654c78172e2d2",
+    "mtime_ns": 1793519000123264600
+  },
+  "software/Game-Starport/README.md": {
+    "sha256": "17b9ec06b1710f08098746c31b9a4ce295bde1e3620d3a155a4b27332071d486",
+    "mtime_ns": 1793516572409353600
+  },
+  "software/Game-Starport/tests/test_stealth_enemy.c": {
+    "sha256": "cab748162f2b24410d07f8788d4d7b329688cae0e35c812cc0767d52c2615773",
+    "mtime_ns": 1792653561192482400
+  },
+  "software/Game-Starport/tests/test_enemy_collision.c": {
+    "sha256": "7a4ed97fb735bd085916dd707d451829f249245fac893589951aa79f372abb58",
+    "mtime_ns": 1792680074821974300
+  }
+}

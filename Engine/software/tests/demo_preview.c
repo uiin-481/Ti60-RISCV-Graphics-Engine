@@ -98,7 +98,7 @@ int main(int argc,char **argv) {
     extra[-1]=0xabcd;extra[DEMO_EXTRA_USED/2u]=0xdcba;
     demo_scene_assets(assets,(void *)extra,0x10800000);
     assert(extra[-1]==0xabcd && extra[DEMO_EXTRA_USED/2u]==0xdcba);
-    assert(assets[DEMO_STAR_ASSET].address+128u==0x10800000+DEMO_EXTRA_USED);
+    assert(assets[DEMO_ASSETS-1u].address+2048u==0x10800000+DEMO_EXTRA_USED);
     demo_picture((uint16_t *)(uintptr_t)0x10a00000,2);
     save(argv[1],"picture_night_aligned",(void *)(uintptr_t)0x10a00000,768u*640u*2u);
     demo_landscape_prepare((void *)0x11100000,(void *)0x11200000,(void *)0x11400000);

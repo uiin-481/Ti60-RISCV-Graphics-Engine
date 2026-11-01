@@ -1,0 +1,9 @@
+{
+  "Engine/software/Game-Starport/src/core/game.c": "8aef50ad7f4a9aac36a33f736650ab591fdd96ef6dc859dfa50fc6ee17be4aaa",
+  "Engine/software/Game-Starport/include/sp/game.h": "04f8abcc31af89360fd372b7f84ce0e3bf158c3858d56e35ddf24d2396eab19c",
+  "Engine/software/Game-Starport/tests/test_regeneration.c": "03700e7ef604bcb4e7de72688ac9fc067a69f8a53b4100116eb25ef4d9a198e5",
+  "Engine/software/Game-Starport/tests/test_burst_skill.c": "44e11d77d43c41144c6bf8c7de9fd43b5566d08ebf866b6ef2e4afc0252f7de6",
+  "Engine/software/Game-Starport/tests/test_game.c": "f553666daf04c409e74f246b39296fbdcfa9f72a6bdf9fb5312c691e30f140d1",
+  "Engine/software/Game-Starport/README.md": "d828adbc29f6cad99485f53c5cddec7a1d08eac42e6eecaf9d8c65d403856079",
+  "Engine/docs/starport.md": "4972ada836df5a8328ca279f80a347c5cf68a3524aacf268a1631b9b3931617e"
+}

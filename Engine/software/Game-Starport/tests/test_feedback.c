@@ -54,7 +54,7 @@ int main(void) {
     sp_entity_slot *boss=NULL;
     for(unsigned i=1;i<g->entity_limit;i++)
         if(g->entities[i].alive && g->entities[i].view.kind==SP_ENTITY_BOSS) boss=&g->entities[i];
-    CHECK(boss);boss->view.flags|=SP_ENTITY_DYING;g->boss_death_ticks=2;
+    CHECK(boss);boss->view.flags|=SP_ENTITY_DYING;boss->lifetime=2;
     g->boss_victory=1;g->demo_ghost_mode=1;
     step(0,0);step(0,SP_FEEDBACK_VICTORY);step(0,0);
     printf("GAME_FEEDBACK_PASS steps=%u real_collision=pass cooldown=pass hitstop=pass menus=pass settlement=pass\n",checks);

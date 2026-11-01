@@ -20,12 +20,16 @@ extern "C" {
 /* Half-screen escape skill, pressed SPACE when charge is full. */
 #define SP_BURST_RADIUS UINT16_C(160)
 #define SP_BURST_DIAMETER UINT16_C(320)
-#define SP_BURST_COOLDOWN_TICKS UINT16_C(300) /* 5 seconds at 60 Hz */
-#define SP_BURST_MIN_COOLDOWN_TICKS UINT16_C(180) /* 3 seconds after upgrades */
-#define SP_BURST_COOLDOWN_UPGRADE_TICKS UINT16_C(30) /* 0.5 seconds per upgrade */
+#define SP_BURST_COOLDOWN_TICKS UINT16_C(360) /* 6 seconds at 60 Hz */
+#define SP_BURST_MIN_COOLDOWN_TICKS UINT16_C(120) /* 2 seconds at maximum level */
+#define SP_BURST_COOLDOWN_UPGRADE_TICKS UINT16_C(24) /* 0.4 seconds per upgrade */
 #define SP_BURST_LIFETIME_TICKS UINT16_C(24)
+#define SP_BURST_DAMAGE_TICKS UINT16_C(4) /* four expanding bands, at most 50 ms delay */
+#define SP_ENEMY_FACING_LEFT UINT16_C(1)
+#define SP_SPRITE_ENEMY_DEATH UINT16_C(9)
 #define SP_GAME_FIXED_SHIFT 16
 #define SP_GAME_FIXED_ONE INT32_C(65536)
+#define SP_BOSS_ASSEMBLY_TICKS UINT8_C(180) /* three seconds at 60 Hz */
 /* Maximum supported world; legacy smaller worlds remain valid for replays. */
 #define SP_GAME_WORLD_WIDTH  UINT32_C(1024)
 #define SP_GAME_WORLD_HEIGHT UINT32_C(768)
@@ -69,6 +73,11 @@ typedef enum sp_game_phase {
     SP_GAME_PHASE_SETTLEMENT
 } sp_game_phase;
 
+typedef enum sp_play_mode {
+    SP_PLAY_NORMAL = 0,
+    SP_PLAY_DEMO = 1
+} sp_play_mode;
+
 /* 单次逻辑更新实际发生的反馈，不参与战斗状态哈希。 */
 enum {
     SP_FEEDBACK_CONFIRM = 1u << 0,
@@ -92,7 +101,11 @@ enum {
     SP_INPUT_CANCEL = UINT32_C(1) << 6,
     SP_INPUT_RESTART = UINT32_C(1) << 7,
     SP_INPUT_BURST = UINT32_C(1) << 8, /* SPACE, edge triggered */
-    SP_INPUT_FOCUS = UINT32_C(1) << 9 /* SHIFT: forward dash, edge triggered */
+    SP_INPUT_FOCUS = UINT32_C(1) << 9, /* SHIFT: forward dash, edge triggered */
+    SP_INPUT_DRONE_TOGGLE = UINT32_C(1) << 10, /* F; B also toggles during combat */
+    SP_INPUT_HOME = UINT32_C(1) << 11, /* Xbox / Home: end the run and return to title */
+    SP_INPUT_INVULNERABLE = UINT32_C(1) << 12, /* LB：按住时免伤 */
+    SP_INPUT_BOSS = UINT32_C(1) << 13 /* RB：进入 Boss 战，按下触发 */
 };
 
 typedef struct sp_input {
@@ -137,8 +150,8 @@ typedef enum sp_entity_kind {
     SP_ENTITY_HEALTH,
     SP_ENTITY_EXPLOSION,
     SP_ENTITY_SHIELD,
-    SP_ENTITY_STEALTH, /* cloak hunter: visible, warning, cloaked, revealed */
-    SP_ENTITY_BOSS, /* AEGIS-OMEGA boss, one active */
+    SP_ENTITY_STEALTH, /* visible blink hunter: chasing, warning */
+    SP_ENTITY_BOSS, /* 晦蚀核心，同场一体 */
     SP_ENTITY_BOSS_BULLET /* bounded deterministic bullet hell projectiles */
 } sp_entity_kind;
 
@@ -148,7 +161,9 @@ enum {
     SP_ENTITY_INVINCIBLE = UINT32_C(1) << 2,
     SP_ENTITY_HIDDEN = UINT32_C(1) << 3,
     SP_ENTITY_HIT_FLASH = UINT32_C(1) << 4,
-    SP_ENTITY_SHIELDED = UINT32_C(1) << 5
+    SP_ENTITY_SHIELDED = UINT32_C(1) << 5,
+    SP_ENTITY_BULLET_ARMING = UINT32_C(1) << 6, /* visible, non-damaging birth tell */
+    SP_ENTITY_ASSEMBLING = UINT32_C(1) << 7 /* protected, in-place Boss assembly */
 };
 
 /* Enemy behavior states are exposed through animation_frame so the view can
@@ -182,48 +197,10 @@ enum {
 #define SP_SPRITE_PLASMA_FIELD UINT16_C(17)
 #define SP_SPRITE_BLAST_EXPLOSION UINT16_C(18)
 /* Boss 弹幕被消除时原地变成的火花（取 Boss 激光特效图集的爆散帧）。 */
-#define SP_SPRITE_BOSS_SPARK UINT16_C(19)
+#define SP_SPRITE_DIVINE_FEATHER UINT16_C(40)
 
-/* Boss 弹的外观：sprite_id 低 3 位为色板，SP_BOSS_LOOK_LARGE 为 48px 大玉。
- * 色板 0 橙红、1 蓝、2 紫、3 绿、4 金、5 青白；同色板大小玉判定半径不同。 */
-#define SP_BOSS_LOOK_PALETTES 6u
-#define SP_BOSS_LOOK_LARGE UINT16_C(8)
-
-/* Boss 四段血量：第一至三段与最终段（LAST STAND），总和为最大血量。
- * 按主机模拟的输出区间取值：强力流派每段都会碰到"招式未放完"的护盾，
- * 中等流派约 65 秒、最弱流派靠破甲约 2 分钟击破。HUD 血条刻度画在阶段线上。 */
-#define SP_BOSS_HP_STAGE1 800u
-#define SP_BOSS_HP_STAGE2 1000u
-#define SP_BOSS_HP_STAGE3 1000u
-#define SP_BOSS_HP_LAST 600u
-#define SP_BOSS_HP_FLOOR4 SP_BOSS_HP_LAST
-#define SP_BOSS_HP_FLOOR3 (SP_BOSS_HP_FLOOR4 + SP_BOSS_HP_STAGE3)
-#define SP_BOSS_HP_FLOOR2 (SP_BOSS_HP_FLOOR3 + SP_BOSS_HP_STAGE2)
-#define SP_BOSS_HP_MAX (SP_BOSS_HP_FLOOR2 + SP_BOSS_HP_STAGE1)
-
-/* AEGIS-OMEGA 的招式编号，快照 boss_attack 使用；0 表示入场、转场或死亡。 */
-typedef enum sp_boss_attack_id {
-    SP_BOSS_ATTACK_NONE = 0,
-    SP_BOSS_ATTACK_LOCKDOWN,   /* 一阶段：交替扇形幕 + 精确三连瞄准弹 */
-    SP_BOSS_ATTACK_SNIPER,     /* 一阶段：环形弹减速停住，再依次瞄准玩家 */
-    SP_BOSS_ATTACK_RAY,        /* 一阶段：追踪对准后锁定的单束激光 */
-    SP_BOSS_ATTACK_HELIX,      /* 二阶段：反向旋转、逐渐弯曲的双螺旋弹流 */
-    SP_BOSS_ATTACK_PULSE,      /* 二阶段：加速环，缺口落在玩家左右两侧 */
-    SP_BOSS_ATTACK_TWIN_RAY,   /* 二阶段：夹住玩家的两束激光 + 走廊瞄准弹 */
-    SP_BOSS_ATTACK_CROSS,      /* 三阶段：十字激光 + 留安全楔的密环 */
-    SP_BOSS_ATTACK_BLOOM,      /* 三阶段：五瓣弯曲花形弹 + 重型大玉 */
-    SP_BOSS_ATTACK_METEOR,     /* 三阶段：侧炮抛射弧线弹 + 加速环 */
-    SP_BOSS_ATTACK_LAST_STAND, /* 最终段：三臂螺旋，限时后核心过载自爆 */
-    SP_BOSS_ATTACK_CORE        /* 招式间的核心暴露窗口，受到伤害提高 */
-} sp_boss_attack_id;
-
-/* 快照 boss_laser_mode：0 无、1 单束竖直、2 双束竖直、3 十字。 */
-enum {
-    SP_BOSS_LASER_NONE = 0,
-    SP_BOSS_LASER_SINGLE,
-    SP_BOSS_LASER_TWIN,
-    SP_BOSS_LASER_CROSS
-};
+/* 古蜀 Boss 的三阶段与六种招式。 */
+#include "sp/boss_patterns.h"
 
 typedef struct sp_entity_view {
     sp_entity_handle handle;
@@ -241,6 +218,20 @@ typedef struct sp_entity_view {
 } sp_entity_view;
 
 typedef bool (*sp_entity_visitor)(const sp_entity_view *view, void *user);
+typedef struct sp_entity_window {
+    int32_t left, top, right, bottom;
+} sp_entity_window;
+
+/* Bounded cosmetic records captured before any Boss-spawn reclamation.
+ * They are not live entities, kills, pickups or projectile-pool allocations. */
+typedef struct sp_boss_essence_source {
+    sp_fixed x, y;
+    uint16_t width, height, sprite_id, animation_frame, reserved;
+    uint8_t kind, alpha;
+    uint16_t source_index, source_generation;
+} sp_boss_essence_source;
+typedef bool (*sp_boss_essence_visitor)(const sp_boss_essence_source *source,
+                                      uint16_t ordinal, void *user);
 
 typedef struct sp_upgrade_option {
     uint16_t id;
@@ -290,7 +281,8 @@ typedef struct sp_game_snapshot {
     uint32_t score;
     uint32_t experience;
     uint32_t experience_to_next;
-    uint32_t graze_count;
+    uint8_t dash_cooldown; /* actual player Shift dash, not burst/shockwave */
+    uint8_t dash_cooldown_total; /* canonical Shift cooldown, 18 ticks */
     uint8_t dash_fx_ticks; /* 12 ticks after Shift trigger */
     uint8_t dash_fx_dir;   /* 0 down, 1 up, 2 left, 3 right */
     sp_fixed dash_fx_from_x, dash_fx_from_y;
@@ -309,31 +301,38 @@ typedef struct sp_game_snapshot {
     uint16_t demo_target;
     uint8_t bolt_mode;
     uint8_t drone_mode;
+    uint8_t drone_hunt_unlocked;
+    uint8_t drone_switch_ticks; /* 18-tick visual acknowledgement, pauses with game */
     uint8_t weapon_boost;
     uint8_t evolution_stage;      /* 0 normal, 1 base, 2 branch, 3 ultimate */
     uint8_t evolution_branch;     /* 0 none, 1 rail, 2 armor, 3 cluster, 4 plasma */
     uint8_t boss_mode;           /* opt-in mode; normal survival stays untouched */
-    uint8_t boss_phase;          /* 0 none, 1 defense, 2 spiral, 3 judgment, 4 last stand */
+    uint8_t boss_phase;          /* 0 无，1..3 古蜀阶段 */
     uint8_t boss_victory;        /* boss defeat triggers mission clear */
     uint8_t boss_weakpoint;      /* vulnerable during post-pattern recovery */
     uint16_t boss_hp, boss_max_hp;
     int32_t boss_arena_x, boss_arena_y; /* legacy diagnostics; never locks camera */
     uint16_t boss_bullet_count;
-    uint8_t boss_attack;         /* sp_boss_attack_id; 0 during entry/transition/death */
-    uint8_t boss_transition_ticks; /* 转场剩余步数，0 表示正常出招 */
-    uint8_t boss_entry_ticks;    /* 入场演出剩余步数 */
-    uint8_t boss_shielded;       /* 本阶段招式未放完时血量停在阶段线，护盾吸收伤害 */
-    uint16_t boss_armor_q8;      /* 破甲倍率，256 = 1.0；阶段拖得越久越高 */
-    uint16_t boss_attack_ticks;  /* 当前招式已进行步数 */
-    uint16_t boss_attack_length; /* 当前招式总步数 */
-    uint16_t boss_death_ticks;   /* 死亡演出剩余步数，0 表示未在死亡演出中 */
-    uint16_t boss_overload_ticks;/* 最终段自爆倒计时 */
-    uint8_t boss_laser_mode;     /* SP_BOSS_LASER_* */
-    uint8_t boss_laser_state;    /* 1 预警，2 发射 */
-    int16_t boss_laser_dx[2];    /* 激光相对 Boss 中心的水平偏移（双束用两个） */
-    uint32_t boss_cancel_events; /* 消弹次数（转场、死亡），供画面震动与闪光 */
-    uint32_t boss_shield_hits;   /* 护盾吸收命中次数，供画面闪光 */
+    uint8_t boss_attack;         /* sp_boss_attack_kind; presentation describes actual phrase */
+    uint8_t boss_transition_ticks; /* remaining intro ticks; final lock pose can be zero */
+    /* Read-only presentation clocks; reading them never advances simulation. */
+    uint16_t boss_pattern_tick;  /* 0..399 of last processed simulation tick */
+    uint8_t boss_visual_clock_valid;
+    uint8_t boss_entry_elapsed;  /* 0..SP_BOSS_ASSEMBLY_TICKS, pauses with game */
+    uint8_t boss_death_elapsed;  /* original 48-tick death */
+    uint8_t boss_pattern_variant; /* 0/1, A/B theme of the last processed phrase */
+    uint8_t boss_attack_warning; /* first 24 ticks of the theme or laser tell */
+    /* Cosmetic offsets relative to the real core, advanced only by updates. */
+    sp_fixed boss_ring_offset_x, boss_ring_offset_y;
+    sp_fixed boss_mist_offset_x, boss_mist_offset_y;
+    sp_fixed boss_core_x, boss_core_y;
+    uint16_t boss_essence_count;
+    uint8_t boss_assembly_active; /* safety remains through the final assembly tick */
+    uint8_t play_mode; /* title selection; independent of console stress/refill */
 } sp_game_snapshot;
+
+sp_game_status sp_game_visit_boss_essence_sources(const sp_game *game,
+    sp_boss_essence_visitor visitor, void *user);
 
 /* Configuration and caller-owned storage.  The returned alignment is a byte
  * alignment requirement (query sp_game_storage_alignment()). Callers can use
@@ -373,7 +372,7 @@ sp_game_status sp_game_visit_entities(const sp_game *game,
                                       sp_entity_visitor visitor, void *user);
 /* 绘制顺序访问：图层 0..7 升序、同层按槽号升序；图层 >= 8 的实体不访问。 */
 sp_game_status sp_game_visit_entities_by_layer(const sp_game *game,
-                                               sp_entity_visitor visitor, void *user);
+    const sp_entity_window *window, sp_entity_visitor visitor, void *user);
 
 /* Upgrade choices are valid only in SP_GAME_PHASE_UPGRADE.  The options are
  * deterministic for a given tick and gameplay seed.  Selecting a choice is a
@@ -439,7 +438,7 @@ sp_game_status sp_game_debug_evolve(sp_game *game, sp_upgrade_id upgrade,
 sp_game_status sp_game_debug_evolve_reset(sp_game *game);
 /* Optional Touhou-style boss encounter, enabled from the debug console.
  * Existing survival behavior is unchanged unless boss mode is enabled.
- * boss phase 1..3 跳到该阶段开头（转场演出照常），4 直接进入最终段。 */
+ * boss phase 1..3 跳到对应古蜀阶段。 */
 sp_game_status sp_game_debug_boss_mode(sp_game *game, bool enabled);
 sp_game_status sp_game_debug_boss_spawn(sp_game *game);
 sp_game_status sp_game_debug_boss_phase(sp_game *game, uint8_t phase);

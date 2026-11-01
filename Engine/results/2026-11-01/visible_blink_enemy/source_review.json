@@ -1,0 +1,59 @@
+{
+  "validation": "source inspection only",
+  "compiled": false,
+  "tests_executed": false,
+  "board_programmed": false,
+  "fps_measured": false,
+  "behavior": {
+    "visible_all_states": true,
+    "chase_ticks": 180,
+    "warning_ticks": 48,
+    "base_blink_distance_px": 22,
+    "additional_per_enemy_draws": 0,
+    "fx_per_successful_blink": 2
+  },
+  "checks": {
+    "entity_slot_layout_unchanged": true,
+    "sp_update_sprinter_unchanged": true,
+    "sp_move_enemies_unchanged": true,
+    "sp_enemy_blink_unchanged": true,
+    "sp_update_player_regeneration_unchanged": true,
+    "sp_update_player_unchanged": true,
+    "armored_behavior_unchanged": true,
+    "boss_code_unchanged": true,
+    "obsolete_cloak_logic_removed": true,
+    "interval_180_warning_48": true,
+    "view_only_changes_source_row": true,
+    "warning_source_rows_in_bounds": true,
+    "warning_rows_binary_alpha": true,
+    "sp_nearest_enemy_no_stale_boolean_calls": true,
+    "sp_nearest_enemy_gridded_no_stale_boolean_calls": true,
+    "sp_grid_find_target_no_stale_boolean_calls": true
+  },
+  "changed_files": [
+    {
+      "path": "software/Game-Starport/README.md",
+      "sha256": "1065ba761551199fe0f354ac55f280524ef52c2e41b1412a3de258dbb329e3c5"
+    },
+    {
+      "path": "software/Game-Starport/tests/test_enemy_collision.c",
+      "sha256": "da88f655b710bd056a07fe94b7d88f849fa2628faca9a999458f9d9a47b2a7cb"
+    },
+    {
+      "path": "software/Game-Starport/tests/test_stealth_enemy.c",
+      "sha256": "5f1be45e630f52b9113078115e5a8483ab2bf92e5099649913f6e1ba0d1f3db3"
+    },
+    {
+      "path": "software/Game-Starport/include/sp/game.h",
+      "sha256": "3196318c9e0a0e0a333d90ff6b6b6ec39a93a0095264535187707dcd518b4899"
+    },
+    {
+      "path": "software/Game-Starport/src/core/game.c",
+      "sha256": "8bf8715d276ddc32bcf344e4e29c71ac9afa17bdb1d23a8d27a2eb7b35a56130"
+    },
+    {
+      "path": "software/Game-Starport/src/view/game_view.c",
+      "sha256": "cd0c2e457a47c51fb5f0718b4d804a7904d2617eaed300d04d8f159167f3e4b4"
+    }
+  ]
+}

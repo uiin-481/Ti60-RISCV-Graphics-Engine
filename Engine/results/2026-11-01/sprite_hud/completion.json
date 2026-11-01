@@ -1,0 +1,148 @@
+{
+  "status": "GRAZE_REMOVED_SPRITE_HUD_DEPLOYED",
+  "removed": [
+    "bullet and laser graze detection",
+    "graze score bonus",
+    "graze sparks",
+    "graze state and snapshot fields"
+  ],
+  "hud": {
+    "time": "countdown moved to former graze row",
+    "sprites": "KEY/ALPHA commands of the complete rendered scene, including UI; excludes FILL/COPY and is not enemy count",
+    "data": "existing completed-frame renderer statistics",
+    "pause_and_settlement": "SPRITES replaces former graze statistic"
+  },
+  "validation": {
+    "status": "PASS",
+    "hud_changed_pixels": 296,
+    "unchanged_art_outside_label_regions": true,
+    "previews": [
+      "game",
+      "pause",
+      "boss",
+      "victory",
+      "defeat"
+    ]
+  },
+  "tests": [
+    "boss_patterns",
+    "boss_carryover",
+    "hud_static",
+    "asset_manifest",
+    "regeneration",
+    "shoulder_controls"
+  ],
+  "native_previews": [
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-11-01\\sprite_hud\\game.png",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-11-01\\sprite_hud\\pause.png",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-11-01\\sprite_hud\\boss.png",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-11-01\\sprite_hud\\victory.png",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-11-01\\sprite_hud\\defeat.png"
+  ],
+  "flash": {
+    "status": "SPRITE_HUD_FLASH_READBACK_PASS",
+    "application_bytes": 170990,
+    "application_sha256": "af2a501abfd390c7d4451d99f426e8b269974b35769af370a1947cb44f3df5ee",
+    "backup_sha256": "e01b08caf065700c1c43ae0aae84db9ee191760e3bfb14be8a3298bb8cf30972",
+    "asset_written": true,
+    "physical_cold_boot_tested": false,
+    "operations": [
+      {
+        "stage": "bridge",
+        "returncode": 0,
+        "seconds": 7.875,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "backup",
+        "returncode": 0,
+        "seconds": 5.014999999999418,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "write",
+        "returncode": 0,
+        "seconds": 15.5470000000023,
+        "recovered_vendor_error": true
+      },
+      {
+        "stage": "readback",
+        "returncode": 0,
+        "seconds": 4.73399999999674,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "assets_0_backup",
+        "returncode": 0,
+        "seconds": 3.577999999997701,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "assets_0_write",
+        "returncode": 0,
+        "seconds": 7.0,
+        "recovered_vendor_error": true
+      },
+      {
+        "stage": "assets_0_readback",
+        "returncode": 0,
+        "seconds": 3.438000000001921,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "assets_1_backup",
+        "returncode": 0,
+        "seconds": 11.796999999998661,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "assets_1_write",
+        "returncode": 0,
+        "seconds": 46.89099999999962,
+        "recovered_vendor_error": true
+      },
+      {
+        "stage": "assets_1_readback",
+        "returncode": 0,
+        "seconds": 11.296999999998661,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "boot",
+        "returncode": 0,
+        "seconds": 12.1720000000023,
+        "recovered_vendor_error": false
+      }
+    ]
+  },
+  "runtime": {
+    "status": "FLASH_RUNTIME_PASS",
+    "firmware_code_matched": true,
+    "asset_source": "FLASH",
+    "asset_bytes": 3776140,
+    "presented_frames": [
+      2964,
+      3085
+    ],
+    "phase": 0,
+    "underflows": 0,
+    "read_errors": 0,
+    "firmware_errors": 0,
+    "cold_boot_tested": false,
+    "sprite_counter_matches_completed_frame": true,
+    "observed_sprites": 389,
+    "sample_presented_frame": 3088
+  },
+  "fps_improvement_claimed": false,
+  "cold_boot_tested": false,
+  "esp32_firmware_changed": false,
+  "retained": [
+    "512 mixed-enemy demo",
+    "LB held immunity in normal mode",
+    "demo immunity",
+    "RB Boss entry",
+    "cover animation",
+    "user artwork"
+  ],
+  "final_state": "game_title_ready"
+}

@@ -3,14 +3,14 @@
 #include <stdint.h>
 #include <string.h>
 
-/* Original 5x7 pixels; the pack stores exact 1x, 2x, 3x and 4x copies.
+/* Original 5x7 pixels; the pack stores exact 1x, 2x and 3x copies.
  * The first 32 rows keep the opaque debug font; other rows use color key. */
 #define SP_FONT_ALPHABET "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .-/+%:"
 #define SP_FONT_DEBUG_HEIGHT 32u
-#define SP_FONT_COLOR_HEIGHT 70u
-#define SP_FONT_MAX_SCALE 4u
+#define SP_FONT_COLOR_HEIGHT 42u
+#define SP_FONT_MAX_SCALE 3u
 #define SP_FONT_COLORS { \
-    0xffff, 0x07ff, 0x07e0, 0xf800, 0xffe0, 0x3189, 0x7360, \
+    0xffff, 0x07ff, 0x07e0, 0xf800, 0xd58d, 0x3189, 0x7360, \
     0xfca4, 0xc6db, 0x8e7f, 0xe535, 0x7e39, 0xadd8, 0xadf7, \
     0xc55f, 0x8bf8, 0xfd68, 0xfbe4, 0xa7ff, 0x55fe, 0xb6fe, \
     0x7c53, 0xc618, 0x9514, 0x7dff, 0x65ff }

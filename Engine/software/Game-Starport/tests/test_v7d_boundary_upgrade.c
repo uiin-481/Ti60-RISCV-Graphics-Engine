@@ -179,23 +179,24 @@ static int check_ui(void)
     memset(&config,0,sizeof(config));
     memset(&ctx,0,sizeof(ctx));
     memset(&out,0,sizeof(out));
-    config.assets.ui_components_asset=1; config.assets.upgrade_icon_asset=2;
+    config.assets.ui_components_asset=1; config.assets.upgrade_relic_asset=2;
+    config.framebuffer_width=960;config.framebuffer_height=540;config.world_width=960;config.world_height=476;config.hud_height=64;
     ctx.config=&config;
     ctx.user=&out;
     ctx.sink=capture_command;
     ctx.status=SP_VIEW_OK;
     CHECK(sp_emit_upgrade(&ctx,game,&snapshot));
-    CHECK(out.count > 150);
+    CHECK(out.count > 30 && out.count < 300);
     for(i=0;i<out.count;++i){
         const sp_render_command *c=&out.commands[i];
         CHECK(c->dst_x>=40 && c->dst_x+(int32_t)c->width<=920);
-        CHECK(c->dst_y>=85 && c->dst_y+(int32_t)c->height<=475);
-        if(c->src_asset_id==2 && c->op==SP_RENDER_COPY){
-            CHECK(c->width==48 && c->height==48 && c->dst_y==220);
+        CHECK(c->dst_y>=80 && c->dst_y+(int32_t)c->height<=504);
+        if(c->src_asset_id==2 && c->op==SP_RENDER_KEY && c->width==64u){
+            CHECK(c->width==64 && c->height==64 && (c->dst_y==220 || c->dst_y==224));
             ++icon_pixels;
-            if(c->dst_x==176)seen_left=1;
-            if(c->dst_x==456)seen_middle=1;
-            if(c->dst_x==736)seen_right=1;
+            if(c->dst_x==184)seen_left=1;
+            if(c->dst_x==448)seen_middle=1;
+            if(c->dst_x==712)seen_right=1;
         }
     }
     CHECK(icon_pixels==3);
@@ -204,8 +205,8 @@ static int check_ui(void)
         CHECK(strlen(sp_upgrade_label((uint16_t)i))>=7u);
         CHECK(strlen(sp_upgrade_hint_top((uint16_t)i))>0u);
         CHECK(strlen(sp_upgrade_hint_bottom((uint16_t)i))>0u);
-        CHECK(strlen(sp_upgrade_hint_top((uint16_t)i))<=18u);
-        CHECK(strlen(sp_upgrade_hint_bottom((uint16_t)i))<=18u);
+        CHECK(strlen(sp_upgrade_hint_top((uint16_t)i))<=54u);
+        CHECK(strlen(sp_upgrade_hint_bottom((uint16_t)i))<=54u);
     }
     return 0;
 }

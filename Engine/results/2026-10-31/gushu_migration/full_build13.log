@@ -1,0 +1,9 @@
+[0/2] Re-checking globbed directories...
+[1/9] Building C object CMakeFiles/sp_console_upgrades_tests.dir/tests/test_console_upgrades.c.obj
+[2/9] Building C object CMakeFiles/sp_infinite_map_tests.dir/tests/test_infinite_map.c.obj
+[3/9] Linking C executable sp_console_upgrades_tests.exe
+[4/9] Linking C executable sp_infinite_map_tests.exe
+[5/9] Building C object CMakeFiles/sp_v7t_boss_view_tests.dir/tests/test_v7t_boss_view.c.obj
+[6/9] Linking C executable sp_v7t_boss_view_tests.exe
+[7/9] Building C object CMakeFiles/sp_gushu_patterns_tests.dir/tests/test_v53_boss_patterns.c.obj
+[8/9] Linking C executable sp_gushu_patterns_tests.exe

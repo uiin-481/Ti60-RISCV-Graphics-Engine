@@ -1,0 +1,13 @@
+{
+  "changed_assets": [
+    "floor"
+  ],
+  "unchanged_asset_count": 49,
+  "packed_bytes": 3773126,
+  "decoded_bytes": 11044736,
+  "unchanged_sources": [
+    "Engine/software/Game-Starport/src/core/game.c",
+    "Engine/software/Game-Starport/include/sp/game.h",
+    "Engine/software/Game-Starport/src/view/game_view.c"
+  ]
+}

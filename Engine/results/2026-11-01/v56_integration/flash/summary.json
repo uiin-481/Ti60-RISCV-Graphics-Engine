@@ -1,0 +1,72 @@
+{
+  "status": "V56_FLASH_READBACK_PASS",
+  "readbacks": [
+    {
+      "file": "ti60_board_top.hex",
+      "offset": 0,
+      "bytes": 979609,
+      "sha256": "be26387edbf057c4aa5037189fea8bc485bf0336ec9efea56834aba97bf07a27",
+      "written": false
+    },
+    {
+      "file": "application.hex",
+      "offset": 3670016,
+      "bytes": 166742,
+      "sha256": "0492a980ec32f2567fd118d75a58b32fd1665bb5b06c23f8b11e12548ff828cc",
+      "written": true
+    },
+    {
+      "file": "starport_assets.hex",
+      "offset": 4194304,
+      "bytes": 3965086,
+      "sha256": "b91615aa2bd7f40e62031561e446bac46c709705431b6c47dd5c29c3959b3bbe",
+      "written": true
+    }
+  ],
+  "backup_sha256": "2a1e81f52ab8a53ba0d9b9a6daa1396c08269ba2df96c10005571e9986ab4a13",
+  "physical_cold_boot_tested": false,
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 7.625,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 100.01600000000008,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write_1",
+      "returncode": 0,
+      "seconds": 14.202999999999975,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "readback_1",
+      "returncode": 0,
+      "seconds": 4.0470000000000255,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write_2",
+      "returncode": 0,
+      "seconds": 242.5,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "readback_2",
+      "returncode": 0,
+      "seconds": 51.483999999999924,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 11.780999999999949,
+      "recovered_vendor_error": false
+    }
+  ]
+}

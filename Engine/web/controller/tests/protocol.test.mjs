@@ -85,3 +85,16 @@ test('all six action buttons map to distinct Starport one-shot bits',()=>{
     g.buttons[button].pressed=false;assert.equal(input.sample(g).events,0);
   }
 });
+
+test('LB保持状态，RB只发一次，松开与协议掩码正确',()=>{
+  const input=new GamepadInput(), g=pad();
+  g.buttons[4].pressed=true;g.buttons[5].pressed=true;
+  assert.deepEqual(input.sample(g),{held:KEY.INVULNERABLE,events:KEY.BOSS});
+  assert.deepEqual(input.sample(g),{held:KEY.INVULNERABLE,events:0});
+  const bytes=encodePacket(KEY.INVULNERABLE|KEY.RIGHT,KEY.BOSS);
+  assert.equal(bytes[2]|bytes[3]<<8,0x3008);
+  g.buttons[4].pressed=false;
+  assert.deepEqual(input.sample(g),{held:0,events:0});
+  assert.throws(()=>encodePacket(16));
+  assert.throws(()=>encodePacket(0,KEY.INVULNERABLE));
+});

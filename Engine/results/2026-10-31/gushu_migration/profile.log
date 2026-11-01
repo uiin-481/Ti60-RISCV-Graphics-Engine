@@ -1,0 +1,141 @@
+{
+  "scope": "x64 主机实测；逻辑含摄像机与原点处理，view 含快照/哈希与命令生成；非 RV32 时序，非实板 FPS。",
+  "setup": "无敌、禁止玩家输出、每场预热200步，密集追击怪或Boss；计时1000步，软件整帧每20步采样一次。384是自然刷怪上限，768是演示压力上限。",
+  "source_sha256": {
+    "src/core/game.c": "83eb5739aa624e32cb1d30184e17e414d49298aefce0c5cd0762e32e06887d79",
+    "src/view/game_view.c": "271ac3cd14f3acced2a2790f61722fd6bd31f2ba757a65999dd33473c5de9b69",
+    "src/view/runtime.c": "78f8b592651c7828564716089584a823ff66f131e9830265b63d969130353caf"
+  },
+  "scenes": {
+    "enemies_384": {
+      "ticks": 1000,
+      "logic_us": {
+        "mean": 116.219,
+        "p95": 165.4,
+        "samples": 1000
+      },
+      "view_us": {
+        "mean": 11.662,
+        "p95": 19.1,
+        "samples": 1000
+      },
+      "software_us": {
+        "mean": 1223.978,
+        "p95": 1539.5,
+        "samples": 50
+      },
+      "commands_max": 475,
+      "live_bullets_max": 0,
+      "drawn_bullets_max": 0,
+      "alpha_pixels_max": 1024,
+      "enemies_max": 384,
+      "drawn_enemies_max": 384,
+      "sprites_max": 411,
+      "mean_visible_bullet_ratio": null
+    },
+    "enemies_768": {
+      "ticks": 1000,
+      "logic_us": {
+        "mean": 230.192,
+        "p95": 333.3,
+        "samples": 1000
+      },
+      "view_us": {
+        "mean": 19.821,
+        "p95": 32.1,
+        "samples": 1000
+      },
+      "software_us": {
+        "mean": 1811.578,
+        "p95": 2223.1,
+        "samples": 50
+      },
+      "commands_max": 859,
+      "live_bullets_max": 0,
+      "drawn_bullets_max": 0,
+      "alpha_pixels_max": 1024,
+      "enemies_max": 768,
+      "drawn_enemies_max": 768,
+      "sprites_max": 795,
+      "mean_visible_bullet_ratio": null
+    },
+    "boss_phase1": {
+      "ticks": 1000,
+      "logic_us": {
+        "mean": 12.49,
+        "p95": 20.9,
+        "samples": 1000
+      },
+      "view_us": {
+        "mean": 5.36,
+        "p95": 8.7,
+        "samples": 1000
+      },
+      "software_us": {
+        "mean": 785.9,
+        "p95": 1075.9,
+        "samples": 50
+      },
+      "commands_max": 249,
+      "live_bullets_max": 165,
+      "drawn_bullets_max": 146,
+      "alpha_pixels_max": 28178,
+      "enemies_max": 0,
+      "drawn_enemies_max": 0,
+      "sprites_max": 181,
+      "mean_visible_bullet_ratio": 0.5798
+    },
+    "boss_phase2": {
+      "ticks": 1000,
+      "logic_us": {
+        "mean": 18.462,
+        "p95": 32.9,
+        "samples": 1000
+      },
+      "view_us": {
+        "mean": 6.472,
+        "p95": 10.7,
+        "samples": 1000
+      },
+      "software_us": {
+        "mean": 801.496,
+        "p95": 1115.3,
+        "samples": 50
+      },
+      "commands_max": 328,
+      "live_bullets_max": 266,
+      "drawn_bullets_max": 225,
+      "alpha_pixels_max": 28178,
+      "enemies_max": 0,
+      "drawn_enemies_max": 0,
+      "sprites_max": 260,
+      "mean_visible_bullet_ratio": 0.588
+    },
+    "boss_phase3": {
+      "ticks": 1000,
+      "logic_us": {
+        "mean": 25.037,
+        "p95": 51.1,
+        "samples": 1000
+      },
+      "view_us": {
+        "mean": 7.587,
+        "p95": 14.7,
+        "samples": 1000
+      },
+      "software_us": {
+        "mean": 822.016,
+        "p95": 1281.0,
+        "samples": 50
+      },
+      "commands_max": 434,
+      "live_bullets_max": 389,
+      "drawn_bullets_max": 330,
+      "alpha_pixels_max": 28178,
+      "enemies_max": 0,
+      "drawn_enemies_max": 0,
+      "sprites_max": 366,
+      "mean_visible_bullet_ratio": 0.602
+    }
+  }
+}

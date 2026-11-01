@@ -1,0 +1,7 @@
+{
+  "normal_mode": "unchanged",
+  "demo_enemy_target": 512,
+  "demo_refill_max_attempts_per_tick": 12,
+  "spawn_visibility": "retain off-screen spawning",
+  "player_start_preference": "pending user answer"
+}

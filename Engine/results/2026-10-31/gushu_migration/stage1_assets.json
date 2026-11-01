@@ -1,0 +1,247 @@
+{
+  "assets": [
+    {
+      "path": "assets/player/player_idle_32.png",
+      "size": [
+        128,
+        128
+      ],
+      "before_sha256": "bf7880fde1ba00687107f9f0f0dd7b618d04ebddb609952719268e973a316538",
+      "source_sha256": "297267dcbd047788e58cf54aabee88fcaaba59c1c1973f59222d7378d14cc6a2"
+    },
+    {
+      "path": "assets/player/player_walk_32.png",
+      "size": [
+        192,
+        128
+      ],
+      "before_sha256": "294fd18fa0f829197a0505a512d3a99e2c7147ccff22a2f8694376344aa5cb50",
+      "source_sha256": "81d0fc9a6d1d322067eb5701d42e149061a2ac14a49f9fa7187680a36880d22d"
+    },
+    {
+      "path": "assets/player/player_run_32.png",
+      "size": [
+        192,
+        128
+      ],
+      "before_sha256": "3af211366cdaa6d44d7eef39fde236ea1e515f46515a75c3370015942361b93b",
+      "source_sha256": "5c1aeada1dd290eb3b31d63d4ca8eb8db26c7fef9d09ac45553d12c633ef9322"
+    },
+    {
+      "path": "assets/player/player_shoot_32.png",
+      "size": [
+        192,
+        128
+      ],
+      "before_sha256": "b457049b34948e1a7b42f75cd181744dca1c917c236473600cb53d6367096f2e",
+      "source_sha256": "a3ddf3d4c413be00bbb7bca72dbb5207a288ad1c5962f9c038f784ebe7cb50ad"
+    },
+    {
+      "path": "assets/player/player_hurt_32.png",
+      "size": [
+        96,
+        128
+      ],
+      "before_sha256": "e27b172bffcad93f65812f17c2f34d8512a09f1d9fb6be9967673775dbf49545",
+      "source_sha256": "e92cadc3671f452e939f40a67235e061c39fe01881bf451f7b4ac2fb7bde1532"
+    },
+    {
+      "path": "assets/player/player_death_32.png",
+      "size": [
+        128,
+        128
+      ],
+      "before_sha256": "57cd9f344bb71f723fc3795026912c26698f5386af1dfaa8c05e0d6374f1391e",
+      "source_sha256": "36486d2b184cf4bda121a5377c9e78d9377847c39c600093299cb75fe6f9832b"
+    },
+    {
+      "path": "assets/player/player_dash_fx_64.png",
+      "size": [
+        384,
+        256
+      ],
+      "before_sha256": "0b022f8de2b2da4a784f7a9b70f97fd1cbf4ceb3e7e0017273bd17a0a06f12f1",
+      "source_sha256": "671fddf261a160eaffba0f91fcfcb9972e96f4194f65f5ad77229a4fe5e70a7c"
+    },
+    {
+      "path": "assets/map/floor_tile_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "before_sha256": "1cc7a66f3c97ddbf736d957e58eb871bb224be4cf46f21e758e823c3fccdc8fe",
+      "source_sha256": "9cac164285fe61eaaba5aab73b2ae344b1e161f3d28228471fb17752a4dc8ab3"
+    },
+    {
+      "path": "assets/map/facility_prefabs_6x80.png",
+      "size": [
+        480,
+        80
+      ],
+      "before_sha256": "29a51a73ae98c98aebc5cb75e68ac014de3fc5580d70cb992cef879d8fd851d7",
+      "source_sha256": "4b500282c2eaed770b9be962a608244bb65d76d01bb2a669af8adad59ddc2a9e"
+    },
+    {
+      "path": "assets/enemies/armored_walk.png",
+      "size": [
+        128,
+        32
+      ],
+      "before_sha256": "13074aa2f2a7df19eaa624131138cac95699ba59d87af64109efab972780d2e3",
+      "source_sha256": "1484cea655783aad8923c6ac3aff26da9ebe3aba486dd2ad620d5039713c483f"
+    },
+    {
+      "path": "assets/enemies/armored_mech_idle.png",
+      "size": [
+        384,
+        384
+      ],
+      "before_sha256": "d99b5bafa8127e6e81b7e29b5c12e1b8e9681319d65d8351345e4ebf69152198",
+      "source_sha256": "d29c8908a0962f5f9b48cac5ab5a7187bfc3d8764523a785d28ddc7ae8faec72"
+    },
+    {
+      "path": "assets/enemies/armored_mech_laser.png",
+      "size": [
+        288,
+        384
+      ],
+      "before_sha256": "71a96a35a79720747ab3670ef9ca6336ac0f831a8a3ec23bb0b326beccd94b10",
+      "source_sha256": "16d1a9d7fdf512302693a7f40b36e9de3b68278bda52f8dd59a3a1dbf8a3ca19"
+    },
+    {
+      "path": "assets/enemies/armored_mech_warning.png",
+      "size": [
+        288,
+        384
+      ],
+      "before_sha256": "bcac6dacc6dc4803f9e1383a814a7a13bafdd6119f54bd49925e0fd7aba73f0d",
+      "source_sha256": "5b040e2a54285ab575f7b59982d2a1bb6279f6e38a71d4763050ef0077ab2501"
+    },
+    {
+      "path": "assets/attack_fx/explosion.png",
+      "size": [
+        192,
+        32
+      ],
+      "before_sha256": "894fcd0898bbd7ff68e81b0215e941d3e830877b69fcb1198976b934a03b8692",
+      "source_sha256": "2493cd9f6354e01f1de84fa6bba81de804e7bf3c07a351ffb0b40a88996c4b2b"
+    },
+    {
+      "path": "assets/attack_fx/blast_explosion.png",
+      "size": [
+        576,
+        96
+      ],
+      "before_sha256": "3d7b7675a01661543a10f3c99539d8b11c3fdf2d4af84dcf31134a7c5feff3c6",
+      "source_sha256": "891a43569c4109b42429782148f675b29c6d452388c2f601a31b8eb7e465318a"
+    },
+    {
+      "path": "assets/attack_fx/plasma_field.png",
+      "size": [
+        384,
+        64
+      ],
+      "before_sha256": "cd3a7a8e2a7eb9feee153045c0b65bf9d612fc0b2fbbe5c906fafc536a6f848c",
+      "source_sha256": "af58690307c121019bf10c4f7481f2006005c55d30a2ddd17cc507f5aca981d1"
+    },
+    {
+      "path": "assets/attack_fx/wave_48.png",
+      "size": [
+        384,
+        48
+      ],
+      "before_sha256": "965b98245e93239b3126189ff9e935f777a4e4c8d962d8fc6d180ee5e35aa00e",
+      "source_sha256": "154615eea9e9dfcd084fc39ef82b67761f03667505a9ab6f8d84d477b770aad1"
+    },
+    {
+      "path": "assets/attack_fx/wave_64.png",
+      "size": [
+        512,
+        64
+      ],
+      "before_sha256": "e6de22f944b0d8094538134a1306b3c3fec9b2f9fa3553a773805fa3ae5a7a92",
+      "source_sha256": "acfc5119b23e968e21b3bb1c9c03efbd5cc15ec370075df9ac031a5db922d982"
+    },
+    {
+      "path": "assets/attack_fx/wave_80.png",
+      "size": [
+        640,
+        80
+      ],
+      "before_sha256": "c53455b7696bb00444f4364bc0472cf5bdf62eb36b016ec7f42285d07dd17bb5",
+      "source_sha256": "5354e6390f67840a8ca2114dbcee3901358ecb15b84bdbef80b64a92b018035a"
+    },
+    {
+      "path": "assets/attack_fx/wave_96.png",
+      "size": [
+        768,
+        96
+      ],
+      "before_sha256": "442fa29ab48ada92fd3ca605c0b85d4222fac0f559ba416294b68bbc57fe7c2c",
+      "source_sha256": "e02fa1a5e265ae3be288d68cf239b79c5f18ea2ef322841c4d3a47c849b2e1ff"
+    },
+    {
+      "path": "assets/attack_fx/wave_112.png",
+      "size": [
+        896,
+        112
+      ],
+      "before_sha256": "08c6307186436bd0f52ffb871a2e2be30e88145380123edec62f33665298df03",
+      "source_sha256": "03a0dfd7d3d55f2c12cd2b1f4da503a7aaebf997c1a3ed5a3d01397e6ed0e155"
+    },
+    {
+      "path": "assets/attack_fx/sprinter_warning.png",
+      "size": [
+        192,
+        32
+      ],
+      "before_sha256": "c95dcfe10df4b5fa10249ab3b45a39c76fa321b6afdd91132957387c0bc5a69b",
+      "source_sha256": "93e67311454bc9f239ac2714722e34cb948194db52bef40e0d9c5f0aebc791f5"
+    },
+    {
+      "path": "assets/attack_fx/bolt_impact.png",
+      "size": [
+        144,
+        24
+      ],
+      "before_sha256": "fc0a9b17d5cf8d363691cdf1fed342efc6a4bd55b91cb847c5f0bd3b3923d86e",
+      "source_sha256": "bda7abc884d2916280c790f9881c159ef4163d07c6c3e14e6a11b5617ab0378e"
+    },
+    {
+      "path": "assets/attack_fx/drone_impact.png",
+      "size": [
+        144,
+        24
+      ],
+      "before_sha256": "34913fe0b10ce4cfd2a60cfb3dcfbca4a897671faa813c04bc91330d4c28f3ee",
+      "source_sha256": "00cfeb3daba8c01b66ae4ebfbffde4e97aaabba295825c6f2656ef70162ba1a7"
+    },
+    {
+      "path": "assets/ui/ui_components.png",
+      "size": [
+        192,
+        96
+      ],
+      "before_sha256": "c70fe77d4fadcb94d4e899a29a29a9870c70dd94be30ba1f97ce6e260fb7d942",
+      "source_sha256": "57023de57b4cb0e3e12c2e3237eb96756c946b9e696facfce3f156f26e88e01b"
+    },
+    {
+      "path": "assets/ui/upgrade_icons.png",
+      "size": [
+        192,
+        240
+      ],
+      "before_sha256": "c6adc4ce3c078e6cb5e1c2232fa88d7a3bedf97322abfd2324d1f459b6d114cf",
+      "source_sha256": "c164b526cfd5a7547a76a89bda7aec379905b3088cb3f606c8a62379c642effb"
+    }
+  ],
+  "converters": [
+    "build_player_animations_header.py",
+    "build_player_dash_header.py",
+    "build_infinite_map_header.py",
+    "build_enemy_sprites_header.py",
+    "build_armored_mech_header.py",
+    "build_attack_fx_header.py",
+    "build_ui_header.py"
+  ]
+}

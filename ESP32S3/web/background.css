@@ -5,7 +5,8 @@
 .background-scene::before { content: ''; position: absolute; inset: -4%; background-position: center; background-size: cover; background-repeat: no-repeat; animation: backdrop-drift 38s ease-in-out infinite alternate; }
 .background-demo { --scene-play: running; opacity: 1; visibility: visible; transition-delay: 0s; background: #eaf0f3; }
 .background-demo::before { background-image: radial-gradient(ellipse 64% 100% at 50% 33%,#edf4fbb8 0%,#edf4fb80 54%,transparent 95%),linear-gradient(#eef5fc14,#eef5fc14),var(--scene-image,none); animation: landscape-drift 42s ease-in-out infinite alternate; }
-.background-game::before { background-image: radial-gradient(ellipse 60% 150% at 50% 45%,#eef4fbb3 0%,#edf4fb8c 50%,#eaf3fc14 90%,transparent 100%),linear-gradient(#eaf3fc33,#eaf3fc33),var(--scene-image,none); animation-duration: 46s; animation-direction: alternate-reverse; }
+.background-game { --game-image-position: center; background: #d5dfd5; }
+.background-game::before { background-image: radial-gradient(ellipse 76% 140% at 38% 40%,#edf2eac9 0%,#edf2ea8c 54%,#c9dbd440 100%),linear-gradient(#edf3e780,#edf3e780),var(--scene-image,none); background-position: center,center,var(--game-image-position); animation-duration: 46s; animation-direction: alternate-reverse; }
 body:has(#tab-game[aria-selected="true"]) .background-demo { --scene-play: paused; opacity: 0; visibility: hidden; transition-delay: 0s,.65s; }
 body:has(#tab-game[aria-selected="true"]) .background-game { --scene-play: running; opacity: 1; visibility: visible; transition-delay: 0s; }
 
@@ -18,26 +19,32 @@ body:has(#tab-game[aria-selected="true"]) .background-game { --scene-play: runni
 @keyframes lake-ripples { from { opacity: .25; transform: translate3d(-1.2vw,-.3vh,0) scaleX(.94); } to { opacity: .7; transform: translate3d(1.2vw,.3vh,0) scaleX(1.06); } }
 @keyframes landscape-drift { from { transform: translate3d(-.6%,.2%,0) scale(1.01); } to { transform: translate3d(.6%,-.2%,0) scale(1.025); } }
 
-/* Starport: hangar light passes and a quiet glow from the planet horizon. */
-.hangar-light { position: absolute; left: -38vw; top: 42%; width: 38vw; height: 2px; background: linear-gradient(90deg,transparent,#78dfff80 42%,#ffffffd9 60%,transparent); box-shadow: 0 0 10px #a0e5ff59; animation: hangar-light-pass 18s linear infinite; }
-.hangar-light-amber { top: 70%; width: 30vw; background: linear-gradient(90deg,transparent,#ffc98a66 42%,#fff2d4b3 60%,transparent); box-shadow: 0 0 12px #ffda9b33; animation-duration: 25s; animation-delay: -11s; }
-.horizon-glow { position: absolute; right: -8%; top: 28%; width: 48vw; height: 44vh; border-radius: 50%; background: radial-gradient(ellipse,#ffdfa64d,transparent 68%); animation: horizon-light 15s ease-in-out infinite alternate; }
-
+/* 古蜀：神树暖光、湖面反射与薄雾，位于玻璃控件后方。 */
+.gushu-temple-glow { position: absolute; left: 61%; top: 43%; width: 24vw; height: 38vh; border-radius: 50%; background: radial-gradient(ellipse,#ffcf6170,transparent 68%); mix-blend-mode: screen; animation: gushu-glow 7s ease-in-out infinite alternate; }
+.gushu-water-light { position: absolute; left: 40%; bottom: -3%; width: 54%; height: 28%; background: repeating-linear-gradient(0deg,transparent 0 15px,#e7c47d80 16px,transparent 18px 32px); mask-image: radial-gradient(ellipse 50% 44% at center,#0007,transparent); -webkit-mask-image: radial-gradient(ellipse 50% 44% at center,#0007,transparent); mix-blend-mode: screen; animation: gushu-water 8s ease-in-out infinite alternate; }
+.gushu-mist { position: absolute; left: -10%; bottom: 16%; width: 100%; height: 26%; background: radial-gradient(ellipse 46% 20% at 42% 56%,#dce8d942,transparent 100%); animation: gushu-mist 24s ease-in-out infinite alternate; }
 @keyframes backdrop-drift { from { transform: translate3d(-.7%,-.4%,0) scale(1.01); } to { transform: translate3d(.7%,.4%,0) scale(1.035); } }
-@keyframes hangar-light-pass { 0% { opacity: 0; transform: translate3d(0,16vh,0) rotate(-13deg); } 12%,82% { opacity: .85; } 100% { opacity: 0; transform: translate3d(150vw,-18vh,0) rotate(-13deg); } }
-@keyframes horizon-light { from { opacity: .25; transform: translate3d(0,1vh,0) scale(.95); } to { opacity: .7; transform: translate3d(-3vw,-1vh,0) scale(1.08); } }
+@keyframes gushu-glow { from { opacity: .3; transform: scale(.92); } to { opacity: .85; transform: scale(1.08); } }
+@keyframes gushu-water { from { opacity: .18; transform: translate3d(-2%,.4vh,0) scaleX(.96); } to { opacity: .7; transform: translate3d(2%,-.4vh,0) scaleX(1.04); } }
+@keyframes gushu-mist { from { opacity: .25; transform: translate3d(-2%,0,0); } to { opacity: .65; transform: translate3d(3%,0,0); } }
+/* 少量金色流萤只移动透明图层，不占用输入事件，也不逐帧运行脚本。 */
+.gushu-fireflies { position: absolute; left: 13%; top: 100%; width: 3px; height: 3px; border-radius: 50%; background: #ffe4a1; box-shadow: 0 0 7px 2px #eabf5b66,12vw -8vh 0 0 #f0cc7b,25vw 4vh 0 0 #ffe2a5,39vw -15vh 0 1px #f4ce80,52vw -4vh 0 0 #ffeab6,65vw -12vh 0 0 #e7bf69,76vw 3vh 0 1px #f5d189; animation: gushu-fireflies-rise 15s linear infinite; }
+.gushu-fireflies-far { left: 20%; width: 2px; height: 2px; animation-duration: 21s; animation-delay: -11s; }
+@keyframes gushu-fireflies-rise { 0% { opacity: 0; transform: translate3d(0,0,0); } 15% { opacity: .7; } 72% { opacity: .45; } 100% { opacity: 0; transform: translate3d(3vw,-58vh,0); } }
 .background-scene::before,.background-scene * { animation-play-state: var(--scene-play); }
 
 @media (max-width: 700px) and (orientation: portrait) {
   .background-demo::before { background-position: center,center,58% center; }
-  .background-game::before { background-position: center,center,68% center; }
-  .horizon-glow { width: 80vw; }
+  .background-game { --game-image-position: 70% center; }
+  .gushu-temple-glow { left: 42%; width: 58vw; }
 }
 @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
-  .background-game::before { background-position: center,center,center 42%; }
+  .background-game { --game-image-position: center 42%; }
 }
 @media (prefers-color-scheme: dark) {
   .liquid-background { background: #13243a; }
   .background-scene::before { filter: brightness(.32) saturate(.9); }
   .background-demo { background: #142638; }
+  .background-game { background: #102b2b; }
+  .background-game::before { background-image: linear-gradient(#071b20a6,#071b20a6),var(--scene-image,none); background-position: center,var(--game-image-position); filter: brightness(.82) saturate(.85); }
 }

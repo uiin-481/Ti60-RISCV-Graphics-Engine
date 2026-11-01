@@ -33,9 +33,7 @@ static sp_view_config config_for_test(void)
     config.assets.explosion_asset = 9;
     config.assets.shield_asset = 10;
     config.assets.ui_components_asset = 30;
-    config.assets.upgrade_icon_asset = 31;
     config.assets.title_background_asset = 32;
-    config.assets.title_ambient_fx_asset = 33;
     config.assets.color_key = 0xf81f;
     return config;
 }
@@ -50,6 +48,7 @@ int main(void)
     sp_render_command commands[2048];
     sp_render_list list;
     sp_view_config view_config = config_for_test();
+    view_config.assets.gushu_hud_asset=100u;
     size_t i;
     int saw_copy = 0, saw_key = 0, saw_fill = 0, saw_wave_alpha = 0;
     sp_game_config_default(&game_config);
@@ -58,10 +57,12 @@ int main(void)
     CHECK(sp_game_init(storage.bytes, sizeof(storage.bytes), &game_config, &game) == SP_GAME_OK);
     CHECK(sp_render_list_init(&list, commands, 2048) == SP_RENDER_OK);
     CHECK(sp_game_get_snapshot(game, &snapshot) == SP_GAME_OK);
+    view_config.title_animation_tick = SP_VIEW_TITLE_ENTER_FADE; /* 淡入完成后的封面 */
     CHECK(sp_game_view_build(game, &snapshot, &view_config, &list) == SP_VIEW_OK);
+    view_config.title_animation_tick = 0u;
     CHECK(list.count > 10);
     CHECK(list.commands[0].op == SP_RENDER_COPY);
-    CHECK(list.commands[0].width == view_config.framebuffer_width);
+    CHECK(list.commands[0].width == 960u && list.commands[0].height == 540u);
 
     input.pressed = SP_INPUT_CONFIRM;
     CHECK(sp_game_update(game, &input) == SP_GAME_OK);
@@ -91,10 +92,10 @@ int main(void)
     CHECK(sp_game_get_snapshot(game, &snapshot) == SP_GAME_OK);
     CHECK(sp_game_view_build(game, &snapshot, &view_config, &list) == SP_VIEW_OK);
     for (i = 0; i < list.count; ++i) {
-        if (list.commands[i].op == SP_RENDER_ALPHA &&
+        if (list.commands[i].op == SP_RENDER_KEY &&
             list.commands[i].src_asset_id == view_config.assets.burst_wave_asset &&
             list.commands[i].width == SP_BURST_DIAMETER &&
-            (list.commands[i].flags & SP_RENDER_FLAG_KEY_ENABLE) != 0) {
+            list.commands[i].flags == 0) {
             saw_wave_alpha = 1;
         }
     }

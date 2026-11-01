@@ -1,0 +1,19 @@
+{"mode":"natural","seconds":15,"enemies":33,"in_centered_view":19,"level":3}
+HASH natural 15 e60b255e
+{"mode":"natural","seconds":30,"enemies":30,"in_centered_view":16,"level":6}
+HASH natural 30 6a56f3c0
+{"mode":"natural","seconds":60,"enemies":32,"in_centered_view":18,"level":8}
+HASH natural 60 09a637d0
+{"mode":"natural","seconds":90,"enemies":46,"in_centered_view":29,"level":13}
+HASH natural 90 e38a556a
+{"mode":"natural","seconds":120,"enemies":41,"in_centered_view":23,"level":16}
+HASH natural 120 ad95571d
+HASH boss 1 ca21f754
+{"mode":"boss","phase":1,"variant":0,"peak_bullets":203,"peak_in_centered_view":177}
+{"mode":"boss","phase":1,"variant":1,"peak_bullets":157,"peak_in_centered_view":131}
+HASH boss 2 526798d1
+{"mode":"boss","phase":2,"variant":0,"peak_bullets":269,"peak_in_centered_view":203}
+{"mode":"boss","phase":2,"variant":1,"peak_bullets":315,"peak_in_centered_view":251}
+HASH boss 3 96614f08
+{"mode":"boss","phase":3,"variant":0,"peak_bullets":429,"peak_in_centered_view":350}
+{"mode":"boss","phase":3,"variant":1,"peak_bullets":279,"peak_in_centered_view":229}

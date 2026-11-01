@@ -1,0 +1,6 @@
+bridge
+backup
+write
+readback
+boot
+STATIC_REUSE_FLASH_READBACK_PASS

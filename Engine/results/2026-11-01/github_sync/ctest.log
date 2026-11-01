@@ -1,0 +1,196 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/github_sync
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/github_sync
+      Start  1: riscv_memory_contract
+      Start  2: v4_damage_view_contract
+      Start  3: v4_progression_contract
+      Start  4: world_camera_contract
+ 1/73 Test  #1: riscv_memory_contract .........................   Passed    1.27 sec
+ 2/73 Test  #2: v4_damage_view_contract .......................   Passed    0.88 sec
+      Start  5: enemies_spawn_offscreen
+      Start  6: render_contract
+ 3/73 Test  #3: v4_progression_contract .......................   Passed    1.48 sec
+      Start  7: game_contract
+ 4/73 Test  #4: world_camera_contract .........................   Passed    1.64 sec
+      Start  8: player_regeneration
+ 5/73 Test  #6: render_contract ...............................   Passed    1.24 sec
+ 6/73 Test  #5: enemies_spawn_offscreen .......................   Passed    1.65 sec
+      Start  9: shoulder_controls
+      Start 10: demo_console_contract
+ 7/73 Test  #7: game_contract .................................***Failed    1.82 sec
+deterministic replay hash: 0x7b44b96f
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:131: sa.state_hash == UINT32_C(0x014859ce)
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_game.c:276: test_deterministic_replay() == 0
+
+ 8/73 Test  #9: shoulder_controls .............................***Exception: SegFault  0.99 sec
+
+      Start 11: weapon_modes_contract
+      Start 12: demo_mode_contract
+ 9/73 Test  #8: player_regeneration ...........................   Passed    2.24 sec
+      Start 13: console_upgrades_contract
+10/73 Test #10: demo_console_contract .........................   Passed    1.80 sec
+11/73 Test #11: weapon_modes_contract .........................   Passed    1.22 sec
+      Start 14: console_hotkeys_contract
+      Start 15: game_view_contract
+12/73 Test #12: demo_mode_contract ............................   Passed    1.63 sec
+13/73 Test #14: console_hotkeys_contract ......................   Passed    0.80 sec
+      Start 16: title_animation_contract
+      Start 17: player_animation_contract
+14/73 Test #13: console_upgrades_contract .....................   Passed    2.04 sec
+      Start 18: player_low_hp_key_contract
+15/73 Test #15: game_view_contract ............................   Passed    1.64 sec
+16/73 Test #16: title_animation_contract ......................   Passed    1.24 sec
+      Start 19: enemy_behavior_contract
+      Start 20: enemy_collision_behavior
+17/73 Test #17: player_animation_contract .....................   Passed    1.62 sec
+      Start 21: infinite_map_core
+18/73 Test #18: player_low_hp_key_contract ....................   Passed    1.60 sec
+19/73 Test #19: enemy_behavior_contract .......................   Passed    1.19 sec
+      Start 22: armored_laser_contract
+      Start 23: v7d_boundary_upgrade_contract
+20/73 Test #20: enemy_collision_behavior ......................   Passed    1.59 sec
+      Start 24: armored_ray_budget_contract
+21/73 Test #22: armored_laser_contract ........................   Passed    1.18 sec
+22/73 Test #21: infinite_map_core .............................   Passed    1.58 sec
+      Start 25: enemy_sprites_contract
+      Start 26: enemy_feedback_view_contract
+23/73 Test #23: v7d_boundary_upgrade_contract .................   Passed    1.59 sec
+      Start 27: attack_fx_sprite_contract
+24/73 Test #24: armored_ray_budget_contract ...................   Passed    1.61 sec
+25/73 Test #25: enemy_sprites_contract ........................   Passed    1.22 sec
+      Start 28: hitstop_controller
+      Start 29: burst_skill_contract
+26/73 Test #26: enemy_feedback_view_contract ..................***Failed    1.62 sec
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_enemy_feedback_view.c:130: capture.count == 3
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_enemy_feedback_view.c:179: test_player_hurt_direction_and_death_frame() == 0
+
+27/73 Test #27: attack_fx_sprite_contract .....................***Exception: SegFault  1.22 sec
+
+      Start 30: public_headers
+      Start 31: enemy_collision_exact_geometry
+28/73 Test #28: hitstop_controller ............................   Passed    1.26 sec
+29/73 Test #30: public_headers ................................   Passed    0.46 sec
+      Start 32: starport_production_port
+      Start 33: runtime_render_cadence
+30/73 Test #29: burst_skill_contract ..........................   Passed    1.69 sec
+      Start 34: game_feedback_events
+31/73 Test #31: enemy_collision_exact_geometry ................   Passed    1.26 sec
+32/73 Test #32: starport_production_port ......................   Passed    1.24 sec
+      Start 35: rectangle_list_transport
+      Start 36: infinite_map_view
+33/73 Test #33: runtime_render_cadence ........................   Passed    1.67 sec
+      Start 37: hud_static_layer
+34/73 Test #34: game_feedback_events ..........................   Passed    1.70 sec
+35/73 Test #35: rectangle_list_transport ......................   Passed    1.28 sec
+      Start 38: windows_publish_assets_contract
+      Start 39: sprite_png_converters_contract
+36/73 Test #36: infinite_map_view .............................   Passed    0.88 sec
+      Start 40: title_art_contract
+37/73 Test #38: windows_publish_assets_contract ...............   Passed    0.52 sec
+      Start 41: armored_ray_art_contract
+38/73 Test #37: hud_static_layer ..............................   Passed    1.45 sec
+      Start 42: rgb565_asset_manifest_contract
+39/73 Test #41: armored_ray_art_contract ......................   Passed    0.61 sec
+      Start 43: stealth_enemy_contract
+40/73 Test #40: title_art_contract ............................   Passed    1.57 sec
+      Start 44: v7j_native_ui_contract
+41/73 Test #43: stealth_enemy_contract ........................   Passed    0.90 sec
+      Start 45: v7k_weapon_evolution_contract
+42/73 Test #44: v7j_native_ui_contract ........................   Passed    0.84 sec
+      Start 46: v7k_ui_atlas_contract
+43/73 Test #45: v7k_weapon_evolution_contract .................***Failed    0.85 sec
+V7K evolution test line 86: bolt->piercing_capacity==5u
+V7K evolution test line 155: test_piercing()==0
+
+      Start 47: v7l_weapon_visual_contract
+44/73 Test #46: v7k_ui_atlas_contract .........................   Passed    0.87 sec
+      Start 48: v7l_weapon_art_contract
+45/73 Test #47: v7l_weapon_visual_contract ....................   Passed    0.55 sec
+      Start 49: v7p_fx_geometry_contract
+46/73 Test #48: v7l_weapon_art_contract .......................   Passed    0.70 sec
+      Start 50: v7q_console_evolution_contract
+47/73 Test #50: v7q_console_evolution_contract ................   Passed    0.43 sec
+      Start 51: v7s_player_6actions_4directions_rgb565
+48/73 Test #49: v7p_fx_geometry_contract ......................   Passed    1.44 sec
+      Start 52: v7s_player_png_header_contract
+49/73 Test #51: v7s_player_6actions_4directions_rgb565 ........   Passed    0.43 sec
+      Start 53: v7t_boss_phases_and_debug
+50/73 Test #53: v7t_boss_phases_and_debug .....................***Failed    0.43 sec
+boss FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7t_boss.c:40: sa.boss_bullet_count>0u && sa.boss_bullet_count<=SP_BOSS_BULLET_CAPACITY
+
+      Start 54: boss_rework_mechanics
+51/73 Test #54: boss_rework_mechanics .........................   Passed    0.43 sec
+      Start 55: v7t_boss_rgb565_source
+52/73 Test #52: v7s_player_png_header_contract ................   Passed    1.04 sec
+      Start 56: v7t_boss_view_rgb565_and_beam
+53/73 Test #56: v7t_boss_view_rgb565_and_beam .................***Failed    0.47 sec
+HUISHI VIEW 50: commands[0].src_x==(int32_t)((2*d+1)*16) && commands[0].src_y==(int32_t)(type*16)
+
+      Start 57: v7v_boss_free_camera_and_animation
+54/73 Test #57: v7v_boss_free_camera_and_animation ............***Failed    0.49 sec
+V7V FAIL line 39: boss.x==512&&boss.y==112
+
+      Start 58: v7w_boss_spacing_phase_presentation
+55/73 Test #55: v7t_boss_rgb565_source ........................   Passed    1.53 sec
+      Start 59: v7y_boss_north_wall_rear_facing
+56/73 Test #58: v7w_boss_spacing_phase_presentation ...........***Failed    0.83 sec
+V7W 56: boss.y / SP_GAME_FIXED_ONE==112
+
+      Start 60: v7z_normal_finale_and_boss_cinematics
+57/73 Test #59: v7y_boss_north_wall_rear_facing ...............***Failed    0.84 sec
+V7Y FAIL line 61: r.rear_sprite>=1u&&r.rear_sprite<=2u
+
+      Start 61: v7z_cinematics_exact_rgb565
+58/73 Test #42: rgb565_asset_manifest_contract ................   Passed    7.15 sec
+      Start 62: v8e_real_rgb565_laser_axes_dash_source_crop
+59/73 Test #60: v7z_normal_finale_and_boss_cinematics .........***Failed    0.87 sec
+V7Z FAIL 39: dp.patches>=4u && dp.patches<=6u
+V7Z FAIL 62: view_cinematic(a,2u)==0
+
+      Start 63: v8e_dash_four_directions_real_game_core
+60/73 Test #62: v8e_real_rgb565_laser_axes_dash_source_crop ...   Passed    0.83 sec
+      Start 64: v8e_sprite_orientation_and_rgb565_contract
+61/73 Test #61: v7z_cinematics_exact_rgb565 ...................   Passed    0.88 sec
+      Start 65: sp_huishi_core_tests
+62/73 Test #63: v8e_dash_four_directions_real_game_core .......   Passed    0.87 sec
+      Start 66: sp_gushu_patterns_tests
+63/73 Test #39: sprite_png_converters_contract ................   Passed    9.86 sec
+      Start 67: sp_gushu_curtain_tests
+64/73 Test #65: sp_huishi_core_tests ..........................***Failed    1.25 sec
+R4 core line 127: s.boss_entry_elapsed==96u&&s.boss_death_elapsed==0u
+
+65/73 Test #64: v8e_sprite_orientation_and_rgb565_contract ....   Passed    1.27 sec
+      Start 68: sp_gushu_birds_tests
+      Start 69: sp_gushu_feathers_tests
+66/73 Test #66: sp_gushu_patterns_tests .......................   Passed    1.62 sec
+      Start 70: sp_v56_carryover_tests
+67/73 Test #67: sp_gushu_curtain_tests ........................   Passed    1.62 sec
+68/73 Test #68: sp_gushu_birds_tests ..........................   Passed    1.22 sec
+69/73 Test #69: sp_gushu_feathers_tests .......................***Exception: SegFault  0.82 sec
+
+      Start 71: sp_v56_assembly_tests
+      Start 72: sp_v56_jade_core_tests
+      Start 73: v56_board_controls_and_native_menus
+70/73 Test #70: sp_v56_carryover_tests ........................   Passed    1.64 sec
+71/73 Test #71: sp_v56_assembly_tests .........................   Passed    1.23 sec
+72/73 Test #72: sp_v56_jade_core_tests ........................   Passed    0.82 sec
+73/73 Test #73: v56_board_controls_and_native_menus ...........   Passed    0.48 sec
+
+82% tests passed, 13 tests failed out of 73
+
+Total Test time (real) =  27.39 sec
+
+The following tests FAILED:
+	  7 - game_contract (Failed)
+	  9 - shoulder_controls (SEGFAULT)
+	 26 - enemy_feedback_view_contract (Failed)
+	 27 - attack_fx_sprite_contract (SEGFAULT)
+	 45 - v7k_weapon_evolution_contract (Failed)
+	 53 - v7t_boss_phases_and_debug (Failed)
+	 56 - v7t_boss_view_rgb565_and_beam (Failed)
+	 57 - v7v_boss_free_camera_and_animation (Failed)
+	 58 - v7w_boss_spacing_phase_presentation (Failed)
+	 59 - v7y_boss_north_wall_rear_facing (Failed)
+	 60 - v7z_normal_finale_and_boss_cinematics (Failed)
+	 65 - sp_huishi_core_tests (Failed)
+	 69 - sp_gushu_feathers_tests (SEGFAULT)
+Errors while running CTest

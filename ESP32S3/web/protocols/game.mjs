@@ -1,6 +1,6 @@
-export const KEY = Object.freeze({ UP:1, DOWN:2, LEFT:4, RIGHT:8, CONFIRM:16, PAUSE:32, CANCEL:64, RESTART:128, BURST:256, DASH:512 });
-export const HELD_MASK = 0x0f;
-export const EVENT_MASK = 0x3f0;
+export const KEY = Object.freeze({ UP:1, DOWN:2, LEFT:4, RIGHT:8, CONFIRM:16, PAUSE:32, CANCEL:64, RESTART:128, BURST:256, DASH:512, DRONE:1024, HOME:2048, INVULNERABLE:4096, BOSS:8192 });
+export const HELD_MASK = 0x100f;
+export const EVENT_MASK = 0x2ff0;
 export const COMMAND_MAX = 95;
 
 export function encodeCommand(line, id) {
@@ -30,7 +30,7 @@ export function crc8(bytes) {
 }
 
 export function encodePacket(held, events=0) {
-  if (!Number.isInteger(held) || held>HELD_MASK || held<0 ||
+  if (!Number.isInteger(held) || held>HELD_MASK || (held & ~HELD_MASK) || held<0 ||
       !Number.isInteger(events) || events>EVENT_MASK || (events & ~EVENT_MASK) || events<0)
     throw new RangeError('输入位超出协议范围');
   const value = held | events;
@@ -65,7 +65,8 @@ export class GamepadInput {
     const pressed = index => !!pad.buttons[index]?.pressed;
     return (pressed(0) ? KEY.CONFIRM : 0) | (pressed(1) ? KEY.CANCEL : 0) |
       (pressed(2) ? KEY.BURST : 0) | (pressed(3) ? KEY.DASH : 0) |
-      (pressed(9) ? KEY.PAUSE : 0) | (pressed(8) ? KEY.RESTART : 0);
+      (pressed(9) ? KEY.PAUSE : 0) | (pressed(8) ? KEY.RESTART : 0) |
+      (pressed(16) ? KEY.HOME : 0) | (pressed(5) ? KEY.BOSS : 0);
   }
   sample(pad, threshold=0.25) {
     if (!pad?.connected || pad.mapping!=='standard' || pad.axes.length<2 || pad.buttons.length<16)
@@ -75,7 +76,8 @@ export class GamepadInput {
     this.y=axisDirection(pad.axes[1], this.y, threshold);
     const p = index => !!pad.buttons[index]?.pressed;
     let held=(this.x<0 || p(14) ? KEY.LEFT : 0) | (this.x>0 || p(15) ? KEY.RIGHT : 0) |
-      (this.y<0 || p(12) ? KEY.UP : 0) | (this.y>0 || p(13) ? KEY.DOWN : 0);
+      (this.y<0 || p(12) ? KEY.UP : 0) | (this.y>0 || p(13) ? KEY.DOWN : 0) |
+      (p(4) ? KEY.INVULNERABLE : 0);
     // Match the game's opposite-direction cancellation before transmission.
     if ((held&3)===3) held&=~3;
     if ((held&12)===12) held&=~12;

@@ -28,6 +28,34 @@ static size_t render(const sp_view_config *config, const sp_game_snapshot *snaps
     return list.count;
 }
 
+static void performance_fields(void)
+{
+    sp_view_config config=runtime.view;
+    sp_game_snapshot snapshot=runtime.snapshot;
+    config.debug.enabled=false;
+    config.title_exit_fade=0;
+    snapshot.phase=SP_GAME_PHASE_RUNNING;
+    config.debug.presented_frames=0;
+    render(&config,&snapshot,plain_fb);
+    for(unsigned sample=0;sample<3u;++sample) {
+        unsigned changes=0;
+        config.debug.presented_frames=120u+sample;
+        config.debug.fps_x10=sample==2u?UINT32_MAX:sample==1u?450u:600u;
+        config.debug.draw_us=sample==2u?UINT32_MAX:sample==1u?8100u:6400u;
+        render(&config,&snapshot,cached_fb);
+        for(unsigned y=0;y<SP_SCREEN_H;++y)for(unsigned x=0;x<SP_SCREEN_W;++x) {
+            size_t offset=((size_t)y*SP_SCREEN_W+x)*2u;
+            if(plain_fb[offset]!=cached_fb[offset] || plain_fb[offset+1]!=cached_fb[offset+1]) {
+                CHECK(x>=676u && x<748u && ((y>=12u && y<26u)||(y>=37u && y<51u)));
+                ++changes;
+            }
+        }
+        CHECK(changes>0u);
+        memcpy(plain_fb,cached_fb,sizeof(plain_fb));
+    }
+    puts("FPS/DRAW: no sample, changing measurements and wide values remain in their fields");
+}
+
 static void compare(const sp_game_snapshot *snapshot)
 {
     sp_view_config cached = runtime.view;
@@ -45,7 +73,8 @@ static void compare(const sp_game_snapshot *snapshot)
             }
         CHECK(0);
     }
-    CHECK(cached_count < plain_count);
+    /* 两条路径均只复制一次预烘焙铜框，必须保持相同命令数与像素。 */
+    CHECK(cached_count == plain_count);
     if (plain_count - cached_count < saved_min) saved_min = (unsigned)(plain_count - cached_count);
     if (plain_count - cached_count > saved_max) saved_max = (unsigned)(plain_count - cached_count);
     ++compared;
@@ -64,7 +93,7 @@ static void compare_variants(void)
                 s.player_hp = hp[i][0]; s.player_max_hp = hp[i][1];
                 s.experience = xp[j][0]; s.experience_to_next = xp[j][1];
                 s.burst_cooldown = (uint16_t)cd[k][0]; s.burst_cooldown_total = (uint16_t)cd[k][1];
-                s.score = 12345678u * (i + 1u); s.graze_count = 98765u * (j + 1u);
+                s.score = 12345678u * (i + 1u); runtime.view.debug.sprites = 98765u * (j + 1u);
                 s.bolt_mode = (uint8_t)((i + j) % 3u); s.drone_mode = (uint8_t)(k % 2u);
                 s.remaining_ticks = 60u * (599u - 37u * k); s.player_level = (uint16_t)(1u + 7u * i);
                 compare(&s);
@@ -91,6 +120,8 @@ int main(int argc, char **argv)
                                                  SP_SCREEN_W*2, sizeof(layer)};
     runtime.view.debug.enabled = true;
     runtime.view.debug.fps_x10 = 598;
+    runtime.view.debug.presented_frames = 120;
+    runtime.view.debug.draw_us = 6420;
     sp_runtime_input(&runtime, (sp_input){0, SP_INPUT_CONFIRM, 0});
     CHECK(sp_runtime_step(&runtime) == 0);
     CHECK(sp_game_debug_demo_target(runtime.game, 256) == SP_GAME_OK);
@@ -108,6 +139,7 @@ int main(int argc, char **argv)
             compare(&runtime.snapshot);
         }
     }
+    performance_fields();
     compare_variants();
     {
         sp_game_snapshot s = runtime.snapshot;

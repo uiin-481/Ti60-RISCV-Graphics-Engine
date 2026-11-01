@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "hardware_tested": false,
+  "output": "PASS mode_resend=5 timeout_flag=pass late_confirm=pass board_restart=pass\nPASS browser_console_cases=5 command_payload_parser=pass corrupt_packets=pass\nPASS browser_config_cases=136 fpga_parser=pass game_edges=pass disconnect_release=pass shortcuts=pass\nPASS multi_client_commands=pass reply_ownership=pass disconnect_slot_reuse=pass late_reply_isolation=pass timeout_wrap=pass\nPASS BLE/web takeover, stale refresh, multi-client release, timeout/wrap, automatic resume, lapse recovery\nHAPTICS_PROTOCOL_PASS masks=64 invalid=12 bounded_duration=pass\nPASS cache validators, channel interference selection, bounded FIFO and reconnect reply isolation",
+  "sha256": {
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\control.h": "0b26bfa2aea8e9a7960343d90f7bbda2534263d145884f742f32e1bed1627035",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\command_router.h": "0f5eb1288e58e262953cdd0a5f9cea6da3a75472f6ce1ac3ea49cde5715cc51d",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\tests\\control_check.cpp": "65352b1dbac91626b760335ea965ecdc10ed541a371ae64b9f9795592f3870a0",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\web\\protocols\\demo.mjs": "229cb2f58957fa3f8ca3d38a384e8907dfe882b6ce154cdb06d48ecd50a229ed",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\controller.c": "16eaa62baf427401bbe7843ae011ee2fe1f85ed3252aac02752d60c00a82d673",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\drivers\\gamepad_serial.c": "0640797565167e542765e6aba1af505b6aa07bae1a254ff6fd3dd3c62ca64f60",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\software\\bitblt_demo\\demo.c": "76796953d3ae7b0db194e5a776ecc5fd40660112d24daed92deeef874caaf7ad",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\tests\\fpga_parser.c": "323bbc0dc8b0c7a24e02c45ffeeb2b65f37317d907242fb62401ac32dfcfa11a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\web\\app.mjs": "2ece949b92226a91e31ac74cf384610fe34ff40f29504a7dfe41b13e8d854493",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\src\\main.cpp": "dad270ecd0e24fe97c4f6ca00b2aa2a10ebc631f1fbdc9fd85bba57d8dc5c18e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\src\\xbox_ble.cpp": "7d49c5c4d431cb65be0508c0c60a6921cf88c86e3dfe9821657186e1a3972eae",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\haptics.h": "ea8df358769cc736e9df0f76cae71632f007bd15de0891975befa29af41cd1a4",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\xbox_ble.h": "60b7c046020b2da5ba947df751227f03f6379e912a1a39bcc7df0fb2eefc8e35",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\tests\\haptics_check.cpp": "376d720f9da997ee45a17fe4eb9613bbd81498c61bec5ae57ef94f12c856924e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\tests\\input_check.cpp": "d9b622bf527f78f3170941fbae05e6e554e2d390caeff0f6f4c6d19411fab0bd",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\http_cache.h": "48719ac1af156ec8a8e065a698ce58a7151da71d49d3c3d2dc0984a9b4a356ea",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\network_outbox.h": "497c6cc0514f3593456cbaa960c16f35f8db17edeedfbaaeec668868b089826a",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\wifi_channel.h": "a5471eac5659a525e6fcb78e095a700b10abb3e142821901afc1162ebf2c2a7e",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\include\\config.h": "ba944d3287f56d046e05ca6c9b6e937cc4f2d7e943d1c6ebc94a46ccaaaa610b",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\tests\\transport_check.cpp": "4ec7e59587c320f5749cd4816184c2bcde61bab66b6325a282eb1cbee5804f02",
+    "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\ESP32S3\\scripts\\embed_web.py": "b39f4001cba4df3f8541f31a1dc88f8983f82f014d2a49e6b0278f93cf35ce5c"
+  }
+}

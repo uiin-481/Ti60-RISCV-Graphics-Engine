@@ -1,0 +1,6 @@
+{
+  "说明": "迁移前仅主机验证，未连接开发板。DRAW 为未启用静态 HUD 缓存的原始命令。",
+  "resource_bytes": 3470456,
+  "core_sha256": "bbe68201d79978b6e3b80e1cbc8f691e19fbb9dd92bfeae4097dda80328a2f52",
+  "view_sha256": "e161e390a5978a38b40a6bffb7cda05448c8a0dcd72bc6f32431f71807017f85"
+}

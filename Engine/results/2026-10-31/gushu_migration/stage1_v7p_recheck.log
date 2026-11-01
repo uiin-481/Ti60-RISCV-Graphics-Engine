@@ -1,0 +1,12 @@
+[OUTPUT] 
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_stage1
+
+[HANDLER_OUTPUT] 
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_stage1
+
+    Start 48: v7p_fx_geometry_contract
+1/1 Test #48: v7p_fx_geometry_contract .........   Passed    1.01 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   1.04 sec

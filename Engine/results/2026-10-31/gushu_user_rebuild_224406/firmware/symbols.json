@@ -1,0 +1,1307 @@
+{
+  "__clz_tab": {
+    "address": 158892,
+    "size": 256,
+    "type": "D"
+  },
+  "__ctzsi2": {
+    "address": 139488,
+    "size": 140,
+    "type": "T"
+  },
+  "__divdi3": {
+    "address": 139628,
+    "size": 1284,
+    "type": "T"
+  },
+  "__udivdi3": {
+    "address": 140912,
+    "size": 1208,
+    "type": "T"
+  },
+  "__umoddi3": {
+    "address": 142120,
+    "size": 1144,
+    "type": "T"
+  },
+  "accents.0": {
+    "address": 158512,
+    "size": 16,
+    "type": "d"
+  },
+  "alphabet.1": {
+    "address": 148420,
+    "size": 41,
+    "type": "d"
+  },
+  "alphabet.12": {
+    "address": 147264,
+    "size": 44,
+    "type": "d"
+  },
+  "alphabet.4": {
+    "address": 148284,
+    "size": 44,
+    "type": "d"
+  },
+  "announced.lto_priv.0": {
+    "address": 159508,
+    "size": 4,
+    "type": "B"
+  },
+  "assets_ready": {
+    "address": 159524,
+    "size": 4,
+    "type": "b"
+  },
+  "base_day.lto_priv.0": {
+    "address": 159488,
+    "size": 4,
+    "type": "B"
+  },
+  "base_night": {
+    "address": 159484,
+    "size": 4,
+    "type": "b"
+  },
+  "bases.0": {
+    "address": 146132,
+    "size": 16,
+    "type": "d"
+  },
+  "basic_address": {
+    "address": 159308,
+    "size": 8,
+    "type": "b"
+  },
+  "basic_fallback": {
+    "address": 159360,
+    "size": 4,
+    "type": "b"
+  },
+  "basic_ticks": {
+    "address": 159316,
+    "size": 8,
+    "type": "b"
+  },
+  "basic_token": {
+    "address": 159324,
+    "size": 8,
+    "type": "b"
+  },
+  "bench_done": {
+    "address": 159460,
+    "size": 4,
+    "type": "b"
+  },
+  "bench_goal": {
+    "address": 159456,
+    "size": 4,
+    "type": "b"
+  },
+  "bench_sequence": {
+    "address": 159372,
+    "size": 4,
+    "type": "b"
+  },
+  "bsp_printf.lto_priv.0.lto_priv.0": {
+    "address": 35352,
+    "size": 636,
+    "type": "T"
+  },
+  "bsp_printf.lto_priv.1": {
+    "address": 35352,
+    "size": 636,
+    "type": "t"
+  },
+  "bsp_printf.lto_priv.2.lto_priv.0": {
+    "address": 35352,
+    "size": 636,
+    "type": "T"
+  },
+  "change": {
+    "address": 159464,
+    "size": 4,
+    "type": "b"
+  },
+  "clock_hz": {
+    "address": 159516,
+    "size": 4,
+    "type": "b"
+  },
+  "colors.13": {
+    "address": 148328,
+    "size": 52,
+    "type": "d"
+  },
+  "colors.2": {
+    "address": 159196,
+    "size": 8,
+    "type": "d"
+  },
+  "colors.3": {
+    "address": 148328,
+    "size": 52,
+    "type": "d"
+  },
+  "colors.9": {
+    "address": 159204,
+    "size": 8,
+    "type": "d"
+  },
+  "commands": {
+    "address": 163704,
+    "size": 28,
+    "type": "b"
+  },
+  "config.lto_priv.0": {
+    "address": 159528,
+    "size": 18,
+    "type": "B"
+  },
+  "config_revision": {
+    "address": 159492,
+    "size": 4,
+    "type": "b"
+  },
+  "controller": {
+    "address": 159576,
+    "size": 292,
+    "type": "B"
+  },
+  "controller_poll": {
+    "address": 37220,
+    "size": 2236,
+    "type": "T"
+  },
+  "cpu_samples": {
+    "address": 159424,
+    "size": 4,
+    "type": "b"
+  },
+  "cpu_sum": {
+    "address": 159416,
+    "size": 8,
+    "type": "b"
+  },
+  "CSWTCH.243": {
+    "address": 158196,
+    "size": 68,
+    "type": "d"
+  },
+  "CSWTCH.245": {
+    "address": 158264,
+    "size": 68,
+    "type": "d"
+  },
+  "CSWTCH.247": {
+    "address": 158332,
+    "size": 68,
+    "type": "d"
+  },
+  "CSWTCH.252": {
+    "address": 158032,
+    "size": 32,
+    "type": "d"
+  },
+  "CSWTCH.259": {
+    "address": 145732,
+    "size": 28,
+    "type": "d"
+  },
+  "CSWTCH.260": {
+    "address": 145760,
+    "size": 28,
+    "type": "d"
+  },
+  "CSWTCH.261": {
+    "address": 145788,
+    "size": 28,
+    "type": "d"
+  },
+  "CSWTCH.262": {
+    "address": 145816,
+    "size": 28,
+    "type": "d"
+  },
+  "CSWTCH.285": {
+    "address": 148268,
+    "size": 16,
+    "type": "d"
+  },
+  "CSWTCH.288": {
+    "address": 158528,
+    "size": 12,
+    "type": "d"
+  },
+  "CSWTCH.289": {
+    "address": 158540,
+    "size": 12,
+    "type": "d"
+  },
+  "CSWTCH.304.lto_priv.0": {
+    "address": 147244,
+    "size": 17,
+    "type": "D"
+  },
+  "CSWTCH.45": {
+    "address": 158160,
+    "size": 36,
+    "type": "d"
+  },
+  "curve.10": {
+    "address": 158704,
+    "size": 16,
+    "type": "d"
+  },
+  "d": {
+    "address": 159212,
+    "size": 4,
+    "type": "d"
+  },
+  "demo_config_decode": {
+    "address": 32260,
+    "size": 240,
+    "type": "t"
+  },
+  "demo_dither_rgb": {
+    "address": 53560,
+    "size": 180,
+    "type": "T"
+  },
+  "demo_hud_metrics.constprop.0": {
+    "address": 99536,
+    "size": 456,
+    "type": "T"
+  },
+  "demo_landscape_update.constprop.0": {
+    "address": 99992,
+    "size": 1280,
+    "type": "T"
+  },
+  "demo_mix": {
+    "address": 55660,
+    "size": 128,
+    "type": "T"
+  },
+  "demo_run": {
+    "address": 41564,
+    "size": 11996,
+    "type": "t"
+  },
+  "demo_sources.constprop.0": {
+    "address": 101272,
+    "size": 292,
+    "type": "T"
+  },
+  "demo_test_commands.constprop.0": {
+    "address": 101564,
+    "size": 6240,
+    "type": "T"
+  },
+  "direction_row.2": {
+    "address": 159252,
+    "size": 4,
+    "type": "d"
+  },
+  "disc.lto_priv.0": {
+    "address": 159480,
+    "size": 4,
+    "type": "B"
+  },
+  "disc_copy": {
+    "address": 159344,
+    "size": 8,
+    "type": "b"
+  },
+  "disc_rect.constprop.0": {
+    "address": 84612,
+    "size": 620,
+    "type": "t"
+  },
+  "disc_version": {
+    "address": 159352,
+    "size": 4,
+    "type": "b"
+  },
+  "display_hz": {
+    "address": 159496,
+    "size": 4,
+    "type": "b"
+  },
+  "display_set_height": {
+    "address": 39556,
+    "size": 88,
+    "type": "T"
+  },
+  "dx.1": {
+    "address": 159244,
+    "size": 6,
+    "type": "d"
+  },
+  "dy.0": {
+    "address": 159236,
+    "size": 6,
+    "type": "d"
+  },
+  "e": {
+    "address": 159164,
+    "size": 4,
+    "type": "d"
+  },
+  "encode_context": {
+    "address": 162048,
+    "size": 12,
+    "type": "b"
+  },
+  "encode_on_append": {
+    "address": 26688,
+    "size": 852,
+    "type": "t"
+  },
+  "epoch.lto_priv.0": {
+    "address": 159296,
+    "size": 4,
+    "type": "B"
+  },
+  "epoch.lto_priv.1": {
+    "address": 159152,
+    "size": 4,
+    "type": "d"
+  },
+  "f": {
+    "address": 159160,
+    "size": 4,
+    "type": "d"
+  },
+  "fail": {
+    "address": 87740,
+    "size": 44,
+    "type": "t"
+  },
+  "fail.lto_priv.0": {
+    "address": 36440,
+    "size": 32,
+    "type": "t"
+  },
+  "fail.lto_priv.1": {
+    "address": 35988,
+    "size": 44,
+    "type": "t"
+  },
+  "falls.8": {
+    "address": 158720,
+    "size": 48,
+    "type": "d"
+  },
+  "fan_a.1": {
+    "address": 159220,
+    "size": 7,
+    "type": "d"
+  },
+  "fan_b.2": {
+    "address": 159228,
+    "size": 6,
+    "type": "d"
+  },
+  "far.4": {
+    "address": 146704,
+    "size": 44,
+    "type": "d"
+  },
+  "fields.8": {
+    "address": 158400,
+    "size": 24,
+    "type": "d"
+  },
+  "first_present": {
+    "address": 159392,
+    "size": 8,
+    "type": "b"
+  },
+  "flash_command": {
+    "address": 84084,
+    "size": 164,
+    "type": "t"
+  },
+  "flash_read": {
+    "address": 84248,
+    "size": 364,
+    "type": "t"
+  },
+  "flicker.5": {
+    "address": 148404,
+    "size": 16,
+    "type": "d"
+  },
+  "font": {
+    "address": 145844,
+    "size": 252,
+    "type": "d"
+  },
+  "frame_reclaim": {
+    "address": 39644,
+    "size": 112,
+    "type": "T"
+  },
+  "frame_submit_rects.constprop.0": {
+    "address": 107920,
+    "size": 136,
+    "type": "T"
+  },
+  "game_run": {
+    "address": 124356,
+    "size": 14504,
+    "type": "T"
+  },
+  "game_storage": {
+    "address": 167872,
+    "size": 524288,
+    "type": "b"
+  },
+  "half_height.3": {
+    "address": 159172,
+    "size": 6,
+    "type": "d"
+  },
+  "half_width.4": {
+    "address": 159180,
+    "size": 6,
+    "type": "d"
+  },
+  "half_width.lto_priv.0": {
+    "address": 161488,
+    "size": 516,
+    "type": "B"
+  },
+  "hud_dirty": {
+    "address": 159440,
+    "size": 8,
+    "type": "b"
+  },
+  "hud_epoch": {
+    "address": 159448,
+    "size": 8,
+    "type": "b"
+  },
+  "hud_metrics.lto_priv.0": {
+    "address": 159904,
+    "size": 28,
+    "type": "B"
+  },
+  "hud_update": {
+    "address": 40268,
+    "size": 1296,
+    "type": "t"
+  },
+  "hz": {
+    "address": 159500,
+    "size": 4,
+    "type": "b"
+  },
+  "lakes.7": {
+    "address": 158768,
+    "size": 32,
+    "type": "d"
+  },
+  "last_hud": {
+    "address": 159368,
+    "size": 4,
+    "type": "b"
+  },
+  "last_input": {
+    "address": 159512,
+    "size": 4,
+    "type": "b"
+  },
+  "last_serial": {
+    "address": 159520,
+    "size": 4,
+    "type": "b"
+  },
+  "last_telemetry": {
+    "address": 159384,
+    "size": 4,
+    "type": "b"
+  },
+  "left.1": {
+    "address": 146812,
+    "size": 36,
+    "type": "d"
+  },
+  "list_frames": {
+    "address": 159356,
+    "size": 4,
+    "type": "b"
+  },
+  "load_assets": {
+    "address": 87784,
+    "size": 1820,
+    "type": "t"
+  },
+  "main": {
+    "address": 27540,
+    "size": 4308,
+    "type": "T"
+  },
+  "memcpy": {
+    "address": 139084,
+    "size": 296,
+    "type": "T"
+  },
+  "memset": {
+    "address": 138860,
+    "size": 224,
+    "type": "T"
+  },
+  "metrics": {
+    "address": 159548,
+    "size": 28,
+    "type": "b"
+  },
+  "motes.9": {
+    "address": 158832,
+    "size": 40,
+    "type": "d"
+  },
+  "names.7": {
+    "address": 146096,
+    "size": 20,
+    "type": "d"
+  },
+  "near.2": {
+    "address": 146772,
+    "size": 40,
+    "type": "d"
+  },
+  "open_pose.11": {
+    "address": 159168,
+    "size": 4,
+    "type": "d"
+  },
+  "order.0": {
+    "address": 163732,
+    "size": 4096,
+    "type": "b"
+  },
+  "p": {
+    "address": 159216,
+    "size": 4,
+    "type": "d"
+  },
+  "pending": {
+    "address": 159376,
+    "size": 4,
+    "type": "b"
+  },
+  "picture": {
+    "address": 53740,
+    "size": 1920,
+    "type": "t"
+  },
+  "picture_polygon": {
+    "address": 32920,
+    "size": 524,
+    "type": "t"
+  },
+  "picture_rect": {
+    "address": 32500,
+    "size": 420,
+    "type": "t"
+  },
+  "previous_color.lto_priv.0": {
+    "address": 159468,
+    "size": 4,
+    "type": "B"
+  },
+  "previous_x.lto_priv.0": {
+    "address": 159472,
+    "size": 4,
+    "type": "B"
+  },
+  "previous_y.lto_priv.0": {
+    "address": 159476,
+    "size": 4,
+    "type": "B"
+  },
+  "read_input": {
+    "address": 39456,
+    "size": 100,
+    "type": "t"
+  },
+  "record": {
+    "address": 36472,
+    "size": 748,
+    "type": "t"
+  },
+  "rect_list": {
+    "address": 159340,
+    "size": 4,
+    "type": "b"
+  },
+  "refs": {
+    "address": 159300,
+    "size": 8,
+    "type": "b"
+  },
+  "render_max": {
+    "address": 159400,
+    "size": 4,
+    "type": "b"
+  },
+  "render_sum": {
+    "address": 159408,
+    "size": 8,
+    "type": "b"
+  },
+  "repeat_start": {
+    "address": 159428,
+    "size": 4,
+    "type": "b"
+  },
+  "requested": {
+    "address": 159868,
+    "size": 18,
+    "type": "b"
+  },
+  "retired": {
+    "address": 159436,
+    "size": 4,
+    "type": "b"
+  },
+  "right.0": {
+    "address": 146848,
+    "size": 28,
+    "type": "d"
+  },
+  "runtime": {
+    "address": 163024,
+    "size": 616,
+    "type": "b"
+  },
+  "samples": {
+    "address": 159404,
+    "size": 4,
+    "type": "b"
+  },
+  "shape": {
+    "address": 31848,
+    "size": 412,
+    "type": "t"
+  },
+  "shapes.0": {
+    "address": 146876,
+    "size": 96,
+    "type": "d"
+  },
+  "side.0": {
+    "address": 158064,
+    "size": 96,
+    "type": "d"
+  },
+  "sine_quarter.lto_priv.0": {
+    "address": 146148,
+    "size": 514,
+    "type": "D"
+  },
+  "sizes": {
+    "address": 146116,
+    "size": 16,
+    "type": "d"
+  },
+  "sizes.0": {
+    "address": 146972,
+    "size": 16,
+    "type": "d"
+  },
+  "sizes.1": {
+    "address": 146972,
+    "size": 16,
+    "type": "d"
+  },
+  "sizes.3": {
+    "address": 146972,
+    "size": 16,
+    "type": "d"
+  },
+  "sky.5": {
+    "address": 146664,
+    "size": 40,
+    "type": "d"
+  },
+  "skyline.lto_priv.0": {
+    "address": 159952,
+    "size": 1536,
+    "type": "B"
+  },
+  "slot_phase": {
+    "address": 159332,
+    "size": 8,
+    "type": "b"
+  },
+  "slots": {
+    "address": 159888,
+    "size": 16,
+    "type": "b"
+  },
+  "snow.3": {
+    "address": 146748,
+    "size": 24,
+    "type": "d"
+  },
+  "sp_allocate_entity.lto_priv.0": {
+    "address": 55940,
+    "size": 676,
+    "type": "T"
+  },
+  "sp_apply_upgrade_effect.lto_priv.0": {
+    "address": 69748,
+    "size": 564,
+    "type": "T"
+  },
+  "sp_armored_ray_unit.lto_priv.0": {
+    "address": 147084,
+    "size": 32,
+    "type": "d"
+  },
+  "sp_armored_ray_unit.lto_priv.1": {
+    "address": 147084,
+    "size": 32,
+    "type": "d"
+  },
+  "sp_begin_run.lto_priv.0": {
+    "address": 57916,
+    "size": 924,
+    "type": "T"
+  },
+  "sp_bird_orbit_x": {
+    "address": 146988,
+    "size": 48,
+    "type": "d"
+  },
+  "sp_bird_orbit_y": {
+    "address": 147036,
+    "size": 48,
+    "type": "d"
+  },
+  "sp_blast_at.lto_priv.0": {
+    "address": 66524,
+    "size": 708,
+    "type": "T"
+  },
+  "sp_blast_secondary.lto_priv.0": {
+    "address": 67232,
+    "size": 544,
+    "type": "T"
+  },
+  "sp_boss_aimed_bearing.isra.0": {
+    "address": 85528,
+    "size": 244,
+    "type": "t"
+  },
+  "sp_boss_begin_defeat.lto_priv.0": {
+    "address": 61372,
+    "size": 204,
+    "type": "T"
+  },
+  "sp_boss_bullet_velocity.lto_priv.0": {
+    "address": 68248,
+    "size": 196,
+    "type": "T"
+  },
+  "sp_boss_fire_pattern.lto_priv.0": {
+    "address": 68444,
+    "size": 628,
+    "type": "T"
+  },
+  "sp_boss_ux.lto_priv.0": {
+    "address": 147116,
+    "size": 64,
+    "type": "D"
+  },
+  "sp_boss_uy.lto_priv.0": {
+    "address": 147180,
+    "size": 64,
+    "type": "D"
+  },
+  "sp_camera_follow_axis.lto_priv.0": {
+    "address": 82004,
+    "size": 1132,
+    "type": "T"
+  },
+  "sp_clip_command.lto_priv.0": {
+    "address": 83248,
+    "size": 836,
+    "type": "T"
+  },
+  "sp_combat_fit_axis_art.constprop.0": {
+    "address": 85232,
+    "size": 296,
+    "type": "t"
+  },
+  "sp_console_format.lto_priv.0": {
+    "address": 74592,
+    "size": 348,
+    "type": "T"
+  },
+  "sp_damage_enemy.lto_priv.0": {
+    "address": 61576,
+    "size": 980,
+    "type": "T"
+  },
+  "sp_debug_spawn_enemies.part.0.lto_priv.0": {
+    "address": 71492,
+    "size": 956,
+    "type": "T"
+  },
+  "sp_demo_console_execute.constprop.0": {
+    "address": 89960,
+    "size": 7164,
+    "type": "t"
+  },
+  "sp_direction8_from_delta": {
+    "address": 12184,
+    "size": 144,
+    "type": "t"
+  },
+  "sp_div_small": {
+    "address": 5432,
+    "size": 208,
+    "type": "t"
+  },
+  "sp_emit_boss_panel.constprop.0": {
+    "address": 86988,
+    "size": 752,
+    "type": "t"
+  },
+  "sp_emit_centered_text.lto_priv.0": {
+    "address": 81336,
+    "size": 268,
+    "type": "T"
+  },
+  "sp_emit_copy_region.lto_priv.0": {
+    "address": 34696,
+    "size": 244,
+    "type": "T"
+  },
+  "sp_emit_damage_splatter.constprop.0": {
+    "address": 86276,
+    "size": 712,
+    "type": "t"
+  },
+  "sp_emit_debug.isra.0": {
+    "address": 98196,
+    "size": 1072,
+    "type": "t"
+  },
+  "sp_emit_debug_text.lto_priv.0": {
+    "address": 81604,
+    "size": 400,
+    "type": "T"
+  },
+  "sp_emit_entity.lto_priv.0": {
+    "address": 16960,
+    "size": 9716,
+    "type": "T"
+  },
+  "sp_emit_entity_in_order.lto_priv.0": {
+    "address": 26676,
+    "size": 12,
+    "type": "T"
+  },
+  "sp_emit_fx_frame.part.0.constprop.0": {
+    "address": 99268,
+    "size": 268,
+    "type": "T"
+  },
+  "sp_emit_hud_parts.lto_priv.0": {
+    "address": 77596,
+    "size": 2724,
+    "type": "T"
+  },
+  "sp_emit_key_region.lto_priv.0": {
+    "address": 75600,
+    "size": 348,
+    "type": "T"
+  },
+  "sp_emit_map_piece.constprop.0": {
+    "address": 85772,
+    "size": 504,
+    "type": "t"
+  },
+  "sp_emit_nine_patch.lto_priv.0": {
+    "address": 76600,
+    "size": 996,
+    "type": "T"
+  },
+  "sp_emit_ray_sprite": {
+    "address": 16296,
+    "size": 664,
+    "type": "t"
+  },
+  "sp_emit_repeat_region": {
+    "address": 34940,
+    "size": 412,
+    "type": "t"
+  },
+  "sp_emit_text.lto_priv.0": {
+    "address": 75948,
+    "size": 652,
+    "type": "T"
+  },
+  "sp_emit_title_patch.lto_priv.0": {
+    "address": 80320,
+    "size": 152,
+    "type": "T"
+  },
+  "sp_emit_title_torches.lto_priv.0": {
+    "address": 80612,
+    "size": 724,
+    "type": "T"
+  },
+  "sp_emit_upgrade.constprop.0.isra.0": {
+    "address": 97124,
+    "size": 1072,
+    "type": "t"
+  },
+  "sp_enemy_clamp_position": {
+    "address": 5212,
+    "size": 220,
+    "type": "t"
+  },
+  "sp_enemy_move": {
+    "address": 9448,
+    "size": 2100,
+    "type": "t"
+  },
+  "sp_enemy_path_blocker": {
+    "address": 6912,
+    "size": 908,
+    "type": "t"
+  },
+  "sp_enemy_path_blocker_near": {
+    "address": 7820,
+    "size": 900,
+    "type": "t"
+  },
+  "sp_enemy_prepare_sweep": {
+    "address": 4196,
+    "size": 396,
+    "type": "t"
+  },
+  "sp_enemy_segment_blocked": {
+    "address": 4592,
+    "size": 620,
+    "type": "t"
+  },
+  "sp_find_boss.lto_priv.0": {
+    "address": 68056,
+    "size": 192,
+    "type": "T"
+  },
+  "sp_find_piercing_target.lto_priv.0": {
+    "address": 65868,
+    "size": 656,
+    "type": "T"
+  },
+  "sp_fire_bolt.lto_priv.0": {
+    "address": 60412,
+    "size": 628,
+    "type": "T"
+  },
+  "sp_flush_destroyed.lto_priv.0": {
+    "address": 57608,
+    "size": 308,
+    "type": "T"
+  },
+  "sp_format_numbers.lto_priv.0": {
+    "address": 75160,
+    "size": 440,
+    "type": "T"
+  },
+  "sp_game_debug_boss_spawn.part.0": {
+    "address": 72448,
+    "size": 1128,
+    "type": "T"
+  },
+  "sp_game_debug_demo": {
+    "address": 71172,
+    "size": 320,
+    "type": "T"
+  },
+  "sp_game_debug_get_upgrade_stats": {
+    "address": 70312,
+    "size": 192,
+    "type": "T"
+  },
+  "sp_game_debug_upgrade.constprop.0": {
+    "address": 89604,
+    "size": 356,
+    "type": "t"
+  },
+  "sp_game_foot_blocked": {
+    "address": 5640,
+    "size": 1100,
+    "type": "t"
+  },
+  "sp_game_get_snapshot.part.0": {
+    "address": 73576,
+    "size": 1016,
+    "type": "T"
+  },
+  "sp_grid_cell_for_position.lto_priv.0": {
+    "address": 6740,
+    "size": 172,
+    "type": "T"
+  },
+  "sp_grid_clear.lto_priv.0": {
+    "address": 55788,
+    "size": 152,
+    "type": "T"
+  },
+  "sp_grid_insert.lto_priv.0": {
+    "address": 8720,
+    "size": 244,
+    "type": "T"
+  },
+  "sp_gushu_labels.lto_priv.0": {
+    "address": 148464,
+    "size": 2064,
+    "type": "D"
+  },
+  "sp_huishi_r4_frames": {
+    "address": 147308,
+    "size": 960,
+    "type": "d"
+  },
+  "sp_huishi_r4_regions": {
+    "address": 150528,
+    "size": 3416,
+    "type": "d"
+  },
+  "sp_hurt_player.lto_priv.0": {
+    "address": 59680,
+    "size": 732,
+    "type": "T"
+  },
+  "sp_infinite_enemy_spawn_position": {
+    "address": 33552,
+    "size": 180,
+    "type": "t"
+  },
+  "sp_list_sink.lto_priv.0": {
+    "address": 15980,
+    "size": 316,
+    "type": "T"
+  },
+  "sp_mark_destroy.lto_priv.0": {
+    "address": 57444,
+    "size": 164,
+    "type": "T"
+  },
+  "sp_move_enemies": {
+    "address": 11548,
+    "size": 636,
+    "type": "t"
+  },
+  "sp_nearest_enemy": {
+    "address": 33732,
+    "size": 592,
+    "type": "t"
+  },
+  "sp_normalized_velocity.isra.0": {
+    "address": 15636,
+    "size": 344,
+    "type": "T"
+  },
+  "sp_parse_amount.lto_priv.0": {
+    "address": 74940,
+    "size": 116,
+    "type": "T"
+  },
+  "sp_projectile_out_of_world.lto_priv.0": {
+    "address": 61040,
+    "size": 200,
+    "type": "T"
+  },
+  "sp_runtime_capture_actor.lto_priv.0": {
+    "address": 34468,
+    "size": 228,
+    "type": "T"
+  },
+  "sp_runtime_step.constprop.0": {
+    "address": 108056,
+    "size": 16300,
+    "type": "t"
+  },
+  "sp_scenery_move_actor.lto_priv.0": {
+    "address": 8964,
+    "size": 484,
+    "type": "T"
+  },
+  "sp_spawn_enemy.lto_priv.0": {
+    "address": 58840,
+    "size": 840,
+    "type": "T"
+  },
+  "sp_spawn_enemy_at": {
+    "address": 56616,
+    "size": 828,
+    "type": "t"
+  },
+  "sp_spawn_explosion.lto_priv.0": {
+    "address": 61240,
+    "size": 132,
+    "type": "T"
+  },
+  "sp_spawn_plasma.lto_priv.0": {
+    "address": 67776,
+    "size": 280,
+    "type": "T"
+  },
+  "sp_sync_maxed_xp.part.0.lto_priv.0": {
+    "address": 71016,
+    "size": 156,
+    "type": "T"
+  },
+  "sp_title_gold_patch.lto_priv.0": {
+    "address": 80472,
+    "size": 140,
+    "type": "T"
+  },
+  "sp_title_wave": {
+    "address": 158800,
+    "size": 32,
+    "type": "d"
+  },
+  "sp_update_drone.lto_priv.0": {
+    "address": 62556,
+    "size": 2308,
+    "type": "T"
+  },
+  "sp_update_effects.lto_priv.0": {
+    "address": 69072,
+    "size": 676,
+    "type": "T"
+  },
+  "sp_update_enemies.lto_priv.0": {
+    "address": 12328,
+    "size": 3308,
+    "type": "T"
+  },
+  "sp_update_shockwave.lto_priv.0": {
+    "address": 64864,
+    "size": 1004,
+    "type": "T"
+  },
+  "sp_upgrade_available.part.0.lto_priv.0": {
+    "address": 70504,
+    "size": 512,
+    "type": "T"
+  },
+  "sp_upgrade_stat_value.lto_priv.0": {
+    "address": 75056,
+    "size": 104,
+    "type": "T"
+  },
+  "sp_validate_pixels.lto_priv.0": {
+    "address": 83136,
+    "size": 112,
+    "type": "T"
+  },
+  "sp_visual_direction8": {
+    "address": 34324,
+    "size": 144,
+    "type": "t"
+  },
+  "sprite_bounds": {
+    "address": 692160,
+    "size": 4576,
+    "type": "b"
+  },
+  "starport_asset_source": {
+    "address": 159156,
+    "size": 4,
+    "type": "d"
+  },
+  "strcmp": {
+    "address": 139420,
+    "size": 68,
+    "type": "T"
+  },
+  "stress_config": {
+    "address": 159932,
+    "size": 18,
+    "type": "b"
+  },
+  "stress_ready": {
+    "address": 159364,
+    "size": 4,
+    "type": "b"
+  },
+  "stress_sizes.1": {
+    "address": 159188,
+    "size": 8,
+    "type": "d"
+  },
+  "strlen": {
+    "address": 139380,
+    "size": 40,
+    "type": "T"
+  },
+  "submit.constprop.0": {
+    "address": 107804,
+    "size": 116,
+    "type": "T"
+  },
+  "submitted": {
+    "address": 159380,
+    "size": 4,
+    "type": "b"
+  },
+  "sweep_mask": {
+    "address": 33444,
+    "size": 108,
+    "type": "t"
+  },
+  "telemetry": {
+    "address": 36032,
+    "size": 408,
+    "type": "t"
+  },
+  "text.lto_priv.0": {
+    "address": 39756,
+    "size": 512,
+    "type": "T"
+  },
+  "textures": {
+    "address": 162060,
+    "size": 960,
+    "type": "b"
+  },
+  "threshold.6": {
+    "address": 145668,
+    "size": 64,
+    "type": "d"
+  },
+  "torches.6": {
+    "address": 148380,
+    "size": 24,
+    "type": "d"
+  },
+  "unused.0": {
+    "address": 158576,
+    "size": 128,
+    "type": "d"
+  },
+  "warmup": {
+    "address": 159432,
+    "size": 4,
+    "type": "b"
+  },
+  "wave_cache": {
+    "address": 163640,
+    "size": 64,
+    "type": "b"
+  }
+}

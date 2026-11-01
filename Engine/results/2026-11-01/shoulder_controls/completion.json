@@ -1,0 +1,92 @@
+{
+  "status": "SHOULDER_CONTROLS_DEPLOYED",
+  "controls": {
+    "LB": "hold for immunity in normal mode; release restores existing damage rules",
+    "RB": "edge-trigger Boss entry during combat; does not restart an existing Boss",
+    "demo": "still always immune; 512 enemy target and mixed types unchanged"
+  },
+  "verification": {
+    "core_shoulders": "PASS",
+    "regeneration": "PASS",
+    "normal_gameplay_state_hashes": "EXACT_MATCH",
+    "browser_and_firmware_protocol": "PASS",
+    "esp32_host_parser": "PASS"
+  },
+  "fpga_flash": {
+    "status": "SHOULDER_CONTROLS_FLASH_PASS",
+    "application_bytes": 172054,
+    "application_sha256": "4c5e399005b7e036164d6f66b7106902c5bc33d4d386d307d414b2f591929bf7",
+    "backup_sha256": "b7297b87be92cd302743b6a73ee92495820673cd84d537416e6687691742c21c",
+    "asset_written": false,
+    "physical_cold_boot_tested": false,
+    "operations": [
+      {
+        "stage": "bridge",
+        "returncode": 0,
+        "seconds": 8.640999999999622,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "backup",
+        "returncode": 0,
+        "seconds": 6.546999999998661,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "write",
+        "returncode": 0,
+        "seconds": 16.389999999999418,
+        "recovered_vendor_error": true
+      },
+      {
+        "stage": "readback",
+        "returncode": 0,
+        "seconds": 4.813000000001921,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "boot",
+        "returncode": 0,
+        "seconds": 12.437000000001717,
+        "recovered_vendor_error": false
+      }
+    ]
+  },
+  "fpga_runtime": {
+    "status": "FLASH_RUNTIME_PASS",
+    "firmware_code_matched": true,
+    "asset_source": "FLASH",
+    "asset_bytes": 3777756,
+    "presented_frames": [
+      503,
+      625
+    ],
+    "phase": 0,
+    "underflows": 0,
+    "read_errors": 0,
+    "firmware_errors": 0,
+    "cold_boot_tested": false
+  },
+  "esp32": {
+    "status": "ESP32_BUILD_UPLOAD_VERIFY_PASS",
+    "port": "COM22",
+    "usb_vid_pid": "303A:1001",
+    "sha256": {
+      "firmware.bin": "7fd21fcb94b6b73b6a19b5adde1ff6faf39d252b682c5d44450e4bcf81290e55",
+      "bootloader.bin": "e01a2300de23c8d601e9f2a37684b5dbc83ae37132d5a8833e23520afd895f92",
+      "partitions.bin": "355ac8468c6a86ec381f2447d20acf7cb2efa488d87632eca3cecc85e6602ec2"
+    },
+    "source_sha256": {
+      "ESP32S3\\include\\control.h": "0b26bfa2aea8e9a7960343d90f7bbda2534263d145884f742f32e1bed1627035",
+      "ESP32S3\\src\\main.cpp": "dad270ecd0e24fe97c4f6ca00b2aa2a10ebc631f1fbdc9fd85bba57d8dc5c18e",
+      "ESP32S3\\src\\xbox_ble.cpp": "7d49c5c4d431cb65be0508c0c60a6921cf88c86e3dfe9821657186e1a3972eae",
+      "ESP32S3\\web\\protocols\\game.mjs": "6e7bbb3844cb8834302bf1c31e49b11bc4aab2486b111902ab48e84e2b267145",
+      "ESP32S3\\web\\input.mjs": "a747dec694616b89366d6e5c6030b3bd8b9c225bd59fcde7599c0ba23b592a66",
+      "ESP32S3\\platformio.ini": "c8ad29779fa809d3e93054b9a9dd4feb4fd70a2752c5593ed4ba110b75356110"
+    },
+    "physical_button_press_tested": false
+  },
+  "physical_button_press_tested": false,
+  "cold_boot_tested": false,
+  "final_state": "game_title_ready; Xbox key synchronizes ESP32 game mode after its reboot"
+}

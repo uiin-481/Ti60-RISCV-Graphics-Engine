@@ -1,0 +1,4 @@
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\normal_density\probe_density.c:7:19: fatal error: ../../../../software/Game-Starport/src/core/game.c: No such file or directory
+    7 | #define CORE_PATH "../../../../software/Game-Starport/src/core/game.c"
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.

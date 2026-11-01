@@ -1,0 +1,10 @@
+549
+794
+1003
+-1488904904
+0
+
+blob C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\capacity_balance\firmware\starport.spak -> 07000000 (3773126 bytes)
+frame_max 3448173 cycles = 13.79 ms@250MHz
+imiss 371490 dmiss 743199
+exit 0, total insn 506249735 (profiled 263218367 insn 560871636 cycles)

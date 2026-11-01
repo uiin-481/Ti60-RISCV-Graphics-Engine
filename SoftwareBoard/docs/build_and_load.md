@@ -14,7 +14,15 @@ python Engine/scripts/package_firmware.py --app software_board
 
 打包目录分别为 `Engine/build/download/<应用>/` 和 `SoftwareBoard/build/download/software_board/`。包内含 ELF/BIN/HEX、调试配置和文件校验记录。
 
-当前 Demo 为每侧原生 960×1080、游戏为 960×540；状态协议 v4、显示接口 v8，Demo 设置包为十二字节。两块板使用本次对应的位流和固件。软件板直接拼接两侧 Demo，游戏放大 2 倍后全屏显示。
+当前 Demo 为每侧原生 960×1080、游戏为 960×540；状态协议 v5、显示接口 v8，Demo 设置包为十二字节。两块板使用配套位流和固件。软件板直接拼接两侧 Demo，游戏放大 2 倍后全屏显示。
+
+对于已装入 2026-10-27 Flash 启动位流的软件板，粒子压力尺寸同步只需要更新应用固件。完成上述编译、打包后，使用新的输出目录生成应用区包：
+
+```powershell
+python SoftwareBoard/scripts/package_flash.py --application-only --output SoftwareBoard/build/flash/software_board_stress_20261101
+```
+
+包内 `application.hex` 含长度头，写入软件板 Flash 的 `0x380000`。应用区包状态为 `FLASH_APPLICATION_READY`，不包含位流，不适用于要求完整位流包的 `program_starport_flash.py`。本次已生成的包及验收范围见 [粒子压力同步记录](particle_stress_20261101.md)。
 
 ## 构建硬件
 

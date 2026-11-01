@@ -1,0 +1,45 @@
+[
+  {
+    "stage": "readback_application",
+    "command": [
+      "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+      "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+      "-m",
+      "jtag_bridge",
+      "--jtag_bridge_mode",
+      "read",
+      "--address",
+      "3670016",
+      "--num_bytes",
+      "158774",
+      "-o",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\results\\2026-10-29\\offscreen_spawn_flash\\readback_application.hex",
+      "-u",
+      "ftdi://0x0403:0x6011:3:8/2",
+      "-b",
+      "Generic Board Profile Using FT4232H",
+      "--jtag_clock_freq",
+      "1000000"
+    ],
+    "returncode": 0,
+    "seconds": 4.285862922668457
+  },
+  {
+    "stage": "boot",
+    "command": [
+      "E:\\Efinity\\2026.1\\python311\\bin\\python.exe",
+      "E:\\Efinity\\2026.1\\pgm\\bin\\efx_pgm\\ftdi_program.py",
+      "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\build\\flash\\soc_controller_offscreen_20261029\\ti60_board_top.bit",
+      "-m",
+      "jtag",
+      "-u",
+      "ftdi://0x0403:0x6011:3:8/2",
+      "-b",
+      "Generic Board Profile Using FT4232H",
+      "--jtag_clock_freq",
+      "1000000"
+    ],
+    "returncode": 0,
+    "seconds": 11.552466630935669
+  }
+]

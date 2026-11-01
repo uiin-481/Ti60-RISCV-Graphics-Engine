@@ -1,0 +1,27 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+    Start 15: title_animation_contract
+1/4 Test #15: title_animation_contract .........   Passed    0.28 sec
+    Start 70: sp_v56_carryover_tests
+2/4 Test #70: sp_v56_carryover_tests ...........***Failed    0.19 sec
+V54 persistence line 46: shot->alive && control->alive && shot->generation==generation
+V54 persistence line 156: identical_old_trajectories()==0
+
+    Start 71: sp_v56_assembly_tests
+3/4 Test #71: sp_v56_assembly_tests ............***Failed    0.16 sec
+V53 patterns line 31: sp_spawn_enemy_at(*game,kinds[i%4u],i,180+(int)(i%24u)*28,90+(int)(i/24u)*14)
+V53 patterns line 89: assembly_game(&g,memory_a,SP_GAME_MAX_ENEMIES)==0
+V53 patterns line 210: full_pool()==0
+V56_03: 24 exact source poses, no kill/drop/RNG reward, 180 safe ticks, pickup and full tell PASS
+
+    Start 72: sp_v56_jade_core_tests
+4/4 Test #72: sp_v56_jade_core_tests ...........   Passed    0.19 sec
+
+50% tests passed, 2 tests failed out of 4
+
+Total Test time (real) =   0.85 sec
+
+The following tests FAILED:
+	 70 - sp_v56_carryover_tests (Failed)
+	 71 - sp_v56_assembly_tests (Failed)
+Errors while running CTest

@@ -1,0 +1,6 @@
+bridge
+backup
+write
+readback
+boot
+V56_STATUS_FIX_FLASH_READBACK_PASS

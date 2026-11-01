@@ -1,0 +1,2 @@
+CONTROLS_PASS B=upgrade_gated_edge_toggle B_paused=continue Xbox=title_from_run_upgrade_pause
+NATIVE_RENDER_PASS 960x540 peak_commands=430 frozen_pause=identical source_mobs=80 real_victory_defeat=pass

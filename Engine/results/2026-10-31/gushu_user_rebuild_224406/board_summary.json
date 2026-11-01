@@ -1,0 +1,21 @@
+{
+  "status": "USER_REBUILD_FLASH_AND_STARTUP_PASS",
+  "application_bytes": 155170,
+  "runtime": {
+    "status": "FLASH_RUNTIME_PASS",
+    "firmware_code_matched": true,
+    "asset_source": "FLASH",
+    "asset_bytes": 3737972,
+    "presented_frames": [
+      4,
+      126
+    ],
+    "phase": 0,
+    "underflows": 0,
+    "read_errors": 0,
+    "firmware_errors": 0,
+    "cold_boot_tested": false
+  },
+  "gameplay_tests_repeated": false,
+  "physical_cold_boot_tested": false
+}

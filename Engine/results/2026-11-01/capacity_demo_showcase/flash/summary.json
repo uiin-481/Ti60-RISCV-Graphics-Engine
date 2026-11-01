@@ -1,0 +1,40 @@
+{
+  "status": "DEMO_SHOWCASE_FLASH_PASS",
+  "application_bytes": 171878,
+  "application_sha256": "179b8866f7d80bdc91eb9ba7b8cdacd18083e7cae8e51a508e0d737b797dfda2",
+  "backup_sha256": "c6e501b3cd9cb3b2d9a81d550371697299748503ed200bc366ecaa2021c7328a",
+  "asset_written": false,
+  "physical_cold_boot_tested": false,
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 7.8439999999973224,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 4.71900000000096,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write",
+      "returncode": 0,
+      "seconds": 15.514999999999418,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "readback",
+      "returncode": 0,
+      "seconds": 4.297000000002299,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 11.23399999999674,
+      "recovered_vendor_error": false
+    }
+  ]
+}

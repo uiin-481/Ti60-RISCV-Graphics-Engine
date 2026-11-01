@@ -26,33 +26,52 @@ int main(void) {
   }
   CHECK(st&&drone);
   player=&g->entities[SP_PLAYER_SLOT];
-  st->view.x=player->view.x+sp_fixed_from_int(46);
+  st->view.x=player->view.x+sp_fixed_from_int(160);
   st->view.y=player->view.y;
   sp_grid_rebuild_enemies(g);
-  CHECK(st->view.sprite_id==0&&sp_nearest_enemy(g,player,true)==st);
-  st->behavior_timer=1;sp_update_enemies(g);
-  CHECK(st->view.sprite_id==1&&sp_nearest_enemy(g,player,true)==st);
-  st->behavior_timer=1;sp_update_enemies(g);
-  CHECK(st->view.sprite_id==2&&sp_nearest_enemy(g,player,true)==NULL);
-  CHECK(count_fx(g, SP_SPRITE_STEALTH_CLOAK_IN) >= 1u);
+  CHECK(st->view.sprite_id==0&&sp_nearest_enemy(g,player)==st);
+  CHECK(sp_nearest_enemy_gridded(g,player)==st);
   oldx=st->view.x; oldy=st->view.y;
   st->behavior_timer=1;sp_update_enemies(g);
-  CHECK(st->view.sprite_id==2&&sp_nearest_enemy(g,player,true)==NULL);
+  CHECK(st->view.sprite_id==1&&st->behavior_timer==SP_STEALTH_WARNING_TICKS);
+  CHECK(st->view.x==oldx&&st->view.y==oldy);
+  for(i=0;i<SP_STEALTH_WARNING_TICKS;i++) {
+    CHECK(sp_nearest_enemy(g,player)==st);
+    CHECK(sp_nearest_enemy_gridded(g,player)==st);
+    CHECK(sp_grid_find_target(g,st,0)==st);
+    CHECK(st->view.alpha==UINT8_MAX);
+    sp_update_enemies(g);
+    if(i+1u<SP_STEALTH_WARNING_TICKS) {
+      CHECK(st->view.sprite_id==1);
+      CHECK(st->view.x==oldx&&st->view.y==oldy);
+      CHECK(count_fx(g,SP_SPRITE_STEALTH_CLOAK_IN)==0u);
+    }
+  }
+  CHECK(st->view.sprite_id==0&&st->behavior_timer==SP_STEALTH_BLINK_INTERVAL_TICKS);
+  CHECK(sp_nearest_enemy(g,player)==st);
   CHECK(st->view.x!=oldx || st->view.y!=oldy);
   { sp_fixed dx = st->view.x - oldx; if (dx < 0) dx = -dx;
     sp_fixed dy = st->view.y - oldy; if (dy < 0) dy = -dy;
     CHECK(dx > sp_fixed_from_int(10) || dy > sp_fixed_from_int(10)); }
-  CHECK(count_fx(g, SP_SPRITE_STEALTH_CLOAK_OUT) >= 1u);
-  CHECK(sp_nearest_enemy(g,player,false)==st);
-  sp_grid_rebuild_enemies(g);
-  CHECK(sp_grid_find_target(g,st,INT64_C(1024),false)==st);
-  CHECK(sp_grid_find_target(g,st,INT64_C(1024),true)==NULL);
+  CHECK(count_fx(g,SP_SPRITE_STEALTH_CLOAK_IN)==1u);
+  CHECK(count_fx(g,SP_SPRITE_STEALTH_CLOAK_OUT)==1u);
+  /* A wounded hunter remains targetable and keeps the same blink cycle. */
   st->view.hp=6;sp_damage_enemy(g,st,1);
-  CHECK(st->view.sprite_id==3&&st->view.hp==5);
-  CHECK(count_fx(g, SP_SPRITE_STEALTH_CLOAK_OUT) >= 2u);
-  CHECK(sp_nearest_enemy(g,player,true)==st);
-  st->behavior_timer=0;sp_update_enemies(g);
-  CHECK(st->view.sprite_id==3);
-  puts("stealth: warning -> cloak FX -> blink -> persistent cloak -> low HP reveal OK");
+  CHECK(st->view.sprite_id==0&&st->view.hp==5);
+  for(i=0;i<SP_STEALTH_BLINK_INTERVAL_TICKS-1u;i++) {
+    sp_update_enemies(g);
+    CHECK(st->view.sprite_id==0);
+    CHECK(sp_nearest_enemy(g,player)==st);
+    CHECK(count_fx(g,SP_SPRITE_STEALTH_CLOAK_IN)==1u);
+  }
+  sp_update_enemies(g);
+  CHECK(st->view.sprite_id==1&&st->behavior_timer==SP_STEALTH_WARNING_TICKS);
+  player->view.x=st->view.x+sp_fixed_from_int(160);
+  player->view.y=st->view.y;
+  for(i=0;i<SP_STEALTH_WARNING_TICKS;i++) sp_update_enemies(g);
+  CHECK(st->view.sprite_id==0&&st->view.hp==5);
+  CHECK(count_fx(g,SP_SPRITE_STEALTH_CLOAK_IN)==2u);
+  CHECK(count_fx(g,SP_SPRITE_STEALTH_CLOAK_OUT)==2u);
+  puts("blink hunter: always targetable, full warning, blink interval, wounded cycle OK");
   return 0;
 }

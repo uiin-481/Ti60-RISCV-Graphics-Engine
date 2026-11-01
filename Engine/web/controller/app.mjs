@@ -1,5 +1,5 @@
 import {GamepadInput, PacketWriter} from './protocols/game.mjs';
-import {defaults, sceneDefaults, countLimits, encode, parseTelemetry} from './protocols/demo.mjs';
+import {defaults, sceneDefaults, countLimits, sizeOptions, encode, parseTelemetry} from './protocols/demo.mjs';
 import {MODE, encodeMode} from './protocols/mode.mjs';
 import {syncGlassSelections, updateControllerGlass, trackGlassSurface} from './glass.mjs';
 import {syncGlassSelects} from './select.mjs';
@@ -48,7 +48,7 @@ function status() {
   $('send-dot').classList.toggle('on',ready);
   $('control-state').textContent=connected?'连接即用':'等待连接';
   $('control-state').classList.toggle('on',ready);
-  for(const id of ['apply','pause','reset']) $(id).disabled=!connected || busy || active!=='demo';
+  for(const id of ['pause','reset']) $(id).disabled=!connected || busy || active!=='demo';
   $('set-population').disabled=!connected || busy || active!=='game';
   for(const name of ['game','demo']) {
     const tab=$('tab-'+name);
@@ -361,6 +361,7 @@ function sceneControls() {
   $('count').max=$('countSlider').max=String(countLimits[scene]);
   document.querySelector('#count-controls .count-label span').textContent='0–'+$('count').max;
   $('size-label').textContent=scene===4?'粒子尺寸':'最大精灵尺寸';
+  sizeOptions[scene===4?'stress':'galaxy'].forEach((n,i)=>{$('size').options[i].textContent=n+' × '+n;});
   $('concentrated').options[0].textContent=scene===4?'铺满画面':'展开星河';
   $('concentrated').options[1].textContent=scene===4?'集中叠加':'集中星核';
   document.querySelector('#prep').closest('div').querySelector('dt').textContent='场景准备';
@@ -432,10 +433,26 @@ $('countSlider').addEventListener('input',()=>{$('count').value=$('countSlider')
 for(const button of document.querySelectorAll('[data-windows]')) button.addEventListener('click',()=>{
   $('count').value=$('countSlider').value=button.dataset.windows;updateRangeAppearance();sendDemo();
 });
-for(const input of document.querySelectorAll('input[name="scene"]')) input.addEventListener('change',()=>showDemo(sceneDefaults(sceneValue())));
-$('scene-preset').addEventListener('click',()=>showDemo(sceneDefaults(sceneValue())));
+for(const input of document.querySelectorAll('input[name="scene"]')) input.addEventListener('change',()=>{showDemo(sceneDefaults(sceneValue()));autoSend();});
+$('scene-preset').addEventListener('click',()=>{showDemo(sceneDefaults(sceneValue()));autoSend();});
 $('alpha').addEventListener('input',()=>{$('alpha-value').value=$('alpha').value;});
-$('settings').addEventListener('submit',event=>{event.preventDefault();sendDemo();});
+$('settings').addEventListener('submit',event=>{event.preventDefault();clearTimeout(typingTimer);sendDemo();});
+// 参数修改后自动下发：拖动滑杆时最多每 150 ms 发送一次并补发最终值，手动输入数字停顿 400 ms 后发送。
+let autoTimer=0,autoPending=false,typingTimer=0;
+function autoSend() {
+  if(!$('settings').checkValidity()) return;
+  if(autoTimer) { autoPending=true;return; }
+  sendDemo();
+  autoTimer=setTimeout(function flush() {
+    autoTimer=0;
+    if(autoPending) { autoPending=false;autoSend(); }
+  },150);
+}
+$('settings').addEventListener('input',event=>{
+  clearTimeout(typingTimer);
+  if(event.target.type==='number' && event.isTrusted) typingTimer=setTimeout(autoSend,400);
+  else autoSend();
+});
 $('pause').addEventListener('click',()=>{paused^=1;$('pause').textContent=paused?'继续':'暂停';sendDemo();});
 $('reset').addEventListener('click',()=>{showDemo(defaults);sendDemo(true);});
 async function setPopulation(value) {

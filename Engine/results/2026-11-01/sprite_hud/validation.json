@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "hud_changed_pixels": 296,
+  "unchanged_art_outside_label_regions": true,
+  "previews": [
+    "game",
+    "pause",
+    "boss",
+    "victory",
+    "defeat"
+  ]
+}

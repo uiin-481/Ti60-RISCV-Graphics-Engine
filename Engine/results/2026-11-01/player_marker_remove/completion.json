@@ -1,0 +1,66 @@
+{
+  "status": "PLAYER_WHITE_MARKER_REMOVED_AND_DEPLOYED",
+  "change": "Removed the unconditional 3x3 white center overlay from player rendering",
+  "core_unchanged": true,
+  "two_mode_rules_unchanged": true,
+  "assets_unchanged": true,
+  "low_hp_alpha_color_key": "PASS",
+  "flash": {
+    "status": "PLAYER_MARKER_REMOVAL_FLASH_PASS",
+    "application_bytes": 171838,
+    "application_sha256": "28b3cc30a707ebeef69b473c6d05b633cf7d3539076cbb9b6bf03915970dab15",
+    "backup_sha256": "fd1aebfaa2ed0d6bd1c58015e418d31f9dcb6bb455b167f1b97aaa2501ce348f",
+    "asset_written": false,
+    "physical_cold_boot_tested": false,
+    "operations": [
+      {
+        "stage": "bridge",
+        "returncode": 0,
+        "seconds": 8.125,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "backup",
+        "returncode": 0,
+        "seconds": 4.625,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "write",
+        "returncode": 0,
+        "seconds": 14.967999999997119,
+        "recovered_vendor_error": true
+      },
+      {
+        "stage": "readback",
+        "returncode": 0,
+        "seconds": 4.84400000000096,
+        "recovered_vendor_error": false
+      },
+      {
+        "stage": "boot",
+        "returncode": 0,
+        "seconds": 11.765999999999622,
+        "recovered_vendor_error": false
+      }
+    ]
+  },
+  "live_player_render_function_matched": true,
+  "runtime": {
+    "status": "FLASH_RUNTIME_PASS",
+    "firmware_code_matched": true,
+    "asset_source": "FLASH",
+    "asset_bytes": 3777756,
+    "presented_frames": [
+      2415,
+      2537
+    ],
+    "phase": 2,
+    "underflows": 0,
+    "read_errors": 0,
+    "firmware_errors": 0,
+    "cold_boot_tested": false
+  },
+  "menu_roundtrip_check": "Not performed: board was already in the live upgrade phase, so existing gameplay was left running.",
+  "cold_boot_tested": false
+}

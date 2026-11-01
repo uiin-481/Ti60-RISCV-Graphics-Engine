@@ -8,6 +8,12 @@ unsigned demo_stress_headers(const demo_config_t *c) {return ((c->count+1u)*16u+
 unsigned demo_stress_refs(const demo_config_t *c) {return demo_stress_headers(c)+HEADER_BYTES;}
 unsigned demo_stress_stride(const demo_config_t *c) {return demo_stress_refs(c)+((4u*(4u*c->count+DEMO_STRESS_HUD_REFS)+127u)&~127u);}
 unsigned demo_stress_bytes(const demo_config_t *c) {return 2u*demo_stress_stride(c)+c->count*8u;}
+/* 粒子压力四档尺寸 8/16/24/32，与星河 6/10/16/24 分开。 */
+static const unsigned sizes[4]={8,16,24,32};
+static unsigned stress_asset(unsigned size) {
+    static const unsigned bases[4]={DEMO_STRESS_ASSET,DEMO_GALAXY_ASSET+32u,DEMO_GALAXY_ASSET+48u,DEMO_STRESS_ASSET+16u};
+    return bases[size];
+}
 static uint32_t noise(unsigned i) {
     uint32_t v=i*0x9e3779b9u+0x715ab31du;
     v^=v>>16;v*=0x7feb352du;return v^(v>>15);
@@ -23,7 +29,6 @@ static unsigned sweep_mask(unsigned anchor,unsigned size,unsigned delta,unsigned
     return mask;
 }
 unsigned demo_stress_bins(const demo_config_t *c,unsigned phase,void *memory,unsigned slot) {
-    static const unsigned sizes[4]={6,10,16,24};
     unsigned size=sizes[c->size],stride=demo_stress_stride(c);
     uint8_t *bank=(uint8_t *)memory+slot*stride;
     engine_tile_t *tiles=(engine_tile_t *)(bank+demo_stress_headers(c));
@@ -72,7 +77,6 @@ unsigned demo_stress_bins(const demo_config_t *c,unsigned phase,void *memory,uns
     cache[0]=segment;cache[1]=next;return next;
 }
 void demo_stress_prepare(const demo_config_t *c,void *memory) {
-    static const unsigned sizes[4]={6,10,16,24};
     unsigned size=sizes[c->size],width=DEMO_WIDTH+size,height=DEMO_HEIGHT-DEMO_HUD_HEIGHT+size;
     unsigned stride=demo_stress_stride(c);
     uint32_t *bases=(uint32_t *)((uint8_t *)memory+2u*stride);
@@ -88,7 +92,7 @@ void demo_stress_prepare(const demo_config_t *c,void *memory) {
         // 外观固定，宽色带随粒子整体移动，提供容易追踪的流向。
         unsigned band=(unsigned)((int)x+demo_sine(y*1024u/height)*60/32767+(int)width)/180u;
         unsigned color=(band+(i%17u==0u))&3u;
-        unsigned asset=DEMO_GALAXY_ASSET+c->size*16u+((r>>22)&3u)*4u+color;
+        unsigned asset=stress_asset(c->size)+((r>>22)&3u)*4u+color;
         unsigned alpha=(c->alpha*(144u+((r>>16)&111u))+127u)/255u;
         a[i]=b[i]=(engine_instance_t){(int16_t)((int)x-(int)size),(int16_t)((int)y+DEMO_HUD_HEIGHT-(int)size),
             (uint16_t)asset,(uint8_t)alpha,1,i,i};
@@ -100,7 +104,6 @@ void demo_stress_prepare(const demo_config_t *c,void *memory) {
     }
 }
 void demo_stress_update(const demo_config_t *c,unsigned phase,void *memory,unsigned slot) {
-    static const unsigned sizes[4]={6,10,16,24};
     unsigned size=sizes[c->size],width=DEMO_WIDTH+size,height=DEMO_HEIGHT-DEMO_HUD_HEIGHT+size;
     unsigned stride=demo_stress_stride(c),dx=(phase>>2)%width,dy=(phase>>4)%height;
     const uint32_t *bases=(const uint32_t *)((const uint8_t *)memory+2u*stride);

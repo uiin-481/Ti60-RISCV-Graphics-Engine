@@ -1,0 +1,14 @@
+{
+  "mode_selection_render_and_home": "PASS",
+  "existing_141_label_crops": "PIXEL_IDENTICAL",
+  "font": "fusion-pixel-12px-proportional-zh_hans.ttf",
+  "atlas_dimensions": [
+    1024,
+    288
+  ],
+  "title_background_and_animation_assets": "UNCHANGED",
+  "previews": [
+    "title_normal.png",
+    "title_demo.png"
+  ]
+}

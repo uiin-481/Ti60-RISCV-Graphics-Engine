@@ -72,7 +72,7 @@ else:
     b=result['BENCH'];s=result['STATUS']
     assert b[4]==seq and s[3:5]==[count,flags],result
     if goal:assert b[5]==seq and b[14]==goal and b[11]==0,result
-    result.update(count=count,size=[6,10,16,24][(flags>>1)&3],concentrated=bool(flags&8),samples=goal,
+    result.update(count=count,size=[8,16,24,32][(flags>>1)&3],concentrated=bool(flags&8),samples=goal,
                   config=dict(count=count,flags=flags,details=details,style=style),
                   fps=b[6]/10,draw_us=b[7],draw_max_us=b[8],cpu_submit_us=b[9],prep_us=b[12],repeats=b[10])
 inputs=[*sorted((ROOT/'software/bitblt_demo').glob('*.[ch]')),

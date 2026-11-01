@@ -167,14 +167,17 @@ int main() {
     assert(sent.size() == pause && sent.back().data[2] == 32);
     pad.buttons = 0; c.sample(pad);
     // Every Starport action must survive the BLE mapping and firmware parser.
-    const unsigned buttons[]={0,1,2,3,8,9}, actions[]={16,64,256,512,128,32};
-    for (unsigned i=0;i<6;i++) {
+    const unsigned buttons[]={0,1,2,3,8,9,16,5}, actions[]={16,64,256,512,128,32,2048,8192};
+    for (unsigned i=0;i<8;i++) {
         pad.buttons=0; c.sample(pad); pad.buttons=1u<<buttons[i]; c.sample(pad);
         assert((unsigned(sent.back().data[2]) | unsigned(sent.back().data[3])<<8)==actions[i]);
         const auto edgeCount=sent.size(); c.sample(pad); assert(sent.size()==edgeCount);
     }
     pad.buttons=0; c.sample(pad);
-    pad.buttons = 1 << 4; c.sample(pad); assert(fpga.population == 0);
+    pad.buttons = 1 << 4; c.sample(pad); assert(fpga.population == 0 && fpga.held == 4096);
+    c.tick(10000); assert(fpga.held == 4096);
+    assert((unsigned(sent.back().data[2]) | unsigned(sent.back().data[3])<<8)==4096);
+    c.sample(ti60::Pad{}); assert(fpga.held == 0); // LB 断线后也必须松开。
     pad.buttons = 0; c.sample(pad);
     pad.buttons = (1 << 14) | (1 << 15); c.sample(pad); assert(fpga.held == 0);
     pad.buttons = 1 << 15; c.sample(pad); assert(fpga.held == 8);
@@ -183,6 +186,9 @@ int main() {
     c.sample(pad); assert(fpga.held == 0); // Held input cannot undo Stop.
     pad.buttons = 1 << 9; c.sample(pad); assert(sent.back().data[2] == 32); // New action resumes automatically.
     c.selectMode(0); assert(fpga.held == 0 && fpga.mode == 0);
+    c.confirmed=0;pad.buttons=0;c.sample(pad);pad.buttons=1u<<16;c.sample(pad);
+    assert(c.mode==1 && fpga.mode==1); // Xbox from Demo enters the fresh game title.
+    c.selectMode(0);
     pad.buttons = 0; c.sample(pad);
     pad.buttons = 1 << 5; const auto waiting = sent.size(); c.sample(pad);
     assert(sent.size() == waiting); // No shortcuts until FPGA acknowledges its presented mode.

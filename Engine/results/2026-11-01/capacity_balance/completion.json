@@ -1,0 +1,118 @@
+{
+  "status": "FINAL_DEPLOYED_AND_MEASURED",
+  "official_enemy_limit": 512,
+  "boss_bullet_capacity": 768,
+  "application_bytes": 170686,
+  "application_sha256": "78bee27b37c950633cd4daaf70feaecbf831ed1c4d47015dbc3ea2ab2c780073",
+  "flash_independent_readback_pass": true,
+  "source_identity_record": "final_source_identity.json",
+  "assets_unchanged": true,
+  "cold_boot_tested": false,
+  "measurement_conditions": {
+    "preset": "nova full upgrades and hunt drone",
+    "burst_count_each": 3,
+    "scheduled_burst_interval_ticks": 150,
+    "duration_seconds_each": 8,
+    "jtag_in_measurement_window": false,
+    "adaptive_minor_visual_reduction_enabled": true
+  },
+  "gameplay_measurements": [
+    {
+      "target_enemies": 384,
+      "enemies": 382.7,
+      "frames": 475,
+      "average_fps": 60.0,
+      "one_percent_low_fps": 60.0,
+      "logic_ms": 5.367,
+      "view_ms": 4.691,
+      "draw_ms": 6.395,
+      "logic_max_ms": 7.967,
+      "cpu_max_ms": 13.149,
+      "gpu_max_ms": 7.226,
+      "burst_events_observed": 3
+    },
+    {
+      "target_enemies": 512,
+      "enemies": 509.6,
+      "frames": 473,
+      "average_fps": 60.0,
+      "one_percent_low_fps": 60.0,
+      "logic_ms": 7.448,
+      "view_ms": 5.42,
+      "draw_ms": 6.697,
+      "logic_max_ms": 10.832,
+      "cpu_max_ms": 16.375,
+      "gpu_max_ms": 7.976,
+      "burst_events_observed": 3
+    },
+    {
+      "target_enemies": 640,
+      "enemies": 632.0,
+      "frames": 451,
+      "average_fps": 56.97,
+      "one_percent_low_fps": 30.0,
+      "logic_ms": 9.466,
+      "view_ms": 6.301,
+      "draw_ms": 7.789,
+      "logic_max_ms": 14.458,
+      "cpu_max_ms": 20.933,
+      "gpu_max_ms": 10.202,
+      "burst_events_observed": 3
+    }
+  ],
+  "endings": {
+    "status": "ENDINGS_REUSE_PASS",
+    "results": [
+      {
+        "name": "victory_settlement",
+        "frames": 175,
+        "logged_total": 702,
+        "average_fps": 60.0,
+        "one_percent_low_fps": 60.0,
+        "p99_frame_ms": 16.667,
+        "logic_steps_per_frame": 1.0,
+        "logic_ms": 0.026,
+        "view_ms": 1.064,
+        "draw_ms": 0.828,
+        "commands": 218.0,
+        "enemies": 0.0,
+        "sprites": 202.0,
+        "window_game_speed_percent": 100.0,
+        "game_speed_percent": 90.37,
+        "reused_frames": 171,
+        "phase": 4,
+        "player_hp": 100
+      },
+      {
+        "name": "defeat_settlement",
+        "frames": 174,
+        "logged_total": 860,
+        "average_fps": 60.0,
+        "one_percent_low_fps": 60.0,
+        "p99_frame_ms": 16.667,
+        "logic_steps_per_frame": 1.0,
+        "logic_ms": 0.076,
+        "view_ms": 4.821,
+        "draw_ms": 0.843,
+        "commands": 844.0,
+        "enemies": 384.0,
+        "sprites": 815.0,
+        "window_game_speed_percent": 100.0,
+        "game_speed_percent": 85.26,
+        "reused_frames": 170,
+        "phase": 4,
+        "player_hp": 0
+      }
+    ],
+    "final_state": "title",
+    "cold_boot_tested": false
+  },
+  "known_limits": [
+    "640-target stress window averaged 56.97 FPS with 1% low of 30 FPS; official cap remains 512.",
+    "512-target logic peak was 10.832 ms, above the proposed 9 ms goal; average and 1% low FPS both reached 60 in this window.",
+    "Short-window results do not establish stable 60 FPS in every possible scene."
+  ],
+  "validation_record": "host_validation.json",
+  "final_state": "title",
+  "intermediate_flashes_stopped_after_user_requested_shorter_duration": true
+}

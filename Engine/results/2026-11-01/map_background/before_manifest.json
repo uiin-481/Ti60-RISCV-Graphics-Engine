@@ -1,0 +1,10 @@
+{
+  "Engine/software/Game-Starport/assets/map/floor_tile_512.png": "9cac164285fe61eaaba5aab73b2ae344b1e161f3d28228471fb17752a4dc8ab3",
+  "Engine/software/Game-Starport/platform/pc/infinite_map_art.h": "6ea4dedb7af9201da735dded0ae469d0501dbd8b2df87f8c18338881f4dde5b8",
+  "Engine/software/Game-Starport/tools/rgb565_assets.sha256": "8c9caa0ba34b6b2ee7c33b8e47f75496ca8eba9bd9df8360aedc02b7d02f9549",
+  "Engine/software/Game-Starport/README.md": "7d7b6ca4b52fc6c247de02359100999487c03b828d139e062408b42ca651f93a",
+  "Engine/docs/starport.md": "67d546398713732742aefd6fd9df2e6b48d01e64fac7caa53ac14cf423f14dfd",
+  "Engine/software/Game-Starport/src/core/game.c": "ad7049f9d94bd9a04d2bae2ecf64d7cdda30201510de6269d74fe41674ae3d65",
+  "Engine/software/Game-Starport/include/sp/game.h": "e3cc9d8f31b21b87effe8640fc6077c6dfad0f5a18074b6ccf8103551d104934",
+  "Engine/software/Game-Starport/src/view/game_view.c": "fee3bc674971aae15a4b882df8e9d530079bd74fb8214731fb820d629415df5c"
+}

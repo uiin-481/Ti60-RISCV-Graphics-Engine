@@ -1,0 +1,20 @@
+{
+  "Engine\\software\\Game-Starport\\src\\view\\game_view.c": "e75a98f6ec673d4d2108e850ea4b3f02c5c682d53f40ad8b6aa3757490f26016",
+  "Engine\\software\\Game-Starport\\src\\view\\assets_config.c": "af5c47b236c8b2037e7842f3f5feecba4b2fa0e68e3780becda6672fccfd0950",
+  "Engine\\software\\Game-Starport\\include\\sp\\game_view.h": "1ddd6b36a925ecbafeb6e00ad8b9c7745a07b14c6847660026ea9ea1e1c3f7e0",
+  "Engine\\software\\Game-Starport\\include\\sp\\assets.h": "dbd1c6004388cd64653e3826506d3ae1e63a9c921346866f864889cb6d12f217",
+  "Engine\\software\\Game-Starport\\tools\\build_infinite_map_header.py": "1f2897862387bc825247621c6da4d89afaef052166e2ae2ee0898ca9512dcb26",
+  "Engine\\software\\Game-Starport\\tools\\build_asset_pack.py": "711c937d553037a5625ea8ceef1016fd6570d737e63514365e0de59a770ec04f",
+  "Engine\\software\\Game-Starport\\tools\\rgb565_assets.sha256": "2d3f0c678a6263e64c44e2536344a28712b81e153721ecc42d66fadc99f466a6",
+  "Engine\\software\\Game-Starport\\tools\\package_full_project.py": "ab5cfca23d885687e16d4a92d6b0ed9c5665910e29f4ac652bd7fa325ad4ea0b",
+  "Engine\\software\\Game-Starport\\tests\\test_infinite_map.c": "df3383dbc02cf6a72cfcf386d518b92bec92812b180e30fa12770e058ca828ea",
+  "Engine\\software\\Game-Starport\\tests\\test_asset_manifest.py": "48adebc7556ec187e464234cc2b719d6d299beadd52ee711c3ab1dbf848a6460",
+  "Engine\\software\\Game-Starport\\publish_starport.ps1": "944a6218c7ad68da650f878ae1f9f3d9b04380edf7ea161137fc518aff79e7a4",
+  "Engine\\software\\Game-Starport\\README.md": "a46f12cb0dc90e7f74eae28de5535998239d33c9369b92bbac8c08f6a949a90a",
+  "Engine\\software\\Game-Starport\\platform\\pc\\infinite_map_art.h": "7beaacd90ca444081eb6e3fe791ebb089897f60d7a26bb76420be0bd3e9304e9",
+  "Engine\\software\\Game-Starport\\src\\core\\game.c": "39785ee2e81875531c8f6816d97b076bea199f6b9d0e9b9b2f09ea851d6ffefe",
+  "Engine\\software\\Game-Starport\\include\\sp\\game.h": "bc781f79f1cdc4f0907949bb8998aeef557b9e06e9099d8c349dce82eea722af",
+  "Engine\\software\\Game-Starport\\src\\view\\runtime.c": "fe3519a78d1b5abe71aabb2d1c2281c76aa4b2c4186eb170f766be6ab90e6858",
+  "Engine/docs/starport.md": "54839754be262ffbcfa97a17ee688a3c8d77b9eee0943d8554c89f2045865535",
+  "Engine/software/drivers/starport_commands.c": "9485c54316daf7e3b88a0129e6d399744da838c5bee7dac46f20966d4f718ead"
+}

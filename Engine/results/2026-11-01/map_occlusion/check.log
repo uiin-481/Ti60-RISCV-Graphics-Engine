@@ -1,0 +1,8 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/map_scenery
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/map_scenery
+    Start 36: infinite_map_view
+1/1 Test #36: infinite_map_view ................   Passed    0.60 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.62 sec

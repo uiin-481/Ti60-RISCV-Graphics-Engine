@@ -1,0 +1,30 @@
+{
+  "status": "MAP_BACKGROUND_DELIVERED",
+  "source": {
+    "source": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\11.01_960x540\\11.01_960x540\\starport\\assets\\map\\floor_tile_512.png",
+    "sha256": "2feffd3d2d01efbc2ecaaa9f8977d9a195a83bd32f62db87279bf3a583e5151f",
+    "width": 512,
+    "height": 512
+  },
+  "changed_assets": [
+    "floor"
+  ],
+  "unchanged_asset_count": 49,
+  "application_binary_unchanged": true,
+  "gameplay_and_renderer_sources_unchanged": true,
+  "asset_bytes": 3773126,
+  "decoded_bytes": 11044736,
+  "asset_independent_full_readback_match": true,
+  "asset_flash_backup_bytes": 4194304,
+  "application_flash_written": false,
+  "bitstream_flash_written": false,
+  "board_asset_source": "FLASH",
+  "board_display_underflows": 0,
+  "board_read_errors": 0,
+  "board_firmware_errors": 0,
+  "gpu_image_reviewed": true,
+  "source_and_package_hash_checks": 390,
+  "fps_remeasured": false,
+  "physical_cold_boot_tested": false,
+  "final_state": "normal title, reset game state"
+}

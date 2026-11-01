@@ -1,0 +1,16 @@
+{
+  "sampled_frames": {
+    "mist": 8,
+    "other_layers": 20
+  },
+  "compressed_layers": {
+    "mist": 135518,
+    "arcs": 509558,
+    "body": 32722,
+    "glow": 6268
+  },
+  "compressed_total": 684066,
+  "max_draw_commands": 6,
+  "decoded_texture_bytes": 1758208,
+  "note": "仅抽帧打包预算试验，尚未接入游戏；未修改源工程。"
+}

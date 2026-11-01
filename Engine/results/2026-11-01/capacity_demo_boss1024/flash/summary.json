@@ -1,0 +1,40 @@
+{
+  "status": "DEMO_BOSS1024_FLASH_PASS",
+  "application_bytes": 171126,
+  "application_sha256": "b745604bc155b067dad7bc8641c90359817c9547ad4074feb80b06cdc5a5b6ce",
+  "backup_sha256": "469d6331c9ff78390f1c1767b34810c90b4b77f75d201eebfe7c99dbd419968e",
+  "asset_written": false,
+  "physical_cold_boot_tested": false,
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 8.312999999998283,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "backup",
+      "returncode": 0,
+      "seconds": 5.21900000000096,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write",
+      "returncode": 0,
+      "seconds": 16.20300000000134,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "readback",
+      "returncode": 0,
+      "seconds": 4.484000000000378,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 11.889999999999418,
+      "recovered_vendor_error": false
+    }
+  ]
+}

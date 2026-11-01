@@ -1,0 +1,10 @@
+V53/V54 phase 1 themes 1/6: births 352/358, peaks 349/352, 24-tick tells, 17-tick lasers, persistent waves.
+V53/V54 phase 2 themes 2/7: births 432/532, peaks 423/512, 24-tick tells, 17-tick lasers, persistent waves.
+V53/V54 phase 3 themes 3/8: births 768/456, peaks 767/463, 24-tick tells, 17-tick lasers, persistent waves.
+V53 phase change: 72 frozen ticks, old bullets continue with normal recycling, then all 24 warning ticks; pause freezes full core.
+V53 aimed/curve/drift shots: moving targets after release never retargets existing bullets; curves bend and drift accelerates.
+V53 ring: 23 waves, 24 bullets in last wave, two independently measured open wedges >=45 degrees.
+V53 birth: overlapping new bullet cannot hit for12 updates; armed bullet hits, nearby bullet does not award score.
+V53 straight/curve/drift trajectories reflect north/south; all five trajectory fields affect the state hash.
+V53/V54 replay: 900 moving/dashing/paused updates byte-identical; saturated pool stays at 768.
+V53/V54 patterns actual core: maximum observed 767 / 768 Boss bullets.

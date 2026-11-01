@@ -1,0 +1,27 @@
+{
+  "status": "REGEN_BURST_DELIVERED",
+  "rules": {
+    "regeneration_delay_seconds": 3,
+    "regeneration_hp_per_second": 5,
+    "burst_base_damage": 8,
+    "burst_max_damage": 18,
+    "burst_cooldown_seconds": 6,
+    "burst_max_level_cooldown_seconds": 2,
+    "burst_upgrade_cooldown_reduction_seconds": 0.4
+  },
+  "targeted_tests_passed": 4,
+  "source_and_package_hash_checks": 390,
+  "fpga_application_binary_bytes": 166842,
+  "fpga_application_payload_bytes": 166846,
+  "application_independent_readback_match": true,
+  "assets_changed": false,
+  "flash_bitstream_written": false,
+  "board_average_fps": 60.0,
+  "board_one_percent_low_fps": 60.0,
+  "board_sample_frames": 295,
+  "physical_cold_boot_tested": false,
+  "final_state": "normal title, reset game state",
+  "vendor_write_exit_status": 1,
+  "vendor_error": "write-protection status restoration timeout after internal verify",
+  "recovery": "reconnected bridge; independent full readback matched; reconfigured production bitstream; runtime checked"
+}

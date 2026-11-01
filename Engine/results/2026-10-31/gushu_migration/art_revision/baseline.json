@@ -1,0 +1,6 @@
+{
+  "说明": "art_revision：仅主机验证，未连接开发板。DRAW 为实际运行生成的命令。",
+  "resource_bytes": 3737972,
+  "core_sha256": "83eb5739aa624e32cb1d30184e17e414d49298aefce0c5cd0762e32e06887d79",
+  "view_sha256": "271ac3cd14f3acced2a2790f61722fd6bd31f2ba757a65999dd33473c5de9b69"
+}

@@ -1,0 +1,43 @@
+{
+  "status": "FLASH_APP_UPDATE_READBACK_PASS",
+  "application_offset": 3670016,
+  "application_bytes": 152822,
+  "application_sha256": "826bc37d7c7b682e207f524f729656a6743fbcf0038363fd0544d46a3c8feda6",
+  "prior_application_sha256": "9cf1b52dd033cbe37bfb9167334a3fc8f24ebfc424e9f542540ffc4c12985f26",
+  "backup_sha256": "ef50ed3130846bb0449dab00cd181dd1495ee817b94d3abea5a0845955ad3df6",
+  "asset_written": false,
+  "bitstream_written_to_flash": false,
+  "physical_cold_boot": false,
+  "operations": [
+    {
+      "stage": "bridge",
+      "returncode": 0,
+      "seconds": 8.887203693389893,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "before",
+      "returncode": 0,
+      "seconds": 5.771945476531982,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "write",
+      "returncode": 0,
+      "seconds": 14.36843729019165,
+      "recovered_vendor_error": true
+    },
+    {
+      "stage": "readback",
+      "returncode": 0,
+      "seconds": 5.151397466659546,
+      "recovered_vendor_error": false
+    },
+    {
+      "stage": "boot",
+      "returncode": 0,
+      "seconds": 12.058156490325928,
+      "recovered_vendor_error": false
+    }
+  ]
+}

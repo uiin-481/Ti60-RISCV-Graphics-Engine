@@ -69,6 +69,19 @@ static void invariant(const sp_game *game)
     }
     CHECK(links == count);
     for (unsigned i = 0; i < count; ++i) CHECK(seen[live[i]]);
+    {
+        uint16_t counts[SP_ENTITY_BOSS_BULLET+1u] = {0};
+        unsigned popups=0;
+        for (uint32_t i=0;i<game->entity_limit;++i) {
+            const sp_entity_slot *e=&game->entities[i];
+            if (!e->alive || e->pending_destroy) continue;
+            ++counts[sp_kind_group(e->view.kind)];
+            if (e->view.kind==SP_ENTITY_EXPLOSION &&
+                (e->view.sprite_id==SP_SPRITE_KILL_10 || e->view.sprite_id==SP_SPRITE_KILL_30)) ++popups;
+        }
+        CHECK(memcmp(counts,game->group_count,sizeof(counts))==0);
+        CHECK(popups==game->score_popup_count);
+    }
     ++invariant_steps;
 }
 
@@ -216,13 +229,13 @@ static void test_blink(void)
             sp_entity_slot *b = add(g, SP_ENTITY_ARMORED, 222 + jitter_x, 300 + jitter_y);
             b->behavior_state = SP_ARMORED_STATE_LOCKED; b->behavior_timer = 100;
         }
-        a->view.sprite_id = 2; a->behavior_timer = 1;
+        a->view.sprite_id = 1; a->behavior_timer = 1;
         sp_update_enemies(g);
         CHECK(g->gameplay_rng == rng);
-        CHECK(a->behavior_timer == 30 + random % 36u && a->view.sprite_id == 2);
+        CHECK(a->behavior_timer == SP_STEALTH_BLINK_INTERVAL_TICKS && a->view.sprite_id == 0);
         CHECK(blink_effects(g) == (occupied ? 0u : 2u));
         CHECK(occupied ? llabs((int64_t)a->view.x - 200 * 65536) <= 65536 : a->view.x > 220 * 65536);
-        CHECK(!sp_bolt_can_target(a));
+        CHECK(sp_grid_find_target(g, a, 0) == a);
         invariant(g);
     }
 }

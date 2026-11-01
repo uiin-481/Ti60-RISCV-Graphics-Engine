@@ -1,0 +1,10 @@
+{
+  "src/core/game.c_preserved": true,
+  "CMakeLists.txt_preserved": true,
+  "frame_command_counts_unchanged": true,
+  "frames_compared": 11,
+  "baseline_pack_bytes": 3209298,
+  "stage1_pack_bytes": 3213122,
+  "stage1_core_sha256": "4123023e12a3b860fdb43f47382396e7d7293c5d2c752392dd71c2801a303cca",
+  "stage1_source_assets": 26
+}

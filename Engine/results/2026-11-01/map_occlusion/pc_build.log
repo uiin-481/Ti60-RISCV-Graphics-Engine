@@ -1,0 +1,16 @@
+[0/2] Re-checking globbed directories...
+[1/16] Building C object CMakeFiles/sp_render.dir/src/render/assets.c.obj
+[2/16] Building C object CMakeFiles/sp_game.dir/src/core/demo_console.c.obj
+[3/16] Linking C static library libsp_render.a
+[4/16] Building C object CMakeFiles/sp_game_view.dir/src/view/camera.c.obj
+[5/16] Building C object CMakeFiles/sp_game_view.dir/src/view/assets_config.c.obj
+[6/16] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[7/16] Building C object CMakeFiles/sp_infinite_map_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[8/16] Building C object CMakeFiles/sp_infinite_map_tests.dir/tests/test_infinite_map.c.obj
+[9/16] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+[10/16] Building C object CMakeFiles/starport_game.dir/platform/pc/win32_main.c.obj
+[11/16] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[12/16] Linking C static library libsp_game.a
+[13/16] Linking C static library libsp_game_view.a
+[14/16] Linking C executable sp_infinite_map_tests.exe
+[15/16] Linking C executable starport_game.exe

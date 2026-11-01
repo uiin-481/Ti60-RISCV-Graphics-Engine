@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\capacity_balance\jtag_server.py", line 24, in <module>
+    text=paused_command(f'echo "CODE [read_memory {a} 8 {n}]";echo "MODE [read_memory {controller} 32 3]";echo "SOURCE [read_memory {source} 32 1]";echo "HEADER [read_memory 0x07000000 8 32]"')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\scripts\probe_starport_board.py", line 62, in paused_command
+    return rpc(script)
+           ^^^^^^^^^^^
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\scripts\probe_starport_board.py", line 23, in rpc
+    if 'HOST_COMMAND_ERROR' in text: raise RuntimeError(text)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: HOST_COMMAND_ERROR: CPU was already halted
+

@@ -1,0 +1,57 @@
+{
+  "scenes": [
+    {
+      "scene": "assembly",
+      "text_count": 21,
+      "text_intersections": [],
+      "outside": []
+    },
+    {
+      "scene": "boss",
+      "text_count": 21,
+      "text_intersections": [],
+      "outside": []
+    },
+    {
+      "scene": "defeat",
+      "text_count": 22,
+      "text_intersections": [],
+      "outside": []
+    },
+    {
+      "scene": "normal",
+      "text_count": 18,
+      "text_intersections": [],
+      "outside": []
+    },
+    {
+      "scene": "pause",
+      "text_count": 33,
+      "text_intersections": [],
+      "outside": []
+    },
+    {
+      "scene": "transition",
+      "text_count": 22,
+      "text_intersections": [],
+      "outside": []
+    },
+    {
+      "scene": "victory",
+      "text_count": 22,
+      "text_intersections": [],
+      "outside": []
+    },
+    {
+      "scene": "wide_counts",
+      "text_count": 22,
+      "text_intersections": [],
+      "outside": []
+    }
+  ],
+  "menu_footer_gold_pixels_under_text": {
+    "before": 463,
+    "after": 0
+  },
+  "production_unchanged": true
+}

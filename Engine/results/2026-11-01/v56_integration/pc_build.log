@@ -1,0 +1,13 @@
+[0/2] Re-checking globbed directories...
+[1/9] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[2/9] Building C object CMakeFiles/sp_title_animation_tests.dir/tests/test_title_animation.c.obj
+[3/9] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/src/view/game_view.c:1033:13: warning: 'sp_emit_repeat_region' defined but not used [-Wunused-function]
+ 1033 | static bool sp_emit_repeat_region(sp_view_emit_context *ctx, uint32_t asset,
+      |             ^~~~~~~~~~~~~~~~~~~~~
+[4/9] Linking C static library libsp_game_view.a
+[5/9] Linking C executable sp_title_animation_tests.exe
+[6/9] Generating starport.spak
+STARPORT_ASSETS_OK textures=50 packed=3964874 decoded=11044736
+[7/9] Building C object CMakeFiles/starport_game.dir/platform/pc/win32_main.c.obj
+[8/9] Linking C executable starport_game.exe

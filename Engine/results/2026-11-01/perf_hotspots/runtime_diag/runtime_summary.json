@@ -1,0 +1,15 @@
+{
+  "status": "FLASH_RUNTIME_PASS",
+  "firmware_code_matched": true,
+  "asset_source": "FLASH",
+  "asset_bytes": 3773126,
+  "presented_frames": [
+    61,
+    183
+  ],
+  "phase": 0,
+  "underflows": 0,
+  "read_errors": 0,
+  "firmware_errors": 0,
+  "cold_boot_tested": false
+}

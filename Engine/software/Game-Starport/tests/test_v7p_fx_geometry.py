@@ -8,15 +8,14 @@ from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
 
-# These assets are explicitly outside the V7P visual change request. The
-# hashes are V7N baseline bytes, not newly generated replacements.
+# UI 已按古蜀迁移更新；隐纹为原生双向图集，固定新图像和头文件哈希。
 BASELINE = {
-    'assets/ui/upgrade_icons.png': 'c6adc4ce3c078e',
-    'assets/ui/ui_components.png': 'c70fe77d4fad',
-    'assets/enemies/stealth_cloak_in.png': '1fb2140ef7005d',
-    'assets/enemies/stealth_cloak_out.png': 'b5998228928046',
-    'assets/enemies/stealth_states.png': 'a2f9c8f3cab091',
-    'platform/pc/stealth_sprites.h': 'f23455b3f22e',
+    'assets/ui/upgrade_icons.png': 'c164b526cfd5a7547a76a89bda7aec379905b3088cb3f606c8a62379c642effb',
+    'assets/ui/ui_components.png': '57023de57b4cb0e3e12c2e3237eb96756c946b9e696facfce3f156f26e88e01b',
+    'assets/enemies/stealth_cloak_in.png': 'ef5441d7708f9a357599a1604941912202d09779aac4344d757646f912990dde',
+    'assets/enemies/stealth_cloak_out.png': '518d912dc38c2f99e96791b1a251c9328aa07be249c8d275bd01d616cf5c8bf1',
+    'assets/enemies/stealth_states.png': 'e8d119924a9050aa9275817d9105a2459dbf8eca0d3ceb4744656b0edcd65f89',
+    'platform/pc/stealth_sprites.h': '051d703695f927ccdcce26343bb77cd6b53caca53d095a15a3240340acb7ae23',
 }
 for rel, prefix in BASELINE.items():
     assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest().startswith(prefix), rel

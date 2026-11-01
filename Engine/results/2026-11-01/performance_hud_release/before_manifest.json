@@ -1,0 +1,9 @@
+{
+  "Engine/software/Game-Starport/src/view/game_view.c": "fee3bc674971aae15a4b882df8e9d530079bd74fb8214731fb820d629415df5c",
+  "Engine/software/apps/soc_controller/game_mode.c": "7f679b41496c02f530ddb9064554a22696b42a26e3db11356619fdc8a783474e",
+  "Engine/software/Game-Starport/src/core/game.c": "ad7049f9d94bd9a04d2bae2ecf64d7cdda30201510de6269d74fe41674ae3d65",
+  "Engine/software/Game-Starport/include/sp/game.h": "e3cc9d8f31b21b87effe8640fc6077c6dfad0f5a18074b6ccf8103551d104934",
+  "Engine/software/Game-Starport/tests/test_hud_static.c": "fc1063106eccd21f62ec7c9776209245b56c8dfb863f629e50fd8af1c266ca9b",
+  "Engine/software/Game-Starport/README.md": "17b9ec06b1710f08098746c31b9a4ce295bde1e3620d3a155a4b27332071d486",
+  "Engine/docs/starport.md": "80be6bf0ca0333dda613ee58f555ffe6f2d9bd74ec7334bd5635e3851f4ef595"
+}

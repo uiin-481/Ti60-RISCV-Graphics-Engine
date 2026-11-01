@@ -12,10 +12,10 @@ def main():
     try:
         lines=['#ifndef SP_STEALTH_SPRITES_H','#define SP_STEALTH_SPRITES_H','#include <stdint.h>']
         specs=(
-            ('stealth_walk',(160,40)),
-            ('stealth_states',(160,120)),
-            ('stealth_cloak_in',(288,48)),
-            ('stealth_cloak_out',(288,48)),
+            ('stealth_walk',(320,40)),
+            ('stealth_states',(320,120)),
+            ('stealth_cloak_in',(576,48)),
+            ('stealth_cloak_out',(576,48)),
         )
         for name,size in specs:
             lines.append(c_array('sp_'+name, read_sprite(a.assets_dir/(name+'.png'),size)))

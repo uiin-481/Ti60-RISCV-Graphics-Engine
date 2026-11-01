@@ -1,0 +1,28 @@
+{
+  "master_size": [
+    1374,
+    1145
+  ],
+  "source_crop": [
+    9,
+    3,
+    1365,
+    1099
+  ],
+  "native_panel": [
+    384,
+    320
+  ],
+  "native_art": [
+    380,
+    316
+  ],
+  "native_offset": [
+    2,
+    2
+  ],
+  "alpha_threshold": 128,
+  "sampler": "LANCZOS then binary alpha; native visual inspection required",
+  "art_source": "built-in image_gen, shared pause/victory/defeat panel",
+  "dim_tile": "64x64 uniform black, operational ALPHA source, not generated art"
+}

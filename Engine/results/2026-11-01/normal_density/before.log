@@ -1,0 +1,11 @@
+{"mode":"natural","seconds":15,"enemies":33,"in_centered_view":19,"level":3}
+{"mode":"natural","seconds":30,"enemies":30,"in_centered_view":16,"level":6}
+{"mode":"natural","seconds":60,"enemies":32,"in_centered_view":18,"level":8}
+{"mode":"natural","seconds":90,"enemies":46,"in_centered_view":29,"level":13}
+{"mode":"natural","seconds":120,"enemies":41,"in_centered_view":23,"level":16}
+{"mode":"boss","phase":1,"variant":0,"peak_bullets":203,"peak_in_centered_view":177}
+{"mode":"boss","phase":1,"variant":1,"peak_bullets":157,"peak_in_centered_view":131}
+{"mode":"boss","phase":2,"variant":0,"peak_bullets":269,"peak_in_centered_view":203}
+{"mode":"boss","phase":2,"variant":1,"peak_bullets":315,"peak_in_centered_view":251}
+{"mode":"boss","phase":3,"variant":0,"peak_bullets":429,"peak_in_centered_view":350}
+{"mode":"boss","phase":3,"variant":1,"peak_bullets":279,"peak_in_centered_view":229}

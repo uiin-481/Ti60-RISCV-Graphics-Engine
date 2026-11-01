@@ -1,0 +1,39 @@
+{
+  "version": "V56_02",
+  "forms": [
+    "essence_pearl",
+    "jade_blade",
+    "feather_rune",
+    "eclipse_wheel",
+    "rune_tablet"
+  ],
+  "native_tile": 24,
+  "frames": 2,
+  "directions": 32,
+  "row_bases": [
+    0,
+    1,
+    33,
+    65,
+    66
+  ],
+  "nominal_heading_half_step_degrees": 5.625,
+  "source_to_right_clockwise_degrees": [
+    0,
+    0,
+    0,
+    0,
+    73.5
+  ],
+  "runtime_commands": "KEY / ALPHA; one blit per bullet; no ROTATE",
+  "collision": "Existing common 5px center, no new damage shape",
+  "texture_bytes": {
+    "bullets": 225792,
+    "ui": 43008,
+    "total": 268800
+  },
+  "sources": {
+    "projectiles_native.png": "cc6ba07fec671d350a768c1955bfdd1c0c9ffe5e94713ced5c37a0fef4d1c400",
+    "boss_ui.png": "21ef33a8b0cf00f4ba193f0129a4288ef61e32e2440c78eec78678a9f90a7a2b"
+  }
+}

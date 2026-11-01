@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "bridge",
+    "returncode": 0,
+    "seconds": 8.61,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "backup",
+    "returncode": 0,
+    "seconds": 61.45,
+    "recovered_vendor_error": false
+  },
+  {
+    "stage": "write_application",
+    "returncode": 0,
+    "seconds": 16.41,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "write_starport_assets",
+    "returncode": 0,
+    "seconds": 242.89,
+    "recovered_vendor_error": true
+  },
+  {
+    "stage": "boot",
+    "returncode": 0,
+    "seconds": 12.41,
+    "recovered_vendor_error": false
+  }
+]

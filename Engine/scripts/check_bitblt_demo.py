@@ -10,7 +10,7 @@ fixture=out/'packets.bin'
 js=f'''import {{encode,defaults,parseTelemetry}} from {json.dumps(module)};
 const packets=[encode(defaults),encode({{...defaults,count:0}}),encode(defaults,true),encode({{...defaults,count:17,size:2}}),encode({{...defaults,count:4096,mode:1,size:3,concentrated:1,speed:2,paused:1,width:768,height:640,test:3,picture:1,color:0xf800,alpha:77}})];
 const corrupt=encode(defaults);corrupt[11]^=1;
-if(parseTelemetry('BLT 4096 111 600 1 2 3 4 5 0 6 0 0').size!==24)throw Error('telemetry');
+if(parseTelemetry('BLT 4096 111 600 1 2 3 4 5 0 6 0 0').size!==32||parseTelemetry('BLT 4096 111 600 1 2 3 4 5 0 6 3145728 0').size!==24)throw Error('telemetry');
 process.stdout.write(Buffer.concat([Buffer.from([3,170,12]),corrupt,...packets]));'''
 fixture.write_bytes(subprocess.run([node,'--input-type=module','-e',js],capture_output=True,check=True).stdout)
 commands=[]

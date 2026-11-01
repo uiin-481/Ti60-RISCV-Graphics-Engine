@@ -1,0 +1,10 @@
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/msys64/ucrt64/bin/gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found Python3: C:/Users/jinch/AppData/Local/Programs/Python/Python313/python.exe (found version "3.13.2") found components: Interpreter
+-- Configuring done (8.3s)
+-- Generating done (0.9s)
+-- Build files have been written to: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/github_sync

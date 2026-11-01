@@ -1,0 +1,136 @@
+[0/2] Re-checking globbed directories...
+[1/127] Building C object CMakeFiles/sp_game_view.dir/src/view/assets_config.c.obj
+[2/127] Building C object CMakeFiles/sp_render.dir/src/render/assets.c.obj
+[3/127] Building C object CMakeFiles/sp_game_view.dir/src/view/camera.c.obj
+[4/127] Building C object CMakeFiles/sp_game.dir/src/core/demo_console.c.obj
+[5/127] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[6/127] Linking C static library libsp_render.a
+[7/127] Building C object CMakeFiles/sp_v4_damage_view_tests.dir/tests/test_v4_damage_view.c.obj
+[8/127] Building C object CMakeFiles/sp_world_camera_tests.dir/tests/test_world_camera.c.obj
+[9/127] Building C object CMakeFiles/sp_offscreen_spawn_tests.dir/tests/test_offscreen_spawn.c.obj
+[10/127] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+[11/127] Building C object CMakeFiles/sp_demo_console_tests.dir/tests/test_demo_console.c.obj
+[12/127] Building C object CMakeFiles/sp_weapon_modes_tests.dir/tests/test_weapon_modes.c.obj
+[13/127] Building C object CMakeFiles/sp_demo_mode_tests.dir/tests/test_demo_mode.c.obj
+[14/127] Building C object CMakeFiles/sp_console_upgrades_tests.dir/tests/test_console_upgrades.c.obj
+[15/127] Building C object CMakeFiles/sp_game_view_tests.dir/tests/test_game_view.c.obj
+[16/127] Building C object CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj
+[17/127] Building C object CMakeFiles/sp_title_animation_tests.dir/tests/test_title_animation.c.obj
+[18/127] Building C object CMakeFiles/sp_player_animation_tests.dir/tests/test_player_animation.c.obj
+[19/127] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[20/127] Building C object CMakeFiles/sp_player_low_hp_key_tests.dir/tests/test_player_low_hp_key.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c: In function 'check_player':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c:41:16: warning: conversion from 'uint64_t' {aka 'long long unsigned int'} to 'uint32_t' {aka 'unsigned int'} may change value [-Wconversion]
+   41 |     ctx.tick = tick;
+      |                ^~~~
+[21/127] Linking C static library libsp_game.a
+[22/127] Linking C static library libsp_game_view.a
+[23/127] Building C object CMakeFiles/sp_v4_progression_tests.dir/tests/test_v4_progression.c.obj
+[24/127] Building C object CMakeFiles/sp_armored_ray_budget_tests.dir/tests/test_armored_ray_budget.c.obj
+[25/127] Building C object CMakeFiles/sp_enemy_behavior_tests.dir/tests/test_enemy_behavior.c.obj
+[26/127] Building C object CMakeFiles/sp_enemy_collision_tests.dir/tests/test_enemy_collision.c.obj
+[27/127] Generating starport.spak
+STARPORT_ASSETS_OK textures=47 packed=3534772 decoded=10026624
+[28/127] Building C object CMakeFiles/sp_hitstop_tests.dir/tests/test_hitstop.c.obj
+[29/127] Building C object CMakeFiles/sp_enemy_sprites_tests.dir/tests/test_enemy_sprites.c.obj
+[30/127] Building C object CMakeFiles/sp_header_check.dir/tests/header_check.c.obj
+[31/127] Building C object CMakeFiles/sp_armored_laser_tests.dir/tests/test_armored_laser.c.obj
+[32/127] Building C object CMakeFiles/sp_enemy_feedback_view_tests.dir/tests/test_enemy_feedback_view.c.obj
+[33/127] Building C object CMakeFiles/sp_attack_fx_tests.dir/tests/test_attack_fx.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c: In function 'render_single':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c:53:14: warning: conversion from 'uint64_t' {aka 'long long unsigned int'} to 'uint32_t' {aka 'unsigned int'} may change value [-Wconversion]
+   53 |     ctx.tick=tick;
+      |              ^~~~
+[34/127] Building C object CMakeFiles/sp_runtime_cadence_tests.dir/tests/test_runtime_cadence.c.obj
+[35/127] Building C object CMakeFiles/sp_board_frame.dir/tools/render_board_frame.c.obj
+[36/127] Building C object CMakeFiles/sp_burst_skill_tests.dir/tests/test_burst_skill.c.obj
+[37/127] Building C object CMakeFiles/sp_regeneration_tests.dir/tests/test_regeneration.c.obj
+[38/127] Building C object CMakeFiles/sp_infinite_core_tests.dir/tests/test_infinite_core.c.obj
+[39/127] Building C object CMakeFiles/sp_v7q_console_evolution_tests.dir/tests/test_v7q_console_evolution.c.obj
+[40/127] Building C object CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj
+[41/127] Building C object CMakeFiles/sp_v7t_boss_tests.dir/tests/test_v7t_boss.c.obj
+[42/127] Building C object CMakeFiles/sp_v7d_boundary_upgrade_tests.dir/tests/test_v7d_boundary_upgrade.c.obj
+[43/127] Building C object CMakeFiles/sp_stealth_enemy_tests.dir/tests/test_stealth_enemy.c.obj
+[44/127] Building C object CMakeFiles/sp_v7v_boss_free_camera_tests.dir/tests/test_v7v_boss_free_camera.c.obj
+[45/127] Building C object CMakeFiles/sp_v7w_boss_spacing_phase_tests.dir/tests/test_v7w_boss_spacing_phase.c.obj
+[46/127] Building C object CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj
+[47/127] Building C object CMakeFiles/sp_v7y_boss_wall_turn_tests.dir/tests/test_v7y_boss_wall_turn.c.obj
+[48/127] Building C object CMakeFiles/sp_v8e_dash_logic_tests.dir/tests/test_v8e_dash_logic.c.obj
+[49/127] Building C object CMakeFiles/sp_v7s_player_view_tests.dir/tests/test_v7s_player_view.c.obj
+[50/127] Building C object CMakeFiles/sp_huishi_core_tests.dir/tests/test_huishi_r4_core.c.obj
+[51/127] Building C object CMakeFiles/sp_v7k_evolution_tests.dir/tests/test_v7k_evolution.c.obj
+[52/127] Building C object CMakeFiles/sp_v8e_fx_render_tests.dir/tests/test_v8e_fx_render.c.obj
+[53/127] Building C object CMakeFiles/sp_boss_rework_tests.dir/tests/test_boss_rework.c.obj
+[54/127] Building C object CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj
+[55/127] Building C object CMakeFiles/sp_gushu_patterns_tests.dir/tests/test_v53_boss_patterns.c.obj
+[56/127] Building C object CMakeFiles/sp_rect_transport_tests.dir/tests/test_rect_transport.c.obj
+[57/127] Building C object CMakeFiles/sp_rect_transport_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[58/127] Building C object CMakeFiles/sp_gushu_scenery_tests.dir/tests/test_gushu_scenery.c.obj
+[59/127] Building C object CMakeFiles/sp_gushu_birds_tests.dir/tests/test_v42_divine_birds.c.obj
+[60/127] Building C object CMakeFiles/sp_infinite_map_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[61/127] Building C object CMakeFiles/sp_infinite_map_tests.dir/tests/test_infinite_map.c.obj
+[62/127] Building C object CMakeFiles/sp_hud_static_tests.dir/tests/test_hud_static.c.obj
+[63/127] Building C object CMakeFiles/sp_gushu_feathers_tests.dir/tests/test_v43_bird_facing_feathers.c.obj
+[64/127] Building C object CMakeFiles/sp_port_tests.dir/tests/test_port.c.obj
+[65/127] Linking C executable sp_v4_damage_view_tests.exe
+[66/127] Building C object CMakeFiles/starport_game.dir/platform/pc/win32_main.c.obj
+[67/127] Linking C executable sp_v4_progression_tests.exe
+[68/127] Linking C executable sp_world_camera_tests.exe
+[69/127] Building C object CMakeFiles/sp_v7t_boss_view_tests.dir/tests/test_v7t_boss_view.c.obj
+[70/127] Linking C executable sp_offscreen_spawn_tests.exe
+[71/127] Linking C executable sp_render_tests.exe
+[72/127] Linking C executable sp_demo_console_tests.exe
+[73/127] Linking C executable sp_weapon_modes_tests.exe
+[74/127] Linking C executable sp_demo_mode_tests.exe
+[75/127] Linking C executable sp_console_upgrades_tests.exe
+[76/127] Linking C executable sp_game_tests.exe
+[77/127] Linking C executable sp_game_view_tests.exe
+[78/127] Linking C executable sp_title_animation_tests.exe
+[79/127] Linking C executable sp_player_animation_tests.exe
+[80/127] Linking C executable sp_player_low_hp_key_tests.exe
+[81/127] Linking C executable sp_enemy_behavior_tests.exe
+[82/127] Linking C executable sp_enemy_collision_tests.exe
+[83/127] Linking C executable sp_armored_laser_tests.exe
+[84/127] Linking C executable sp_armored_ray_budget_tests.exe
+[85/127] Linking C executable sp_enemy_sprites_tests.exe
+[86/127] Building C object CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj
+[87/127] Building C object CMakeFiles/sp_v7l_weapon_visual_tests.dir/tests/test_v7l_weapon_visual.c.obj
+[88/127] Building C object CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj
+[89/127] Linking C executable sp_enemy_feedback_view_tests.exe
+[90/127] Linking C executable sp_attack_fx_tests.exe
+[91/127] Linking C executable sp_hitstop_tests.exe
+[92/127] Linking C executable sp_burst_skill_tests.exe
+[93/127] Linking C executable sp_regeneration_tests.exe
+[94/127] Linking C executable sp_header_check.exe
+[95/127] Linking C executable sp_infinite_core_tests.exe
+[96/127] Linking C executable sp_v7d_boundary_upgrade_tests.exe
+[97/127] Linking C executable sp_port_tests.exe
+[98/127] Linking C executable sp_runtime_cadence_tests.exe
+[99/127] Linking C executable sp_feedback_tests.exe
+[100/127] Linking C executable sp_hud_static_tests.exe
+[101/127] Linking C executable sp_rect_transport_tests.exe
+[102/127] Linking C executable sp_infinite_map_tests.exe
+[103/127] Linking C executable sp_board_frame.exe
+[104/127] Linking C executable starport_game.exe
+[105/127] Linking C executable sp_stealth_enemy_tests.exe
+[106/127] Linking C executable sp_v7j_ui_tests.exe
+[107/127] Linking C executable sp_v7k_evolution_tests.exe
+[108/127] Linking C executable sp_v7k_ui_tests.exe
+[109/127] Linking C executable sp_v7l_weapon_visual_tests.exe
+[110/127] Linking C executable sp_v7s_player_view_tests.exe
+[111/127] Linking C executable sp_v7q_console_evolution_tests.exe
+[112/127] Linking C executable sp_v7t_boss_tests.exe
+[113/127] Linking C executable sp_v7t_boss_view_tests.exe
+[114/127] Linking C executable sp_boss_rework_tests.exe
+[115/127] Linking C executable sp_v7v_boss_free_camera_tests.exe
+[116/127] Linking C executable sp_v7w_boss_spacing_phase_tests.exe
+[117/127] Linking C executable sp_v7y_boss_wall_turn_tests.exe
+[118/127] Linking C executable sp_v7z_finale_cinematics_tests.exe
+[119/127] Linking C executable sp_v8e_fx_render_tests.exe
+[120/127] Linking C executable sp_v8e_dash_logic_tests.exe
+[121/127] Linking C executable sp_huishi_core_tests.exe
+[122/127] Linking C executable sp_gushu_patterns_tests.exe
+[123/127] Linking C executable sp_gushu_curtain_tests.exe
+[124/127] Linking C executable sp_gushu_birds_tests.exe
+[125/127] Linking C executable sp_gushu_feathers_tests.exe
+[126/127] Linking C executable sp_gushu_scenery_tests.exe

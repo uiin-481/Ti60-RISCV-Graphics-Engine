@@ -1,10 +1,10 @@
-export const keyMap=Object.freeze({KeyW:1,ArrowUp:1,KeyS:2,ArrowDown:2,KeyA:4,ArrowLeft:4,KeyD:8,ArrowRight:8,Enter:16,KeyP:32,Escape:64,KeyR:128,Space:256,ShiftLeft:512,ShiftRight:512});
+export const keyMap=Object.freeze({KeyW:1,ArrowUp:1,KeyS:2,ArrowDown:2,KeyA:4,ArrowLeft:4,KeyD:8,ArrowRight:8,Enter:16,KeyP:32,Escape:64,KeyR:128,Space:256,ShiftLeft:512,ShiftRight:512,KeyF:1024,Home:2048});
 export function directions(value) { if((value&3)===3)value&=~3;if((value&12)===12)value&=~12;return value&15; }
 // Ownership changes only on a new deliberate action, never on a held-state refresh.
 export class InputState {
   constructor(send) { this.send=send;this.owner='';this.held=0; }
   update(source,held,events=0,takeover=false) {
-    held=directions(held);
+    held=directions(held)|(held&4096);
     if(takeover && (held||events)) this.owner=source;
     if(this.owner!==source) return;
     if(takeover || held!==this.held || events) { this.held=held;this.send(held,events,takeover,source); }
@@ -29,8 +29,8 @@ export function mountInput({send,onChange=()=>{},decorate=()=>{}}) {
     </header>
     <div class="touch-deck">
       <div class="touch-movement"><div class="touch-stick glass" role="group" aria-label="八方向虚拟摇杆"><svg class="touch-directions" viewBox="0 0 200 200" aria-hidden="true"><path d="m96 20 4-4 4 4m0 160-4 4-4-4m-76-84-4 4 4 4m160 0 4-4-4-4"/><circle cx="100" cy="100" r="74"/><path d="m47 47 3 3m100 100 3 3m-106 0 3-3m100-100 3-3"/></svg><span class="touch-stick-knob glass"><span></span></span></div><span class="touch-zone-label">移动</span></div>
-      <div class="touch-middle"><div class="touch-system"><button type="button" data-event="32" class="touch-system-key glass" aria-label="暂停 / 继续">${pause}<span>暂停</span></button><button type="button" data-event="128" class="touch-system-key glass" aria-label="重开">${restart}<span>重开</span></button></div></div>
-      <div class="touch-actions"><span class="touch-action-orbit" aria-hidden="true"></span><button type="button" data-event="512" class="touch-key touch-dash glass" aria-label="冲刺">${dash}<span>冲刺</span></button><button type="button" data-event="256" class="touch-key touch-burst glass" aria-label="爆发">${burst}<span>爆发</span></button><button type="button" data-event="16" class="touch-key touch-confirm glass" aria-label="开始 / 确认">${icon('<path d="m6 12 4 4 8-8"/>')}<span>确认</span></button><button type="button" data-event="64" class="touch-key touch-back glass" aria-label="返回">${icon('<path d="M8 7 3 12l5 5M3 12h12a5 5 0 0 1 5 5"/>')}<span>返回</span></button></div>
+      <div class="touch-middle"><div class="touch-system"><button type="button" data-event="32" class="touch-system-key glass" aria-label="暂停 / 继续">${pause}<span>暂停</span></button><button type="button" data-event="128" class="touch-system-key glass" aria-label="重开">${restart}<span>重开</span></button><button type="button" data-event="2048" class="touch-system-key glass" aria-label="返回封面">${icon('<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>')}<span>封面</span></button></div></div>
+      <div class="touch-actions"><span class="touch-action-orbit" aria-hidden="true"></span><button type="button" data-event="512" class="touch-key touch-dash glass" aria-label="冲刺">${dash}<span>冲刺</span></button><button type="button" data-event="256" class="touch-key touch-burst glass" aria-label="爆发">${burst}<span>爆发</span></button><button type="button" data-event="16" class="touch-key touch-confirm glass" aria-label="开始 / 确认">${icon('<path d="m6 12 4 4 8-8"/>')}<span>确认</span></button><button type="button" data-event="64" class="touch-key touch-back glass" aria-label="神鸟切换 / 暂停时继续">${icon('<path d="M8 7 3 12l5 5M3 12h12a5 5 0 0 1 5 5"/>')}<span>神鸟</span></button></div>
     </div>`;
   document.getElementById('game-panel').prepend(panel);
   for(const element of panel.querySelectorAll('.glass'))decorate(element);

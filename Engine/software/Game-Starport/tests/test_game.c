@@ -122,13 +122,13 @@ static int test_deterministic_replay(void)
     CHECK(sa.active_enemies > 0);
     /* Hard body collision and persistent steering side change this replay.
      * Exact geometry and dense movement have independent collision tests. */
-    /* Replay state includes regeneration and the stronger, faster shockwave. */
+    /* V55: three independent birds, breathing recovery, 6s shockwave. */
     /* 2026-10-29：自然刷怪间隔缩短（18/12/8/5 步）、后期装甲型 1/4，回放哈希随之更新。 */
-    if (sa.state_hash != UINT32_C(0x628f2433)) {
+    if (sa.state_hash != UINT32_C(0x014859ce)) {
         fprintf(stderr, "deterministic replay hash: 0x%08" PRIx32 "\n",
                 sa.state_hash);
     }
-    CHECK(sa.state_hash == UINT32_C(0x628f2433));
+    CHECK(sa.state_hash == UINT32_C(0x014859ce));
     return 0;
 }
 
@@ -144,7 +144,7 @@ static int test_drone_and_shockwave_lifecycle(void)
     CHECK(sp_game_update(game, &input) == SP_GAME_OK);
     memset(&before, 0, sizeof(before));
     CHECK(sp_game_visit_entities(game, capture_weapons, &before) == SP_GAME_OK);
-    CHECK(before.drones == 1);
+    CHECK(before.drones == 3);
     CHECK(before.shockwaves == 0);
     for (tick = 0; tick < 151; ++tick) {
         memset(&input, 0, sizeof(input));
@@ -163,7 +163,7 @@ static int test_drone_and_shockwave_lifecycle(void)
     CHECK(sp_game_update(game, &input) == SP_GAME_OK);
     memset(&after, 0, sizeof(after));
     CHECK(sp_game_visit_entities(game, capture_weapons, &after) == SP_GAME_OK);
-    CHECK(after.drones == 1);
+    CHECK(after.drones == 3);
     CHECK(after.shockwaves == 1);
     CHECK(after.drone.x != before.drone.x || after.drone.y != before.drone.y);
     return 0;
@@ -188,14 +188,14 @@ static int test_invalid_inputs_and_settlement(void)
     CHECK(sp_game_get_snapshot(game, &snapshot) == SP_GAME_OK);
     /* V7Z: timeout launches the endgame boss, not instant settlement. */
     CHECK(snapshot.phase == SP_GAME_PHASE_RUNNING);
-    CHECK(snapshot.boss_mode == 1u && snapshot.boss_hp == SP_BOSS_HP_MAX);
+    CHECK(snapshot.boss_mode == 1u && snapshot.boss_hp == 1600u);
     CHECK(snapshot.active_enemies == 0u);
     CHECK(sp_game_debug_boss_kill(game) == SP_GAME_OK);
-    /* 死亡演出 180 步（连环爆炸、终爆、解体）结束后才结算。 */
-    for (unsigned i = 0; i < 179u; ++i)
+    /* 古蜀死亡演出 48 步结束后才结算。 */
+    for (unsigned i = 0; i < 47u; ++i)
         CHECK(sp_game_update(game, &input) == SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game, &snapshot) == SP_GAME_OK);
-    CHECK(snapshot.phase == SP_GAME_PHASE_RUNNING && snapshot.boss_death_ticks == 1u);
+    CHECK(snapshot.phase == SP_GAME_PHASE_RUNNING && snapshot.boss_death_elapsed == 47u);
     CHECK(sp_game_update(game, &input) == SP_GAME_OK);
     CHECK(sp_game_get_snapshot(game, &snapshot) == SP_GAME_OK);
     CHECK(snapshot.phase == SP_GAME_PHASE_SETTLEMENT);

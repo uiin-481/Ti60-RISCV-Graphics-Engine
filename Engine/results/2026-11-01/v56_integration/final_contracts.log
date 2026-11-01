@@ -1,0 +1,16 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+    Start 15: title_animation_contract
+1/5 Test #15: title_animation_contract ..............   Passed    0.32 sec
+    Start 70: sp_v56_carryover_tests
+2/5 Test #70: sp_v56_carryover_tests ................   Passed    0.26 sec
+    Start 71: sp_v56_assembly_tests
+3/5 Test #71: sp_v56_assembly_tests .................   Passed    0.21 sec
+    Start 72: sp_v56_jade_core_tests
+4/5 Test #72: sp_v56_jade_core_tests ................   Passed    0.20 sec
+    Start 73: v56_board_controls_and_native_menus
+5/5 Test #73: v56_board_controls_and_native_menus ...   Passed    0.15 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   1.15 sec

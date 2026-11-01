@@ -1,0 +1,14 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+    Start  8: player_regeneration
+1/4 Test  #8: player_regeneration ...................   Passed    0.40 sec
+    Start 12: console_upgrades_contract
+2/4 Test #12: console_upgrades_contract .............   Passed    0.42 sec
+    Start 28: burst_skill_contract
+3/4 Test #28: burst_skill_contract ..................   Passed    0.41 sec
+    Start 73: v56_board_controls_and_native_menus
+4/4 Test #73: v56_board_controls_and_native_menus ...   Passed    0.46 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   1.70 sec

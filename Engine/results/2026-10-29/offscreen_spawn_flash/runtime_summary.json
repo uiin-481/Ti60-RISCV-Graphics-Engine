@@ -1,0 +1,17 @@
+{
+  "status": "FLASH_RUNTIME_PASS",
+  "asset_source": "0x464c5348",
+  "asset_bytes": 3209298,
+  "presented_frames": [
+    4660,
+    4781
+  ],
+  "underflows": 0,
+  "read_errors": 0,
+  "firmware_errors": 0,
+  "cold_boot_tested": false,
+  "firmware_loaded_by_host": false,
+  "running_firmware_code_matched": true,
+  "game_mode_selected": true,
+  "asset_verification": "source_variable_and_pack_header"
+}

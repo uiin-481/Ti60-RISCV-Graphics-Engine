@@ -1,0 +1,9 @@
+#ifndef SP_SESSION_MENU_ART_H
+#define SP_SESSION_MENU_ART_H
+
+#define SP_SESSION_PANEL_W 384u
+#define SP_SESSION_PANEL_H 320u
+#define SP_SESSION_DIM_SIDE 64u
+#define SP_SESSION_DIM_ALPHA 164u
+
+#endif

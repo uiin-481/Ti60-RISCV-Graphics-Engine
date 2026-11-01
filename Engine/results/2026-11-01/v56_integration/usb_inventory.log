@@ -1,0 +1,6 @@
+Available USB targets:
+Usb Target: Quad RS232-HS, Bus 003 Device 005: ID 0403:6011
+	url[0]: ftdi://0x0403:0x6011:3:5/1
+	url[1]: ftdi://0x0403:0x6011:3:5/2
+	url[2]: None
+	url[3]: None

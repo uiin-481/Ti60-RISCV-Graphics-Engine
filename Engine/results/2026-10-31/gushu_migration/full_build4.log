@@ -1,0 +1,128 @@
+[0/2] Re-checking globbed directories...
+[1/85] Building C object CMakeFiles/sp_v4_damage_view_tests.dir/tests/test_v4_damage_view.c.obj
+[2/85] Building C object CMakeFiles/sp_console_upgrades_tests.dir/tests/test_console_upgrades.c.obj
+[3/85] Building C object CMakeFiles/sp_game_view_tests.dir/tests/test_game_view.c.obj
+[4/85] Building C object CMakeFiles/sp_game_tests.dir/tests/test_game.c.obj
+[5/85] Building C object CMakeFiles/sp_title_animation_tests.dir/tests/test_title_animation.c.obj
+[6/85] Building C object CMakeFiles/sp_player_low_hp_key_tests.dir/tests/test_player_low_hp_key.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c: In function 'check_player':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_player_low_hp_key.c:41:16: warning: conversion from 'uint64_t' {aka 'long long unsigned int'} to 'uint32_t' {aka 'unsigned int'} may change value [-Wconversion]
+   41 |     ctx.tick = tick;
+      |                ^~~~
+[7/85] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[8/85] Building C object CMakeFiles/sp_enemy_feedback_view_tests.dir/tests/test_enemy_feedback_view.c.obj
+[9/85] Building C object CMakeFiles/sp_v4_progression_tests.dir/tests/test_v4_progression.c.obj
+[10/85] Linking C static library libsp_game.a
+[11/85] Building C object CMakeFiles/sp_enemy_behavior_tests.dir/tests/test_enemy_behavior.c.obj
+[12/85] Building C object CMakeFiles/sp_enemy_collision_tests.dir/tests/test_enemy_collision.c.obj
+[13/85] Building C object CMakeFiles/sp_armored_laser_tests.dir/tests/test_armored_laser.c.obj
+[14/85] Building C object CMakeFiles/sp_attack_fx_tests.dir/tests/test_attack_fx.c.obj
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c: In function 'render_single':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_attack_fx.c:53:14: warning: conversion from 'uint64_t' {aka 'long long unsigned int'} to 'uint32_t' {aka 'unsigned int'} may change value [-Wconversion]
+   53 |     ctx.tick=tick;
+      |              ^~~~
+[15/85] Building C object CMakeFiles/sp_burst_skill_tests.dir/tests/test_burst_skill.c.obj
+[16/85] Building C object CMakeFiles/sp_regeneration_tests.dir/tests/test_regeneration.c.obj
+[17/85] Building C object CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj
+FAILED: [code=1] CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe -DSP_TEST_ASSET_PACK=\"C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full/starport.spak\" -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj -MF CMakeFiles\sp_v7j_ui_tests.dir\tests\test_v7j_ui.c.obj.d -o CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7j_ui.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7j_ui.c: In function 'main':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7j_ui.c:90:76: error: 'SP_ASSETS_OK' undeclared (first use in this function); did you mean 'SP_ASSETS_H'?
+   90 |     CHECK(sp_assets_load(pack,pack_size,decoded,sizeof(decoded),textures)==SP_ASSETS_OK);
+      |                                                                            ^~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7j_ui.c:14:29: note: in definition of macro 'CHECK'
+   14 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "UI test failed at line %d: %s\n", __LINE__, #x); return 1; } } while(0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7j_ui.c:90:76: note: each undeclared identifier is reported only once for each function it appears in
+   90 |     CHECK(sp_assets_load(pack,pack_size,decoded,sizeof(decoded),textures)==SP_ASSETS_OK);
+      |                                                                            ^~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7j_ui.c:14:29: note: in definition of macro 'CHECK'
+   14 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "UI test failed at line %d: %s\n", __LINE__, #x); return 1; } } while(0)
+      |                             ^
+[18/85] Building C object CMakeFiles/sp_infinite_core_tests.dir/tests/test_infinite_core.c.obj
+[19/85] Building C object CMakeFiles/sp_port_tests.dir/tests/test_port.c.obj
+[20/85] Building C object CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj
+FAILED: [code=1] CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe -DSP_TEST_ASSET_PACK=\"C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full/starport.spak\" -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/platform/pc -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj -MF CMakeFiles\sp_v7k_ui_tests.dir\tests\test_v7k_ui.c.obj.d -o CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7k_ui.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7k_ui.c: In function 'main':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7k_ui.c:90:76: error: 'SP_ASSETS_OK' undeclared (first use in this function); did you mean 'SP_ASSETS_H'?
+   90 |     CHECK(sp_assets_load(pack,pack_size,decoded,sizeof(decoded),textures)==SP_ASSETS_OK);
+      |                                                                            ^~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7k_ui.c:14:29: note: in definition of macro 'CHECK'
+   14 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "UI test failed at line %d: %s\n", __LINE__, #x); return 1; } } while(0)
+      |                             ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7k_ui.c:90:76: note: each undeclared identifier is reported only once for each function it appears in
+   90 |     CHECK(sp_assets_load(pack,pack_size,decoded,sizeof(decoded),textures)==SP_ASSETS_OK);
+      |                                                                            ^~~~~~~~~~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7k_ui.c:14:29: note: in definition of macro 'CHECK'
+   14 | #define CHECK(x) do { if (!(x)) { fprintf(stderr, "UI test failed at line %d: %s\n", __LINE__, #x); return 1; } } while(0)
+      |                             ^
+[21/85] Building C object CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj
+[22/85] Building C object CMakeFiles/sp_v7d_boundary_upgrade_tests.dir/tests/test_v7d_boundary_upgrade.c.obj
+[23/85] Building C object CMakeFiles/sp_v7w_boss_spacing_phase_tests.dir/tests/test_v7w_boss_spacing_phase.c.obj
+[24/85] Building C object CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj
+[25/85] Building C object CMakeFiles/sp_v7y_boss_wall_turn_tests.dir/tests/test_v7y_boss_wall_turn.c.obj
+[26/85] Building C object CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj
+FAILED: [code=1] CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj -MF CMakeFiles\sp_gushu_curtain_tests.dir\tests\test_v55_boss_curtain.c.obj.d -o CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c: In function 'fixture':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:30:30: error: 'game' undeclared (first use in this function)
+   30 |         else sp_mark_destroy(game,e);
+      |                              ^~~~
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:30:30: note: each undeclared identifier is reported only once for each function it appears in
+[27/85] Building C object CMakeFiles/sp_stealth_enemy_tests.dir/tests/test_stealth_enemy.c.obj
+[28/85] Building C object CMakeFiles/sp_v7k_evolution_tests.dir/tests/test_v7k_evolution.c.obj
+[29/85] Linking C executable sp_v4_damage_view_tests.exe
+[30/85] Linking C executable sp_v4_progression_tests.exe
+[31/85] Building C object CMakeFiles/sp_boss_rework_tests.dir/tests/test_boss_rework.c.obj
+[32/85] Linking C executable sp_world_camera_tests.exe
+[33/85] Linking C executable sp_offscreen_spawn_tests.exe
+[34/85] Linking C executable sp_demo_console_tests.exe
+[35/85] Linking C executable sp_weapon_modes_tests.exe
+[36/85] Linking C executable sp_demo_mode_tests.exe
+[37/85] Building C object CMakeFiles/sp_gushu_patterns_tests.dir/tests/test_v53_boss_patterns.c.obj
+[38/85] Linking C executable sp_console_upgrades_tests.exe
+[39/85] Linking C executable sp_game_tests.exe
+[40/85] Linking C executable sp_game_view_tests.exe
+[41/85] Linking C executable sp_title_animation_tests.exe
+[42/85] Linking C executable sp_player_animation_tests.exe
+[43/85] Linking C executable sp_player_low_hp_key_tests.exe
+[44/85] Building C object CMakeFiles/sp_gushu_birds_tests.dir/tests/test_v42_divine_birds.c.obj
+[45/85] Linking C executable sp_enemy_behavior_tests.exe
+[46/85] Building C object CMakeFiles/sp_gushu_feathers_tests.dir/tests/test_v43_bird_facing_feathers.c.obj
+[47/85] Linking C executable sp_enemy_collision_tests.exe
+[48/85] Linking C executable sp_armored_laser_tests.exe
+[49/85] Linking C executable sp_armored_ray_budget_tests.exe
+[50/85] Linking C executable sp_enemy_feedback_view_tests.exe
+[51/85] Linking C executable sp_enemy_sprites_tests.exe
+[52/85] Linking C executable sp_attack_fx_tests.exe
+[53/85] Linking C executable sp_burst_skill_tests.exe
+[54/85] Linking C executable sp_v7d_boundary_upgrade_tests.exe
+[55/85] Linking C executable sp_regeneration_tests.exe
+[56/85] Linking C executable sp_infinite_core_tests.exe
+[57/85] Linking C executable sp_port_tests.exe
+[58/85] Linking C executable sp_runtime_cadence_tests.exe
+[59/85] Linking C executable sp_feedback_tests.exe
+[60/85] Linking C executable sp_rect_transport_tests.exe
+[61/85] Linking C executable sp_infinite_map_tests.exe
+[62/85] Linking C executable sp_hud_static_tests.exe
+[63/85] Linking C executable sp_stealth_enemy_tests.exe
+[64/85] Linking C executable sp_v7k_evolution_tests.exe
+[65/85] Linking C executable starport_game.exe
+[66/85] Linking C executable sp_v7l_weapon_visual_tests.exe
+[67/85] Linking C executable sp_v7q_console_evolution_tests.exe
+[68/85] Linking C executable sp_v7s_player_view_tests.exe
+[69/85] Linking C executable sp_v7t_boss_tests.exe
+[70/85] Linking C executable sp_boss_rework_tests.exe
+[71/85] Linking C executable sp_v7t_boss_view_tests.exe
+[72/85] Linking C executable sp_v7v_boss_free_camera_tests.exe
+[73/85] Linking C executable sp_v7w_boss_spacing_phase_tests.exe
+[74/85] Linking C executable sp_v7z_finale_cinematics_tests.exe
+[75/85] Linking C executable sp_v7y_boss_wall_turn_tests.exe
+[76/85] Linking C executable sp_v8e_fx_render_tests.exe
+[77/85] Linking C executable sp_v8e_dash_logic_tests.exe
+[78/85] Linking C executable sp_gushu_patterns_tests.exe
+[79/85] Linking C executable sp_huishi_core_tests.exe
+[80/85] Linking C executable sp_gushu_birds_tests.exe
+[81/85] Linking C executable sp_gushu_feathers_tests.exe
+ninja: build stopped: cannot make progress due to previous errors.

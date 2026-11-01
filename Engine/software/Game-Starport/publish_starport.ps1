@@ -31,55 +31,123 @@ function Run-Checked([string]$Title, [string]$Program, [string[]]$Arguments) {
 $assetManifestPath = Join-Path $projectRoot 'tools\rgb565_assets.sha256'
 $assetHashes = @{}
 $assetInputs = @(
-    'assets/player_walk.png', # original V7Q player retained for historical reference
-    'assets/player/player_idle_32.png',
-    'assets/player/player_walk_32.png',
-    'assets/player/player_run_32.png',
-    'assets/player/player_shoot_32.png',
-    'assets/player/player_hurt_32.png',
-    'assets/player/player_death_32.png',
-    'platform/pc/player_anim.h',
-    'assets/boss/aegis_omega_actions_96.png', 'platform/pc/boss_aegis.h',
-    'assets/backgrounds/starport_bg.png',
-    'platform/pc/background_art.h',
+    'assets/attack_fx/armored_shield.png',
+    'assets/attack_fx/blast_explosion.png',
     'assets/attack_fx/bolt.png',
-    'assets/attack_fx/bolt_pierce.png',
     'assets/attack_fx/bolt_blast.png',
-    'assets/attack_fx/drone.png',
     'assets/attack_fx/bolt_impact.png',
+    'assets/attack_fx/bolt_pierce.png',
+    'assets/attack_fx/divine_feather.png',
+    'assets/attack_fx/drone.png',
     'assets/attack_fx/drone_impact.png',
     'assets/attack_fx/explosion.png',
+    'assets/attack_fx/plasma_field.png',
+    'assets/attack_fx/sprinter_warning.png',
+    'assets/attack_fx/wave_112.png',
     'assets/attack_fx/wave_48.png',
     'assets/attack_fx/wave_64.png',
     'assets/attack_fx/wave_80.png',
     'assets/attack_fx/wave_96.png',
-    'assets/attack_fx/wave_112.png',
-    'assets/attack_fx/sprinter_warning.png',
-    'assets/attack_fx/armored_shield.png',
-    'assets/attack_fx/blast_explosion.png',
-    'assets/attack_fx/plasma_field.png',
-    'platform/pc/attack_fx.h',
+    'assets/backgrounds/starport_bg.png',
+    'assets/boss/boss_bullets.png',
+    'assets/boss/boss_laser_fx.png',
+    'assets/boss/huishi_r4/approved/huishi_arcs_192_60f.png',
+    'assets/boss/huishi_r4/approved/huishi_body_128_60f.png',
+    'assets/boss/huishi_r4/approved/huishi_glow_64_60f.png',
+    'assets/boss/huishi_r4/approved/huishi_mist_192_60f.png',
+    'assets/boss/huishi_r4/runtime/arcs_packed.png',
+    'assets/boss/huishi_r4/runtime/body_packed.png',
+    'assets/boss/huishi_r4/runtime/glow_packed.png',
+    'assets/boss/huishi_r4/runtime/manifest.json',
+    'assets/boss/huishi_r4/runtime/mist_packed.png',
+    'assets/boss/jade_v56/boss_ui.png',
+    'assets/boss/jade_v56/boss_ui.rgb565',
+    'assets/boss/jade_v56/manifest.json',
+    'assets/boss/jade_v56/projectiles_baked.png',
+    'assets/boss/jade_v56/projectiles_baked.rgb565',
+    'assets/boss/jade_v56/projectiles_native.png',
+    'assets/enemies/armored_mech_idle.png',
+    'assets/enemies/armored_mech_laser.png',
+    'assets/enemies/armored_mech_warning.png',
+    'assets/enemies/armored_walk.png',
     'assets/enemies/chaser_walk.png',
     'assets/enemies/sprinter_walk.png',
-    'assets/enemies/armored_walk.png',
-    'platform/pc/enemy_sprites.h',
-    'assets/enemies/stealth_walk.png',
-    'assets/enemies/stealth_states.png',
     'assets/enemies/stealth_cloak_in.png',
     'assets/enemies/stealth_cloak_out.png',
-    'platform/pc/stealth_sprites.h',
-    'assets/enemies/armored_mech_idle.png',
-    'assets/enemies/armored_mech_warning.png',
-    'assets/enemies/armored_mech_laser.png',
-    'platform/pc/armored_mech.h',
+    'assets/enemies/stealth_states.png',
+    'assets/enemies/stealth_walk.png',
+    'assets/map/facility_prefabs_6x80.png',
+    'assets/map/facility_prefabs_6x160.png',
+    'assets/map/totems_6x160.png',
+    'assets/map/contact_shadows_224x128.png',
+    'assets/map/floor_tile_512.png',
+    'assets/player/player_dash_fx_64.png',
+    'assets/player/player_death_32.png',
+    'assets/player/player_hurt_32.png',
+    'assets/player/player_idle_32.png',
+    'assets/player/player_run_32.png',
+    'assets/player/player_shoot_32.png',
+    'assets/player/player_walk_32.png',
+    'assets/source/boss_bullets_concept.png',
+    'assets/source/fonts/LICENSE-OFL.txt',
+    'assets/source/fonts/LICENSES/ark-pixel/OFL.txt',
+    'assets/source/fonts/LICENSES/cubic-11/OFL.txt',
+    'assets/source/fonts/LICENSES/galmuri/LICENSE.txt',
+    'assets/source/fonts/fusion-pixel-12px-proportional-zh_hans.ttf',
+    'assets/source/title_widescreen_concept.png',
+    'assets/source/upgrade_frames_generated.png',
+    'assets/source/v27_attack_baselines/blast_explosion.png',
+    'assets/source/v55_projectiles/bolt.png',
+    'assets/source/v55_projectiles/bolt_blast.png',
+    'assets/source/v55_projectiles/bolt_pierce.png',
+    'assets/source/v55_projectiles/divine_feather.png',
     'assets/title/starport_title_bg.png',
-    'assets/title/title_ambient_fx.png',
-    'platform/pc/title_art.h',
+    'assets/ui/gushu_hud_960.png',
+    'assets/ui/gushu_labels.png',
+    'assets/ui/gushu_talismans.png',
+    'assets/ui/gushu_upgrade_atlas.png',
+    'assets/ui/hud_v35_bronze_frame.png',
+    'assets/ui/hud_v43_talismans.png',
     'assets/ui/ui_components.png',
     'assets/ui/upgrade_icons.png',
-    'platform/pc/ui_art.h',
-    'assets/map/floor_tile_512.png', 'assets/map/facility_prefabs_6x80.png',
-    'platform/pc/infinite_map_art.h'
+    'assets/ui/upgrade_relic_atlas.png',
+    'assets/ui/v56_menus/dim.png',
+    'assets/ui/v56_menus/dim.rgb565',
+    'assets/ui/v56_menus/manifest.json',
+    'assets/ui/v56_menus/panel.png',
+    'assets/ui/v56_menus/panel.rgb565',
+    'include/sp/boss_jade_art.h',
+    'include/sp/gushu_labels.h',
+    'include/sp/huishi_r4_layout.h',
+    'include/sp/huishi_r4_timing.h',
+    'include/sp/session_menu_art.h',
+    'platform/pc/armored_mech.h',
+    'platform/pc/attack_fx.h',
+    'platform/pc/background_art.h',
+    'platform/pc/boss_laser_fx.h',
+    'platform/pc/enemy_sprites.h',
+    'platform/pc/gushu_bolt.h',
+    'platform/pc/gushu_bolt_blast.h',
+    'platform/pc/gushu_bolt_pierce.h',
+    'platform/pc/gushu_boss_ui.h',
+    'platform/pc/gushu_bullets.h',
+    'platform/pc/gushu_divine_feather.h',
+    'platform/pc/gushu_hud.h',
+    'platform/pc/gushu_labels.h',
+    'platform/pc/gushu_session_dim.h',
+    'platform/pc/gushu_session_panel.h',
+    'platform/pc/gushu_talismans.h',
+    'platform/pc/gushu_title.h',
+    'platform/pc/gushu_upgrades.h',
+    'platform/pc/huishi_r4_arcs.h',
+    'platform/pc/huishi_r4_body.h',
+    'platform/pc/huishi_r4_glow.h',
+    'platform/pc/huishi_r4_mist.h',
+    'platform/pc/infinite_map_art.h',
+    'platform/pc/player_anim.h',
+    'platform/pc/player_dash_fx.h',
+    'platform/pc/stealth_sprites.h',
+    'platform/pc/ui_art.h'
 )
 
 function Relative-AssetPath([string]$Relative) {
@@ -228,12 +296,8 @@ try {
     foreach ($relativeTool in @(
         'tools\png_to_rgb565_header.py',
         'tools\build_player_animations_header.py',
-        'tools\build_boss_header.py',
-        'tools\build_boss_bullets_header.py',
         'tools\build_boss_laser_fx_header.py',
         'tools\build_player_dash_header.py',
-        'tools\build_boss_cinematics_header.py',
-        'tools\build_boss_cinematics_art.py',
         'tools\build_background_header.py',
         'tools\build_infinite_map_header.py',
         'tools\build_attack_fx_header.py',
@@ -241,6 +305,8 @@ try {
         'tools\build_stealth_header.py',
         'tools\build_armored_mech_header.py',
         'tools\build_title_assets_header.py',
+        'tools\build_gushu_runtime_assets.py',
+        'tools\build_huishi_r4_runtime.py',
         'tools\build_ui_header.py',
         'tools\rgb565_sprites.py'
     )) {
@@ -266,7 +332,7 @@ try {
     # Changed PNGs NEVER silently fall back to stale generated C textures.
     Read-AssetManifest
     $convertedAny = $false
-    $playerFiles = @('assets/player_walk.png',
+    $playerFiles = @(
         'assets/player/player_idle_32.png', 'assets/player/player_walk_32.png',
         'assets/player/player_run_32.png', 'assets/player/player_shoot_32.png',
         'assets/player/player_hurt_32.png', 'assets/player/player_death_32.png',
@@ -276,18 +342,76 @@ try {
         '--output', (Relative-AssetPath 'platform/pc/player_anim.h'))) {
         $convertedAny = $true
     }
-    $bossFiles = @('assets/boss/aegis_omega_actions_96.png', 'platform/pc/boss_aegis.h')
-    if (Convert-AssetGroup '更新 AEGIS Boss RGB565' $bossFiles (Join-Path $projectRoot 'tools\build_boss_header.py') @()) {
-        $convertedAny = $true
-    }
-    $bossCinemaFiles = @('assets/boss/aegis_omega_cinematics_96.png', 'platform/pc/boss_cinematics.h')
-    if (Convert-AssetGroup '更新 Boss 进场及转身动画 RGB565' $bossCinemaFiles (Join-Path $projectRoot 'tools\build_boss_cinematics_header.py') @()) {
-        $convertedAny = $true
-    }
-    $bossBulletFiles = @('assets/boss/boss_bullets.png', 'platform/pc/boss_bullets.h')
-    if (Convert-AssetGroup '更新 Boss 弹幕贴图 RGB565' $bossBulletFiles (Join-Path $projectRoot 'tools\build_boss_bullets_header.py') @()) {
-        $convertedAny = $true
-    }
+    $r4Files = @(
+        'assets/boss/huishi_r4/runtime/manifest.json',
+        'assets/boss/huishi_r4/approved/huishi_arcs_192_60f.png',
+        'assets/boss/huishi_r4/approved/huishi_body_128_60f.png',
+        'assets/boss/huishi_r4/approved/huishi_glow_64_60f.png',
+        'assets/boss/huishi_r4/approved/huishi_mist_192_60f.png',
+        'assets/boss/huishi_r4/runtime/arcs_packed.png',
+        'assets/boss/huishi_r4/runtime/body_packed.png',
+        'assets/boss/huishi_r4/runtime/glow_packed.png',
+        'assets/boss/huishi_r4/runtime/mist_packed.png',
+        'include/sp/huishi_r4_layout.h',
+        'include/sp/huishi_r4_timing.h',
+        'platform/pc/huishi_r4_arcs.h',
+        'platform/pc/huishi_r4_body.h',
+        'platform/pc/huishi_r4_glow.h',
+        'platform/pc/huishi_r4_mist.h'
+    )
+    if (Convert-AssetGroup '更新四层晦蚀 RGB565' $r4Files (Join-Path $projectRoot 'tools\build_huishi_r4_runtime.py') @()) { $convertedAny = $true }
+    $gushuFiles = @(
+    'assets/attack_fx/bolt.png',
+    'assets/attack_fx/bolt_blast.png',
+    'assets/attack_fx/bolt_pierce.png',
+    'assets/attack_fx/divine_feather.png',
+    'assets/boss/boss_bullets.png',
+    'assets/boss/jade_v56/boss_ui.png',
+    'assets/boss/jade_v56/boss_ui.rgb565',
+    'assets/boss/jade_v56/manifest.json',
+    'assets/boss/jade_v56/projectiles_baked.png',
+    'assets/boss/jade_v56/projectiles_baked.rgb565',
+    'assets/boss/jade_v56/projectiles_native.png',
+    'assets/source/boss_bullets_concept.png',
+    'assets/source/fonts/LICENSE-OFL.txt',
+    'assets/source/fonts/fusion-pixel-12px-proportional-zh_hans.ttf',
+    'assets/source/title_widescreen_concept.png',
+    'assets/source/upgrade_frames_generated.png',
+    'assets/source/v55_projectiles/bolt.png',
+    'assets/source/v55_projectiles/bolt_blast.png',
+    'assets/source/v55_projectiles/bolt_pierce.png',
+    'assets/source/v55_projectiles/divine_feather.png',
+    'assets/title/starport_title_bg.png',
+    'assets/ui/gushu_hud_960.png',
+    'assets/ui/gushu_labels.png',
+    'assets/ui/gushu_talismans.png',
+    'assets/ui/gushu_upgrade_atlas.png',
+    'assets/ui/hud_v35_bronze_frame.png',
+    'assets/ui/hud_v43_talismans.png',
+    'assets/ui/upgrade_relic_atlas.png',
+    'assets/ui/v56_menus/dim.png',
+    'assets/ui/v56_menus/dim.rgb565',
+    'assets/ui/v56_menus/manifest.json',
+    'assets/ui/v56_menus/panel.png',
+    'assets/ui/v56_menus/panel.rgb565',
+    'include/sp/boss_jade_art.h',
+    'include/sp/gushu_labels.h',
+    'include/sp/session_menu_art.h',
+    'platform/pc/gushu_bolt.h',
+    'platform/pc/gushu_bolt_blast.h',
+    'platform/pc/gushu_bolt_pierce.h',
+    'platform/pc/gushu_boss_ui.h',
+    'platform/pc/gushu_bullets.h',
+    'platform/pc/gushu_divine_feather.h',
+    'platform/pc/gushu_hud.h',
+    'platform/pc/gushu_labels.h',
+    'platform/pc/gushu_session_dim.h',
+    'platform/pc/gushu_session_panel.h',
+    'platform/pc/gushu_talismans.h',
+    'platform/pc/gushu_title.h',
+    'platform/pc/gushu_upgrades.h'
+)
+    if (Convert-AssetGroup '更新古蜀方向弹、标题与中文界面' $gushuFiles (Join-Path $projectRoot 'tools\build_gushu_runtime_assets.py') @()) { $convertedAny = $true }
     $playerDashFiles = @('assets/player/player_dash_fx_64.png', 'platform/pc/player_dash_fx.h')
     if (Convert-AssetGroup '更新角色闪现冲刺 RGB565' $playerDashFiles (Join-Path $projectRoot 'tools\build_player_dash_header.py') @()) {
         $convertedAny = $true
@@ -297,7 +421,8 @@ try {
         $convertedAny = $true
     }
     $mapFiles = @('assets/map/floor_tile_512.png',
-                 'assets/map/facility_prefabs_6x80.png', 'platform/pc/infinite_map_art.h')
+                 'assets/map/facility_prefabs_6x160.png', 'assets/map/totems_6x160.png',
+                 'assets/map/contact_shadows_224x128.png', 'platform/pc/infinite_map_art.h')
     if (Convert-AssetGroup '更新无限地图 RGB565' $mapFiles (Join-Path $projectRoot 'tools\build_infinite_map_header.py') @()) {
         $convertedAny = $true
     }
@@ -306,14 +431,8 @@ try {
         (Relative-AssetPath 'assets/backgrounds/starport_bg.png'), (Relative-AssetPath 'platform/pc/background_art.h'))) {
         $convertedAny = $true
     }
-    $titleFiles = @('assets/title/starport_title_bg.png',
-                    'assets/title/title_ambient_fx.png', 'platform/pc/title_art.h')
-    if (Convert-AssetGroup '更新开始画面 RGB565' $titleFiles (Join-Path $projectRoot 'tools\build_title_assets_header.py') @()) {
-        $convertedAny = $true
-    }
     $fxFiles = @(
-        'assets/attack_fx/bolt.png', 'assets/attack_fx/bolt_pierce.png',
-        'assets/attack_fx/bolt_blast.png', 'assets/attack_fx/drone.png',
+        'assets/attack_fx/drone.png',
         'assets/attack_fx/bolt_impact.png', 'assets/attack_fx/drone_impact.png',
         'assets/attack_fx/explosion.png', 'assets/attack_fx/wave_48.png',
         'assets/attack_fx/wave_64.png', 'assets/attack_fx/wave_80.png',
@@ -324,7 +443,7 @@ try {
     )
     # Derive the count and required filenames from $fxFiles instead of keeping
     # a hard-coded count: V7E ships 14 attack/overlay PNG sheets total.
-    $expectedFxPngs = @($fxFiles | Where-Object { $_ -like '*.png' })
+    $expectedFxPngs = @(($fxFiles + $gushuFiles) | Where-Object { $_ -like 'assets/attack_fx/*.png' } | Sort-Object -Unique)
     $fxDirectory = Join-Path $projectRoot 'assets\attack_fx'
     $actualFxCount = @(Get-ChildItem -LiteralPath $fxDirectory -Filter '*.png' -File).Count
     if ($actualFxCount -ne $expectedFxPngs.Count) {

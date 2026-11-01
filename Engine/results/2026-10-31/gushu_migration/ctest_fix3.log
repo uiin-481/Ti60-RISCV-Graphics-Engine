@@ -1,0 +1,56 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+      Start  7: game_contract
+      Start 12: console_upgrades_contract
+      Start 25: enemy_feedback_view_contract
+      Start 35: infinite_map_view
+      Start 41: rgb565_asset_manifest_contract
+      Start 54: v7t_boss_rgb565_source
+ 1/11 Test  #7: game_contract .........................   Passed    1.18 sec
+ 2/11 Test #12: console_upgrades_contract .............***Failed    0.99 sec
+FAIL C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_console_upgrades.c:71 after.shockwave_interval == before.shockwave_interval - 90u
+
+      Start 55: v7t_boss_view_rgb565_and_beam
+      Start 57: v7w_boss_spacing_phase_presentation
+ 3/11 Test #25: enemy_feedback_view_contract ..........   Passed    1.31 sec
+      Start 65: sp_gushu_patterns_tests
+ 4/11 Test #35: infinite_map_view .....................***Failed    1.32 sec
+INFINITE_MAP_FAIL line=167 rebases_seen > 4u && prefab_frames > 0u && full_prefabs > 0u && transports > 2u
+
+ 5/11 Test #55: v7t_boss_view_rgb565_and_beam .........***Failed    0.97 sec
+HUISHI VIEW 37: (seen&1u) && alpha>0 && patches>=1 && patches<=6
+
+ 6/11 Test #54: v7t_boss_rgb565_source ................***Failed    0.99 sec
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\Game-Starport\tests\test_v7t_boss_art.py", line 14, in <module>
+    assert Image.open(source).size==(60*side,side)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+      Start 66: sp_gushu_curtain_tests
+      Start 69: gushu_scenery_core_and_reference
+ 7/11 Test #57: v7w_boss_spacing_phase_presentation ...   Passed    1.30 sec
+ 8/11 Test #65: sp_gushu_patterns_tests ...............***Failed    0.97 sec
+V53 patterns line 248: waves>=4u
+V53 patterns line 348: ring_has_two_open_wedges()==0
+V53/V54 phase 1 themes 1/6: births 169/123, peaks 165/119, 24-tick tells, 17-tick lasers, persistent waves.
+V53/V54 phase 2 themes 2/7: births 236/292, peaks 223/266, 24-tick tells, 17-tick lasers, persistent waves.
+V53/V54 phase 3 themes 3/8: births 396/240, peaks 387/233, 24-tick tells, 17-tick lasers, persistent waves.
+V53 phase change: 72 frozen ticks, old bullets cleared, then all 24 warning ticks; pause freezes full core.
+V53 aimed/curve/drift shots: moving targets after release never retargets existing bullets; curves bend and drift accelerates.
+
+ 9/11 Test #66: sp_gushu_curtain_tests ................   Passed    0.65 sec
+10/11 Test #69: gushu_scenery_core_and_reference ......   Passed    0.34 sec
+11/11 Test #41: rgb565_asset_manifest_contract ........   Passed    4.52 sec
+
+55% tests passed, 5 tests failed out of 11
+
+Total Test time (real) =   5.69 sec
+
+The following tests FAILED:
+	 12 - console_upgrades_contract (Failed)
+	 35 - infinite_map_view (Failed)
+	 54 - v7t_boss_rgb565_source (Failed)
+	 55 - v7t_boss_view_rgb565_and_beam (Failed)
+	 65 - sp_gushu_patterns_tests (Failed)
+Errors while running CTest

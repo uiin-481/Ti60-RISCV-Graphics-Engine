@@ -13,52 +13,60 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = [
-    # 旧 1024x768 固定地图背景压缩后约 1.18 MB，与无限地图贴图同时打包会超出
-    # Flash 4 MiB 资源区。正式版本只用无限地图，保留编号 0 并放一块纯色占位。
-    ("background", None, 16, 16),
-    ("player", "sp_player_anim_rgb565", 192, 768),
-    ("chaser", "sp_enemy_chaser", 128, 32),
-    ("sprinter", "sp_enemy_sprinter", 128, 32),
-    ("sprinter_warning", "sp_fx_sprinter_warning", 192, 32),
-    ("armored", "sp_armored_idle", 384, 384),
-    ("armored_laser", "sp_armored_laser", 288, 384),
-    ("bolt", "sp_fx_bolt", 96, 64),
-    ("drone", "sp_fx_drone", 192, 24),
-    ("shockwave", "sp_fx_wave_48", 384, 48),
-    ("xp", None, 8, 8),
-    ("explosion", "sp_fx_explosion", 192, 32),
-    ("shield", None, 24, 24),
-    ("wave64", "sp_fx_wave_64", 512, 64),
-    ("wave80", "sp_fx_wave_80", 640, 80),
-    ("wave96", "sp_fx_wave_96", 768, 96),
-    ("wave112", "sp_fx_wave_112", 896, 112),
-    ("bolt_impact", "sp_fx_bolt_impact", 144, 24),
-    ("drone_impact", "sp_fx_drone_impact", 144, 24),
-    ("burst", None, 2560, 320),
-    ("pierce", "sp_fx_bolt_pierce", 144, 96),
-    ("blast", "sp_fx_bolt_blast", 144, 96),
-    ("stealth_walk", "sp_stealth_walk", 160, 40),
-    ("stealth_states", "sp_stealth_states", 160, 120),
-    ("stealth_in", "sp_stealth_cloak_in", 288, 48),
-    ("stealth_out", "sp_stealth_cloak_out", 288, 48),
-    ("armored_warning", "sp_armored_warning", 288, 384),
-    ("armored_shield", "sp_fx_armored_shield", 192, 32),
-    ("title", "sp_title_bg_rgb565", 640, 480),
-    ("title_fx", "sp_title_ambient_fx", 192, 96),
-    ("ui", "sp_ui_components", 192, 96),
-    ("upgrades", "sp_ui_upgrade_icons", 192, 240),
-    ("blast_explosion", "sp_fx_blast_explosion", 576, 96),
-    ("plasma", "sp_fx_plasma_field", 384, 64),
-    ("boss", "sp_boss_aegis_actions", 768, 1152),
-    ("boss_bullets", "sp_boss_bullets", 288, 72),
-    ("boss_laser", "sp_boss_laser_fx", 256, 288),
-    ("boss_cinematics", "sp_boss_cinematics", 768, 288),
-    ("dash", "sp_player_dash_fx", 384, 256),
-    ("font", None, 0, 0),
-    # 无限地图：512px 循环地板与六种 160px 建筑（色键贴图）。
-    ("floor", "sp_infinite_floor", 512, 512),
-    ("prefabs", "sp_infinite_prefabs", 480, 80),
+    ('background', None, 16, 16),
+    ('player', 'sp_player_anim_rgb565', 192, 768),
+    ('chaser', 'sp_enemy_chaser', 256, 32),
+    ('sprinter', 'sp_enemy_sprinter', 256, 32),
+    ('sprinter_warning', 'sp_fx_sprinter_warning', 192, 32),
+    ('armored', 'sp_armored_idle', 384, 384),
+    ('armored_laser', 'sp_armored_laser', 288, 384),
+    ('bolt', 'sp_gushu_bolt', 144, 192),
+    ('drone', 'sp_fx_drone', 192, 48),
+    ('shockwave', 'sp_fx_wave_48', 384, 48),
+    ('xp', None, 8, 8),
+    ('explosion', 'sp_fx_explosion', 192, 32),
+    ('shield', None, 24, 24),
+    ('wave64', 'sp_fx_wave_64', 512, 64),
+    ('wave80', 'sp_fx_wave_80', 640, 80),
+    ('wave96', 'sp_fx_wave_96', 768, 96),
+    ('wave112', 'sp_fx_wave_112', 896, 112),
+    ('bolt_impact', 'sp_fx_bolt_impact', 144, 24),
+    ('drone_impact', 'sp_fx_drone_impact', 144, 24),
+    ('burst', None, 2560, 320),
+    ('pierce', 'sp_gushu_bolt_pierce', 216, 288),
+    ('blast', 'sp_gushu_bolt_blast', 216, 288),
+    ('stealth_walk', 'sp_stealth_walk', 320, 40),
+    ('stealth_states', 'sp_stealth_states', 320, 120),
+    ('stealth_in', 'sp_stealth_cloak_in', 576, 48),
+    ('stealth_out', 'sp_stealth_cloak_out', 576, 48),
+    ('armored_warning', 'sp_armored_warning', 288, 384),
+    ('armored_shield', 'sp_fx_armored_shield', 192, 32),
+    ('title', 'sp_gushu_title', 960, 540),
+    ('ui', 'sp_ui_components', 192, 96),
+    ('blast_explosion', 'sp_fx_blast_explosion', 576, 96),
+    ('plasma', 'sp_fx_plasma_field', 384, 64),
+    ('boss', 'sp_huishi_r4_body', 512, 99),
+    ('boss_bullets', 'sp_gushu_bullets', 48, 2352),
+    ('boss_laser', 'sp_boss_laser_fx', 256, 288),
+    ('dash', 'sp_player_dash_fx', 384, 256),
+    ('font', None, 0, 0),
+    ('floor', 'sp_infinite_floor', 512, 512),
+    ('prefabs', 'sp_infinite_prefabs', 960, 160),
+    ('r4_mist', 'sp_huishi_r4_mist', 1024, 117),
+    ('r4_arcs', 'sp_huishi_r4_arcs', 1024, 502),
+    ('r4_glow', 'sp_huishi_r4_glow', 512, 48),
+    ('labels', 'sp_gushu_labels', 1024, 288),
+    ('gushu_hud', 'sp_gushu_hud', 960, 64),
+    ('talismans', 'sp_gushu_talismans', 544, 48),
+    ('relic_upgrades', 'sp_gushu_upgrades', 512, 624),
+    ('feather', 'sp_gushu_divine_feather', 144, 192),
+    ('boss_ui', 'sp_gushu_boss_ui', 224, 96),
+    ('session_panel', 'sp_gushu_session_panel', 384, 320),
+    ('session_dim', 'sp_gushu_session_dim', 64, 64),
+    ('map_totems', 'sp_infinite_totems', 960, 160),
+    ('map_shadows', 'sp_infinite_scenery_shadows', 224, 128),
 ]
+
 # 旧背景占位色，仅在关闭无限地图时可见。
 BACKGROUND_PLACEHOLDER = 0x18c3
 
@@ -117,7 +125,7 @@ def read_sources():
                 arrays[name] = bytes(int(x, 16) for x in re.findall(r"0x([0-9a-fA-F]{2})\b", body))
                 used = True
         if used:
-            inputs[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
+            inputs[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     assert required <= arrays.keys(), required - arrays.keys()
     return arrays, inputs
 
@@ -181,12 +189,6 @@ def build(output):
             raw, width, height = pixel_font()
         elif name == "background":
             raw = struct.pack("<H", BACKGROUND_PLACEHOLDER) * (width * height)
-        elif name == "title":
-            # The authored scene occupies y=60..419 (640x360); its outer black
-            # letterbox is not artwork. Present that 16:9 scene at native 960x540.
-            raw = b"".join(pixel(raw, (60+y*2//3)*640+x*2//3)
-                           for y in range(540) for x in range(960))
-            width, height = 960, 540
         elif name == "xp":
             raw = b"".join(struct.pack("<H", 0x07ff if (x-4)**2+(y-4)**2 <= 9 else 0xf81f)
                            for y in range(8) for x in range(8))

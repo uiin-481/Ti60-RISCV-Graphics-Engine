@@ -1,0 +1,28 @@
+[0/2] Re-checking globbed directories...
+[1/27] Building C object CMakeFiles/sp_render.dir/src/render/command_list.c.obj
+[2/27] Building C object CMakeFiles/sp_render.dir/src/render/assets.c.obj
+[3/27] Building C object CMakeFiles/sp_render.dir/src/render/sw_renderer.c.obj
+[4/27] Building C object CMakeFiles/sp_game.dir/src/core/demo_console.c.obj
+[5/27] Linking C static library libsp_render.a
+[6/27] Building C object CMakeFiles/sp_game_view.dir/src/view/camera.c.obj
+[7/27] Building C object CMakeFiles/sp_game_view.dir/src/view/assets_config.c.obj
+[8/27] Building C object CMakeFiles/sp_game_view.dir/src/view/runtime.c.obj
+[9/27] Building C object CMakeFiles/sp_game_view.dir/src/view/game_view.c.obj
+[10/27] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[11/27] Linking C static library libsp_game.a
+[12/27] Linking C static library libsp_game_view.a
+[13/27] Generating starport.spak
+STARPORT_ASSETS_OK textures=52 packed=3820592 decoded=11474816
+[14/27] Building C object CMakeFiles/sp_rect_transport_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[15/27] Building C object CMakeFiles/sp_rect_transport_tests.dir/tests/test_rect_transport.c.obj
+[16/27] Building C object CMakeFiles/sp_infinite_map_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[17/27] Building C object CMakeFiles/sp_infinite_map_tests.dir/tests/test_infinite_map.c.obj
+[18/27] Building C object CMakeFiles/sp_hud_static_tests.dir/tests/test_hud_static.c.obj
+[19/27] Building C object CMakeFiles/sp_v56_board_integration_tests.dir/C_/Users/jinch/OneDrive/Competition/FPGA/Engine/software/drivers/starport_commands.c.obj
+[20/27] Linking C executable sp_rect_transport_tests.exe
+[21/27] Linking C executable sp_infinite_map_tests.exe
+[22/27] Building C object CMakeFiles/starport_game.dir/platform/pc/win32_main.c.obj
+[23/27] Linking C executable sp_hud_static_tests.exe
+[24/27] Linking C executable starport_game.exe
+[25/27] Building C object CMakeFiles/sp_v56_board_integration_tests.dir/tests/test_v56_board_integration.c.obj
+[26/27] Linking C executable sp_v56_board_integration_tests.exe

@@ -47,3 +47,8 @@ Thumbs.db
 /results/**/baseline_source/
 /results/**/final_candidate/
 /results/**/integrated_baseline/
+
+# 浏览器预览缓存和实验中的重复素材保留在本地。
+/results/**/browser-profile*/
+/results/**/assets/
+/results/2026-10-31/gushu_migration/samples/*.png

@@ -21,13 +21,24 @@ static sp_render_list commands;
 static struct {
     engine_rect_command_t *wire;
     uint32_t checked[STARPORT_TEXTURE_CHECK_WORDS];
+    /* 非对局阶段顺带统计线协议哈希；表尾为可重复执行（非 Alpha）命令时记下其序号加 1。 */
+    uint32_t hashing,hash,idempotent;
 } encode_context;
 
 static SP_HOT_RENDER int encode_on_append(const sp_render_command *command,size_t index,void *user)
 {
     (void)user;
     if(index>=SP_COMMAND_CAPACITY || index>=ENGINE_LAYOUT_RECT_LIST_MAX) return -1;
-    return starport_encode_rect(command,textures,&sprite_bounds,encode_context.checked,&encode_context.wire[index]);
+    int result=starport_encode_rect(command,textures,&sprite_bounds,encode_context.checked,&encode_context.wire[index]);
+    if(!result && encode_context.hashing) {
+        const uint32_t *word=(const uint32_t *)&encode_context.wire[index];
+        uint32_t hash=encode_context.hash;
+        for(unsigned i=0;i<sizeof(engine_rect_command_t)/4u;i++) hash=(hash^word[i])*16777619u;
+        encode_context.hash=hash;
+        /* 只记录表尾：重画更早的命令会盖住其后叠加的内容。 */
+        encode_context.idempotent=command->op!=SP_RENDER_ALPHA ? (uint32_t)index+1u : 0u;
+    }
+    return result;
 }
 static unsigned assets_ready;
 /* The JTAG loader explicitly selects its preloaded DDR pack. Flash boot uses
@@ -77,7 +88,6 @@ static void load_assets(void) {
     if (decoded) fail(0x30u+(unsigned)(-decoded));
     if (starport_prepare_sprite_bounds(textures,&sprite_bounds)) fail(0x36);
     publish(); assets_ready=1;
-    status[16]=bytes; status[17]=starport_asset_source;
 }
 /* 静态 HUD 层（面板、图标、固定标签、进度条边框）用软件参考渲染一次，放在已解码
  * 纹理之后、引擎源窗口之内；之后每帧 HUD 只复制这一层再叠加动态部分，少约 260
@@ -114,6 +124,12 @@ static void sample_input(platform_t platform) {
     platform_input_t serial={0};
     gamepad_serial_input(&controller.game,&serial);
     input.held|=serial.held; input.pressed|=serial.pressed; input.released|=serial.released;
+    /* Optional profiling queue: trigger bursts without halting the CPU inside
+     * the measurement window. Zero count is the normal production state. */
+    if(status[76] && sp_game_get_phase(runtime.game)==SP_GAME_PHASE_RUNNING &&
+       (int32_t)((uint32_t)runtime.snapshot.tick-status[75])>=0) {
+        input.pressed|=SP_INPUT_BURST;status[75]+=150u;--status[76];++status[77];
+    }
     sp_runtime_input(&runtime,input);
 }
 typedef struct {
@@ -135,17 +151,21 @@ void game_run(void) {
     uint32_t submitted=0,retired=0,pending=0;
     uint32_t hz=*(volatile uint32_t *)(platform.base+PLATFORM_REG_CLOCK_HZ);
     uint32_t pixel_hz=*(volatile uint32_t *)(display.base+DISPLAY_REG_CLOCK_HZ),fps_frames=0;
-    uint64_t fps_begin=0,next_tick;
-    uint32_t logic_ticks=0,logic_steps=0,logic_generation=0,render_generation=~0u;
-    uint32_t buffer_begin=0;unsigned waiting_buffer=0,capture_active=0;
+    uint64_t fps_begin=0,last_presented=0,fps_draw_ticks=0;
+    uint32_t buffer_begin=0;unsigned waiting_buffer=0;
     uint32_t profile_samples=0;
-    const uint32_t tick_period=(hz+SP_GAME_TICK_HZ-1u)/SP_GAME_TICK_HZ;
-    uint32_t total_steps=0,dropped_steps=0,dropped_time=0,frame_log_count=0;
+    const uint32_t pixel_period=(pixel_hz+SP_GAME_TICK_HZ-1u)/SP_GAME_TICK_HZ;
+    uint32_t total_steps=0,dropped_steps=0,frame_log_count=0;
+    uint32_t static_hash=0,static_count=0,static_run=0;
+    uint32_t previous_cpu_ticks=0,visual_relief_ticks=0;
     for(unsigned i=0;i<320;i++) status[i]=0;
     status[0]=0x53505431u;
     status[36]=pixel_hz;status[37]=hz; /* 帧记录的时钟换算 */
-    if(!hz || platform_init(platform)) fail(1);
+    if(!hz || !pixel_hz || platform_init(platform)) fail(1);
     if(!assets_ready) load_assets();
+    /* Re-entering the game clears status[], while immutable assets stay loaded. */
+    status[16]=((const uint32_t *)(uintptr_t)STARPORT_PACK_ADDRESS)[3];
+    status[17]=starport_asset_source;
     if(sp_runtime_init(&runtime,game_storage,sizeof(game_storage)) ||
        sp_render_list_init(&commands,(sp_render_command *)STARPORT_COMMAND_ADDRESS,SP_COMMAND_CAPACITY)!=SP_RENDER_OK) fail(2);
     if(!(*(volatile uint32_t *)(engine.base+ENGINE_REG_CAPS)&ENGINE_CAP_RECT_LIST) ||
@@ -154,10 +174,9 @@ void game_run(void) {
        engine_cache_configure(engine,1,1,1) || engine_cache_policy(engine,0,0,64) ||
        platform_schedule(platform,3,4,2,256) || frame_init(frame)) fail(3);
     bake_hud_layer();
-    runtime.view.debug.enabled=true;
+    runtime.view.debug.enabled=false;
     video_link_configure(display.base,VIDEO_LINK_GAME,0,0,0,0,controller_next_epoch());
-    bsp_printf("STARPORT_READY 960x540 RECT_LIST=1 A=START B=BACK X=BURST Y=DASH MENU=PAUSE VIEW=RESTART\r\n");
-    next_tick=clint_getTime(SYSTEM_CLINT_CTRL);
+    bsp_printf("STARPORT_READY 960x540 RECT_LIST=1 A=START B=BIRD X=BURST Y=DASH MENU=PAUSE VIEW=RESTART XBOX=TITLE\r\n");
     for(;;) {
         sample_input(platform);
         if(pending) {
@@ -181,9 +200,20 @@ void game_run(void) {
                 status[27]=result.present_wait_ticks;status[28]=record->buffer_ticks;
                 status[29]=STARPORT_COMMAND_ADDRESS;
                 status[30]=STARPORT_WIRE_ADDRESS+((retired-1u)&1u)*STARPORT_WIRE_SLOT_BYTES;
+                if(last_presented) {
+                    uint64_t span=result.presented_time-last_presented;
+                    /* 按真实显示间隔统计错过的逻辑步；长调试停顿不计入游戏速度。 */
+                    if(span<=pixel_hz/4u) {
+                        uint32_t intervals=((uint32_t)span+pixel_period/2u)/pixel_period;
+                        if(intervals>1u) dropped_steps+=intervals-1u;
+                    }
+                }
+                last_presented=result.presented_time;status[33]=dropped_steps;
                 if(!fps_begin) fps_begin=result.presented_time;
                 else {
                     ++fps_frames;
+                    /* GPU work and presented FPS share the completed sample window. */
+                    fps_draw_ticks+=result.render_ticks;
                     uint64_t span=result.presented_time-fps_begin;
                     if(span>=pixel_hz/2u) {
                         status[25]=(uint32_t)((uint64_t)fps_frames*pixel_hz*10u/span);
@@ -191,13 +221,13 @@ void game_run(void) {
                         runtime.view.debug=(sp_view_debug_stats){
                             .enabled=runtime.view.debug.enabled,.fps_x10=status[25],
                             .logic_us=to_us(record->logic_ticks,hz),.view_us=to_us(record->view_ticks,hz),
-                            .draw_us=to_us(result.render_ticks,hz),.logic_steps=record->logic_steps,
+                            .draw_us=to_us((uint32_t)(fps_draw_ticks/fps_frames),hz),.logic_steps=record->logic_steps,
                             .submit_us=to_us(record->submit_ticks,hz),.present_us=to_us(result.present_wait_ticks,hz),
                             .buffer_us=to_us(record->buffer_ticks,hz),
                             .enemies=record->enemies,.commands=record->commands,.sprites=record->sprites,.presented_frames=retired,
                             .repeat_frames=result.repeat_frames,.underflow_frames=result.underflow_frames,.read_errors=result.read_errors
                         };
-                        fps_begin=result.presented_time;fps_frames=0;
+                        fps_begin=result.presented_time;fps_frames=0;fps_draw_ticks=0;
                     }
                 }
                 for(unsigned i=0;i<32;i++) status[40+i]=result.perf[i];
@@ -233,11 +263,8 @@ void game_run(void) {
         /* 主机请求精确读帧：排空旧帧，再提交一次快照，保持命令与显示归属一致。 */
         unsigned capturing=status[35];
         if(capturing) {
-            capture_active=1;
             if(capturing==2 && !pending) status[35]=3;
             if(capturing!=1 || pending) continue;
-        } else if(capture_active) {
-            next_tick=clint_getTime(SYSTEM_CLINT_CTRL);capture_active=0;
         }
         if(!capturing && controller.command_pending) {
             char reply[360];
@@ -254,38 +281,20 @@ void game_run(void) {
                 (void)sp_game_debug_demo(runtime.game,true);
             }
         }
-        uint64_t time=clint_getTime(SYSTEM_CLINT_CTRL);
-        if(!capturing && time>=next_tick) {
-            /* 每呈现一帧最多跑 1 个逻辑步：落后满一步时丢弃落后的时间，过载时
-             * 游戏时间放慢，不再补跑长逻辑步造成连锁掉帧。超过 1/4 秒视为调试
-             * 停顿，只重建时间基准，不计入丢弃。 */
-            /* status[38] 位 0 只供实板 A/B 测量：恢复旧策略（最多补跑 8 步，不丢时间）。 */
-            const unsigned legacy=status[38]&1u;
-            uint64_t late=time-next_tick;
-            unsigned steps=0,feedback=0;
-            if(!legacy && late>=tick_period) {
-                if(late<=hz/4u) {
-                    dropped_time+=(uint32_t)late;
-                    while(dropped_time>=tick_period) {dropped_time-=tick_period;++dropped_steps;}
-                }
-                next_tick=time;
-            }
-            uint32_t begin=now();
-            do {
-                if(sp_runtime_step(&runtime)) fail(5);
-                feedback|=runtime.feedback_events;
-                next_tick+=tick_period;++steps;
-            } while(legacy && time>=next_tick && steps<8u);
-            if(feedback) bsp_printf("HAP %d\r\n",(int)feedback);
-            if(legacy && time>next_tick+(uint64_t)hz/4u) next_tick=time;
-            logic_ticks+=now()-begin;logic_steps+=steps;logic_generation+=steps;
-            /* 游戏速度 = 已跑步数 / (已跑步数 + 丢弃步数)，只供 JTAG 读取，不上 HUD。 */
-            total_steps+=steps;status[32]=total_steps;status[33]=dropped_steps;
-        }
-        if(!capturing && render_generation==logic_generation) continue;
         if(pending==2) {
             if(!waiting_buffer) {buffer_begin=now();waiting_buffer=1;}
             continue;
+        }
+        /* 显示完成一帧后补充一帧，保持两个在途帧，每帧只推进一次逻辑。
+         * 显示的 60 Hz 就是游戏时基；不再让独立 CPU 定时器与垂直刷新争相位，
+         * 也不在两帧都占用时累积没有对应画面的逻辑步。 */
+        uint32_t logic_ticks=0,logic_steps=0;
+        if(!capturing) {
+            uint32_t begin=now();
+            if(sp_runtime_step(&runtime)) fail(5);
+            if(runtime.feedback_events) bsp_printf("HAP %d\r\n",(int)runtime.feedback_events);
+            logic_ticks=now()-begin;logic_steps=1;
+            status[32]=++total_steps;
         }
         game_frame_t *record=&frames[submitted&1u];
         record->buffer_ticks=waiting_buffer ? now()-buffer_begin : 0;waiting_buffer=0;
@@ -294,21 +303,43 @@ void game_run(void) {
         encode_context.wire=wire;
         for(unsigned i=0;i<STARPORT_TEXTURE_CHECK_WORDS;i++) encode_context.checked[i]=0;
         commands.on_append=encode_on_append;
+        encode_context.hashing=runtime.snapshot.phase!=SP_GAME_PHASE_RUNNING;
+        encode_context.hash=2166136261u;encode_context.idempotent=0;
+        if(!capturing && sp_game_get_phase(runtime.game)==SP_GAME_PHASE_RUNNING) {
+            if(previous_cpu_ticks>hz/1000u*13u) visual_relief_ticks=60u;
+            else if(previous_cpu_ticks<hz/1000u*11u && visual_relief_ticks) --visual_relief_ticks;
+            runtime.view.reduce_minor_fx=visual_relief_ticks!=0u;
+            if(visual_relief_ticks) ++status[74];
+        }
         if(sp_runtime_render(&runtime,&commands)) fail(6);
         if(!commands.count) fail(8);
         publish();
+        /* 静止画面复用：三缓冲下本帧取得的空闲图面，最近一次绘制不早于前 3 次提交。
+         * 线协议命令表与前 3 次提交逐条相同（暂停菜单、结算等冻结画面）时，该图面已经
+         * 是本帧画面，只重画最后一条非 Alpha 命令，省去整屏 Alpha 暗化与冻结战场重绘。
+         * 逻辑仍按每次呈现推进一步，时基不变。status[38] 非零时关闭复用（主机 A/B 对照），
+         * status[39] 累计复用帧数。 */
+        uint32_t submit_offset=0,submit_count=(uint32_t)commands.count;
+        if(encode_context.hashing && encode_context.hash==static_hash && submit_count==static_count) {
+            if(static_run<3u) ++static_run;
+        } else static_run=0;
+        static_hash=encode_context.hashing ? encode_context.hash : 0u;
+        static_count=encode_context.hashing ? submit_count : 0u;
+        if(static_run>=3u && encode_context.idempotent && !status[38]) {
+            submit_offset=encode_context.idempotent-1u;submit_count=1;++status[39];
+        }
         record->view_ticks=now()-begin;record->commands=(uint32_t)commands.count;record->sprites=(uint32_t)commands.sprites;
-        record->logic_ticks=logic_ticks;record->logic_steps=logic_steps;logic_ticks=0;logic_steps=0;
+        previous_cpu_ticks=logic_ticks+record->view_ticks;
+        record->logic_ticks=logic_ticks;record->logic_steps=logic_steps;
         record->tick=(uint32_t)runtime.snapshot.tick;record->phase=runtime.snapshot.phase;
         record->enemies=runtime.snapshot.active_enemies;record->hp=runtime.snapshot.player_hp;
         record->state_hash=runtime.snapshot.state_hash;record->boss_hp=runtime.snapshot.boss_hp;
         begin=now();
-        if(frame_submit_rects(frame,(uint32_t)(uintptr_t)wire,(uint32_t)commands.count,
+        if(frame_submit_rects(frame,(uint32_t)(uintptr_t)(wire+submit_offset),submit_count,
                               SP_SCREEN_W,SP_SCREEN_H,SP_SCREEN_W*2,
                               CONTROLLER_FRAME_GAME|(submitted+1u),&record->slot)) fail(13);
         record->submit_ticks=now()-begin;
         ++submitted;++pending;status[1]=submitted;status[31]=pending;
-        render_generation=logic_generation;
         if(capturing==1) status[35]=2;
     }
 }

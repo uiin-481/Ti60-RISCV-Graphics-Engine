@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from rgb565_sprites import SpriteError, read_sprite  # noqa: E402
 
 ATTACK_NAMES = (
-    "bolt", "bolt_pierce", "bolt_blast", "drone", "bolt_impact", "drone_impact", "explosion",
+    "drone", "bolt_impact", "drone_impact", "explosion",
     "wave_48", "wave_64", "wave_80", "wave_96", "wave_112",
     "sprinter_warning", "armored_shield", "blast_explosion", "plasma_field",
 )
@@ -32,10 +32,10 @@ ARMORED_MECH_SIZES = {"armored_mech_idle": (384, 384), "armored_mech_warning": (
 
 STEALTH_NAMES = ("stealth_walk", "stealth_states", "stealth_cloak_in", "stealth_cloak_out")
 STEALTH_SIZES = {
-    "stealth_walk": (160, 40),
-    "stealth_states": (160, 120),
-    "stealth_cloak_in": (288, 48),
-    "stealth_cloak_out": (288, 48),
+    "stealth_walk": (320, 40),
+    "stealth_states": (320, 120),
+    "stealth_cloak_in": (576, 48),
+    "stealth_cloak_out": (576, 48),
 }
 
 
@@ -69,10 +69,8 @@ class ConverterTests(unittest.TestCase):
         output = self.temp / "title_art.h"
         result = self.run_converter("build_title_assets_header.py", output)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(output.read_bytes(), (ROOT / "platform/pc/title_art.h").read_bytes())
-        fx = read_sprite(ROOT / "assets/title/title_ambient_fx.png", (192, 96))
-        self.assertIn(b"static const uint8_t sp_title_ambient_fx[36864]", output.read_bytes())
-        self.assertEqual(len(fx), 192*96*2)
+        self.assertEqual(output.read_bytes(), (ROOT / "platform/pc/gushu_title.h").read_bytes())
+        self.assertIn(b"static const uint8_t sp_gushu_title[1036800]",output.read_bytes())
 
     def test_attack_fx_regeneration_exact_bytes(self) -> None:
         output = self.temp / "attack_fx.h"
@@ -82,7 +80,7 @@ class ConverterTests(unittest.TestCase):
         generated = arrays(output)
         self.assertEqual(set(generated), {"sp_fx_" + name for name in ATTACK_NAMES})
         self.assertEqual(generated, old)
-        self.assertIn("#define SP_FX_BOLT_HEIGHT 64u", output.read_text())
+        self.assertIn("#define SP_FX_DRONE_HEIGHT 48u", output.read_text())
         for name in ATTACK_NAMES:
             sheet = ROOT / "assets/attack_fx" / f"{name}.png"
             with Image.open(sheet) as img:
@@ -97,10 +95,10 @@ class ConverterTests(unittest.TestCase):
         generated = arrays(output)
         self.assertEqual(set(generated), {"sp_enemy_" + name for name in ENEMY_NAMES})
         self.assertEqual(generated, old)
-        self.assertIn("#define SP_ENEMY_SHEET_WIDTH 128u", output.read_text())
+        self.assertIn("#define SP_ENEMY_SHEET_WIDTH 256u", output.read_text())
         for name in ENEMY_NAMES:
             self.assertEqual(generated["sp_enemy_" + name], read_sprite(
-                ROOT / "assets/enemies" / f"{name}_walk.png", (128, 32)))
+                ROOT / "assets/enemies" / f"{name}_walk.png", (128 if name=="armored" else 256, 32)))
 
 
     def test_armored_mech_regeneration_exact_bytes(self) -> None:
@@ -139,7 +137,7 @@ class ConverterTests(unittest.TestCase):
         output.write_bytes(b"previous valid header")
         result = self.run_converter("build_enemy_sprites_header.py", output, assets)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("expected 128x32", result.stderr)
+        self.assertIn("expected 256x32", result.stderr)
         self.assertEqual(output.read_bytes(), b"previous valid header")
 
     def test_reject_semitransparent_attack_without_overwriting_header(self) -> None:

@@ -1,0 +1,37 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+    Start 12: console_upgrades_contract
+    Start 35: infinite_map_view
+    Start 54: v7t_boss_rgb565_source
+    Start 55: v7t_boss_view_rgb565_and_beam
+    Start 65: sp_gushu_patterns_tests
+1/5 Test #12: console_upgrades_contract ........   Passed    1.32 sec
+2/5 Test #35: infinite_map_view ................   Passed    1.00 sec
+3/5 Test #54: v7t_boss_rgb565_source ...........***Failed    0.67 sec
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\Game-Starport\tests\test_v7t_boss_art.py", line 14, in <module>
+    assert Image.open(source).size==(10*side,6*side)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+4/5 Test #55: v7t_boss_view_rgb565_and_beam ....   Passed    0.66 sec
+5/5 Test #65: sp_gushu_patterns_tests ..........***Failed    0.39 sec
+V53 patterns line 297: x->alive&&y->alive
+V53 patterns line 350: reflection_and_hash_fields()==0
+V53/V54 phase 1 themes 1/6: births 169/123, peaks 165/119, 24-tick tells, 17-tick lasers, persistent waves.
+V53/V54 phase 2 themes 2/7: births 236/292, peaks 223/266, 24-tick tells, 17-tick lasers, persistent waves.
+V53/V54 phase 3 themes 3/8: births 396/240, peaks 387/233, 24-tick tells, 17-tick lasers, persistent waves.
+V53 phase change: 72 frozen ticks, old bullets cleared, then all 24 warning ticks; pause freezes full core.
+V53 aimed/curve/drift shots: moving targets after release never retargets existing bullets; curves bend and drift accelerates.
+V53 ring: 13 waves, 24 bullets in last wave, two independently measured open wedges >=45 degrees.
+V53 birth: overlapping new bullet cannot hit for12 updates; armed bullet hits, nearby bullet grazes only once.
+
+
+60% tests passed, 2 tests failed out of 5
+
+Total Test time (real) =   1.40 sec
+
+The following tests FAILED:
+	 54 - v7t_boss_rgb565_source (Failed)
+	 65 - sp_gushu_patterns_tests (Failed)
+Errors while running CTest

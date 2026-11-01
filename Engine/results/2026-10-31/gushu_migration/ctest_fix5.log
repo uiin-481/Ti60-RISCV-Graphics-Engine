@@ -1,0 +1,10 @@
+Internal ctest changing into directory: C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+Test project C:/Users/jinch/OneDrive/Competition/FPGA/Engine/build/gushu_full
+    Start 54: v7t_boss_rgb565_source
+    Start 65: sp_gushu_patterns_tests
+1/2 Test #65: sp_gushu_patterns_tests ..........   Passed    0.49 sec
+2/2 Test #54: v7t_boss_rgb565_source ...........   Passed    1.90 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   1.93 sec

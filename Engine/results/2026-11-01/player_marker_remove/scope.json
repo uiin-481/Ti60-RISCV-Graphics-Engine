@@ -1,0 +1,5 @@
+{
+  "change": "Remove the unconditional 3x3 white player-center overlay",
+  "core_unchanged": true,
+  "player_low_hp_alpha_color_key": "PASS"
+}

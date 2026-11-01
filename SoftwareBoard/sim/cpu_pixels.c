@@ -55,9 +55,13 @@ static void check_scenes(unsigned char *memory) {
     probes[probe_count++]=(probe_t){959,1079,0};
     probes[probe_count++]=(probe_t){0,191,0};
     probes[probe_count++]=(probe_t){959,191,0};
-    for(unsigned test=0;test<=DEMO_TEST_STRESS;test++) for(unsigned frame=0;frame<2;frame++) {
+    static const unsigned stress_sizes[]={8,16,24,32};
+    for(unsigned test=0;test<=DEMO_TEST_STRESS;test++)
+    for(unsigned size=0;size<(test==DEMO_TEST_STRESS?4u:1u);size++)
+    for(unsigned frame=0;frame<2;frame++) {
         demo_config_t c=demo_default();c.test=test;c.mode=test>=DEMO_TEST_GALAXY;
         c.count=test==DEMO_TEST_STRESS?DEMO_STRESS_MAX_COUNT:32;
+        if(test==DEMO_TEST_STRESS) c.size=size;
         c.width=test==DEMO_TEST_LANDSCAPE?768:128;c.height=test==DEMO_TEST_LANDSCAPE?640:80;
         unsigned phase=demo_motion_phase(&c,frame?63:0,frame?537:0);
         demo_metrics_t metrics={0};demo_hud((uint16_t *)(uintptr_t)hud,&c,&metrics,1);
@@ -91,6 +95,8 @@ static void check_scenes(unsigned char *memory) {
             for(unsigned i=0;i<scene.instance_count;i++) {
                 const engine_instance_t *v=&instances[i];assert(v->asset<DEMO_ASSETS);
                 const engine_asset_t *a=&assets[v->asset];
+                if(test==DEMO_TEST_STRESS && i<c.count)
+                    assert(a->width==stress_sizes[size] && a->height==stress_sizes[size]);
                 engine_surface_t source={a->address,a->width,a->height,a->stride};
                 unsigned op=(a->mode&2u)?ENGINE_OP_ALPHA:(a->mode&1u)?ENGINE_OP_KEY:ENGINE_OP_COPY;
                 reference(op,v->x,v->y,&source,a->width,a->height,0,(uint16_t)a->key,
@@ -99,12 +105,12 @@ static void check_scenes(unsigned char *memory) {
         }
         for(unsigned i=0;i<probe_count;i++) {
             uint16_t actual=canvas[probes[i].y*(DEMO_WIDTH+8u)+probes[i].x];
-            if(actual!=probes[i].color) {fprintf(stderr,"scene=%u phase=%u pixel=%d,%d got=%04x expected=%04x\n",
-                test,phase,probes[i].x,probes[i].y,actual,probes[i].color);assert(0);}
+            if(actual!=probes[i].color) {fprintf(stderr,"scene=%u size_level=%u phase=%u pixel=%d,%d got=%04x expected=%04x\n",
+                test,c.size,phase,probes[i].x,probes[i].y,actual,probes[i].color);assert(0);}
         }
         for(unsigned y=0;y<DEMO_HEIGHT;y++) for(unsigned x=DEMO_WIDTH;x<DEMO_WIDTH+8u;x++)
             assert(canvas[y*(DEMO_WIDTH+8u)+x]==0xdead);
-        printf("CPU_SCENE_PASS scene=%u phase=%u objects=%u probes=%u row_guards=8640\n",test,phase,c.count,probe_count);
+        printf("CPU_SCENE_PASS scene=%u size_level=%u phase=%u objects=%u probes=%u row_guards=8640\n",test,c.size,phase,c.count,probe_count);
     }
 }
 int main(void) {
@@ -134,5 +140,5 @@ int main(void) {
     for(unsigned y=0;y<4;y++) for(unsigned x=8;x<16;x++) assert(dst[y*16+x]==0xdead);
     check_scenes(memory);
     VirtualFree(memory,0,MEM_RELEASE);
-    puts("CPU_PIXELS_PASS fill+copy+key+alpha+clipping+stride+draw_order+five_current_scenes+stress32768+independent_pixel_probes");
+    puts("CPU_PIXELS_PASS fill+copy+key+alpha+clipping+stride+draw_order+five_current_scenes+stress32768_sizes8_16_24_32+independent_pixel_probes");
 }

@@ -30,6 +30,14 @@ int main(int argc,char **argv) {
         gamepad_serial_feed(&s,bytes[4],GAMEPAD_SERIAL_HELD_MASK,GAMEPAD_SERIAL_EVENT_MASK);
         assert(s.packets==1 && s.held==(value&15) && s.pressed==value);
     }
+    const unsigned shoulders[]={0x1000,0x1008,0x3008,0x2000};
+    for(unsigned i=0;i<sizeof(shoulders)/sizeof(shoulders[0]);++i) {
+        gamepad_serial_t shoulder={0};uint8_t bytes[5];
+        assert(fread(bytes,1,5,f)==5);feed(&shoulder,bytes,5);
+        assert(shoulder.packets==1 && shoulder.held==(shoulders[i]&GAMEPAD_SERIAL_HELD_MASK));
+        assert(shoulder.pressed==shoulders[i]);
+        packet(&shoulder,0);assert(!shoulder.held);
+    }
     assert(fgetc(f)==EOF);fclose(f);
     const uint8_t down_pause[5]={0xaa,0x55,0x22,0,3};
     for(unsigned bit=0;bit<40;bit++) {
@@ -44,7 +52,7 @@ int main(int argc,char **argv) {
     }
     gamepad_serial_t s={0};
     const uint8_t noise[]={0xff,0xaa,0xaa,0x55,0x0,0xaa,0x55};feed(&s,noise,sizeof(noise));
-    packet(&s,0x400);assert(!s.packets); /* Reserved bits, with a valid CRC. */
+    packet(&s,0x4000);assert(!s.packets); /* 保留位，CRC 仍有效。 */
     packet(&s,SP_INPUT_MOVE_RIGHT);packet(&s,0);
     platform_input_t input={0};gamepad_serial_input(&s,&input);
     assert(!input.held && (input.pressed&SP_INPUT_MOVE_RIGHT) && (input.released&SP_INPUT_MOVE_RIGHT));

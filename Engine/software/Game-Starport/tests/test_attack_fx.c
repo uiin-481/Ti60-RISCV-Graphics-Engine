@@ -106,7 +106,7 @@ static int test_score_popup_glyphs(void)
     early.top_y = INT32_MAX;
     ctx.user = &early;
     CHECK(sp_emit_entity(&view, &ctx));
-    CHECK(early.count == 3u && !early.bad_op && early.color == SP_COLOR_YELLOW);
+    CHECK(early.count == 3u && !early.bad_op && early.color == SP_COLOR_GOLD);
     view.animation_frame = 28;
     memset(&late, 0, sizeof(late));
     late.top_y = INT32_MAX;
@@ -126,18 +126,15 @@ static int test_score_popup_glyphs(void)
 typedef struct hud_test_capture {
     uint32_t partial_fill, ready_fill, score_glyphs;
 } hud_test_capture;
-static bool hud_test_sink(const sp_render_command *command, void *arg)
+static bool hud_test_sink(const sp_render_command *command,void *arg)
 {
-    hud_test_capture *capture=(hud_test_capture *)arg;
-    if (command->op==SP_RENDER_FILL && command->dst_y==45 &&
-        command->dst_x==420 && command->height==10) {
-        if (command->fill_color==UINT16_C(0x3492)) capture->partial_fill=command->width;
-        if (command->fill_color==UINT16_C(0xad91)) capture->ready_fill=command->width;
+    hud_test_capture *capture=arg;
+    if(command->op==SP_RENDER_KEY && command->dst_x>=550 && command->dst_x<574) {
+        if(command->src_asset_id==24u && command->dst_y==501)++capture->partial_fill;
+        if(command->src_asset_id==0u && command->dst_y==497)++capture->ready_fill;
     }
-    /* 分数文字为字库 KEY 复制（"%08u" 共 8 字）。 */
-    if (command->op==SP_RENDER_KEY && command->src_asset_id==24u && command->dst_x>=113 &&
-        command->dst_x<=220 && command->dst_y>=41 && command->dst_y<=54)
-        ++capture->score_glyphs;
+    if(command->op==SP_RENDER_KEY && command->src_asset_id==24u &&
+        command->dst_x>=446 && command->dst_x<506 && command->dst_y==12)++capture->score_glyphs;
     return true;
 }
 static int test_score_and_skill_hud(void)
@@ -149,8 +146,8 @@ static int test_score_and_skill_hud(void)
     memset(&ctx,0,sizeof(ctx));
     memset(&snap,0,sizeof(snap));
     memset(&capture,0,sizeof(capture));
-    cfg.framebuffer_width=640;
-    cfg.framebuffer_height=480;
+    cfg.framebuffer_width=960;
+    cfg.framebuffer_height=540;
     ctx.config=&cfg;
     ctx.sink=hud_test_sink;
     ctx.user=&capture;
@@ -163,12 +160,12 @@ static int test_score_and_skill_hud(void)
     snap.burst_cooldown_total=SP_BURST_COOLDOWN_TICKS;
     snap.burst_cooldown=SP_BURST_COOLDOWN_TICKS/2;
     CHECK(sp_emit_hud(&ctx,&snap));
-    CHECK(capture.partial_fill==62);
-    CHECK(capture.score_glyphs==8u);
+    CHECK(capture.partial_fill==3);
+    CHECK(capture.score_glyphs==5u);
     memset(&capture,0,sizeof(capture));
     snap.burst_cooldown=0;
     CHECK(sp_emit_hud(&ctx,&snap));
-    CHECK(capture.ready_fill==124);
+    CHECK(capture.ready_fill==1);
     return 0;
 }
 
@@ -188,21 +185,21 @@ int main(void)
     view.width=6; view.height=6;
     view.vx=SP_GAME_FIXED_ONE;
     CHECK(render_single(&view,0,&cmd));
-    CHECK(cmd.op==SP_RENDER_KEY && cmd.src_asset_id==5 && cmd.width==16);
-    CHECK(cmd.src_x==16 && cmd.src_y==0);
+    CHECK(cmd.op==SP_RENDER_KEY && cmd.src_asset_id==5 && cmd.width==24);
+    CHECK(cmd.src_x==24 && cmd.src_y==0);
     view.sprite_id = SP_BOLT_PIERCE;
     CHECK(render_single(&view,0,&cmd));
-    CHECK(cmd.src_asset_id==18 && cmd.src_x==24 && cmd.src_y==0 && cmd.width==24);
+    CHECK(cmd.src_asset_id==18 && cmd.src_x==36 && cmd.src_y==0 && cmd.width==36);
     view.sprite_id = SP_BOLT_BLAST;
     CHECK(render_single(&view,0,&cmd));
-    CHECK(cmd.src_asset_id==19 && cmd.src_x==24 && cmd.src_y==0 && cmd.width==24);
+    CHECK(cmd.src_asset_id==19 && cmd.src_x==36 && cmd.src_y==0 && cmd.width==36);
     view.sprite_id = 0;
     view.vx=-SP_GAME_FIXED_ONE;
-    CHECK(render_single(&view,0,&cmd) && cmd.src_y==32);
+    CHECK(render_single(&view,0,&cmd) && cmd.src_y==96);
     view.vx=0; view.vy=SP_GAME_FIXED_ONE;
-    CHECK(render_single(&view,0,&cmd) && cmd.src_y==16);
-    view.vy=-SP_GAME_FIXED_ONE;
     CHECK(render_single(&view,0,&cmd) && cmd.src_y==48);
+    view.vy=-SP_GAME_FIXED_ONE;
+    CHECK(render_single(&view,0,&cmd) && cmd.src_y==144);
     view.kind=SP_ENTITY_DRONE;view.vx=view.vy=0;
     CHECK(render_single(&view,9,&cmd));
     CHECK(cmd.src_asset_id==6 && cmd.width==24 && cmd.src_x==96);
@@ -212,7 +209,7 @@ int main(void)
         view.animation_frame=5;
         view.alpha=176;
         CHECK(render_single(&view,24,&cmd));
-        CHECK(cmd.op==SP_RENDER_ALPHA);
+        CHECK(cmd.op==SP_RENDER_KEY);
         CHECK(cmd.src_asset_id==17);
         CHECK(cmd.src_x==(int32_t)(SP_BURST_DIAMETER*5u));
         CHECK(cmd.width==SP_BURST_DIAMETER && cmd.height==SP_BURST_DIAMETER);

@@ -1,0 +1,9 @@
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\Game-Starport\tests\test_asset_manifest.py:155: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  assert set(dash.getchannel('A').getdata()).issubset({0, 255})
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\Game-Starport\tests\test_asset_manifest.py:156: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  assert set(bullets.getchannel('A').getdata()).issubset({0, 255})
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\Game-Starport\tests\test_asset_manifest.py:157: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  assert set(lasers.getchannel('A').getdata()).issubset({0, 255})
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\Game-Starport\tests\test_asset_manifest.py:193: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for red, green, blue in bg.getdata():
+OK: SHA256 asset/header entries verified; PNG changes detected independent of timestamp; 1024x768 RGB565 background verified

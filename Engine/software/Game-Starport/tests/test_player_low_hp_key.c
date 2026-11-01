@@ -57,7 +57,9 @@ static int check_player(uint16_t hp, uint32_t flags, uint8_t alpha,
     CHECK(output.count >= 1u);
     /* Hurt animation may prepend a red marker; the sprite is the final
      * command when no shield is present. */
-    cmd = &output.cmds[output.count - 1u];
+    cmd = NULL;
+    for(size_t k=0;k<output.count;++k)if(output.cmds[k].src_asset_id==1u && output.cmds[k].op!=SP_RENDER_FILL)cmd=&output.cmds[k];
+    CHECK(cmd);
     CHECK(cmd->src_asset_id == 1u);
     CHECK(cmd->op == expected_op);
     CHECK(cmd->alpha == expected_alpha);

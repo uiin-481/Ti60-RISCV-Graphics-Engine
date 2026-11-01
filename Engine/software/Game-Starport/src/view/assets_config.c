@@ -14,12 +14,12 @@ sp_view_config sp_view_defaults(void)
     config.assets.background_asset = ASSET_BACKGROUND;
     config.assets.floor_tile_asset = ASSET_MAP_FLOOR;
     config.assets.scenery_asset = ASSET_MAP_PREFABS;
+    config.assets.map_totem_asset = ASSET_MAP_TOTEMS;
+    config.assets.scenery_shadow_asset = ASSET_MAP_SHADOWS;
     config.assets.title_background_asset = ASSET_TITLE_BACKGROUND;
-    config.assets.title_ambient_fx_asset = ASSET_TITLE_AMBIENT_FX;
     config.assets.player_asset = ASSET_PLAYER;
     config.assets.player_dash_fx_asset = ASSET_PLAYER_DASH_FX;
     config.assets.boss_asset = ASSET_BOSS;
-    config.assets.boss_cinematic_asset = ASSET_BOSS_CINEMATICS;
     config.assets.boss_laser_fx_asset = ASSET_BOSS_LASER_FX;
     config.player_death_intro = 1u;
     config.assets.chaser_asset = ASSET_CHASER;
@@ -52,7 +52,21 @@ sp_view_config sp_view_defaults(void)
     config.assets.shield_asset = ASSET_SHIELD;
     config.assets.boss_bullet_asset = ASSET_BOSS_BULLETS;
     config.assets.ui_components_asset = ASSET_UI_COMPONENTS;
-    config.assets.upgrade_icon_asset = ASSET_UPGRADE_ICONS;
+    config.assets.boss_r4_body_asset=ASSET_BOSS;
+    config.assets.boss_r4_mist_asset=ASSET_R4_MIST;
+    config.assets.boss_r4_arcs_asset=ASSET_R4_ARCS;
+    config.assets.boss_r4_glow_asset=ASSET_R4_GLOW;
+    config.assets.divine_feather_asset=ASSET_DIVINE_FEATHER;
+    config.assets.gushu_labels_asset=ASSET_GUSHU_LABELS;
+    config.assets.gushu_hud_asset=ASSET_GUSHU_HUD;
+    config.assets.talismans_asset=ASSET_GUSHU_TALISMANS;
+    config.assets.upgrade_relic_asset=ASSET_GUSHU_UPGRADES;
+    config.assets.boss_ui_asset=ASSET_BOSS_UI;
+    config.assets.session_panel_asset=ASSET_SESSION_PANEL;
+    config.assets.session_dim_asset=ASSET_SESSION_DIM;
+    config.assets.boss_ui_asset=ASSET_BOSS_UI;
+    config.assets.session_panel_asset=ASSET_SESSION_PANEL;
+    config.assets.session_dim_asset=ASSET_SESSION_DIM;
     config.assets.color_key = SP_COLOR_KEY;
     return config;
 }

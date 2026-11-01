@@ -16,10 +16,10 @@ from rgb565_sprites import SpriteError, atomic_write_ascii, c_array, read_sprite
 ROOT = Path(__file__).resolve().parents[1]
 # name, frame width/height, frame count, direction/row count
 SHEETS = (
-    ("bolt", 16, 6, 4),              # normal: right / down / left / up
-    ("bolt_pierce", 24, 6, 4),       # weapon bolt pierce visuals
-    ("bolt_blast", 24, 6, 4),        # weapon bolt blast visuals
-    ("drone", 24, 8, 1),
+              # normal: right / down / left / up
+       # weapon bolt pierce visuals
+        # weapon bolt blast visuals
+    ("drone", 24, 8, 2),
     ("bolt_impact", 24, 6, 1),
     ("drone_impact", 24, 6, 1),
     ("explosion", 32, 6, 1),

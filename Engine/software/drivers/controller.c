@@ -48,7 +48,7 @@ static int dispatch(controller_t *s,unsigned size) {
         s->requested_mode=CONTROLLER_DEMO;s->demo_revision++;
     } else {
         unsigned value=b[2]|((unsigned)b[3]<<8);
-        if((b[1]==0x55 && (value&~0x3ffu)) || (b[1]==0x56 && value>GAMEPAD_SERIAL_MAX_POPULATION)) {
+        if((b[1]==0x55 && (value&~(GAMEPAD_SERIAL_HELD_MASK|GAMEPAD_SERIAL_EVENT_MASK))) || (b[1]==0x56 && value>GAMEPAD_SERIAL_MAX_POPULATION)) {
             if(b[1]==0x55) s->game.rejected++;
             return 1;
         }

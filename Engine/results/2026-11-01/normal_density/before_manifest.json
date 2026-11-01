@@ -1,0 +1,7 @@
+{
+  "src/core/game.c": "82dc9b1e55292f90ade6d207686b4a608a5d05e04c432df726180a64adc85c0c",
+  "include/sp/boss_patterns.h": "f8e23dde276460c514811aa31fdc47e5c1a2e20bc1e4a4484dc8081ccf400efc",
+  "tests/test_v55_boss_curtain.c": "2f266504b33cd3bbe6c9250c83871de75bc89dac5b3c1f4d2c7effde3499df2f",
+  "tests/test_v53_boss_patterns.c": "bfd0cdb79a3be5eb7cfe575ac39180e21d7fd34245d4cd194e0a41560ac40f74",
+  "README.md": "eff6b0ccf74da46be9a338b8449481703961fdde5720dd79f36ee1f0e462f5e8"
+}

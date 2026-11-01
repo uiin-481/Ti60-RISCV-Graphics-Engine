@@ -1,0 +1,11 @@
+{
+  "mode": "built-in image_gen",
+  "prompt": "Use case: precise-object-edit. Asset type: 16:9 full-screen website background for the existing ancient-Shu game controller. Edit the provided ancient-Shu cover image into a clean unlettered background. REMOVE ALL Chinese title text and its ornamental horizontal title strokes in the upper-left sky; seamlessly reconstruct the mountains, forest and night sky there. Remove the small human character on the foreground stone causeway, continuing the existing stone paving behind them. Preserve the original distinctive ancient Shu bronze-mask temple on the right, its glowing golden sacred tree, green patinated bronze stonework, three golden birds, moonlit mountains and waterfalls, blue lake reflections, foreground causeway, and original composition. Preserve the sophisticated crisp pixel-art look and the original midnight-blue, jade-green, bronze and warm-gold palette. Keep the central-left landscape calm and lower contrast so translucent website controls can sit above it. Do not introduce new objects. No text, lettering, logo, menu, buttons, border or watermark anywhere. Produce one polished wide landscape background, opaque.",
+  "reference": "Engine/software/Game-Starport/assets/source/title_widescreen_concept.png",
+  "generated_copy": "Engine/results/2026-11-01/web_gushu_background/gushu_background_source.png",
+  "assets": [
+    "Engine/web/controller/assets/starport-background.webp",
+    "ESP32S3/web/assets/starport-background.webp"
+  ],
+  "encoding": "WebP quality 85, method 6; original generated dimensions retained"
+}

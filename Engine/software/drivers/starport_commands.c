@@ -4,12 +4,17 @@ int starport_prepare_sprite_bounds(const sp_texture *textures,starport_sprite_bo
 {
     /* Authored square animation cells; background/UI/font regions are not cells. */
     static const uint16_t side[SP_TEXTURE_COUNT]={
-        0,32,32,32,32,48,48,16,24,48,8,32,24,64,80,96,112,24,24,320,
-        24,24,40,40,48,48,48,32,0,24,0,0,96,64,96,24,32,96,64,0,
-        /* 地板整块复制不裁行；完整 80px 建筑格可跳过上下透明行。 */
-        0,80,
-        /* 运行时静态 HUD 层整条复制，不裁行。 */
-        0
+        [ASSET_PLAYER]=32,[ASSET_CHASER]=32,[ASSET_SPRINTER]=32,
+        [ASSET_SPRINTER_WARNING_FX]=32,[ASSET_ARMORED]=48,[ASSET_ARMORED_LASER]=48,
+        [ASSET_BOLT]=24,[ASSET_DRONE]=24,[ASSET_SHOCKWAVE]=48,[ASSET_XP]=8,
+        [ASSET_EXPLOSION]=32,[ASSET_SHIELD]=24,[ASSET_WAVE_64]=64,[ASSET_WAVE_80]=80,
+        [ASSET_WAVE_96]=96,[ASSET_WAVE_112]=112,[ASSET_BOLT_IMPACT]=24,[ASSET_DRONE_IMPACT]=24,
+        [ASSET_BURST_WAVE]=320,[ASSET_BOLT_PIERCE]=36,[ASSET_BOLT_BLAST]=36,
+        [ASSET_STEALTH_WALK]=40,[ASSET_STEALTH_STATES]=40,[ASSET_STEALTH_CLOAK_IN]=48,
+        [ASSET_STEALTH_CLOAK_OUT]=48,[ASSET_ARMORED_WARNING]=48,[ASSET_ARMORED_SHIELD_FX]=32,
+        [ASSET_BLAST_EXPLOSION]=96,[ASSET_PLASMA_FIELD]=64,
+        [ASSET_BOSS_BULLETS]=24,[ASSET_BOSS_LASER_FX]=32,[ASSET_PLAYER_DASH_FX]=64,
+        [ASSET_MAP_PREFABS]=160,[ASSET_MAP_TOTEMS]=160,[ASSET_DIVINE_FEATHER]=24
     };
     unsigned used=0;
     if(!textures || !bounds) return -1;

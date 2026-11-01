@@ -1,0 +1,16 @@
+{
+  "routed_build": "C:\\Users\\jinch\\OneDrive\\Competition\\FPGA\\Engine\\work\\usb_uart_copy_prefetch_20261029\\out",
+  "pins": "uart_rx=GPIOL_02 uart_tx=GPIOR_28 (onboard FT4232 UART)",
+  "pnr_setup_min_ns": 0.047,
+  "pnr_hold_min_ns": 0.021,
+  "routed_lbf_sha256": "7844243cff83b2052db21ad5337075e1a34b44687651c4bb34c322687e6a5384",
+  "updated_lbf_sha256": "3b7ea6c3e934e15db510e7ad77be2a08ee50ed3e53e0f6b5fd059554340eaa89",
+  "wait_bit_sha256": "601602cddd69a62e814aca4369d9dc5c4327b4a7ef1eb5d7fd94113250dc42b9",
+  "wait_image_sha256": {
+    "ram_symbol0": "3122a8d02a02f3f0bdb73cf87f0a10f648464227d804eec9a32871f974005f3a",
+    "ram_symbol1": "6e234c0f1dc8065aa75e54058d2d8a8c2640fb37723ce150c903ec1bd971cebe",
+    "ram_symbol2": "5bed18e1eee2b7e709ed4ad7a285987b6980da52124c5e1a74205eb5994c93e6",
+    "ram_symbol3": "6a16cf0a8fa6660b427bf918e52a44ef88292ed4741c64140093286f6c2669d5"
+  },
+  "peri_sha256": "14160c4685426413c1c1ac4076394c2a8b3ff79079492fdc64dd9035dd9eed11"
+}

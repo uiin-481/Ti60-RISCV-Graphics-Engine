@@ -1,0 +1,6 @@
+{"phase":1,"variant":0,"peak_total":1167,"peak_visible_centers":798,"mean_visible_centers":669.3,"min_visible_after_warmup":713,"births_in_old_rest_window":2072}
+{"phase":1,"variant":1,"peak_total":1185,"peak_visible_centers":786,"mean_visible_centers":728.1,"min_visible_after_warmup":668,"births_in_old_rest_window":2094}
+{"phase":2,"variant":0,"peak_total":1273,"peak_visible_centers":869,"mean_visible_centers":701.4,"min_visible_after_warmup":690,"births_in_old_rest_window":2240}
+{"phase":2,"variant":1,"peak_total":1279,"peak_visible_centers":929,"mean_visible_centers":815.1,"min_visible_after_warmup":699,"births_in_old_rest_window":2564}
+{"phase":3,"variant":0,"peak_total":1279,"peak_visible_centers":1139,"mean_visible_centers":811.3,"min_visible_after_warmup":752,"births_in_old_rest_window":2040}
+{"phase":3,"variant":1,"peak_total":1280,"peak_visible_centers":923,"mean_visible_centers":834.2,"min_visible_after_warmup":725,"births_in_old_rest_window":2484}

@@ -1,0 +1,16 @@
+{
+  "selected_frames": {
+    "mist": 8,
+    "other_layers": 16
+  },
+  "compressed_layers": {
+    "mist": 135518,
+    "arcs": 402912,
+    "body": 27038,
+    "glow": 6288
+  },
+  "compressed_total": 571756,
+  "max_draw_commands": 6,
+  "decoded_texture_bytes": 1418240,
+  "说明": "仅主机抽帧打包预算；尚未接入游戏，也未修改古蜀源工程。"
+}

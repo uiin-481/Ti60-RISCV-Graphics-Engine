@@ -1,0 +1,195 @@
+{
+  "projectiles": [
+    {
+      "kind": "essence_pearl",
+      "frame": 0,
+      "source_crop": [
+        0,
+        0,
+        397,
+        396
+      ],
+      "native_shape": [
+        19,
+        20
+      ],
+      "native_offset": [
+        3,
+        2
+      ]
+    },
+    {
+      "kind": "jade_blade",
+      "frame": 0,
+      "source_crop": [
+        397,
+        0,
+        793,
+        396
+      ],
+      "native_shape": [
+        22,
+        12
+      ],
+      "native_offset": [
+        1,
+        6
+      ]
+    },
+    {
+      "kind": "feather_rune",
+      "frame": 0,
+      "source_crop": [
+        793,
+        0,
+        1190,
+        396
+      ],
+      "native_shape": [
+        22,
+        10
+      ],
+      "native_offset": [
+        1,
+        7
+      ]
+    },
+    {
+      "kind": "eclipse_wheel",
+      "frame": 0,
+      "source_crop": [
+        1190,
+        0,
+        1586,
+        396
+      ],
+      "native_shape": [
+        20,
+        19
+      ],
+      "native_offset": [
+        2,
+        3
+      ]
+    },
+    {
+      "kind": "rune_tablet",
+      "frame": 0,
+      "source_crop": [
+        1586,
+        0,
+        1983,
+        396
+      ],
+      "native_shape": [
+        17,
+        18
+      ],
+      "native_offset": [
+        4,
+        4
+      ]
+    },
+    {
+      "kind": "essence_pearl",
+      "frame": 1,
+      "source_crop": [
+        0,
+        396,
+        397,
+        793
+      ],
+      "native_shape": [
+        19,
+        20
+      ],
+      "native_offset": [
+        3,
+        2
+      ]
+    },
+    {
+      "kind": "jade_blade",
+      "frame": 1,
+      "source_crop": [
+        397,
+        396,
+        793,
+        793
+      ],
+      "native_shape": [
+        22,
+        12
+      ],
+      "native_offset": [
+        1,
+        6
+      ]
+    },
+    {
+      "kind": "feather_rune",
+      "frame": 1,
+      "source_crop": [
+        793,
+        396,
+        1190,
+        793
+      ],
+      "native_shape": [
+        22,
+        10
+      ],
+      "native_offset": [
+        1,
+        7
+      ]
+    },
+    {
+      "kind": "eclipse_wheel",
+      "frame": 1,
+      "source_crop": [
+        1190,
+        396,
+        1586,
+        793
+      ],
+      "native_shape": [
+        20,
+        19
+      ],
+      "native_offset": [
+        2,
+        2
+      ]
+    },
+    {
+      "kind": "rune_tablet",
+      "frame": 1,
+      "source_crop": [
+        1586,
+        396,
+        1983,
+        793
+      ],
+      "native_shape": [
+        17,
+        18
+      ],
+      "native_offset": [
+        4,
+        4
+      ]
+    }
+  ],
+  "ui_native": [
+    168,
+    48
+  ],
+  "stage_native": [
+    224,
+    24
+  ],
+  "alpha_threshold": 128,
+  "sampler": "LANCZOS then binary alpha",
+  "art_source": "built-in image_gen, selected master revision 2"
+}

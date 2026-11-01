@@ -20,9 +20,11 @@
     <div class="lake-shimmer lake-shimmer-near"></div>
   </div>
   <div class="background-scene background-game">
-    <div class="horizon-glow"></div>
-    <div class="hangar-light"></div>
-    <div class="hangar-light hangar-light-amber"></div>
+    <div class="gushu-temple-glow"></div>
+    <div class="gushu-water-light"></div>
+    <div class="gushu-mist"></div>
+    <div class="gushu-fireflies"></div>
+    <div class="gushu-fireflies gushu-fireflies-far"></div>
   </div>
 </div>
 <div class="shell">
@@ -70,7 +72,7 @@
           <label class="scene-option"><input type="radio" name="scene" value="3" form="settings"><img src="assets/galaxy.webp" alt="星河精灵画面预览" width="80" height="64"><span><strong>星河精灵</strong><small>曲线流动与大量对象</small></span></label>
           <label class="scene-option"><input type="radio" name="scene" value="4" form="settings"><img src="assets/stress.webp" alt="粒子压力画面预览" width="80" height="64"><span><strong>粒子压力</strong><small>大量粒子与低提交开销</small></span></label>
         </fieldset>
-        <p class="scene-help">选择场景会填入推荐参数。<br>点击“应用设置”后发送到开发板。</p>
+        <p class="scene-help">选择场景会填入推荐参数。<br>修改参数后自动发送到开发板。</p>
       </aside>
       <form id="settings" class="settings glass">
         <div class="section-head"><h2>绘制参数</h2><button id="scene-preset" class="button text-button" type="button">恢复推荐参数</button></div>
@@ -93,7 +95,7 @@
             <div class="speed-setting"><label for="speed">运动速度</label><select id="speed"><option value="0">0.5 ×</option><option value="1" selected>1 ×</option><option value="2">2 ×</option></select></div>
             </div>
 
-        <div class="form-actions"><button id="apply" class="button primary" type="submit" disabled>应用设置</button><button id="pause" class="button secondary" type="button" disabled>暂停</button><button id="reset" class="button text-button" type="button" disabled>恢复默认</button></div>
+        <div class="form-actions"><button id="pause" class="button secondary" type="button" disabled>暂停</button><button id="reset" class="button text-button" type="button" disabled>恢复默认</button></div>
         <p id="request" class="request" role="status">设置尚未发送。</p>
       </form>
       <section class="results glass" aria-label="加速板实时回传">
@@ -114,7 +116,7 @@
     <section id="game-panel" class="game-workspace" role="tabpanel" aria-labelledby="tab-game" tabindex="-1" hidden>
       <section class="controller glass" aria-label="手柄实时状态">
         <div class="section-head"><h2>手柄输入</h2><span id="send-label" class="data-source">连接即用</span></div>
-        <p class="hint">连接后直接操作。WASD / 方向键移动，空格爆发，Shift 冲刺，Enter 确认，P 暂停，Esc 返回，R 重开。</p>
+        <p class="hint">连接后直接操作。WASD / 方向键移动，空格爆发，Shift 冲刺，Enter 确认，P 暂停，F 切换神鸟，Home 回封面，R 重开。</p>
         <!-- Controller SVG artwork: https://www.gamepadtester.cn/ -->
         <div class="gamepad-assembly">
         <div class="gamepad-material" aria-hidden="true"></div>
@@ -190,7 +192,7 @@
         </svg>
         </div>
         <div class="pad-legend" aria-hidden="true"><span><i class="pad-legend-pressed"></i>按键按下</span><span><i></i>等待输入</span></div>
-        <div class="active-actions" id="actions" aria-label="游戏输入"><span data-bit="4">← 左</span><span data-bit="8">右 →</span><span data-bit="1">↑ 上</span><span data-bit="2">↓ 下</span><span data-bit="16">确认</span><span data-bit="64">返回</span><span data-bit="256">爆发</span><span data-bit="512">冲刺</span><span data-bit="32">暂停</span><span data-bit="128">重开</span></div>
+        <div class="active-actions" id="actions" aria-label="游戏输入"><span data-bit="4">← 左</span><span data-bit="8">右 →</span><span data-bit="1">↑ 上</span><span data-bit="2">↓ 下</span><span data-bit="16">确认</span><span data-bit="64">神鸟 / 继续</span><span data-bit="256">爆发</span><span data-bit="512">冲刺</span><span data-bit="32">暂停</span><span data-bit="128">重开</span><span data-bit="2048">封面</span></div>
         <div class="triggers"><div><span>LT <small>未使用</small></span><div class="track"><i id="lt-value"></i></div></div><div><span>RT <small>未使用</small></span><div class="track"><i id="rt-value"></i></div></div></div>
         <div class="controller-footer"><span><i id="send-dot" class="dot"></i> 输入变化时发送</span><span>保持网页在前台操作</span></div>
       </section>
@@ -204,7 +206,7 @@
         </form>
         <section class="mapping"><h3>操作</h3><ul>
           <li><kbd>L / ✛</kbd><div><strong>八方向移动</strong><small>左摇杆 / 十字键</small></div></li>
-          <li><kbd>A / B</kbd><div><strong>开始、确认 / 返回</strong></div></li><li><kbd>X / Y</kbd><div><strong>爆发冲击波 / 朝向冲刺</strong></div></li>
+          <li><kbd>A / B</kbd><div><strong>开始、确认 / 神鸟切换（暂停时继续）</strong></div></li><li><kbd>Xbox</kbd><div><strong>返回封面</strong></div></li><li><kbd>X / Y</kbd><div><strong>爆发冲击波 / 朝向冲刺</strong></div></li>
           <li><kbd>Menu</kbd><div><strong>暂停 / 恢复</strong></div></li>
           <li><kbd>View</kbd><div><strong>结算后重新开始</strong></div></li>
         </ul><p class="hint">武器自动攻击，收集经验后选择升级。生存五分钟，击败终局 Boss。</p></section>

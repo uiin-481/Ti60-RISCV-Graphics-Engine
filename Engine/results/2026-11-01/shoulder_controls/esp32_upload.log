@@ -1,0 +1,160 @@
+Processing esp32s3_supermini (platform: platformio/espressif32 @ 6.13.0; board: esp32-s3-devkitc-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Embedded 21 web assets in flash
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (6.13.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 3.94MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.260830 (4.11.0) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 37 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- NimBLE-Arduino @ 2.5.1
+|-- XboxControllerNotificationParser @ 1.0.5
+|-- WebSockets @ 2.7.3
+|-- ArduinoJson @ 7.4.2
+|-- DNSServer @ 2.0.0
+|-- WebServer @ 2.0.0
+|-- WiFi @ 2.0.0
+Building in release mode
+Retrieving maximum program size .pio\build\esp32s3_supermini\firmware.elf
+Checking size .pio\build\esp32s3_supermini\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [==        ]  16.4% (used 53664 bytes from 327680 bytes)
+Flash: [====      ]  40.6% (used 1677477 bytes from 4128768 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, esp-bridge, esp-builtin, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
+CURRENT: upload_protocol = esptool
+Looking for upload port...
+Using manually specified: COM22
+Uploading .pio\build\esp32s3_supermini\firmware.bin
+esptool.py v4.11.0
+Serial port COM22
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded Flash 4MB (XMC), Embedded PSRAM 2MB (AP_3v3)
+Crystal is 40MHz
+USB mode: USB-Serial/JTAG
+MAC: 90:da:72:54:b2:48
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00003fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000e000 to 0x0000ffff...
+Flash will be erased from 0x00010000 to 0x001a9fff...
+SHA digest in image updated
+Compressed 15104 bytes to 10430...
+Writing at 0x00000000... (100 %)
+Wrote 15104 bytes (10430 compressed) at 0x00000000 in 0.2 seconds (effective 734.3 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 101...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (101 compressed) at 0x00008000 in 0.0 seconds (effective 765.8 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 47...
+Writing at 0x0000e000... (100 %)
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (effective 1050.6 kbit/s)...
+Hash of data verified.
+Compressed 1677840 bytes to 1332774...
+Writing at 0x00010000... (1 %)
+Writing at 0x00014fa5... (2 %)
+Writing at 0x00018f9d... (3 %)
+Writing at 0x0001cf92... (4 %)
+Writing at 0x00020fab... (6 %)
+Writing at 0x00024fa6... (7 %)
+Writing at 0x00028fa1... (8 %)
+Writing at 0x0002cf9c... (9 %)
+Writing at 0x00030f97... (10 %)
+Writing at 0x00034f92... (12 %)
+Writing at 0x00038f8d... (13 %)
+Writing at 0x0003cf88... (14 %)
+Writing at 0x00040f83... (15 %)
+Writing at 0x00044f7e... (17 %)
+Writing at 0x00048f79... (18 %)
+Writing at 0x0004cf74... (19 %)
+Writing at 0x00050f6f... (20 %)
+Writing at 0x00054f6a... (21 %)
+Writing at 0x00058f65... (23 %)
+Writing at 0x0005cf60... (24 %)
+Writing at 0x00060f5b... (25 %)
+Writing at 0x00064f56... (26 %)
+Writing at 0x00068f51... (28 %)
+Writing at 0x0006cf4c... (29 %)
+Writing at 0x00070f47... (30 %)
+Writing at 0x00074f42... (31 %)
+Writing at 0x00078f3d... (32 %)
+Writing at 0x0007cf38... (34 %)
+Writing at 0x00080f33... (35 %)
+Writing at 0x00084f2e... (36 %)
+Writing at 0x00088f29... (37 %)
+Writing at 0x0008cf24... (39 %)
+Writing at 0x00090f1f... (40 %)
+Writing at 0x00094f1a... (41 %)
+Writing at 0x00098f15... (42 %)
+Writing at 0x0009cf10... (43 %)
+Writing at 0x000a0f0b... (45 %)
+Writing at 0x000a4f06... (46 %)
+Writing at 0x000a8f01... (47 %)
+Writing at 0x000acefc... (48 %)
+Writing at 0x000b0ef7... (50 %)
+Writing at 0x000b4ef2... (51 %)
+Writing at 0x000b8eed... (52 %)
+Writing at 0x000c22bb... (53 %)
+Writing at 0x000cda31... (54 %)
+Writing at 0x000d8a6c... (56 %)
+Writing at 0x000e3e09... (57 %)
+Writing at 0x000e90c2... (58 %)
+Writing at 0x000ee6c0... (59 %)
+Writing at 0x000f3ee8... (60 %)
+Writing at 0x000f9956... (62 %)
+Writing at 0x000fef95... (63 %)
+Writing at 0x00104f87... (64 %)
+Writing at 0x0010ac37... (65 %)
+Writing at 0x00110113... (67 %)
+Writing at 0x00115926... (68 %)
+Writing at 0x0011aadd... (69 %)
+Writing at 0x0011f8b2... (70 %)
+Writing at 0x00124a87... (71 %)
+Writing at 0x00129931... (73 %)
+Writing at 0x0012e909... (74 %)
+Writing at 0x00133de2... (75 %)
+Writing at 0x00139671... (76 %)
+Writing at 0x0013ebff... (78 %)
+Writing at 0x00143cd9... (79 %)
+Writing at 0x00148f15... (80 %)
+Writing at 0x0014ebcb... (81 %)
+Writing at 0x00153a3c... (82 %)
+Writing at 0x00158a0c... (84 %)
+Writing at 0x0015dad7... (85 %)
+Writing at 0x00162ef8... (86 %)
+Writing at 0x00168226... (87 %)
+Writing at 0x0016d72b... (89 %)
+Writing at 0x00173439... (90 %)
+Writing at 0x00178d4d... (91 %)
+Writing at 0x0017e49c... (92 %)
+Writing at 0x00187909... (93 %)
+Writing at 0x0018ed90... (95 %)
+Writing at 0x0019718d... (96 %)
+Writing at 0x0019c5a3... (97 %)
+Writing at 0x001a1d57... (98 %)
+Writing at 0x001a7863... (100 %)
+Wrote 1677840 bytes (1332774 compressed) at 0x00010000 in 9.3 seconds (effective 1446.8 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+========================= [SUCCESS] Took 32.43 seconds =========================

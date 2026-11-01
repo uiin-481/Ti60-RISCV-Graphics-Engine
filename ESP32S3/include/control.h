@@ -28,7 +28,7 @@ inline Demo sceneDefaults(unsigned scene) {
     if (scene == 1) { d.width = 768; d.height = 640; d.alpha = 255; }
     if (scene == 2) { d.count = 768; d.width = 40; d.height = 40; d.color = 0xdc72; d.alpha = 31; }
     if (scene == 3) { d.mode = 1; d.count = 4096; d.size = 3; d.alpha = 255; }
-    if (scene == 4) { d.mode = 1; d.count = 4096; d.size = 2; d.alpha = 96; }
+    if (scene == 4) { d.mode = 1; d.count = 4096; d.size = 1; d.alpha = 96; }
     return d;
 }
 inline bool validDemo(const Demo &d) {
@@ -112,7 +112,7 @@ public:
     void stop() { release(); inputOwner = -2; lapsed_ = -2; }
     void disconnect(unsigned client) { if (lapsed_ == int(client)) lapsed_ = -2; if (inputOwner == int(client)) stop(); }
     bool webInput(unsigned client, unsigned value, unsigned events, bool takeover, uint32_t now) {
-        if (mode != 1 || confirmed != 1 || (value & ~15u) || (events & ~0x3f0u)) return false;
+        if (mode != 1 || confirmed != 1 || (value & ~0x100fu) || (events & ~0x2ff0u)) return false;
         if ((value & 3) == 3) value &= ~3u;
         if ((value & 12) == 12) value &= ~12u;
         if (takeover && (value || events)) { if (inputOwner != int(client)) release(); inputOwner = int(client); }
@@ -179,18 +179,21 @@ public:
         const unsigned edge = first ? 0 : pad.buttons & ~previous_;
         previous_ = pad.buttons;
         if (edge & (1u << 17)) { selectMode(mode ^ 1u); return; }
+        if ((edge & (1u << 16)) && mode != 1u) { selectMode(1u); return; }
         if (confirmed != int(mode)) return;
         if (mode == 0) { demoInput(edge); return; }
         x_ = axis(pad.x, x_, deadzone / 100.0f); y_ = axis(pad.y, y_, deadzone / 100.0f);
         unsigned value = ((x_ < 0 || (pad.buttons & (1 << 14))) ? 4 : 0) |
             ((x_ > 0 || (pad.buttons & (1 << 15))) ? 8 : 0) |
             ((y_ < 0 || (pad.buttons & (1 << 12))) ? 1 : 0) |
-            ((y_ > 0 || (pad.buttons & (1 << 13))) ? 2 : 0);
+            ((y_ > 0 || (pad.buttons & (1 << 13))) ? 2 : 0) |
+            ((pad.buttons & (1 << 4)) ? 4096 : 0);
         if ((value & 3) == 3) value &= ~3u;
         if ((value & 12) == 12) value &= ~12u;
         const unsigned events = ((edge & (1 << 0)) ? 16 : 0) | ((edge & (1 << 1)) ? 64 : 0) |
             ((edge & (1 << 2)) ? 256 : 0) | ((edge & (1 << 3)) ? 512 : 0) |
-            ((edge & (1 << 9)) ? 32 : 0) | ((edge & (1 << 8)) ? 128 : 0);
+            ((edge & (1 << 9)) ? 32 : 0) | ((edge & (1 << 8)) ? 128 : 0) |
+            ((edge & (1 << 16)) ? 2048 : 0) | ((edge & (1 << 5)) ? 8192 : 0);
         const bool changed = value != lastHeld_;
         lastHeld_ = value;
         if ((changed && value) || events) {

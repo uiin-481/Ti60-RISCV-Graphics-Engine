@@ -1,0 +1,96 @@
+[0/2] Re-checking globbed directories...
+[1/75] Building C object CMakeFiles/sp_enemy_behavior_tests.dir/tests/test_enemy_behavior.c.obj
+[2/75] Building C object CMakeFiles/sp_game.dir/src/core/game.c.obj
+[3/75] Building C object CMakeFiles/sp_enemy_collision_tests.dir/tests/test_enemy_collision.c.obj
+[4/75] Building C object CMakeFiles/sp_armored_laser_tests.dir/tests/test_armored_laser.c.obj
+[5/75] Building C object CMakeFiles/sp_burst_skill_tests.dir/tests/test_burst_skill.c.obj
+[6/75] Building C object CMakeFiles/sp_v4_progression_tests.dir/tests/test_v4_progression.c.obj
+[7/75] Linking C static library libsp_game.a
+[8/75] Building C object CMakeFiles/sp_regeneration_tests.dir/tests/test_regeneration.c.obj
+[9/75] Building C object CMakeFiles/sp_feedback_tests.dir/tests/test_feedback.c.obj
+[10/75] Building C object CMakeFiles/sp_infinite_core_tests.dir/tests/test_infinite_core.c.obj
+[11/75] Building C object CMakeFiles/sp_port_tests.dir/tests/test_port.c.obj
+[12/75] Building C object CMakeFiles/sp_stealth_enemy_tests.dir/tests/test_stealth_enemy.c.obj
+[13/75] Building C object CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj
+FAILED: [code=1] CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj -MF CMakeFiles\sp_v7z_finale_cinematics_tests.dir\tests\test_v7z_finale_cinematics.c.obj.d -o CMakeFiles/sp_v7z_finale_cinematics_tests.dir/tests/test_v7z_finale_cinematics.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c: In function 'view_cinematic':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:33:37: error: 'sp_view_asset_map' has no member named 'huishi_r4_mist_asset'; did you mean 'boss_r4_mist_asset'?
+   33 |     v.assets.boss_asset=77;v.assets.huishi_r4_mist_asset=78;
+      |                                     ^~~~~~~~~~~~~~~~~~~~
+      |                                     boss_r4_mist_asset
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:34:14: error: 'sp_view_asset_map' has no member named 'huishi_r4_arcs_asset'; did you mean 'boss_r4_arcs_asset'?
+   34 |     v.assets.huishi_r4_arcs_asset=79;v.assets.huishi_r4_glow_asset=80;
+      |              ^~~~~~~~~~~~~~~~~~~~
+      |              boss_r4_arcs_asset
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v7z_finale_cinematics.c:34:47: error: 'sp_view_asset_map' has no member named 'huishi_r4_glow_asset'; did you mean 'boss_r4_glow_asset'?
+   34 |     v.assets.huishi_r4_arcs_asset=79;v.assets.huishi_r4_glow_asset=80;
+      |                                               ^~~~~~~~~~~~~~~~~~~~
+      |                                               boss_r4_glow_asset
+[14/75] Building C object CMakeFiles/sp_v7d_boundary_upgrade_tests.dir/tests/test_v7d_boundary_upgrade.c.obj
+[15/75] Building C object CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj
+FAILED: [code=1] CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj 
+C:\msys64\ucrt64\bin\gcc.exe  -IC:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/include -O3 -DNDEBUG -std=c11 -MD -MT CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj -MF CMakeFiles\sp_gushu_curtain_tests.dir\tests\test_v55_boss_curtain.c.obj.d -o CMakeFiles/sp_gushu_curtain_tests.dir/tests/test_v55_boss_curtain.c.obj -c C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c: In function 'fixture':
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:30:30: error: 'g' undeclared (first use in this function)
+   30 |         else sp_mark_destroy(g,e);
+      |                              ^
+C:/Users/jinch/OneDrive/Competition/FPGA/Engine/software/Game-Starport/tests/test_v55_boss_curtain.c:30:30: note: each undeclared identifier is reported only once for each function it appears in
+[16/75] Building C object CMakeFiles/sp_v7k_evolution_tests.dir/tests/test_v7k_evolution.c.obj
+[17/75] Building C object CMakeFiles/sp_boss_rework_tests.dir/tests/test_boss_rework.c.obj
+[18/75] Linking C executable sp_v4_damage_view_tests.exe
+[19/75] Building C object CMakeFiles/sp_v7j_ui_tests.dir/tests/test_v7j_ui.c.obj
+[20/75] Building C object CMakeFiles/sp_v7k_ui_tests.dir/tests/test_v7k_ui.c.obj
+[21/75] Linking C executable sp_v4_progression_tests.exe
+[22/75] Building C object CMakeFiles/sp_gushu_patterns_tests.dir/tests/test_v53_boss_patterns.c.obj
+[23/75] Linking C executable sp_world_camera_tests.exe
+[24/75] Linking C executable sp_offscreen_spawn_tests.exe
+[25/75] Linking C executable sp_demo_console_tests.exe
+[26/75] Linking C executable sp_weapon_modes_tests.exe
+[27/75] Linking C executable sp_demo_mode_tests.exe
+[28/75] Linking C executable sp_console_upgrades_tests.exe
+[29/75] Building C object CMakeFiles/sp_gushu_birds_tests.dir/tests/test_v42_divine_birds.c.obj
+[30/75] Linking C executable sp_game_tests.exe
+[31/75] Linking C executable sp_game_view_tests.exe
+[32/75] Linking C executable sp_title_animation_tests.exe
+[33/75] Linking C executable sp_player_low_hp_key_tests.exe
+[34/75] Linking C executable sp_enemy_behavior_tests.exe
+[35/75] Linking C executable sp_player_animation_tests.exe
+[36/75] Linking C executable sp_enemy_collision_tests.exe
+[37/75] Linking C executable sp_armored_laser_tests.exe
+[38/75] Linking C executable sp_armored_ray_budget_tests.exe
+[39/75] Linking C executable sp_enemy_feedback_view_tests.exe
+[40/75] Linking C executable sp_enemy_sprites_tests.exe
+[41/75] Linking C executable sp_attack_fx_tests.exe
+[42/75] Linking C executable sp_burst_skill_tests.exe
+[43/75] Linking C executable sp_v7d_boundary_upgrade_tests.exe
+[44/75] Linking C executable sp_infinite_core_tests.exe
+[45/75] Linking C executable sp_regeneration_tests.exe
+[46/75] Linking C executable sp_port_tests.exe
+[47/75] Linking C executable sp_runtime_cadence_tests.exe
+[48/75] Building C object CMakeFiles/sp_gushu_feathers_tests.dir/tests/test_v43_bird_facing_feathers.c.obj
+[49/75] Linking C executable sp_feedback_tests.exe
+[50/75] Linking C executable sp_rect_transport_tests.exe
+[51/75] Linking C executable sp_infinite_map_tests.exe
+[52/75] Linking C executable sp_hud_static_tests.exe
+[53/75] Linking C executable sp_stealth_enemy_tests.exe
+[54/75] Linking C executable starport_game.exe
+[55/75] Linking C executable sp_v7j_ui_tests.exe
+[56/75] Linking C executable sp_v7k_ui_tests.exe
+[57/75] Linking C executable sp_v7k_evolution_tests.exe
+[58/75] Linking C executable sp_v7q_console_evolution_tests.exe
+[59/75] Linking C executable sp_v7l_weapon_visual_tests.exe
+[60/75] Linking C executable sp_v7s_player_view_tests.exe
+[61/75] Linking C executable sp_v7t_boss_tests.exe
+[62/75] Linking C executable sp_boss_rework_tests.exe
+[63/75] Linking C executable sp_v7t_boss_view_tests.exe
+[64/75] Linking C executable sp_v7v_boss_free_camera_tests.exe
+[65/75] Linking C executable sp_v7w_boss_spacing_phase_tests.exe
+[66/75] Linking C executable sp_v7y_boss_wall_turn_tests.exe
+[67/75] Linking C executable sp_v8e_fx_render_tests.exe
+[68/75] Linking C executable sp_v8e_dash_logic_tests.exe
+[69/75] Linking C executable sp_huishi_core_tests.exe
+[70/75] Linking C executable sp_gushu_patterns_tests.exe
+[71/75] Linking C executable sp_gushu_birds_tests.exe
+[72/75] Linking C executable sp_gushu_feathers_tests.exe
+ninja: build stopped: cannot make progress due to previous errors.

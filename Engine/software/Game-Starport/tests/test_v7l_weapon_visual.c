@@ -1,115 +1,60 @@
-/* V7L visual integration: actual RGB565 software renderer with authored assets.
- * With a PPM path argument, export a deterministic comparison preview. */
+/* 使用真实资源包检查四类弹丸的八方向裁剪与软件渲染。 */
+#include "sp/assets.h"
+#include "sp/aligned_storage.h"
+#include "../src/core/game.c"
+#include "../src/view/game_view.c"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include "sp/render.h"
-#include "sp/game_view.h"
-#include "../platform/pc/attack_fx.h"
-#include "../src/view/game_view.c"
-
-#define W 528u
-#define H 384u
-static uint8_t pixels[W * H * 2u];
-static sp_render_command commands[128];
-static sp_render_list list;
-
-static bool append_view(const sp_render_command *cmd, void *user)
+#define CHECK(x) do { if(!(x)){fprintf(stderr,"DIRECTION FAIL %d: %s\n",__LINE__,#x);return 1;} } while(0)
+static unsigned char pack[SP_ASSET_PACK_CAPACITY],pixels[SP_ASSET_TEXTURE_CAPACITY],fb[960*540*2];
+static sp_texture textures[SP_ASSET_COUNT];
+static sp_render_command commands[32];
+static bool append(const sp_render_command *c,void *user){return sp_render_list_append(user,c)==SP_RENDER_OK;}
+int main(void)
 {
-    return sp_render_list_append((sp_render_list *)user, cmd) == SP_RENDER_OK;
-}
-static sp_texture texture(const uint8_t *pixels_in, uint32_t width, uint32_t height)
-{
-    sp_texture t;
-    t.pixels = pixels_in;
-    t.width = width; t.height = height;
-    t.pitch_bytes = width * 2u; t.byte_size = (size_t)width * height * 2u;
-    return t;
-}
-static int sprite(sp_view_emit_context *ctx, uint16_t kind, uint16_t id,
-                  uint8_t layer, int x, int y, int frame)
-{
-    sp_entity_view v;
-    memset(&v, 0, sizeof(v));
-    v.kind = (sp_entity_kind)kind;
-    v.sprite_id = id;
-    v.layer = layer;
-    v.x = x * SP_GAME_FIXED_ONE;
-    v.y = y * SP_GAME_FIXED_ONE;
-    v.width = 6;
-    v.height = 6;
-    v.alpha = 255;
-    v.vx = SP_GAME_FIXED_ONE;
-    v.animation_frame = (uint16_t)frame;
-    v.handle.index = (uint16_t)frame; /* offset tick gives frame 0..5 */
-    ctx->layer = layer;
-    return sp_emit_entity(&v, ctx);
-}
-int main(int argc, char **argv)
-{
-    sp_texture textures[5];
-    sp_asset_registry assets = { textures, 5u };
-    sp_surface canvas = { pixels, W, H, W*2u, sizeof(pixels) };
-    sp_view_config cfg;
-    sp_view_emit_context ctx;
-    sp_render_command fill;
-    uint32_t frame, x, y;
-    size_t visible[3] = {0,0,0};
-    textures[0] = texture(sp_fx_bolt, 96u, 64u);
-    textures[1] = texture(sp_fx_bolt_pierce, 144u, 96u);
-    textures[2] = texture(sp_fx_bolt_blast, 144u, 96u);
-    textures[3] = texture(sp_fx_blast_explosion, 576u, 96u);
-    textures[4] = texture(sp_fx_plasma_field, 384u, 64u);
-    memset(&cfg,0,sizeof(cfg));
-    cfg.world_width=W;cfg.world_height=H;
-    cfg.framebuffer_width=W;cfg.framebuffer_height=H;
-    cfg.assets.bolt_asset=0u;
-    cfg.assets.bolt_pierce_asset=1u;
-    cfg.assets.bolt_blast_asset=2u;
-    cfg.assets.blast_explosion_asset=3u;
-    cfg.assets.plasma_field_asset=4u;
-    cfg.assets.color_key=0xf81f;
-    memset(&ctx,0,sizeof(ctx));
-    ctx.config=&cfg;ctx.status=SP_VIEW_OK;
-    ctx.sink=append_view;ctx.user=&list;ctx.run_animation=true;
-    if (sp_render_list_init(&list,commands,128u)!=SP_RENDER_OK) return 1;
-    memset(&fill,0,sizeof(fill));fill.op=SP_RENDER_FILL;
-    fill.width=W;fill.height=H;fill.fill_color=0x0842;
-    if (sp_render_list_append(&list,&fill)!=SP_RENDER_OK) return 2;
-    for (frame=0;frame<6u;++frame) {
-        /* Tick and per-entity seed sum to 'frame' in view.cpp modulo 6. */
-        ctx.tick = 0u;
-        if (!sprite(&ctx, SP_ENTITY_BOLT, SP_BOLT_PIERCE,4u,64+(int)frame*80,48, (int)frame)) return 3;
-        if (!sprite(&ctx, SP_ENTITY_BOLT, SP_BOLT_BLAST,4u,64+(int)frame*80,126,(int)frame)) return 4;
-        if (!sprite(&ctx, SP_ENTITY_EXPLOSION, SP_SPRITE_BLAST_EXPLOSION,6u,64+(int)frame*80,215,(int)frame)) return 5;
-        if (!sprite(&ctx, SP_ENTITY_EXPLOSION, SP_SPRITE_PLASMA_FIELD,6u,64+(int)frame*80,330,(int)frame)) return 6;
+    FILE *f=fopen(SP_TEST_ASSET_PACK,"rb");CHECK(f);size_t size=fread(pack,1,sizeof(pack),f);fclose(f);
+    CHECK(!sp_assets_load(pack,size,pixels,sizeof(pixels),textures));
+    sp_view_config cfg={0};cfg.world_width=960;cfg.world_height=476;cfg.hud_height=64;
+    cfg.framebuffer_width=960;cfg.framebuffer_height=540;cfg.assets.color_key=SP_COLOR_KEY;
+    cfg.assets.bolt_asset=ASSET_BOLT;cfg.assets.bolt_pierce_asset=ASSET_BOLT_PIERCE;
+    cfg.assets.bolt_blast_asset=ASSET_BOLT_BLAST;cfg.assets.divine_feather_asset=ASSET_DIVINE_FEATHER;
+    const int v[8][2]={{8,0},{6,6},{0,8},{-6,6},{-8,0},{-6,-6},{0,-8},{6,-6}};
+    const unsigned kinds[4]={SP_BOLT_NORMAL,SP_BOLT_PIERCE,SP_BOLT_BLAST,SP_SPRITE_DIVINE_FEATHER};
+    for(unsigned k=0;k<4;++k)for(unsigned d=0;d<8;++d)for(unsigned frame=0;frame<6;++frame){
+        sp_render_list list;CHECK(!sp_render_list_init(&list,commands,32));
+        sp_view_emit_context ctx={0};ctx.config=&cfg;ctx.sink=append;ctx.user=&list;ctx.layer=5;ctx.tick=frame*3;
+        sp_entity_view view={0};view.kind=SP_ENTITY_BOLT;view.layer=5;view.alpha=255;view.sprite_id=(uint16_t)kinds[k];
+        view.x=480*SP_GAME_FIXED_ONE;view.y=240*SP_GAME_FIXED_ONE;view.vx=v[d][0]*SP_GAME_FIXED_ONE;view.vy=v[d][1]*SP_GAME_FIXED_ONE;
+        CHECK(sp_emit_entity(&view,&ctx));CHECK(list.count==1);
+        const sp_render_command *cmd=&commands[0];unsigned side=(k==1 || k==2)?36:24;
+        CHECK(cmd->width==side && cmd->height==side && cmd->src_x==(int32_t)(frame*side));
+        CHECK(cmd->src_y==(int32_t)(d*side));CHECK(cmd->flags==0 && cmd->op==SP_RENDER_KEY);
+        CHECK(cmd->src_x+(int32_t)side<=(int32_t)textures[cmd->src_asset_id].width);
+        CHECK(cmd->src_y+(int32_t)side<=(int32_t)textures[cmd->src_asset_id].height);
+        memset(fb,0,sizeof(fb));sp_surface surface={fb,960,540,1920,sizeof(fb)};sp_asset_registry registry={textures,SP_ASSET_COUNT};
+        CHECK(!sp_sw_execute(&surface,&registry,&list));unsigned changed=0;
+        for(size_t i=0;i<sizeof(fb);++i)changed+=fb[i]!=0;CHECK(changed>8);
     }
-    if (sp_sw_execute(&canvas,&assets,&list)!=SP_RENDER_OK) {
-        fprintf(stderr,"RGB565 renderer rejected sprite commands\n"); return 7;
+    /* 从实际核心发射，防止形状初始化覆盖了武器模式，导致三种武器全画成普通弹。 */
+    static SP_ALIGNAS_16 unsigned char game_memory[512*1024];
+    sp_game_config gc;sp_game *game;sp_input in={0};uint16_t added;
+    sp_game_config_default(&gc);CHECK(!sp_game_init(game_memory,sizeof(game_memory),&gc,&game));
+    in.pressed=SP_INPUT_CONFIRM;CHECK(!sp_game_update(game,&in));in.pressed=0;
+    CHECK(!sp_game_debug_spawn_enemies(game,SP_ENTITY_CHASER,1,&added));CHECK(added==1);
+    for(unsigned i=1;i<game->entity_limit;++i)if(sp_slot_kind(game,i)==SP_ENTITY_CHASER){
+        game->entities[i].view.x=game->entities[0].view.x+100*SP_GAME_FIXED_ONE;
+        game->entities[i].view.y=game->entities[0].view.y;game->entities[i].view.hp=1000;
     }
-    for (y=0u;y<H;++y) for (x=0u;x<W;++x) {
-        size_t ix=(size_t)(y*W+x)*2u;
-        uint16_t pixel=(uint16_t)(pixels[ix]|((uint16_t)pixels[ix+1u]<<8));
-        if (pixel!=0x0842) visible[y<100u?0u:y<290u?1u:2u]++;
+    const unsigned expected_assets[3]={ASSET_BOLT,ASSET_BOLT_PIERCE,ASSET_BOLT_BLAST};
+    for(unsigned mode=0;mode<3;++mode){
+        for(unsigned i=1;i<game->entity_limit;++i)if(sp_slot_kind(game,i)==SP_ENTITY_BOLT)sp_mark_destroy(game,&game->entities[i]);
+        sp_flush_destroyed(game);game->bolt_mode=(uint8_t)mode;game->fire_cooldown=0;
+        CHECK(!sp_game_update(game,&in));const sp_entity_view *shot=NULL;
+        for(unsigned i=1;i<game->entity_limit;++i)if(sp_slot_kind(game,i)==SP_ENTITY_BOLT && game->entities[i].view.sprite_id<3)shot=&game->entities[i].view;
+        CHECK(shot && shot->sprite_id==mode);
+        sp_render_list list;CHECK(!sp_render_list_init(&list,commands,32));sp_view_emit_context ctx={0};
+        ctx.config=&cfg;ctx.sink=append;ctx.user=&list;ctx.layer=shot->layer;
+        CHECK(sp_emit_entity(shot,&ctx));CHECK(list.count==1 && commands[0].src_asset_id==expected_assets[mode]);
     }
-    if (visible[0]<50u || visible[1]<150u || visible[2]<50u) {
-        fprintf(stderr,"RGB565 rendering produced too few visible pixels\n");return 8;
-    }
-    if (argc>1) {
-        FILE *file=fopen(argv[1],"wb");
-        if (!file) return 9;
-        fprintf(file,"P6\n%u %u\n255\n",W,H);
-        for (y=0u;y<H;++y) for (x=0u;x<W;++x) {
-            size_t i=(size_t)(y*W+x)*2u;
-            uint16_t p=(uint16_t)(pixels[i]|((uint16_t)pixels[i+1u]<<8));
-            unsigned char rgb[3]={(unsigned char)(((p>>11)&31u)*255u/31u),
-                (unsigned char)(((p>>5)&63u)*255u/63u),
-                (unsigned char)((p&31u)*255u/31u)};
-            fwrite(rgb,1u,3u,file);
-        }
-        fclose(file);
-    }
-    printf("V7L RGB565 projectile visual: %zu commands, colored pixels %zu/%zu/%zu\n",
-           list.count,visible[0],visible[1],visible[2]);
-    return 0;
+    puts("DIRECTION: 4 assets x 8 directions x 6 frames, native hardware commands PASS");return 0;
 }

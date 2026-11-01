@@ -5,8 +5,8 @@
 
 /* AA 55 framing with caller-selected held/event bits, CRC-8.
  * These masks describe the production Starport controller. */
-#define GAMEPAD_SERIAL_HELD_MASK 0x000fu
-#define GAMEPAD_SERIAL_EVENT_MASK 0x03f0u
+#define GAMEPAD_SERIAL_HELD_MASK 0x100fu
+#define GAMEPAD_SERIAL_EVENT_MASK 0x2ff0u
 #define GAMEPAD_SERIAL_MAX_POPULATION 768u
 #define GAMEPAD_SERIAL_POLL_HZ 1000u
 typedef struct {

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\jinch\OneDrive\Competition\FPGA\Engine\results\2026-11-01\capacity_balance\jtag_server.py", line 17, in <module>
+    if process.poll() is not None:raise RuntimeError('OpenOCD退出，见openocd.log')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: OpenOCD退出，见openocd.log

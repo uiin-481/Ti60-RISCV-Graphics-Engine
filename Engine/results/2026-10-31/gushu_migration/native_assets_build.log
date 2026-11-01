@@ -1,0 +1,5 @@
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\Game-Starport\tools\build_gushu_runtime_assets.py:53: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  art.putdata([(int(r*.82),int(g*.82),int(b*.82),255 if a>=128 else 0) for r,g,b,a in art.getdata()])
+C:\Users\jinch\OneDrive\Competition\FPGA\Engine\software\Game-Starport\tools\build_gushu_runtime_assets.py:82: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  cell.putdata([(r,g,b,255 if a>=128 else 0) for r,g,b,a in cell.getdata()])
+GuShu native assets generated
